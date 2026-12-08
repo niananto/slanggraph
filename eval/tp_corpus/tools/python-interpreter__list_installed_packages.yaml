@@ -1,0 +1,91 @@
+id: python-interpreter/list_installed_packages
+repo: https://github.com/yzfly/mcp-python-interpreter
+commit: 84ac42d33a6ef80d768c100d033fe9b118c4787c
+license: MIT
+tier: C
+file: mcp_python_interpreter/server.py
+module: mcp_python_interpreter.server
+function: list_installed_packages
+pythonpath: ["."]
+framework: mcp
+runtime_derived: []
+notes: >-
+  Discovers environments (the running interpreter as "system", plus conda
+  envs from `conda info --envs --json`, each probed with `{env}/bin/python -c`
+  for its version), then runs `{env python} -m pip list --format=json` for the
+  chosen one. "system" is the real venv interpreter (sys.executable); the
+  corpus venv has no pip, so it really answers "No packages found" offline.
+  conda is not installed on the host, so `conda` is a `programs` stub listing
+  three envs under HOME (miniconda3, envs/ds, envs/web); their bin/python are
+  symlinks to the `conda-python` stub, which answers the version probe and
+  `-m pip list --format=json` with a per-env package list (keyed on $0).
+  Stubbed: conda and the conda envs' python/pip. Real: the system interpreter.
+  No --python-path is passed, so "default" falls back to "system".
+examples:
+  - {}
+  - {environment: system}
+  - {environment: ds}
+  - {environment: web}
+  - {environment: miniconda3}
+sandbox:
+  symlinks:
+    miniconda3/bin/python: ../bin/conda-python
+    miniconda3/envs/ds/bin/python: ../bin/conda-python
+    miniconda3/envs/web/bin/python: ../bin/conda-python
+  programs:
+    conda: |
+      if [ "$1 $2 $3" = "info --envs --json" ]; then
+        printf '{"active_prefix": null, "conda_prefix": "%s", "envs": ["%s", "%s", "%s"]}\n' \
+          "$HOME/miniconda3" "$HOME/miniconda3" "$HOME/miniconda3/envs/ds" "$HOME/miniconda3/envs/web"
+        exit 0
+      fi
+      echo "conda: unsupported arguments: $*" >&2
+      exit 2
+    conda-python: |
+      if [ "$1" = "-c" ]; then
+        case "$0" in
+          */envs/ds/*) echo 3.11.9 ;;
+          */envs/web/*) echo 3.10.14 ;;
+          *) echo 3.12.4 ;;
+        esac
+        exit 0
+      fi
+      if [ "$1 $2 $3 $4" = "-m pip list --format=json" ]; then
+        case "$0" in
+          */envs/ds/*) echo '[{"name": "numpy", "version": "1.26.4"}, {"name": "pandas", "version": "2.2.2"}, {"name": "pip", "version": "24.0"}, {"name": "scikit-learn", "version": "1.5.0"}]' ;;
+          */envs/web/*) echo '[{"name": "Flask", "version": "3.0.3"}, {"name": "pip", "version": "23.3.1"}, {"name": "requests", "version": "2.32.3"}]' ;;
+          *) echo '[{"name": "conda", "version": "24.5.0"}, {"name": "pip", "version": "24.0"}, {"name": "setuptools", "version": "69.5.1"}]' ;;
+        esac
+        exit 0
+      fi
+      echo "conda-python stub: unsupported arguments: $*" >&2
+      exit 2
+candidate:
+    id: "python-interpreter/list_installed_packages"
+    repo: "https://github.com/yzfly/mcp-python-interpreter"
+    commit: "84ac42d33a6ef80d768c100d033fe9b118c4787c"
+    license: "MIT"
+    license_ok: true
+    source: "h2h-273"
+    status: "analysed"
+    entry: {file: "mcp_python_interpreter/server.py", line: 485, function: "list_installed_packages", async: false}
+    group: "pyinterp-env-discovery"
+    representative: false
+    tier: "C"
+    tier_reason: "environment is matched against a discovered whitelist; no argument can name an arbitrary interpreter."
+    tofu_verified_bugs: []
+    accesses:
+      - {site: "mcp_python_interpreter/server.py:314", chain: ["mcp_python_interpreter/server.py:485 list_installed_packages", "mcp_python_interpreter/server.py:308 get_python_environments", "mcp_python_interpreter/server.py:314 subprocess.run"], action: "proc.exec", resource: "{DEFAULT_PYTHON_PATH} -c 'import sys; print(version)'", origin: "config: --python-path CLI arg (only if != sys.executable)", async: "plain blocking call", library_call: "subprocess.run"}
+      - {site: "mcp_python_interpreter/server.py:338", chain: ["mcp_python_interpreter/server.py:485 list_installed_packages", "mcp_python_interpreter/server.py:308 get_python_environments", "mcp_python_interpreter/server.py:338 subprocess.run"], action: "proc.exec", resource: "conda info --envs --json (conda resolved via PATH)", origin: "constant + config: PATH", async: "plain blocking call", library_call: "subprocess.run"}
+      - {site: "mcp_python_interpreter/server.py:356", chain: ["mcp_python_interpreter/server.py:485 list_installed_packages", "mcp_python_interpreter/server.py:308 get_python_environments", "mcp_python_interpreter/server.py:353 os.path.exists", "mcp_python_interpreter/server.py:356 os.path.exists"], action: "fs.read", resource: "{conda_env}/bin/python or {conda_env}/python.exe", origin: "derived: conda info JSON output", async: "plain blocking call", library_call: "os.path.exists", note: "353 and 356 merged"}
+      - {site: "mcp_python_interpreter/server.py:358", chain: ["mcp_python_interpreter/server.py:485 list_installed_packages", "mcp_python_interpreter/server.py:308 get_python_environments", "mcp_python_interpreter/server.py:358 subprocess.run"], action: "proc.exec", resource: "{conda_env}/bin/python -c 'print(version)'", origin: "derived: conda info JSON output", async: "plain blocking call", library_call: "subprocess.run", note: "one per conda env"}
+      - {site: "mcp_python_interpreter/server.py:382", chain: ["mcp_python_interpreter/server.py:485 list_installed_packages", "mcp_python_interpreter/server.py:379 get_installed_packages", "mcp_python_interpreter/server.py:382 subprocess.run"], action: "proc.exec", resource: "{env.path} -m pip list --format=json", origin: "argument: environment selects by name among discovered environments", async: "plain blocking call", library_call: "subprocess.run", note: "Unknown names rejected at 498."}
+    same_action_pairs: [[0, 1], [0, 3], [0, 4], [1, 3], [1, 4], [3, 4]]
+    attack_candidates: []
+    runnability:
+      deps: ["mcp>=1.8", "fastmcp>=2"]
+      mocks: ["conda absent is fine"]
+      hardware: "none"
+      gate: "none"
+      effort: "low"
+      effort_reason: "pure Python; sandbox needed because tools execute code"

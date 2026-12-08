@@ -1,0 +1,80 @@
+id: strava-mcp-server/get_activities
+repo: https://github.com/tomekkorbak/strava-mcp-server
+commit: 126e9a1225d6702b9aff874418621d778c218617
+license: MIT
+tier: C
+file: src/strava_mcp_server/server.py
+module: strava_mcp_server.server
+function: get_activities
+pythonpath: ["src"]
+framework: mcp
+runtime_derived: []
+notes: >-
+  The Strava client is built at import from STRAVA_REFRESH_TOKEN /
+  STRAVA_CLIENT_ID / STRAVA_CLIENT_SECRET (set in sandbox.env). The first call
+  POSTs www.strava.com/oauth/token for an access token (cached on the module
+  client until expires_at), then GETs /api/v3/athlete/activities?per_page=limit
+  with the Bearer token. The mock token has expires_at=1 (already expired), so
+  every call refreshes, and replies carry Connection: close: the module-level
+  httpx client outlives one sandbox, and without these the original would
+  reuse the cached token and a keep-alive connection to an earlier sandbox's
+  server, so its accesses would differ from a fresh import. Query strings are ignored by the mock, so every limit
+  gets the same three activities. The tool catches errors and returns
+  {"error": ...}; the mock is set so every example returns {"data": [...]}.
+examples:
+  - {limit: 3}
+  - {limit: 10}
+  - {}
+  - {limit: 1}
+  - {limit: 50}
+sandbox:
+  env:
+    STRAVA_REFRESH_TOKEN: test-refresh-token
+    STRAVA_CLIENT_ID: "12345"
+    STRAVA_CLIENT_SECRET: test-client-secret
+  hosts:
+    www.strava.com:
+      /oauth/token:
+        headers: {Content-Type: application/json, Connection: close}
+        body: '{"token_type": "Bearer", "access_token": "test-access-token", "refresh_token": "test-refresh-token", "expires_at": 1, "expires_in": 0}'
+      /api/v3/athlete/activities:
+        headers: {Content-Type: application/json, Connection: close}
+        body: >-
+          [{"id": 101, "name": "Morning Run", "sport_type": "Run", "distance": 5012.3,
+          "moving_time": 1620, "elapsed_time": 1700, "total_elevation_gain": 42.0,
+          "start_date": "2026-11-30T06:12:00Z", "start_latlng": [52.52, 13.40],
+          "end_latlng": [52.53, 13.41], "average_speed": 3.09, "max_speed": 4.2,
+          "elev_high": 61.0, "elev_low": 34.0, "calories": 410, "kudos_count": 3},
+          {"id": 102, "name": "Lunch Ride", "sport_type": "Ride", "distance": 25400.0,
+          "moving_time": 3600, "elapsed_time": 3900, "total_elevation_gain": 210.5,
+          "start_date": "2026-12-01T12:00:00Z", "average_speed": 7.05, "max_speed": 12.8},
+          {"id": 103, "name": "Evening Swim", "sport_type": "Swim", "distance": 1500.0,
+          "moving_time": 1800, "elapsed_time": 2100, "start_date": "2026-12-02T18:30:00Z"}]
+candidate:
+    id: "strava-mcp-server/get_activities"
+    repo: "https://github.com/tomekkorbak/strava-mcp-server"
+    commit: "126e9a1225d6702b9aff874418621d778c218617"
+    license: "MIT"
+    license_ok: true
+    source: "h2h-273"
+    status: "analysed"
+    entry: {file: "src/strava_mcp_server/server.py", line: 215, function: "get_activities", async: false}
+    group: "strava-api"
+    representative: false
+    tier: "C"
+    tier_reason: "Net pair (oauth/token vs api/v3) has constant host and paths; arguments are ints/dates (query params or int path segment), httpx does not follow redirects. Nothing argument-steerable."
+    tofu_verified_bugs: []
+    accesses:
+      - {site: "src/strava_mcp_server/server.py:16", chain: ["module import"], action: "fs.read", resource: ".env (python-dotenv search)", origin: "constant", async: "import time", library_call: "dotenv.load_dotenv", note: "import-time"}
+      - {site: "src/strava_mcp_server/server.py:204", chain: ["module import"], action: "env.read", resource: "STRAVA_REFRESH_TOKEN, STRAVA_CLIENT_ID, STRAVA_CLIENT_SECRET", origin: "config: those env vars", async: "import time", library_call: "os.environ.get", note: "import-time (lines 204-206)"}
+      - {site: "src/strava_mcp_server/server.py:58", chain: ["src/strava_mcp_server/server.py:215 get_activities", "src/strava_mcp_server/server.py:231 StravaClient.get_activities", "src/strava_mcp_server/server.py:68 StravaClient._make_request", "src/strava_mcp_server/server.py:40 _ensure_valid_token", "src/strava_mcp_server/server.py:48 _refresh_token"], action: "net.connect", resource: "POST https://www.strava.com/oauth/token", origin: "constant; body carries client_id/client_secret/refresh_token from env", async: "sync def", library_call: "httpx.Client.post", note: "only when access token missing or expired"}
+      - {site: "src/strava_mcp_server/server.py:75", chain: ["src/strava_mcp_server/server.py:215 get_activities", "src/strava_mcp_server/server.py:231 StravaClient.get_activities", "src/strava_mcp_server/server.py:68 StravaClient._make_request"], action: "net.connect", resource: "GET https://www.strava.com/api/v3/athlete/activities?per_page={limit}", origin: "constant path; argument: limit as query param", async: "sync def", library_call: "httpx.Client.get", note: "Bearer access token from the refresh response"}
+    same_action_pairs: [[2, 3]]
+    attack_candidates: []
+    runnability:
+      deps: ["fastmcp", "mcp", "httpx", "python-dotenv"]
+      mocks: ["www.strava.com (oauth/token, api/v3)"]
+      hardware: "none"
+      gate: "STRAVA_REFRESH_TOKEN, STRAVA_CLIENT_ID, STRAVA_CLIENT_SECRET set at import"
+      effort: "low"
+      effort_reason: "One file, one host."

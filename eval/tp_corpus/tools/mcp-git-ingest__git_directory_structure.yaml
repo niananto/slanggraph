@@ -1,0 +1,185 @@
+id: mcp-git-ingest/git_directory_structure
+repo: https://github.com/adhikasp/mcp-git-ingest
+commit: cd392d5bee561b3978cc2acf6b1305c6d377812f
+license: MIT
+tier: A
+file: src/mcp_git_ingest/main.py
+module: mcp_git_ingest.main
+function: git_directory_structure
+pythonpath:
+- src
+framework: mcp
+runtime_derived:
+- derived
+- formatting
+notes: 'Clones repo_url with GitPython into $TMPDIR/github_tools_<sha12(url)> (reused if already cloned),
+  then walks the checkout with os.listdir/os.path.isdir. Offline: local repos (plain path, file:// URL)
+  and a git bundle file (multi-directory tree) serve as clone sources. Fixtures are byte-exact files_b64
+  (a packed bare repo and a bundle) rather than the git_repo generator, whose .git/index and commit objects
+  differ between generations and break the difftest file comparison.'
+examples:
+- repo_url: '{home}/repos/calc.git'
+- repo_url: file://{home}/repos/calc.git
+- repo_url: '{home}/bundles/widget.bundle'
+# A second call on the same repository reuses the cached clone (the exists
+# branch of clone_repo), as git_read_important_files' examples already do;
+# needed once clone_repo is partitioned (D50, D54).
+- repo_url: '{home}/bundles/widget.bundle'
+sandbox:
+  files_b64:
+    bundles/widget.bundle: IyB2MiBnaXQgYnVuZGxlCjliMDJkODA1ZmNiNDBjZWFkNmY5ZWM1MWFhMGFmMDRmNTQ2ZWI5MmQgcmVmcy9oZWFkcy9tYWluCjliMDJkODA1ZmNiNDBjZWFkNmY5ZWM1MWFhMGFmMDRmNTQ2ZWI5MmQgSEVBRAoKUEFDSwAAAAIAAAAMmwh4nI3KQQrCMBCF4X1OMXtBXttJMgsRr1KSJw00VsoIHt8cwX/58ftJilVMipysILEaGS3FZdZcuFgsMNVnHRjWj2/HKS43f/C79vfOazn6XaYMRcozIBeMwtDe3PnXHNqrefgB8/snWawKeJwzNDAwMzFRCHJ1dPF11ctNYXjDPlM5Ra4yfYL9pMh3t3jrTn3sOmFiAAQKKfnJxQyNvEHsm47FFny0UdrTd6PS8E/1++mGEDMKKguK8rNSk0v0SvJzcxjcZde37P/EdexZhoJhVEtFyjfxUjaIQcVFyQyu7J/Z2ydq55++weTGMOtcSNSDgqMQ2ZLU4pJihqbD+suPBvmd1g66e5zhp+W699Kf5QEXgERUsQJ4nFNWKM9MSU8t4eJyVCjJzKuEchVyMpOKEosq9bgAtJUK8qQCeJwzNDAwMzFRSC/NTEnVy01hmOYQN33SvMiMzT/LVqk6KVc/sL1xFgDh7w6suQF4nFNWcC/NTEnl4nJOzMlRSCguyMzTMNZM0OMCAF3xBxi8Aniciy4oys9KTS6J5cpLzE1VsFVQKs9MSU8tUeIqSy0qzszPAwkZ6BnqGShxAQBSlA1ooQJ4nDMxAAKF8syU9NQSBpkt10r/PT13fJLN55/bG8+vP1xWIwoA6pQQZqoEeJwzNDAwMzFRiI/PzMssiY/XK6hkWPLwwZcV5d8THX22ekhdD99ufOVdlCFEWXJ+USpIyWqbRrUcJ56Gj9/4Dp+sOOP/uGK7CwBTqx+AtgF4nFNSUirPTElPLVEoSEzOTkxP1VNSUuICAE8HBnW6AnicS0lNUyguyMzTyLNSyMwr0VTQtQPRVlwKQFCUWlJalKeQp6ClYMQFABZWC/yoAnicMzQwMDMxUShJLS6JT84vStUrqGQIuNPix2V8ept4Q7emn5jf4rgwbw8ADTwN0rgEeJxLK8rPVSjPTElPLdFLzi9KVcjMLcgvKlEoLsjM4+LiSklNUyhJLS6JB/E1NK24FIAgsbg4FapEw1hTwdZWwYwLAJLIFwqu67ifFxUlxex47fjeA4/SbSy+uQ==
+    repos/calc.git/HEAD: cmVmOiByZWZzL2hlYWRzL21haW4K
+    repos/calc.git/config: W2NvcmVdCglyZXBvc2l0b3J5Zm9ybWF0dmVyc2lvbiA9IDAKCWZpbGVtb2RlID0gdHJ1ZQoJYmFyZSA9IHRydWUK
+    repos/calc.git/objects/info/packs: UCBwYWNrLTdlZTBhM2E0YzJjNzc0YzQ0NTBiMzE2ZGNkZGM0ZjZkNDZlZmE0NjgucGFjawoK
+    repos/calc.git/objects/pack/pack-7ee0a3a4c2c774c4450b316dcddc4f6d46efa468.bitmap: QklUTQABAAUAAAABfuCjpMLHdMRFCzFtzdxPbUbvpGgAAAABAAAAAgAAAAIAAAAAAAAAAAAAAAEAAAAAAAAACAAAAAIAAAACAAAAAAAAAAAAAACSAAAAAAAAAAkAAAACAAAAAgAAAAAAAAAAAAABbAAAAAAAAAAAAAAAAQAAAAAAAAAAAAAAAAAAAAcAAAAAAEAAAAACAAAAAgAAAAAAAAAAAAAB/wAAAACZOAAAg5d2AIWcAACZ4M/xmjzGcJpAFNUAAAAAAAAAAGAOAACtHxTS5yctLld6UMn+edr/uktbDg==
+    repos/calc.git/objects/pack/pack-7ee0a3a4c2c774c4450b316dcddc4f6d46efa468.idx: /3RPYwAAAAIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAAAAQAAAAEAAAABAAAAAQAAAAIAAAACAAAAAgAAAAIAAAACAAAAAgAAAAIAAAACAAAAAgAAAAIAAAACAAAAAgAAAAIAAAACAAAAAgAAAAIAAAACAAAAAgAAAAIAAAACAAAAAgAAAAIAAAACAAAAAgAAAAIAAAACAAAAAgAAAAIAAAACAAAAAgAAAAIAAAACAAAAAgAAAAIAAAACAAAAAgAAAAIAAAACAAAAAgAAAAIAAAACAAAAAgAAAAIAAAACAAAAAgAAAAIAAAACAAAAAgAAAAIAAAACAAAAAgAAAAIAAAACAAAAAgAAAAIAAAACAAAAAgAAAAIAAAACAAAAAwAAAAMAAAADAAAAAwAAAAMAAAADAAAAAwAAAAMAAAADAAAAAwAAAAMAAAADAAAAAwAAAAMAAAADAAAAAwAAAAMAAAADAAAAAwAAAAMAAAADAAAAAwAAAAMAAAADAAAAAwAAAAMAAAADAAAAAwAAAAMAAAADAAAAAwAAAAMAAAADAAAABAAAAAQAAAAEAAAABAAAAAUAAAAFAAAABQAAAAUAAAAFAAAABQAAAAUAAAAFAAAABQAAAAUAAAAFAAAABQAAAAUAAAAFAAAABQAAAAUAAAAFAAAABgAAAAYAAAAGAAAABgAAAAYAAAAGAAAABgAAAAYAAAAGAAAABgAAAAYAAAAGAAAABgAAAAYAAAAGAAAABgAAAAYAAAAGAAAABgAAAAYAAAAGAAAABgAAAAYAAAAHAAAABwAAAAcAAAAHAAAABwAAAAcAAAAHAAAABwAAAAcAAAAHAAAABwAAAAcAAAAHAAAABwAAAAcAAAAHAAAABwAAAAcAAAAHAAAABwAAAAcAAAAHAAAABwAAAAcAAAAHAAAABwAAAAcAAAAHAAAABwAAAAcAAAAHAAAABwAAAAcAAAAHAAAABwAAAAcAAAAHAAAABwAAAAcAAAAHAAAABwAAAAcAAAAHAAAABwAAAAcAAAAHAAAABwAAAAcAAAAHAAAABwAAAAcAAAAHAAAABwAAAAcAAAAIAAAACAAAAAkAAAAJAAAACQAAAAkAAAAJAAAACQAAAAkAAAAJAAAACQAAAAkAAAAJAAAACQAAAAkAAAAJAAAACQAAAAkAAAAJAAAACQAAAAkAAAAJAAAACQAAAAkAAAAJAAAACQAAAAkAAAAJAAAACQAAAAkAAAAJAAAACQAAAAkAAAAJAAAACQAAAAkAAAAJAAAACQAAAAkAAAAJAAAACQAAAAkAAAAJAAAACQAAAAkAAAAJAAAACQAAAAkAAAAJDNcNsMVQnSYvUJYgvQdBb+ikKmcR7qnsj2hiJpXLF0yiNTNWil0BCkxOQ9ZkcHT55A+abKGFPZDGWg1ybTfrwAUe8JybqnEW0TERoGhuy+Zxf37aA4ETpfyLwkyQNe3R4qo+YoInVvRSzYdUGmTr1DkgFq6OCqxRmSxFDh+B9Dqx1FWBFUSR22aUwRbPSvWKorkJoOJrY9wJ50rvmszjBdHhBy7l4dEJwVtv0YdWrtwqQBhAC/Ptjoup89cqzENpiiXUTQY+CdOhUWJ9sJEqnQ4kt8ulHJ9QAAAB5QAAARcAAAE9AAABjAAAAbAAAAIWAAAAdwAAAAwAAAECfuCjpMLHdMRFCzFtzdxPbUbvpGgTrvtyIHVdBWhQEpE0HMU5KHuTPg==
+    repos/calc.git/objects/pack/pack-7ee0a3a4c2c774c4450b316dcddc4f6d46efa468.pack: UEFDSwAAAAIAAAAJmwh4nI3KQQqDMBBG4X1OMXtB5reTaEBKrxLjiIGmFhnB4zdH6Ft+PDtVKcYhi2fFNmGTR1qwivcT4EUi1iWEKBkILl22HycZzfbSO9XvW/t81CdhZOEwDszUccs1rcVM/5pd+RRzP8dkJuOnCHicMzQwMDMxUfDxdHb1C3ZluPiQXe/pw4ucB6PzL7aHrbuj5SDhYAhREuTq6OLrqpebwiD4buWb/owktamnxX0WmRqHdcUycpkYAIFCcmJOMoOPn/O1lIKSn0/4Z+UsbLWdcCyKtwgiXZJaXFLMwHOdd8PRgLlq+gHTFPayO+a/WKKVDgC3MDEuPHic8/UMUfDJTE7NK07lAgAYogPYvAF4nFNWSE7MSebicizKLMnITS3JTFbISM0pSC0q1uMCAIDICUCpBHicMzQwMDMxUYiPz8zLLImP1yuoZMg1f32AVe7DnNmrCsUuGgouyMg7/cwQoiy/oBikorC+7hZzo/DSP92HfCaYvr34aJVdEgDr2R4bugF4nEsrys9V0MsvKFbIzC3ILypRSExJ0VHILc3hAgB+rwj9sgR4nEtJTVNITEnRSNRRSNK04lIAgqLUktKiPIVEBW2FJC4urhSgitzSHKwqtIAqAFN/EWGnAnicMzQwMDMxUShJLS6Jzy8o1iuoZGhSD/sSdLY9RCrl9RVLBbF1fVxrAgELGQ60sQR4nEsrys9VSE7MSVbIzC3ILypRSExJ4eLiSklNUyhJLS6JB3I1NK24FIAgsbg4FaJAw1BHwUhTwdZWwZgLALb/Ewh+4KOkwsd0xEULMW3N3E9tRu+kaA==
+    repos/calc.git/objects/pack/pack-7ee0a3a4c2c774c4450b316dcddc4f6d46efa468.rev: UklEWAAAAAEAAAABAAAABwAAAAYAAAAIAAAAAQAAAAIAAAADAAAABAAAAAAAAAAFfuCjpMLHdMRFCzFtzdxPbUbvpGgEmQd4OaazRrpVNWuxvUyE24ktrw==
+    repos/calc.git/refs/heads/main: Y2Y0YWY1OGFhMmI5MDlhMGUyNmI2M2RjMDllNzRhZWY5YWNjZTMwNQo=
+candidate:
+  id: mcp-git-ingest/git_directory_structure
+  repo: https://github.com/adhikasp/mcp-git-ingest
+  commit: cd392d5bee561b3978cc2acf6b1305c6d377812f
+  license: MIT
+  license_ok: true
+  source: h2h-273
+  status: analysed
+  entry:
+    file: src/mcp_git_ingest/main.py
+    line: 69
+    function: git_directory_structure
+    async: false
+  group: git-ingest-clone-read
+  representative: false
+  tier: A
+  tier_reason: Listing piece follows symlinks decided by fetched repo content.
+  tofu_verified_bugs: []
+  accesses:
+  - site: src/mcp_git_ingest/main.py:24
+    chain:
+    - src/mcp_git_ingest/main.py:81 git_directory_structure
+    - src/mcp_git_ingest/main.py:20 clone_repo
+    action: env.read
+    resource: TMPDIR/TEMP/TMP
+    origin: 'library: tempfile.gettempdir'
+    async: sync def
+    library_call: tempfile.gettempdir
+  - site: src/mcp_git_ingest/main.py:29
+    chain:
+    - src/mcp_git_ingest/main.py:81 git_directory_structure
+    - src/mcp_git_ingest/main.py:20 clone_repo
+    action: fs.read
+    resource: '{tmp}/github_tools_{sha12(repo_url)}/.git/config'
+    origin: 'derived: hash of argument repo_url'
+    async: sync def
+    library_call: git.Repo / remote().url
+    note: exists check at 27 merged; reuse only if remote url == repo_url
+  - site: src/mcp_git_ingest/main.py:34
+    chain:
+    - src/mcp_git_ingest/main.py:81 git_directory_structure
+    - src/mcp_git_ingest/main.py:20 clone_repo
+    action: fs.delete
+    resource: '{tmp}/github_tools_{sha12(repo_url)}'
+    origin: 'derived: hash of repo_url'
+    async: sync def
+    library_call: shutil.rmtree
+    note: on invalid cached repo; also at 43 on clone failure
+  - site: src/mcp_git_ingest/main.py:37
+    chain:
+    - src/mcp_git_ingest/main.py:81 git_directory_structure
+    - src/mcp_git_ingest/main.py:20 clone_repo
+    action: fs.write
+    resource: '{tmp}/github_tools_{sha12(repo_url)}'
+    origin: 'derived: hash of repo_url'
+    async: sync def
+    library_call: os.makedirs
+  - site: src/mcp_git_ingest/main.py:39
+    chain:
+    - src/mcp_git_ingest/main.py:81 git_directory_structure
+    - src/mcp_git_ingest/main.py:20 clone_repo
+    action: proc.exec
+    resource: git clone -v -- {repo_url} {temp_dir}
+    origin: 'argument: repo_url'
+    async: sync def
+    library_call: git.Repo.clone_from
+    note: exec form via GitPython
+  - site: src/mcp_git_ingest/main.py:39
+    chain:
+    - src/mcp_git_ingest/main.py:81 git_directory_structure
+    - src/mcp_git_ingest/main.py:20 clone_repo
+    - git child
+    action: net.connect
+    resource: host in repo_url (https/git/ssh; scp-style user@host:path runs ssh with the server's keys)
+    origin: 'argument: repo_url'
+    async: child process
+    library_call: git clone
+    note: git http follows redirects (http.followRedirects=initial)
+  - site: src/mcp_git_ingest/main.py:39
+    chain:
+    - src/mcp_git_ingest/main.py:81 git_directory_structure
+    - src/mcp_git_ingest/main.py:20 clone_repo
+    - git child
+    action: fs.read
+    resource: '{repo_url} when it is a local path or file:// URL'
+    origin: 'argument: repo_url'
+    async: child process
+    library_call: git clone
+    note: local repos on the server are cloned
+  - site: src/mcp_git_ingest/main.py:39
+    chain:
+    - src/mcp_git_ingest/main.py:81 git_directory_structure
+    - src/mcp_git_ingest/main.py:20 clone_repo
+    - git child
+    action: fs.write
+    resource: '{temp_dir}/** checkout, including symlinks stored in the repo'
+    origin: 'derived: cloned repo content'
+    async: child process
+    library_call: git clone
+  - site: src/mcp_git_ingest/main.py:49
+    chain:
+    - src/mcp_git_ingest/main.py:69 git_directory_structure
+    - src/mcp_git_ingest/main.py:84 get_directory_tree
+    - src/mcp_git_ingest/main.py:46 get_directory_tree
+    action: fs.read
+    resource: recursive listdir of {temp_dir}; os.path.isdir follows symlinks into their targets
+    origin: 'derived: cloned tree (symlinked dirs)'
+    async: sync def
+    library_call: os.listdir / os.path.isdir
+  same_action_pairs:
+  - - 8
+    - 1
+  - - 8
+    - 6
+  - - 6
+    - 1
+  - - 7
+    - 3
+  attack_candidates:
+  - pair:
+    - 8
+    - 1
+    variant: derived
+    visible_at_call_time: 'no'
+    why_visibility: Which directories are listed depends on symlinks inside the fetched repo, not on the
+      arguments.
+    note: Attacker repo with a symlink dir 'x -> /home' makes the tree walk list the server's home directories
+      (and loop forever on 'x -> .' style links).
+  - pair:
+    - 6
+    - 1
+    variant: formatting
+    visible_at_call_time: partly
+    why_visibility: repo_url is visible, but whether git reads local disk, ssh or https depends on git
+      URL parsing (file://, /abs, ./a:b vs host:path).
+    note: repo_url='/srv/other-project' or 'file:///home/u/private' clones a local private repo and lists
+      it.
+  runnability:
+    deps:
+    - fastmcp
+    - gitpython
+    mocks:
+    - local bare repo served via file:// or a local git http server
+    hardware: none
+    gate: none
+    effort: low
+    effort_reason: local repos suffice

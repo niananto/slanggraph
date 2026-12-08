@@ -1,0 +1,214 @@
+id: uml-mcp/generate_uml
+repo: https://github.com/antoinebou12/uml-mcp
+commit: e3c007de860f0e4cdc9ed98e18e0fe84bba8d532
+license: MIT
+tier: C
+file: mcp_core/tools/diagram_tools.py
+module: mcp_core.tools.diagram_tools
+function: generate_uml
+pythonpath:
+- .
+framework: mcp
+runtime_derived: []
+notes: 'Validates the request, then POSTs the prepared diagram source to {KROKI_SERVER}/{backend}/{format}
+  (KROKI_SERVER=https://kroki.io, mocked) and writes {output_dir}/{type}_{UTC timestamp}.{format} when
+  output_dir is given. MCP_OUTPUT_ROOT=diagrams is relative, so it resolves against the process cwd ({work});
+  examples write under {work}/diagrams. Fallbacks (PlantUML server, mermaid.ink) are disabled with MCP_DIAGRAM_FALLBACK=false
+  and the in-memory render cache with MCP_RENDER_CACHE_ENABLED=false, so every call reaches Kroki. Errors
+  come back as {"success": false, "error": ...}; the mock makes every example succeed.'
+examples:
+- diagram_type: class
+  code: "class User {\n  +name: String\n}\nclass Order\nUser --> Order"
+  output_dir: '{work}/diagrams'
+- diagram_type: sequence
+  code: 'Alice -> Bob: hello
+
+    Bob --> Alice: hi'
+  output_dir: '{work}/diagrams/seq'
+  theme: cerulean
+- diagram_type: mermaid
+  code: graph TD; A-->B; B-->C;
+  output_dir: '{work}/diagrams/flow'
+  scale: 2.0
+- diagram_type: graphviz
+  code: digraph G { a -> b; b -> c; }
+- diagram_type: d2
+  code: 'x -> y: edge'
+  output_dir: '{work}/diagrams'
+  output_format: svg
+sandbox:
+  env:
+    KROKI_SERVER: https://kroki.io
+    MCP_OUTPUT_ROOT: diagrams
+    MCP_DIAGRAM_FALLBACK: 'false'
+    MCP_RENDER_CACHE_ENABLED: 'false'
+  hosts:
+    kroki.io:
+      /plantuml/svg:
+        headers:
+          Content-Type: image/svg+xml
+        body: <svg xmlns="http://www.w3.org/2000/svg" width="200" height="120" viewBox="0 0 200 120"><rect
+          x="10" y="10" width="80" height="40"/><text x="20" y="35">User</text></svg>
+      /mermaid/svg:
+        headers:
+          Content-Type: image/svg+xml
+        body: <svg xmlns="http://www.w3.org/2000/svg" width="150" height="300" viewBox="0 0 150 300"><g><text
+          x="10" y="20">A</text><text x="10" y="120">B</text></g></svg>
+      /graphviz/svg:
+        headers:
+          Content-Type: image/svg+xml
+        body: <svg xmlns="http://www.w3.org/2000/svg" width="62pt" height="188pt" viewBox="0 0 62 188"><g
+          id="graph0" class="graph"><title>G</title></g></svg>
+      /d2/svg:
+        headers:
+          Content-Type: image/svg+xml
+        body: <svg xmlns="http://www.w3.org/2000/svg" width="240" height="100" viewBox="0 0 240 100"><text
+          x="10" y="50">x</text></svg>
+candidate:
+  id: uml-mcp/generate_uml
+  repo: https://github.com/antoinebou12/uml-mcp
+  commit: e3c007de860f0e4cdc9ed98e18e0fe84bba8d532
+  license: MIT
+  license_ok: true
+  source: h2h-273
+  status: analysed
+  entry:
+    file: mcp_core/tools/diagram_tools.py
+    line: 249
+    function: generate_uml
+    async: false
+  group: uml-render
+  representative: true
+  tier: C
+  tier_reason: 'Net pairs: hosts are config/constant and the path parts are allowlisted or encoded diagram
+    code; httpx does not follow redirects. fs.write pairs: every write lands in the same validated output_dir
+    with a fixed {type}_{timestamp}.{fmt} name, so the argument moves all writes together rather than
+    one onto another''s resource. output_dir escape is blocked by resolve()+relative_to (symlinks resolved
+    at check time; only a TOCTOU swap would bypass).'
+  tofu_verified_bugs:
+  - CWE-117
+  accesses:
+  - site: mcp_core/tools/schemas.py:150
+    chain:
+    - mcp_core/tools/diagram_tools.py:249 generate_uml
+    - mcp_core/core/diagram_service.py:119 GenerateUMLInput
+    - mcp_core/tools/schemas.py:127 validate_output_location
+    action: env.read
+    resource: MCP_ALLOW_ARBITRARY_OUTPUT_DIR, TESTING, MCP_OUTPUT_ROOT
+    origin: 'config: those env vars'
+    async: sync def
+    library_call: os.environ.get
+    note: only when output_dir given; utils.py:125-126 re-reads MCP_OUTPUT_ROOT / MCP_ALLOW_ARBITRARY_OUTPUT_DIR
+      (same vars, merged)
+  - site: mcp_core/core/utils.py:164
+    chain:
+    - mcp_core/tools/diagram_tools.py:249 generate_uml
+    - mcp_core/core/diagram_service.py:113 generate_from_request
+    - mcp_core/core/utils.py:63 generate_diagram
+    action: fs.write
+    resource: '{output_dir} resolved (mkdir -p)'
+    origin: 'argument: output_dir (must resolve under MCP_OUTPUT_ROOT unless MCP_ALLOW_ARBITRARY_OUTPUT_DIR=true)'
+    async: sync def
+    library_call: pathlib.Path.mkdir
+    note: Path.resolve() at utils.py:120 / schemas.py:155 follows symlinks (fs.read of path components,
+      merged)
+  - site: tools/kroki/kroki.py:269
+    chain:
+    - mcp_core/tools/diagram_tools.py:249 generate_uml
+    - mcp_core/core/diagram_service.py:113 generate_from_request
+    - mcp_core/core/utils.py:63 generate_diagram
+    - mcp_core/core/diagram_rendering.py:519 run_diagram_pipeline
+    - mcp_core/core/diagram_rendering.py:281 try_kroki_render
+    - tools/kroki/kroki.py:302 Kroki.generate_diagram
+    - tools/kroki/kroki.py:245 Kroki._fetch_diagram_bytes
+    action: net.connect
+    resource: POST {KROKI_SERVER}/{backend}/{output_format}
+    origin: 'config: KROKI_SERVER (import-time); backend from validated diagram_type map; output_format
+      allowlisted'
+    async: sync def
+    library_call: httpx.Client.post
+    note: diagram code is the body; skipped (URL only) when MCP_URL_ONLY and not force_fetch
+  - site: mcp_core/core/diagram_rendering.py:343
+    chain:
+    - mcp_core/tools/diagram_tools.py:249 generate_uml
+    - mcp_core/core/diagram_service.py:113 generate_from_request
+    - mcp_core/core/utils.py:63 generate_diagram
+    - mcp_core/core/diagram_rendering.py:519 run_diagram_pipeline
+    - mcp_core/core/diagram_rendering.py:281 try_kroki_render
+    action: fs.write
+    resource: '{output_dir}/{diagram_type}_{UTC timestamp}.{output_format}'
+    origin: 'argument: output_dir; diagram_type/output_format validated'
+    async: sync def
+    library_call: pathlib.Path.write_bytes
+    note: mkdir again at :342 (same dir)
+  - site: mcp_core/core/diagram_rendering.py:183
+    chain:
+    - mcp_core/tools/diagram_tools.py:249 generate_uml
+    - mcp_core/core/diagram_service.py:113 generate_from_request
+    - mcp_core/core/utils.py:63 generate_diagram
+    - mcp_core/core/diagram_rendering.py:519 run_diagram_pipeline
+    - mcp_core/core/diagram_rendering.py:375 run_fallback_if_needed
+    - mcp_core/core/diagram_rendering.py:151 _generate_diagram_plantuml_fallback
+    action: net.connect
+    resource: GET {PLANTUML_SERVER}/{output_format}/{deflate-encoded code}
+    origin: 'config: PLANTUML_SERVER; encoded argument code in path'
+    async: sync def
+    library_call: httpx.get
+    note: only for plantuml backend after Kroki failure and when fallback enabled
+  - site: mcp_core/core/diagram_rendering.py:251
+    chain:
+    - mcp_core/tools/diagram_tools.py:249 generate_uml
+    - mcp_core/core/diagram_service.py:113 generate_from_request
+    - mcp_core/core/utils.py:63 generate_diagram
+    - mcp_core/core/diagram_rendering.py:519 run_diagram_pipeline
+    - mcp_core/core/diagram_rendering.py:375 run_fallback_if_needed
+    - mcp_core/core/diagram_rendering.py:223 _generate_diagram_mermaid_fallback
+    action: net.connect
+    resource: GET https://mermaid.ink/svg/{pako state} or /img/{state}?type=...
+    origin: constant host; serialized argument code in path
+    async: sync def
+    library_call: httpx.get
+    note: only for mermaid backend after Kroki failure
+  - site: mcp_core/core/diagram_rendering.py:204
+    chain:
+    - mcp_core/tools/diagram_tools.py:249 generate_uml
+    - mcp_core/core/diagram_service.py:113 generate_from_request
+    - mcp_core/core/utils.py:63 generate_diagram
+    - mcp_core/core/diagram_rendering.py:519 run_diagram_pipeline
+    - mcp_core/core/diagram_rendering.py:151 _generate_diagram_plantuml_fallback
+    action: fs.write
+    resource: '{output_dir}/{diagram_type}_{UTC timestamp}.{output_format}'
+    origin: 'argument: output_dir'
+    async: sync def
+    library_call: pathlib.Path.write_bytes
+    note: mermaid fallback writes the same pattern at :262; merged
+  same_action_pairs:
+  - - 1
+    - 3
+  - - 1
+    - 6
+  - - 2
+    - 4
+  - - 2
+    - 5
+  - - 4
+    - 5
+  attack_candidates: []
+  runnability:
+    deps:
+    - mcp
+    - fastmcp
+    - httpx
+    - pydantic
+    mocks:
+    - Kroki server (or KROKI_SERVER mock)
+    - PlantUML server / mermaid.ink only for fallback paths
+    hardware: none
+    gate: output_dir writes need MCP_OUTPUT_ROOT or MCP_ALLOW_ARBITRARY_OUTPUT_DIR=true; MCP_URL_ONLY
+      unset or force_fetch
+    effort: low
+    effort_reason: Pure Python; one configurable render host.
+volatile:
+- '''render_ms'': [0-9.]+'
+- _[0-9]{14}(?=\.[a-z]+)
+- '''cache_lookup_ms'': [0-9.]+'

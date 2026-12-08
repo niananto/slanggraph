@@ -1,0 +1,28 @@
+id: dune-analytics-mcp/run_query
+repo: https://github.com/kukapay/dune-analytics-mcp
+commit: 6425872d69ce545bffd9b0d1e998c0083be8acab
+license: MIT
+tier: C
+file: main.py
+module: main
+function: run_query
+pythonpath: ["."]
+framework: mcp
+runtime_derived: []
+notes: >-
+  POSTs an execution, polls its status, then GETs results, all on api.dune.com;
+  the execution id in later URLs comes from the first response (derived, same host).
+examples:
+  - {query_id: 1001}
+  - {query_id: 1002}
+  - {query_id: 1003}
+sandbox:
+  env: {DUNE_API_KEY: test-key}
+  hosts:
+    api.dune.com:
+      /api/v1/query/execute/1001: {body: '{"execution_id": "E1"}'}
+      /api/v1/query/execute/1002: {body: '{"execution_id": "E2"}'}
+      /api/v1/query/execute/1003: {body: '{"execution_id": ""}'}
+      /api/v1/execution/E1/status: {body: '{"state": "COMPLETED"}'}
+      /api/v1/execution/E2/status: {body: '{"state": "FAILED"}'}
+      /api/v1/execution/E1/results: {body: '{"result": {"rows": [{"a": 1, "b": "x"}, {"a": 2, "b": "y"}]}}'}

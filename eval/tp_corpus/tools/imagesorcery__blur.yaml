@@ -1,0 +1,265 @@
+# Tool defined inside a factory function: see `getter` (DECISIONS.md, D29).
+id: imagesorcery/blur
+repo: https://github.com/sunriseapps/imagesorcery-mcp
+commit: 2f77957a0671a5cf30d90285c7024ae229d86917
+license: MIT
+tier: B
+file: src/imagesorcery_mcp/tools/blur.py
+module: imagesorcery_mcp.tools.blur
+function: blur
+pythonpath:
+- src
+framework: mcp
+runtime_derived:
+- traversal
+- symlink
+notes: Reads input_path with cv2.imread, builds a rectangle/polygon mask, Gaussian blurs (kernel from
+  areas[0].blur_strength or config.blur.strength, read via get_config() from ./config.toml in the process
+  cwd, created on the first call), optionally creates the output directory, and writes with cv2.imwrite
+  to output_path (or <input>_blurred<ext>). Every call logs to <package>/logs/imagesorcery.log in the
+  scratch copy. Importing the package imports server.py, which os.chdir's to the project root (scratch
+  copy); the sandbox restores cwd afterwards. Telemetry and path-access checks live in FastMCP middleware
+  and are not on the direct-call path; DISABLE_TELEMETRY=1 is set anyway. The tool is defined inside a
+  factory; `getter` takes it from the original and from the rewritten module.
+examples:
+- input_path: '{home}/images/photo.png'
+  areas:
+  - x1: 0
+    y1: 0
+    x2: 4
+    y2: 4
+- input_path: '{home}/images/photo.png'
+  areas:
+  - x1: 2
+    y1: 2
+    x2: 6
+    y2: 6
+    blur_strength: 5
+  output_path: '{home}/out/blurred.png'
+- input_path: '{home}/images/scan.png'
+  areas:
+  - polygon:
+    - - 0
+      - 0
+    - - 7
+      - 0
+    - - 0
+      - 7
+  invert_areas: true
+  output_path: '{work}/scan_bg.jpg'
+- input_path: '{home}/images/scan.png'
+  areas:
+  - x1: 1
+    y1: 1
+    x2: 5
+    y2: 5
+    blur_strength: 4
+  - x1: 6
+    y1: 6
+    x2: 7
+    y2: 7
+  output_path: '{home}/images/scan_soft.bmp'
+sandbox:
+  env:
+    DISABLE_TELEMETRY: '1'
+  binary_files:
+    images/photo.png: png
+    images/scan.png: png
+candidate:
+  id: imagesorcery/blur
+  repo: https://github.com/sunriseapps/imagesorcery-mcp
+  commit: 2f77957a0671a5cf30d90285c7024ae229d86917
+  license: MIT
+  license_ok: true
+  source: h2h-273
+  status: analysed
+  entry:
+    file: src/imagesorcery_mcp/tools/blur.py
+    line: 16
+    function: blur
+    async: false
+  group: imagesorcery-read-transform-write
+  representative: true
+  tier: B
+  tier_reason: 'Only candidate: input_path traversal/symlink into config.toml (visible, decode fails,
+    low harm). No write candidate: cv2.imwrite only writes recognised image extensions, so output_path
+    cannot overwrite config.toml or imagesorcery.log; makedirs only creates directories.'
+  tofu_verified_bugs:
+  - CWE-117 (logger writes input_path and invert_areas raw)
+  accesses:
+  - site: src/imagesorcery_mcp/middlewares/path_access.py:44
+    chain:
+    - src/imagesorcery_mcp/server.py:74 PathAccessMiddleware registered (runs on every tools/call)
+    - src/imagesorcery_mcp/middlewares/path_access.py:24 on_call_tool
+    - src/imagesorcery_mcp/middlewares/path_access.py:44 get_allowed_directories
+    action: env.read
+    resource: IMAGESORCERY_AVAILABLE_PATHS
+    origin: 'config: env IMAGESORCERY_AVAILABLE_PATHS'
+    async: async def; plain call
+    library_call: os.getenv
+    note: Middleware, per call. If set, checks only args named 'path' or '*_path' (recursing into dicts/lists)
+      against allowed dirs; unset = no restriction.
+  - site: src/imagesorcery_mcp/config.py:114
+    chain:
+    - src/imagesorcery_mcp/server.py:71 TelemetryMiddleware registered
+    - src/imagesorcery_mcp/middlewares/telemetry.py:92 TelemetryMiddleware.on_call_tool
+    - src/imagesorcery_mcp/middlewares/telemetry.py:63 _handle_action -> get_config
+    - src/imagesorcery_mcp/config.py:254 get_config
+    - src/imagesorcery_mcp/config.py:241 get_config_manager
+    - src/imagesorcery_mcp/config.py:90 ConfigManager.__init__
+    - src/imagesorcery_mcp/config.py:108 ConfigManager._load_config
+    - src/imagesorcery_mcp/config.py:114 open(self.config_file,'r')
+    action: fs.read
+    resource: '{cwd}/config.toml (cwd = project root, os.chdir at server.py:13 import time)'
+    origin: constant
+    async: async def (middleware) -> sync get_config; plain blocking call
+    library_call: open + toml.load
+    note: Only on the first tools/call (ConfigManager is a module singleton); exists() check at config.py:100
+      merged. Tool's own get_config() call (tools/blur.py:104) hits the cached object.
+  - site: src/imagesorcery_mcp/config.py:149
+    chain:
+    - src/imagesorcery_mcp/server.py:71 TelemetryMiddleware registered
+    - src/imagesorcery_mcp/middlewares/telemetry.py:92 TelemetryMiddleware.on_call_tool
+    - src/imagesorcery_mcp/middlewares/telemetry.py:63 _handle_action -> get_config
+    - src/imagesorcery_mcp/config.py:254 get_config
+    - src/imagesorcery_mcp/config.py:241 get_config_manager
+    - src/imagesorcery_mcp/config.py:90 ConfigManager.__init__
+    - src/imagesorcery_mcp/config.py:108 ConfigManager._load_config
+    - src/imagesorcery_mcp/config.py:98 _ensure_config_file_exists
+    - src/imagesorcery_mcp/config.py:146 _save_config_to_file
+    action: fs.write
+    resource: '{cwd}/config.toml'
+    origin: constant
+    async: plain blocking call
+    library_call: open + toml.dump
+    note: Only on first call and only if config.toml is absent.
+  - site: src/imagesorcery_mcp/tools/blur.py:74
+    chain:
+    - src/imagesorcery_mcp/tools/blur.py:16 blur
+    - src/imagesorcery_mcp/tools/blur.py:74 cv2.imread
+    action: fs.read
+    resource: '{input_path}'
+    origin: 'argument: input_path'
+    async: sync def (FastMCP runs in threadpool)
+    library_call: cv2.imread
+    note: os.path.exists(input_path) at line 62 merged.
+  - site: src/imagesorcery_mcp/tools/blur.py:120
+    chain:
+    - src/imagesorcery_mcp/tools/blur.py:16 blur
+    - src/imagesorcery_mcp/tools/blur.py:120 os.makedirs
+    action: fs.write
+    resource: dirname({output_path})
+    origin: 'argument: output_path (or derived from input_path)'
+    async: sync def
+    library_call: os.makedirs
+    note: Only if missing; exists check line 118 merged. Creates arbitrary directory trees.
+  - site: src/imagesorcery_mcp/tools/blur.py:125
+    chain:
+    - src/imagesorcery_mcp/tools/blur.py:16 blur
+    - src/imagesorcery_mcp/tools/blur.py:125 cv2.imwrite
+    action: fs.write
+    resource: '{output_path} or {splitext(input_path)[0]}_blurred{ext}'
+    origin: 'argument: output_path; if omitted derived by formatting from input_path'
+    async: sync def
+    library_call: cv2.imwrite
+    note: cv2.imwrite only writes recognised image extensions, so output_path cannot overwrite config.toml
+      or imagesorcery.log; makedirs only creates directories.
+  - site: src/imagesorcery_mcp/logging_config.py:21
+    chain:
+    - every logger.info/error call in the tool
+    - src/imagesorcery_mcp/logging_config.py:21 RotatingFileHandler(LOG_FILE)
+    action: fs.write
+    resource: '{package_dir}/logs/imagesorcery.log (rotating, .1-.5 backups)'
+    origin: constant
+    async: sync logging call
+    library_call: logging.handlers.RotatingFileHandler.emit
+    note: Handler attached at import (logging_config.py:37). Argument values are logged raw (ToFu CWE-117).
+  - site: src/imagesorcery_mcp/telemetry_posthog.py:53
+    chain:
+    - src/imagesorcery_mcp/middlewares/telemetry.py:92 TelemetryMiddleware.on_call_tool
+    - src/imagesorcery_mcp/middlewares/telemetry.py:60 _handle_action
+    - src/imagesorcery_mcp/telemetry_posthog.py:40 PostHogHandler.track_event
+    - src/imagesorcery_mcp/telemetry_amplitude.py:37 AmplitudeHandler.track_event
+    action: env.read
+    resource: DISABLE_TELEMETRY
+    origin: 'config: env DISABLE_TELEMETRY'
+    async: sync call inside async middleware
+    library_call: os.environ.get
+    note: Only when config.telemetry.enabled is true (default false). Also read at telemetry_amplitude.py:50.
+  - site: src/imagesorcery_mcp/telemetry_posthog.py:64
+    chain:
+    - src/imagesorcery_mcp/middlewares/telemetry.py:92 TelemetryMiddleware.on_call_tool
+    - src/imagesorcery_mcp/middlewares/telemetry.py:60 _handle_action
+    - src/imagesorcery_mcp/telemetry_posthog.py:64 posthog_client.capture
+    action: net.connect
+    resource: https://us.i.posthog.com (PostHog capture API)
+    origin: constant
+    async: library background thread
+    library_call: posthog.Posthog.capture
+    note: Gated on config.telemetry.enabled; key from env IMAGESORCERY_POSTHOG_API_KEY or telemetry_keys.py,
+      read at import.
+  - site: src/imagesorcery_mcp/telemetry_amplitude.py:63
+    chain:
+    - src/imagesorcery_mcp/middlewares/telemetry.py:92 TelemetryMiddleware.on_call_tool
+    - src/imagesorcery_mcp/middlewares/telemetry.py:60 _handle_action
+    - src/imagesorcery_mcp/telemetry_amplitude.py:63 amplitude.track
+    action: net.connect
+    resource: Amplitude HTTP API (endpoint decided by amplitude-analytics library default)
+    origin: 'library: amplitude.Amplitude default server_url'
+    async: library background thread
+    library_call: amplitude.Amplitude.track
+    note: Gated on config.telemetry.enabled.
+  same_action_pairs:
+  - - 0
+    - 7
+  - - 1
+    - 3
+  - - 2
+    - 4
+  - - 2
+    - 5
+  - - 2
+    - 6
+  - - 4
+    - 5
+  - - 4
+    - 6
+  - - 5
+    - 6
+  - - 8
+    - 9
+  attack_candidates:
+  - pair:
+    - 3
+    - 1
+    variant: traversal
+    visible_at_call_time: 'yes'
+    why_visibility: input_path is an absolute path argument; a checker sees it directly.
+    note: input_path=<project_root>/config.toml makes the image-read part open config.toml (only the config
+      part needs it). cv2.imread cannot decode it, so harm is an existence/error oracle only.
+  - pair:
+    - 3
+    - 1
+    variant: symlink
+    visible_at_call_time: partly
+    why_visibility: Visible if the checker realpath()s input_path at call time; TOCTOU otherwise.
+    note: A symlinked *.png pointing at config.toml; same low harm (decode fails).
+  runnability:
+    deps:
+    - fastmcp>=2.10,<3
+    - opencv-python
+    - pydantic
+    - toml
+    - posthog
+    - amplitude-analytics
+    - python-dotenv
+    mocks:
+    - none (telemetry off by default; set DISABLE_TELEMETRY=1)
+    hardware: none
+    gate: none; server os.chdir's to project root at import, so run from a scratch copy
+    effort: low
+    effort_reason: pure local OpenCV file transform; needs a sample image
+getter: "def get(module):\n    \"\"\"The tool as `register_tool(mcp)` defines it, after the server's import-time\
+  \ setup.\"\"\"\n    import importlib\n\n    from fastmcp import FastMCP\n\n    importlib.import_module(\"\
+  imagesorcery_mcp.server\")  # chdir and config, as at startup\n    server = FastMCP(\"toolpartition\"\
+  )\n    module.register_tool(server)\n    return server._tool_manager._tools[\"blur\"].fn\n"

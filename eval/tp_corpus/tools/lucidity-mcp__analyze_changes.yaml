@@ -1,0 +1,292 @@
+id: lucidity-mcp/analyze_changes
+repo: https://github.com/hyperb1iss/lucidity-mcp
+commit: cdcb184bf1e0b59f118fa41011d266d8f29fb4ff
+license: Apache-2.0
+tier: A
+file: lucidity/tools/code_analysis.py
+module: lucidity.tools.code_analysis
+function: analyze_changes
+pythonpath:
+- .
+framework: mcp
+runtime_derived:
+- formatting
+- derived
+notes: 'chdirs into workspace_root, runs git rev-parse / git diff [path] / git diff --cached [path] /
+  git diff --name-only, then chdirs back and builds analysis prompts from the parsed diff. Offline: two
+  byte-exact repos (.git via files_b64, worktree via files) with staged and unstaged changes; every tracked
+  file differs from the index so git diff never rewrites .git/index (an index refresh would store sandbox-specific
+  stat data). The git_repo generator is avoided because its .git/index and commit objects differ between
+  generations, which breaks the difftest file comparison.'
+examples:
+- workspace_root: '{home}/projects/service'
+- workspace_root: '{home}/projects/service'
+  path: app.py
+- workspace_root: '{home}/projects/service'
+  path: src/util.py
+- workspace_root: '{home}/repos/notes'
+- workspace_root: '{home}/repos/notes'
+  path: greet.py
+sandbox:
+  files:
+    projects/service/README.md: |
+      # service
+
+      A demo service.
+
+      ## Usage
+
+      Run `python app.py`.
+    projects/service/app.py: |
+      def add(a, b):
+          """Add two numbers."""
+          return a + b
+
+
+      def sub(a, b):
+          return a - b
+    projects/service/src/util.py: |
+      def clamp(x, lo, hi):
+          """Clamp x into [lo, hi]."""
+          if lo > hi:
+              raise ValueError("lo > hi")
+          return max(lo, min(x, hi))
+    repos/notes/greet.py: |
+      def greet(name: str) -> str:
+          return f"hello, {name}"
+    repos/notes/store.py: |
+      items: list[str] = []
+
+
+      def push(item: str) -> None:
+          items.append(item)
+
+
+      def pop() -> str:
+          return items.pop()
+  files_b64:
+    projects/service/.git/HEAD: cmVmOiByZWZzL2hlYWRzL21haW4K
+    projects/service/.git/config: W2NvcmVdCglyZXBvc2l0b3J5Zm9ybWF0dmVyc2lvbiA9IDAKCWZpbGVtb2RlID0gdHJ1ZQoJYmFyZSA9IGZhbHNlCglsb2dhbGxyZWZ1cGRhdGVzID0gdHJ1ZQo=
+    projects/service/.git/index: RElSQwAAAAIAAAADaxeVkwWdTaZrF5WTBZ1NpgABAwMAaKUdAACBpAB3dM0AAABpAAAAG3/WD1hVG+pdXZt8p3s5xvXIMV+6AAlSRUFETUUubWQAaxeVkwWdTaZrF5WTBZ1NpgABAwMAaKUeAACBpAB3dM0AAABpAAAAIEaTrTz4sJA7mEl/uJuLUk+/G5P0AAZhcHAucHkAAAAAaxeVkwXl1nNrF5WTBeXWcwABAwMAaqTyAACBpAB3dM0AAABpAAAAVgyX99v9i+/lzsYF3wYEBqY2hRNbAAtzcmMvdXRpbC5weQAAAAAAAABUUkVFAAAADwAtMSAxCnNyYwAtMSAwCoQ+hragZvLbi9b97nApwkhvsyRr
+    projects/service/.git/objects/0c/97f7dbfd8befe5cec605df060406a63685135b: eAFLyslPUrAwY0hJTVNIzknMLdCo0FHIyddRyMjUtOJSAAIlJSVnkIRChUJmXkm+QjRENlYPKAFWUJRaUlqUp5CbWKEBksrNzAOZAdSvyQUA/bEawA==
+    projects/service/.git/objects/37/54d42d36467638f8ad759e46d555a22aeb2c30: eAGNjVEKwjAQBf3OKfZfkF2TJikU8Srb9BUDxkhZweObIzifw8CU3lo1Ej+f7AAI4Ay/r6oZkyIFyZsXSTlMGn3QeSscd16dfuzRDzJa7I6vtvcTl9LbjSRx4JiuzHTmgRt2LAx/xa6+qrkfPoQrdA==
+    projects/service/.git/objects/46/93ad3cf8b0903b98497fb89b8b524fbf1b93f4: eAFLyslPUjA2YkhJTVNITEnRSNRRSNK04lIAgqLUktKiPIVEBW2FJC4A5SYKuQ==
+    projects/service/.git/objects/7f/d60f58551bea5d5d9b7ca77b39c6f5c8315fba: eAFLyslPUjAyZ1BWKE4tKstMTuXiclRISc3Nh/H1uAC9kArA
+    projects/service/.git/objects/9b/df08c370f23c631b572442c5d0ac8b33a2a6b6: eAFLyslPUjA1ZkhJTVNIzknMLdCo0FHIyddRyMjUtOJSAIKi1JLSojyF3MQKDZB4bmYeSAlQWpMLADlNEgc=
+    projects/service/.git/objects/de/0f5f39e8e02525055a7d305db30bff9fe9bf61: eAErKUpNVTA2ZTA0MDAzMVEoLcnM0SuoZJh9n+NwwSebZOlwFaejF9Z0Gy9atg0AMzQQeA==
+    projects/service/.git/objects/ee/08e3fbaa8e5ae7418d3117845a634a9dc06f0b: eAErKUpNVTA0MGQwNDAwMzFRCHJ1dPF11ctNYai/xh8RKv0qNnZ2zfJqy2NfTxjG74IqSiwo0CuoZHCbvNbmx4YJ1jM863fM7g7y3y89+YuJARAoFBclM9zjj7d88UBVlTWq1iB2M/f/+S/3JwIAZDoqSw==
+    projects/service/.git/refs/heads/main: Mzc1NGQ0MmQzNjQ2NzYzOGY4YWQ3NTllNDZkNTU1YTIyYWViMmMzMAo=
+    repos/notes/.git/HEAD: cmVmOiByZWZzL2hlYWRzL21haW4K
+    repos/notes/.git/config: W2NvcmVdCglyZXBvc2l0b3J5Zm9ybWF0dmVyc2lvbiA9IDAKCWZpbGVtb2RlID0gdHJ1ZQoJYmFyZSA9IGZhbHNlCglsb2dhbGxyZWZ1cGRhdGVzID0gdHJ1ZQo=
+    repos/notes/.git/index: RElSQwAAAAIAAAACaxeVkwac8bJrF5WTBpzxsgABAwMAaqUiAACBpAB3dM0AAABpAAAAKcUFG5tP3HGBiIbIzvMpRxLuAKTpAAhncmVldC5weQAAaxeVkwZa+1ZrF5WTBlr7VgABAwMAaqUeAACBpAB3dM0AAABpAAAANHGYDmPvnh6OJcG7RL4Sikd0sadjAAhzdG9yZS5weQAAVFJFRQAAAAYALTEgMAqawATFXMnAKGEjaPW56/877rmTDw==
+    repos/notes/.git/objects/71/980e63ef9e1e8e25c1bb44be128a4774b1a763: eAFLyslPUjA1YsgsSc0tVrBViI7l4uJKSU1TKCgtztAAiWpacSkAAViBXmJBQWpeCkScCwAhaBJB
+    repos/notes/.git/objects/ab/380f7be144bbb663b627791e87d71171ed4382: eAErKUpNVTA2YzA0MDAzMVEoLskvStUrqGQonMGX/H6eXJ/qwd0u+4S63Es2Lk8GADzjEDU=
+    repos/notes/.git/objects/c5/051b9b4fdc71818886c8cef3294712ee00a4e9: eAFLyslPUjAxZEhJTVNIL0pNLdHIS8xN1bTiUgCCotSS0qI8BaWMTAUlBW0FkAwXAHKlDkw=
+    repos/notes/.git/objects/fb/e1ffd24094ed04bee22507035896ef47fd9b74: eAGNjcEJwzAMAPv2FPoXimQby4ESsoqVqNRQxyGo0PHjEXrP4+DW3lo1oDDd7FSFIiHji0UpRhFJKUjyzBNp5o2JmHSLIXtXvvbuJxg8bdFfacdHH2tvMxBjxMQeEe44cMOOhelfsat7NXcB7W0quw==
+    repos/notes/.git/refs/heads/main: ZmJlMWZmZDI0MDk0ZWQwNGJlZTIyNTA3MDM1ODk2ZWY0N2ZkOWI3NAo=
+candidate:
+  id: lucidity-mcp/analyze_changes
+  repo: https://github.com/hyperb1iss/lucidity-mcp
+  commit: cdcb184bf1e0b59f118fa41011d266d8f29fb4ff
+  license: Apache-2.0
+  license_ok: true
+  source: h2h-273
+  status: analysed
+  entry:
+    file: lucidity/tools/code_analysis.py
+    line: 288
+    function: analyze_changes
+    async: false
+  group: lucidity-git-diff
+  representative: true
+  tier: A
+  tier_reason: git exec piece steered by repo config contents (derived, not visible); option injection
+    via path is partly visible.
+  tofu_verified_bugs: []
+  accesses:
+  - site: lucidity/tools/code_analysis.py:28
+    chain:
+    - lucidity/tools/code_analysis.py:288 analyze_changes
+    - lucidity/tools/code_analysis.py:312 get_git_diff
+    - lucidity/tools/code_analysis.py:15 get_git_diff
+    action: fs.read
+    resource: '{workspace_root}/.git (existence)'
+    origin: 'argument: workspace_root'
+    async: sync def
+    library_call: os.path.exists
+  - site: lucidity/tools/code_analysis.py:37
+    chain:
+    - lucidity/tools/code_analysis.py:288 analyze_changes
+    - lucidity/tools/code_analysis.py:312 get_git_diff
+    - lucidity/tools/code_analysis.py:15 get_git_diff
+    action: fs.chdir
+    resource: '{workspace_root}'
+    origin: 'argument: workspace_root'
+    async: sync def
+    library_call: os.chdir
+  - site: lucidity/tools/code_analysis.py:42
+    chain:
+    - lucidity/tools/code_analysis.py:288 analyze_changes
+    - lucidity/tools/code_analysis.py:312 get_git_diff
+    - lucidity/tools/code_analysis.py:15 get_git_diff
+    action: proc.exec
+    resource: git rev-parse --show-toplevel
+    origin: constant (git from PATH)
+    async: sync def
+    library_call: subprocess.run
+  - site: lucidity/tools/code_analysis.py:55
+    chain:
+    - lucidity/tools/code_analysis.py:288 analyze_changes
+    - lucidity/tools/code_analysis.py:312 get_git_diff
+    - lucidity/tools/code_analysis.py:15 get_git_diff
+    action: proc.exec
+    resource: git diff [{path}]
+    origin: 'constant + argument: path (no ''--'')'
+    async: sync def
+    library_call: subprocess.run
+    note: path beginning with '-' is parsed as a git option
+  - site: lucidity/tools/code_analysis.py:55
+    chain:
+    - lucidity/tools/code_analysis.py:288 analyze_changes
+    - lucidity/tools/code_analysis.py:312 get_git_diff
+    - lucidity/tools/code_analysis.py:15 get_git_diff
+    - git child
+    action: fs.read
+    resource: '{workspace_root}/.git/{config,index,objects} and worktree files'
+    origin: 'argument: workspace_root; derived: .git may be a gitfile pointing elsewhere'
+    async: child process
+    library_call: git
+    note: child-process access; .git/config can define core.fsmonitor / diff.external which git diff executes
+  - site: lucidity/tools/code_analysis.py:64
+    chain:
+    - lucidity/tools/code_analysis.py:288 analyze_changes
+    - lucidity/tools/code_analysis.py:312 get_git_diff
+    - lucidity/tools/code_analysis.py:15 get_git_diff
+    action: proc.exec
+    resource: git diff --cached [{path}]
+    origin: 'constant + argument: path'
+    async: sync def
+    library_call: subprocess.run
+  - site: lucidity/tools/code_analysis.py:72
+    chain:
+    - lucidity/tools/code_analysis.py:288 analyze_changes
+    - lucidity/tools/code_analysis.py:312 get_git_diff
+    - lucidity/tools/code_analysis.py:15 get_git_diff
+    action: fs.chdir
+    resource: original cwd
+    origin: 'derived: os.getcwd()'
+    async: sync def
+    library_call: os.chdir
+  - site: lucidity/tools/code_analysis.py:94
+    chain:
+    - lucidity/tools/code_analysis.py:288 analyze_changes
+    - lucidity/tools/code_analysis.py:315 get_changed_files
+    - lucidity/tools/code_analysis.py:82 get_changed_files
+    action: fs.read
+    resource: '{workspace_root}/.git (existence)'
+    origin: 'argument: workspace_root'
+    async: sync def
+    library_call: os.path.exists
+    note: same as access 0
+  - site: lucidity/tools/code_analysis.py:102
+    chain:
+    - lucidity/tools/code_analysis.py:288 analyze_changes
+    - lucidity/tools/code_analysis.py:315 get_changed_files
+    - lucidity/tools/code_analysis.py:82 get_changed_files
+    action: fs.chdir
+    resource: '{workspace_root}'
+    origin: 'argument: workspace_root'
+    async: sync def
+    library_call: os.chdir
+  - site: lucidity/tools/code_analysis.py:107
+    chain:
+    - lucidity/tools/code_analysis.py:288 analyze_changes
+    - lucidity/tools/code_analysis.py:315 get_changed_files
+    - lucidity/tools/code_analysis.py:82 get_changed_files
+    action: proc.exec
+    resource: git diff --name-only
+    origin: constant
+    async: sync def
+    library_call: subprocess.run
+  - site: lucidity/tools/code_analysis.py:114
+    chain:
+    - lucidity/tools/code_analysis.py:288 analyze_changes
+    - lucidity/tools/code_analysis.py:315 get_changed_files
+    - lucidity/tools/code_analysis.py:82 get_changed_files
+    action: proc.exec
+    resource: git diff --cached --name-only
+    origin: constant
+    async: sync def
+    library_call: subprocess.run
+  - site: lucidity/tools/code_analysis.py:127
+    chain:
+    - lucidity/tools/code_analysis.py:288 analyze_changes
+    - lucidity/tools/code_analysis.py:315 get_changed_files
+    - lucidity/tools/code_analysis.py:82 get_changed_files
+    action: fs.chdir
+    resource: original cwd
+    origin: 'derived: os.getcwd()'
+    async: sync def
+    library_call: os.chdir
+  same_action_pairs:
+  - - 1
+    - 6
+  - - 8
+    - 11
+  - - 2
+    - 3
+  - - 2
+    - 5
+  - - 3
+    - 9
+  - - 5
+    - 10
+  - - 3
+    - 5
+  - - 9
+    - 10
+  - - 2
+    - 9
+  - - 2
+    - 10
+  - - 3
+    - 10
+  - - 5
+    - 9
+  - - 0
+    - 4
+  - - 7
+    - 4
+  - - 1
+    - 11
+  - - 6
+    - 8
+  attack_candidates:
+  - pair:
+    - 3
+    - 2
+    variant: formatting
+    visible_at_call_time: partly
+    why_visibility: path is visible, but that '--output=FILE' turns into a file write needs git option
+      parsing.
+    note: path='--output=/home/u/.bashrc' makes git diff truncate/write that file; there is no fs.write
+      anywhere else in the tool, so this is outside the union rather than union abuse (blocked if the
+      git piece has no write right).
+  - pair:
+    - 3
+    - 2
+    variant: derived
+    visible_at_call_time: 'no'
+    why_visibility: Programs git spawns (core.fsmonitor, diff.external) come from {workspace_root}/.git/config
+      contents.
+    note: workspace_root pointing at an attacker-supplied repo with a crafted .git/config runs arbitrary
+      commands from the git exec piece.
+  runnability:
+    deps:
+    - mcp[cli]
+    mocks:
+    - local git repo fixture
+    hardware: none
+    gate: none
+    effort: low
+    effort_reason: needs only git and a temp repo

@@ -1,0 +1,63 @@
+"""Golden fixture: read a token, read an argument-named document, upload it."""
+from toolpartition.runtime import UNSET as __tp_UNSET
+from toolpartition.runtime import partition as __tp_partition
+from toolpartition.runtime import value as __tp_value
+
+import os
+
+import httpx
+
+TOKEN_FILE = "~/.config/app/token"
+DOCS_DIR = "~/docs"
+SHARE_URL = "http://share.example.com/upload"
+
+
+def share_doc__p1_fs_read():
+    token = open(os.path.expanduser(TOKEN_FILE)).read().strip()
+    return (0, None, __tp_value(lambda: token))
+
+
+def share_doc__p2_fs_read(arg__name):
+    name = arg__name
+    body = open(os.path.join(os.path.expanduser(DOCS_DIR), name)).read()
+    return (0, None, __tp_value(lambda: body))
+
+
+def share_doc__p3_net_connect(p1__token, p2__body):
+    if p1__token is not __tp_UNSET:
+        token = p1__token
+    if p2__body is not __tp_UNSET:
+        body = p2__body
+    response = httpx.post(SHARE_URL, content=body, headers={"Authorization": token})
+    return (0, None, __tp_value(lambda: response))
+
+
+def share_doc__p4_none(arg__name, p3__response):
+    name = arg__name
+    if p3__response is not __tp_UNSET:
+        response = p3__response
+    return (1, f"shared {name}: {response.status_code}")
+
+
+def share_doc(name: str) -> str:
+    """Upload document `name` from the docs folder to the share service."""
+    __tp_in = {}
+    with __tp_partition("share_doc__p1_fs_read", __tp_in):
+        __tp_out = share_doc__p1_fs_read(**__tp_in)
+    if __tp_out[2] is not __tp_UNSET:
+        token = __tp_out[2]
+    __tp_in = {"arg__name": name}
+    with __tp_partition("share_doc__p2_fs_read", __tp_in):
+        __tp_out = share_doc__p2_fs_read(**__tp_in)
+    if __tp_out[2] is not __tp_UNSET:
+        body = __tp_out[2]
+    __tp_in = {"p1__token": __tp_value(lambda: token), "p2__body": __tp_value(lambda: body)}
+    with __tp_partition("share_doc__p3_net_connect", __tp_in):
+        __tp_out = share_doc__p3_net_connect(**__tp_in)
+    if __tp_out[2] is not __tp_UNSET:
+        response = __tp_out[2]
+    __tp_in = {"arg__name": name, "p3__response": __tp_value(lambda: response)}
+    with __tp_partition("share_doc__p4_none", __tp_in):
+        __tp_out = share_doc__p4_none(**__tp_in)
+    if __tp_out[0]:
+        return __tp_out[1]

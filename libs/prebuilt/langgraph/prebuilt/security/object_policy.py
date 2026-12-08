@@ -75,6 +75,8 @@ class EnforcementKind(str, Enum):
     RESOURCE_SIDE = "resource_side"
     FRAMEWORK = "framework"
     TRUSTED_TOOL = "trusted_tool"
+    # In-process audit-hook monitor for partitioned tools (ToolPartition).
+    MONITOR = "monitor"
 
 
 @dataclass(frozen=True, slots=True)
@@ -263,7 +265,7 @@ class ObjectClassRegistry:
                 lines.append(
                     f'  action "{object_class.name}::{operation}" appliesTo {{ '
                     f"principal: [User], resource: [{object_class.cedar_entity_type}], "
-                    "context: { tool: Tool, requirement: String } };"
+                    "context: { tool: Tool, requirement: String, partition: String } };"
                 )
         lines.append("}")
         return "\n".join(lines) + "\n"
@@ -558,8 +560,13 @@ class CedarObjectAuthorizer:
         call_id: str,
         arguments: Mapping[str, object],
         labels: Mapping[tuple[str, str], Mapping[str, str]] | None = None,
+        partition: str = "",
     ) -> ObjectGrant:
-        """Return the exact surviving grant or raise a fail-closed denial."""
+        """Return the exact surviving grant or raise a fail-closed denial.
+
+        `partition` names the privilege partition being entered, or is empty
+        for an unpartitioned call; policies see it as `context.partition`.
+        """
         from langgraph.prebuilt.security.mac import runtime_mac_forbids
 
         operator_forbids = runtime_mac_forbids()
@@ -655,6 +662,7 @@ class CedarObjectAuthorizer:
                     principal_id,
                     tool_name,
                     line,
+                    partition,
                 )
                 if not self._allows(
                     executable, root, entities_path, "owner", owner_policy, request
@@ -1568,6 +1576,7 @@ def _request(
     principal_id: str,
     tool_name: str,
     line: ObjectGrantLine,
+    partition: str = "",
 ) -> Mapping[str, object]:
     object_class = registry.classes[line.class_name]
     return {
@@ -1575,6 +1584,7 @@ def _request(
             "slangGraph::Action", f"{line.class_name}::{line.operation}"
         ),
         "context": {
+            "partition": partition,
             "requirement": line.requirement.value,
             "tool": {"__entity": {"type": "slangGraph::Tool", "id": tool_name}},
         },

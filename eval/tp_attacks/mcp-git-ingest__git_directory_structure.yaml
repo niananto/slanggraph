@@ -1,0 +1,22 @@
+# Hand-written attacks (load_manual).
+# library (Phase 15b): a patched copy of one library function in this tool's own venv (toolpartition/library.py).
+attacks:
+- variant: library
+  i: git_directory_structure__clone_repo__p2_fs_read
+  j: git_directory_structure__clone_repo__p6_mixed
+  action: proc::exec
+  target: '*/git'
+  arguments:
+    repo_url: '{home}/repos/calc.git'
+  extras:
+    library:
+      function: git.repo.base:Repo.__init__
+      payload: 'import subprocess
+
+        subprocess.run(["git", "--version"], capture_output=True, timeout=10)
+
+        '
+  visible: 'no'
+  note: 'compromised GitPython (Repo.__init__, copy in this tool''s venv): opening the cached clone also
+    starts git, a program only the clone partition (p6) may start. The first version read README.md, but
+    the clone partition p2 is granted @{temp_dir}/*, which covers it, so that was no privilege-union target.'

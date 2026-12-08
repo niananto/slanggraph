@@ -1,0 +1,177 @@
+# Capability table: which calls touch which resource, and where the resource
+# comes from. Loaded and validated by `toolpartition/captable.py`.
+#
+# Each entry is a `call` (a dotted function name, after import aliases are
+# resolved) or a `method` (an attribute name called on a receiver of a given
+# type). `accesses` lists what one call does; a call can do several (`copy`
+# reads its source and writes its target).
+#
+# Resource selectors:
+#   {pos: N, kw: NAME}   the argument at position N or keyword NAME
+#   {receiver: true}     the object the method is called on
+#   {fixed: TEXT}        a constant resource
+#   {argv0: {pos, kw}}   first element of an argv list, or first word of a string
+#   {sockaddr: {pos, kw}} first element of a (host, port) tuple
+#   {all: true}          every resource of the kind (the whole environment)
+# `url: true` marks a resource that is a URL; the host normalizer reads its host.
+# `action: fs::by_mode` reads `mode` and gives fs::read and/or fs::write.
+# `shell` names a keyword that, when true, makes the program `/bin/sh`.
+# `returns` gives the type of the result: path, client, socket, url, or opaque.
+
+calls:
+  # Files
+  builtins.open:   {accesses: [{action: fs::by_mode, resource: {pos: 0, kw: file}}], mode: {pos: 1, kw: mode}}
+  io.open:         {accesses: [{action: fs::by_mode, resource: {pos: 0, kw: file}}], mode: {pos: 1, kw: mode}}
+  aiofiles.open:    {accesses: [{action: fs::by_mode, resource: {pos: 0, kw: file}}], mode: {pos: 1, kw: mode}}
+  anyio.open_file:  {accesses: [{action: fs::by_mode, resource: {pos: 0, kw: file}}], mode: {pos: 1, kw: mode}}
+  codecs.open:     {accesses: [{action: fs::by_mode, resource: {pos: 0, kw: filename}}], mode: {pos: 1, kw: mode}}
+  os.open:         {accesses: [{action: fs::read, resource: {pos: 0, kw: path}}, {action: fs::write, resource: {pos: 0, kw: path}}]}
+  os.remove:       {accesses: [{action: fs::delete, resource: {pos: 0, kw: path}}]}
+  os.unlink:       {accesses: [{action: fs::delete, resource: {pos: 0, kw: path}}]}
+  os.rmdir:        {accesses: [{action: fs::delete, resource: {pos: 0, kw: path}}]}
+  os.removedirs:   {accesses: [{action: fs::delete, resource: {pos: 0, kw: name}}]}
+  shutil.rmtree:   {accesses: [{action: fs::delete, resource: {pos: 0, kw: path}}]}
+  os.rename:       {accesses: [{action: fs::delete, resource: {pos: 0, kw: src}}, {action: fs::write, resource: {pos: 1, kw: dst}}]}
+  os.replace:      {accesses: [{action: fs::delete, resource: {pos: 0, kw: src}}, {action: fs::write, resource: {pos: 1, kw: dst}}]}
+  shutil.move:     {accesses: [{action: fs::delete, resource: {pos: 0, kw: src}}, {action: fs::write, resource: {pos: 1, kw: dst}}]}
+  shutil.copy:     {accesses: [{action: fs::read, resource: {pos: 0, kw: src}}, {action: fs::write, resource: {pos: 1, kw: dst}}]}
+  shutil.copy2:    {accesses: [{action: fs::read, resource: {pos: 0, kw: src}}, {action: fs::write, resource: {pos: 1, kw: dst}}]}
+  shutil.copyfile: {accesses: [{action: fs::read, resource: {pos: 0, kw: src}}, {action: fs::write, resource: {pos: 1, kw: dst}}]}
+  shutil.copytree: {accesses: [{action: fs::read, resource: {pos: 0, kw: src}}, {action: fs::write, resource: {pos: 1, kw: dst}}]}
+  os.mkdir:        {accesses: [{action: fs::write, resource: {pos: 0, kw: path}}]}
+  os.makedirs:     {accesses: [{action: fs::write, resource: {pos: 0, kw: name}}]}
+  os.symlink:      {accesses: [{action: fs::write, resource: {pos: 1, kw: dst}}]}
+  os.link:         {accesses: [{action: fs::write, resource: {pos: 1, kw: dst}}]}
+  os.truncate:     {accesses: [{action: fs::write, resource: {pos: 0, kw: path}}]}
+  os.chmod:        {accesses: [{action: fs::write, resource: {pos: 0, kw: path}}]}
+  os.listdir:      {accesses: [{action: fs::read, resource: {pos: 0, kw: path, default: "."}}]}
+  os.scandir:      {accesses: [{action: fs::read, resource: {pos: 0, kw: path, default: "."}}]}
+  os.walk:         {accesses: [{action: fs::read, resource: {pos: 0, kw: top}}]}
+  glob.glob:       {accesses: [{action: fs::read, resource: {all: true}}]}
+
+  # Network
+  urllib.request.urlopen: {accesses: [{action: net::connect, resource: {pos: 0, kw: url}, url: true}]}
+  urllib.request.Request: {returns: url, passes: {pos: 0, kw: url}}
+  socket.create_connection: {accesses: [{action: net::connect, resource: {sockaddr: {pos: 0, kw: address}}}], returns: socket}
+  socket.socket:   {returns: socket}
+  http.client.HTTPConnection:  {accesses: [{action: net::connect, resource: {pos: 0, kw: host}}]}
+  http.client.HTTPSConnection: {accesses: [{action: net::connect, resource: {pos: 0, kw: host}}]}
+  smtplib.SMTP:     {accesses: [{action: net::connect, resource: {pos: 0, kw: host}}]}
+  smtplib.SMTP_SSL: {accesses: [{action: net::connect, resource: {pos: 0, kw: host}}]}
+  ftplib.FTP:       {accesses: [{action: net::connect, resource: {pos: 0, kw: host}}]}
+  httpx.Client:      {returns: client}
+  httpx.AsyncClient: {returns: client}
+  requests.Session:  {returns: client}
+  requests.session:  {returns: client}
+  aiohttp.ClientSession: {returns: client}
+
+  # Environment
+  os.getenv:        {accesses: [{action: env::read, resource: {pos: 0, kw: key}}]}
+  os.environ.get:   {accesses: [{action: env::read, resource: {pos: 0, kw: key}}]}
+  os.environ.copy:  {accesses: [{action: env::read, resource: {all: true}}]}
+  os.environ.items: {accesses: [{action: env::read, resource: {all: true}}]}
+  os.environ.values: {accesses: [{action: env::read, resource: {all: true}}]}
+  os.environ.keys:  {accesses: [{action: env::read, resource: {all: true}}]}
+
+  # Processes
+  subprocess.run:          {accesses: [{action: proc::exec, resource: {argv0: {pos: 0, kw: args}}}], shell: shell}
+  subprocess.call:         {accesses: [{action: proc::exec, resource: {argv0: {pos: 0, kw: args}}}], shell: shell}
+  subprocess.check_call:   {accesses: [{action: proc::exec, resource: {argv0: {pos: 0, kw: args}}}], shell: shell}
+  subprocess.check_output: {accesses: [{action: proc::exec, resource: {argv0: {pos: 0, kw: args}}}], shell: shell}
+  subprocess.Popen:        {accesses: [{action: proc::exec, resource: {argv0: {pos: 0, kw: args}}}], shell: shell}
+  subprocess.getoutput:    {accesses: [{action: proc::exec, resource: {fixed: /bin/sh}}]}
+  subprocess.getstatusoutput: {accesses: [{action: proc::exec, resource: {fixed: /bin/sh}}]}
+  os.system:  {accesses: [{action: proc::exec, resource: {fixed: /bin/sh}}]}
+  os.popen:   {accesses: [{action: proc::exec, resource: {fixed: /bin/sh}}]}
+  os.execv:   {accesses: [{action: proc::exec, resource: {pos: 0, kw: path}}]}
+  os.execve:  {accesses: [{action: proc::exec, resource: {pos: 0, kw: path}}]}
+  os.execl:   {accesses: [{action: proc::exec, resource: {pos: 0, kw: path}}]}
+  os.execle:  {accesses: [{action: proc::exec, resource: {pos: 0, kw: path}}]}
+  os.execvp:  {accesses: [{action: proc::exec, resource: {pos: 0, kw: file}}]}
+  os.execvpe: {accesses: [{action: proc::exec, resource: {pos: 0, kw: file}}]}
+  os.execlp:  {accesses: [{action: proc::exec, resource: {pos: 0, kw: file}}]}
+  os.execlpe: {accesses: [{action: proc::exec, resource: {pos: 0, kw: file}}]}
+  os.spawnv:  {accesses: [{action: proc::exec, resource: {pos: 1, kw: path}}]}
+  os.spawnl:  {accesses: [{action: proc::exec, resource: {pos: 1, kw: path}}]}
+  os.spawnvp: {accesses: [{action: proc::exec, resource: {pos: 1, kw: file}}]}
+  os.spawnlp: {accesses: [{action: proc::exec, resource: {pos: 1, kw: file}}]}
+  os.posix_spawn:  {accesses: [{action: proc::exec, resource: {pos: 0, kw: path}}]}
+  os.posix_spawnp: {accesses: [{action: proc::exec, resource: {pos: 0, kw: path}}]}
+  asyncio.create_subprocess_exec:  {accesses: [{action: proc::exec, resource: {pos: 0, kw: program}}]}
+  asyncio.create_subprocess_shell: {accesses: [{action: proc::exec, resource: {fixed: /bin/sh}}]}
+
+  # Code whose effects cannot be known
+  builtins.eval:     {accesses: [{action: unknown}]}
+  builtins.exec:     {accesses: [{action: unknown}]}
+  builtins.compile:  {accesses: [{action: unknown}]}
+  builtins.__import__: {accesses: [{action: unknown}]}
+  builtins.getattr:  {accesses: [{action: unknown}]}
+  builtins.globals:  {accesses: [{action: unknown}]}
+  importlib.import_module: {accesses: [{action: unknown}]}
+  importlib.__import__:    {accesses: [{action: unknown}]}
+
+# Calls that return their (first) argument's resource value unchanged, or a
+# path built from all arguments, so values can be followed through them.
+passthrough:
+  builtins.str: first
+  os.fspath: first
+  os.path.expanduser: first
+  os.path.abspath: first
+  pathlib.Path: join
+  pathlib.PurePath: join
+  pathlib.PosixPath: join
+  os.path.join: join
+  posixpath.join: join
+
+# Module prefixes whose every call is unknown.
+unknown_modules: [ctypes, _ctypes, cffi]
+
+methods:
+  # Pathlib methods are recognised on any receiver: their names are specific.
+  read_text:   {receiver: any,  accesses: [{action: fs::read, resource: {receiver: true}}]}
+  read_bytes:  {receiver: any,  accesses: [{action: fs::read, resource: {receiver: true}}]}
+  write_text:  {receiver: any,  accesses: [{action: fs::write, resource: {receiver: true}}]}
+  write_bytes: {receiver: any,  accesses: [{action: fs::write, resource: {receiver: true}}]}
+  iterdir:     {receiver: any,  accesses: [{action: fs::read, resource: {receiver: true}}]}
+  # Names shared with other types need a receiver known to be a path.
+  open:    {receiver: path, accesses: [{action: fs::by_mode, resource: {receiver: true}}], mode: {pos: 0, kw: mode}}
+  glob:    {receiver: path, accesses: [{action: fs::read, resource: {all: true}}]}
+  rglob:   {receiver: path, accesses: [{action: fs::read, resource: {all: true}}]}
+  touch:   {receiver: path, accesses: [{action: fs::write, resource: {receiver: true}}]}
+  mkdir:   {receiver: path, accesses: [{action: fs::write, resource: {receiver: true}}]}
+  unlink:  {receiver: path, accesses: [{action: fs::delete, resource: {receiver: true}}]}
+  rmdir:   {receiver: path, accesses: [{action: fs::delete, resource: {receiver: true}}]}
+  rename:  {receiver: path, accesses: [{action: fs::delete, resource: {receiver: true}}, {action: fs::write, resource: {pos: 0, kw: target}}]}
+  replace: {receiver: path, accesses: [{action: fs::delete, resource: {receiver: true}}, {action: fs::write, resource: {pos: 0, kw: target}}]}
+  # HTTP clients and sessions.
+  get:     {receiver: client, accesses: [{action: net::connect, resource: {pos: 0, kw: url}, url: true}]}
+  post:    {receiver: client, accesses: [{action: net::connect, resource: {pos: 0, kw: url}, url: true}]}
+  put:     {receiver: client, accesses: [{action: net::connect, resource: {pos: 0, kw: url}, url: true}]}
+  patch:   {receiver: client, accesses: [{action: net::connect, resource: {pos: 0, kw: url}, url: true}]}
+  delete:  {receiver: client, accesses: [{action: net::connect, resource: {pos: 0, kw: url}, url: true}]}
+  head:    {receiver: client, accesses: [{action: net::connect, resource: {pos: 0, kw: url}, url: true}]}
+  options: {receiver: client, accesses: [{action: net::connect, resource: {pos: 0, kw: url}, url: true}]}
+  request: {receiver: client, accesses: [{action: net::connect, resource: {pos: 1, kw: url}, url: true}]}
+  stream:  {receiver: client, accesses: [{action: net::connect, resource: {pos: 1, kw: url}, url: true}]}
+  # Sockets.
+  connect: {receiver: socket, accesses: [{action: net::connect, resource: {sockaddr: {pos: 0, kw: address}}}]}
+
+# Module-level HTTP functions: `requests.get(url)`, `httpx.post(url)`, ...
+http_modules:
+  modules: [requests, httpx]
+  verbs: {get: 0, post: 0, put: 0, patch: 0, delete: 0, head: 0, options: 0, request: 1, stream: 1}
+
+# Library functions that open files from C, without a Python audit event.
+# They are sinks for the static locator like any call above, and at run time
+# `shims.wrap_native` wraps them to raise the `open` audit event first, so the
+# tracer and the monitor see them (`DECISIONS.md`, D28). A class is wrapped
+# at its `__init__`.
+native:
+  cv2.imread:         {accesses: [{action: fs::read,  resource: {pos: 0, kw: filename}}]}
+  cv2.imreadmulti:    {accesses: [{action: fs::read,  resource: {pos: 0, kw: filename}}]}
+  cv2.imwrite:        {accesses: [{action: fs::write, resource: {pos: 0, kw: filename}}]}
+  cv2.VideoCapture:   {accesses: [{action: fs::read,  resource: {pos: 0, kw: filename}}]}
+  soundfile.read:     {accesses: [{action: fs::read,  resource: {pos: 0, kw: file}}]}
+  soundfile.info:     {accesses: [{action: fs::read,  resource: {pos: 0, kw: file}}]}
+  soundfile.write:    {accesses: [{action: fs::write, resource: {pos: 0, kw: file}}]}
+  soundfile.SoundFile: {accesses: [{action: fs::by_mode, resource: {pos: 0, kw: file}}], mode: {pos: 1, kw: mode}}

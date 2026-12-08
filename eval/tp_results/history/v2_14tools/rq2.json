@@ -1,0 +1,181 @@
+{
+  "meta": {
+    "commit": "40e24e978f9ec2e8f061abb21077e2251583f5e5",
+    "branch": "tool-partition",
+    "dirty": true,
+    "python": "3.12.3",
+    "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.39",
+    "cedar": "cedar-policy-cli 4.14.1",
+    "packages": {
+      "libcst": "1.9.0",
+      "matplotlib": "3.11.2",
+      "pyyaml": "6.0.3"
+    },
+    "seed": 0,
+    "inputs": [
+      "corpus/*.json"
+    ]
+  },
+  "tools": 14,
+  "status": {
+    "preserved": 14
+  },
+  "preserved_rate": 1.0,
+  "difftest_levels": {
+    "0": 14
+  },
+  "coarsened_cuts": {
+    "mixed_helper": 9,
+    "one_statement": 1,
+    "generator": 0,
+    "global": 0,
+    "nested_function": 0,
+    "difftest": 0,
+    "async": 0
+  },
+  "tools_with_reason": {
+    "mixed_helper": 7,
+    "one_statement": 1,
+    "generator": 0,
+    "global": 0,
+    "nested_function": 0,
+    "difftest": 0,
+    "async": 0
+  },
+  "failed": [],
+  "per_tool": [
+    {
+      "id": "dune-analytics-mcp/run_query",
+      "status": "preserved",
+      "level": 0,
+      "partitions": 10,
+      "privileged": 3,
+      "coarsened": []
+    },
+    {
+      "id": "imagesorcery/blur",
+      "status": "preserved",
+      "level": 0,
+      "partitions": 9,
+      "privileged": 4,
+      "coarsened": [
+        "mixed_helper"
+      ]
+    },
+    {
+      "id": "imagesorcery/crop",
+      "status": "preserved",
+      "level": 0,
+      "partitions": 7,
+      "privileged": 3,
+      "coarsened": []
+    },
+    {
+      "id": "lucidity-mcp/analyze_changes",
+      "status": "preserved",
+      "level": 0,
+      "partitions": 4,
+      "privileged": 2,
+      "coarsened": [
+        "mixed_helper"
+      ]
+    },
+    {
+      "id": "mcp-git-ingest/git_directory_structure",
+      "status": "preserved",
+      "level": 0,
+      "partitions": 4,
+      "privileged": 2,
+      "coarsened": [
+        "mixed_helper",
+        "mixed_helper"
+      ]
+    },
+    {
+      "id": "mcp-git-ingest/git_read_important_files",
+      "status": "preserved",
+      "level": 0,
+      "partitions": 5,
+      "privileged": 2,
+      "coarsened": [
+        "mixed_helper"
+      ]
+    },
+    {
+      "id": "paper-search/download_hal",
+      "status": "preserved",
+      "level": 0,
+      "partitions": 10,
+      "privileged": 4,
+      "coarsened": [
+        "mixed_helper"
+      ]
+    },
+    {
+      "id": "paper-search/download_semantic",
+      "status": "preserved",
+      "level": 0,
+      "partitions": 9,
+      "privileged": 4,
+      "coarsened": []
+    },
+    {
+      "id": "paper-search/download_zenodo",
+      "status": "preserved",
+      "level": 0,
+      "partitions": 10,
+      "privileged": 4,
+      "coarsened": []
+    },
+    {
+      "id": "paper-search/read_hal_paper",
+      "status": "preserved",
+      "level": 0,
+      "partitions": 3,
+      "privileged": 2,
+      "coarsened": [
+        "mixed_helper"
+      ]
+    },
+    {
+      "id": "python-interpreter/list_installed_packages",
+      "status": "preserved",
+      "level": 0,
+      "partitions": 4,
+      "privileged": 2,
+      "coarsened": [
+        "mixed_helper",
+        "mixed_helper"
+      ]
+    },
+    {
+      "id": "reaper/analyze_audio_files",
+      "status": "preserved",
+      "level": 0,
+      "partitions": 4,
+      "privileged": 2,
+      "coarsened": []
+    },
+    {
+      "id": "strava-mcp-server/get_activities",
+      "status": "preserved",
+      "level": 0,
+      "partitions": 2,
+      "privileged": 1,
+      "coarsened": []
+    },
+    {
+      "id": "uml-mcp/generate_uml",
+      "status": "preserved",
+      "level": 0,
+      "partitions": 2,
+      "privileged": 1,
+      "coarsened": [
+        "one_statement"
+      ]
+    }
+  ],
+  "notes": [
+    "`async` is listed for completeness: since D31 async tools are cut like sync ones, so it never occurs."
+  ]
+}

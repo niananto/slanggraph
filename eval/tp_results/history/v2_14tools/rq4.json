@@ -1,0 +1,209 @@
+{
+  "meta": {
+    "commit": "40e24e978f9ec2e8f061abb21077e2251583f5e5",
+    "branch": "tool-partition",
+    "dirty": true,
+    "python": "3.12.3",
+    "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.39",
+    "cedar": "cedar-policy-cli 4.14.1",
+    "packages": {
+      "libcst": "1.9.0",
+      "matplotlib": "3.11.2",
+      "pyyaml": "6.0.3"
+    },
+    "seed": 0,
+    "inputs": [
+      "corpus/*.json",
+      "plans/*.json",
+      "tracer_learned_apis.csv"
+    ]
+  },
+  "tools": 14,
+  "accesses": 67,
+  "by_source": {
+    "table": 45,
+    "tracer": 22,
+    "unknown": 0
+  },
+  "by_source_share": {
+    "table": 0.6716417910447762,
+    "tracer": 0.3283582089552239,
+    "unknown": 0.0
+  },
+  "by_action": {
+    "net::connect": 17,
+    "fs::read": 16,
+    "fs::write": 19,
+    "proc::exec": 11,
+    "fs::delete": 4
+  },
+  "plan_accesses_by_action_and_source": {
+    "net::connect": {
+      "table": 13,
+      "tracer": 4
+    },
+    "fs::read": {
+      "table": 5,
+      "tracer": 11
+    },
+    "fs::write": {
+      "tracer": 5,
+      "table": 14
+    },
+    "proc::exec": {
+      "table": 9,
+      "tracer": 2
+    },
+    "fs::delete": {
+      "table": 4
+    }
+  },
+  "per_tool": [
+    {
+      "id": "dune-analytics-mcp/run_query",
+      "table": 3,
+      "tracer": 0,
+      "unknown": 0,
+      "by_action": {
+        "net::connect": 3
+      }
+    },
+    {
+      "id": "imagesorcery/blur",
+      "table": 3,
+      "tracer": 2,
+      "unknown": 0,
+      "by_action": {
+        "fs::read": 2,
+        "fs::write": 3
+      }
+    },
+    {
+      "id": "imagesorcery/crop",
+      "table": 3,
+      "tracer": 0,
+      "unknown": 0,
+      "by_action": {
+        "fs::read": 1,
+        "fs::write": 2
+      }
+    },
+    {
+      "id": "lucidity-mcp/analyze_changes",
+      "table": 5,
+      "tracer": 0,
+      "unknown": 0,
+      "by_action": {
+        "proc::exec": 5
+      }
+    },
+    {
+      "id": "mcp-git-ingest/git_directory_structure",
+      "table": 5,
+      "tracer": 2,
+      "unknown": 0,
+      "by_action": {
+        "fs::delete": 2,
+        "fs::write": 1,
+        "proc::exec": 1,
+        "fs::read": 3
+      }
+    },
+    {
+      "id": "mcp-git-ingest/git_read_important_files",
+      "table": 4,
+      "tracer": 4,
+      "unknown": 0,
+      "by_action": {
+        "fs::read": 4,
+        "fs::delete": 2,
+        "fs::write": 1,
+        "proc::exec": 1
+      }
+    },
+    {
+      "id": "paper-search/download_hal",
+      "table": 4,
+      "tracer": 1,
+      "unknown": 0,
+      "by_action": {
+        "net::connect": 3,
+        "fs::write": 2
+      }
+    },
+    {
+      "id": "paper-search/download_semantic",
+      "table": 4,
+      "tracer": 0,
+      "unknown": 0,
+      "by_action": {
+        "net::connect": 2,
+        "fs::write": 2
+      }
+    },
+    {
+      "id": "paper-search/download_zenodo",
+      "table": 4,
+      "tracer": 0,
+      "unknown": 0,
+      "by_action": {
+        "net::connect": 2,
+        "fs::write": 2
+      }
+    },
+    {
+      "id": "paper-search/read_hal_paper",
+      "table": 6,
+      "tracer": 1,
+      "unknown": 0,
+      "by_action": {
+        "fs::write": 2,
+        "net::connect": 4,
+        "fs::read": 1
+      }
+    },
+    {
+      "id": "python-interpreter/list_installed_packages",
+      "table": 4,
+      "tracer": 6,
+      "unknown": 0,
+      "by_action": {
+        "proc::exec": 4,
+        "fs::read": 3,
+        "fs::write": 3
+      }
+    },
+    {
+      "id": "reaper/analyze_audio_files",
+      "table": 0,
+      "tracer": 2,
+      "unknown": 0,
+      "by_action": {
+        "fs::read": 2
+      }
+    },
+    {
+      "id": "strava-mcp-server/get_activities",
+      "table": 0,
+      "tracer": 2,
+      "unknown": 0,
+      "by_action": {
+        "net::connect": 2
+      }
+    },
+    {
+      "id": "uml-mcp/generate_uml",
+      "table": 0,
+      "tracer": 2,
+      "unknown": 0,
+      "by_action": {
+        "fs::write": 1,
+        "net::connect": 1
+      }
+    }
+  ],
+  "tracer_learned_apis": 15,
+  "notes": [
+    "Counts are located accesses after the merge (corpus reports). Plan counts can differ where the plan merges adjacent accesses of one pattern."
+  ]
+}

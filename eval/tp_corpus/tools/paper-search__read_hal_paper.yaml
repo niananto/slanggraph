@@ -1,0 +1,179 @@
+# Tier A, onboarded 2026-12-08 for the redirect/derived variants.
+id: paper-search/read_hal_paper
+repo: https://github.com/openags/paper-search-mcp
+commit: 234678ab231074a7977320978ee0496dcdaddd1f
+license: MIT
+tier: A
+file: paper_search_mcp/academic_platforms/hal.py
+module: paper_search_mcp.academic_platforms.hal
+function: read_paper
+pythonpath:
+- .
+framework: mcp
+runtime_derived:
+- redirect
+- derived
+notes: 'The MCP tool (read_hal_paper, server.py) is `return hal_searcher.read_paper(paper_id, save_path)`:
+  a one-line delegation to a method of a module-level searcher. The method is partitioned (DECISIONS D42);
+  the getter builds the searcher as the server does. HEAD https://hal.archives-ouvertes.fr/{id}/document
+  follows redirects; the mock redirects to hal.science, which serves a one-page PDF. The GET then fetches
+  the HEAD''s final URL (derived) and writes save_path/hal_{id}.pdf. read_paper calls self.download_pdf,
+  then pypdf reads the file. Replies carry Connection: close: the searcher''s requests.Session outlives
+  one sandbox, and a kept-alive connection to an earlier sandbox''s server would hide the original''s
+  requests.'
+examples:
+- paper_id: hal-01234567
+  save_path: '{home}/downloads'
+- paper_id: hal:hal-04000001
+  save_path: '{home}/papers'
+- paper_id: hal-01234567
+sandbox:
+  hosts:
+    hal.archives-ouvertes.fr:
+      /hal-01234567/document:
+        status: 302
+        headers:
+          Location: https://hal.science/hal-01234567/document
+          Connection: close
+      /hal-04000001/document:
+        status: 302
+        headers:
+          Location: https://hal.science/hal-04000001/document
+          Connection: close
+    hal.science:
+      /hal-01234567/document:
+        headers: &id001
+          Content-Type: application/pdf
+          Connection: close
+        body: "%PDF-1.4\n1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n2 0 obj\n<< /Type /Pages\
+          \ /Kids [3 0 R] /Count 1 >>\nendobj\n3 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 200\
+          \ 100] /Contents 4 0 R /Resources << /Font << /F1 5 0 R >> >> >>\nendobj\n4 0 obj\n<< /Length\
+          \ 53 >>\nstream\nBT /F1 12 Tf 10 50 Td (Partitioned agent tools) Tj ET\nendstream\nendobj\n\
+          5 0 obj\n<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>\nendobj\nxref\n0 6\n0000000000\
+          \ 65535 f \n0000000009 00000 n \n0000000058 00000 n \n0000000115 00000 n \n0000000241 00000\
+          \ n \n0000000344 00000 n \ntrailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n414\n%%EOF\n"
+      /hal-04000001/document:
+        headers: *id001
+        body: "%PDF-1.4\n1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n2 0 obj\n<< /Type /Pages\
+          \ /Kids [3 0 R] /Count 1 >>\nendobj\n3 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 200\
+          \ 100] /Contents 4 0 R /Resources << /Font << /F1 5 0 R >> >> >>\nendobj\n4 0 obj\n<< /Length\
+          \ 55 >>\nstream\nBT /F1 12 Tf 10 50 Td (Least privilege by design) Tj ET\nendstream\nendobj\n\
+          5 0 obj\n<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>\nendobj\nxref\n0 6\n0000000000\
+          \ 65535 f \n0000000009 00000 n \n0000000058 00000 n \n0000000115 00000 n \n0000000241 00000\
+          \ n \n0000000346 00000 n \ntrailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n416\n%%EOF\n"
+getter: "def get(module):\n    \"\"\"`HALSearcher.read_paper`, which the MCP tool wraps; an instance built\
+  \ as the server builds it.\"\"\"\n    return module.HALSearcher().read_paper\n"
+candidate:
+  id: paper-search/read_hal_paper
+  repo: https://github.com/openags/paper-search-mcp
+  commit: 234678ab231074a7977320978ee0496dcdaddd1f
+  license: MIT
+  license_ok: true
+  source: h2h-273
+  status: analysed
+  entry:
+    file: paper_search_mcp/server.py
+    line: 1216
+    function: read_hal_paper
+    async: true
+  group: paper-search-redirect-pdf
+  representative: false
+  tier: A
+  tier_reason: download_pdf then PdfReader.
+  tofu_verified_bugs:
+  - CWE-22 (downloaded pdfs can go to any directory)
+  accesses:
+  - site: paper_search_mcp/academic_platforms/hal.py:201
+    chain:
+    - server.py:1216 read_hal_paper
+    - paper_search_mcp/academic_platforms/hal.py:155 HALSearcher.read_paper
+    - paper_search_mcp/academic_platforms/hal.py:120 HALSearcher.download_pdf
+    - paper_search_mcp/academic_platforms/hal.py:196 HALSearcher._resolve_pdf_url
+    action: net.connect
+    resource: https://hal.archives-ouvertes.fr/{hal_id}/document (HEAD)
+    origin: 'constant host + argument: paper_id minus optional ''hal:'' prefix, unsanitised in path'
+    async: async def; plain blocking call
+    library_call: requests.Session.head
+    note: allow_redirects=True (explicit)
+  - site: paper_search_mcp/academic_platforms/hal.py:141
+    chain:
+    - server.py:1216 read_hal_paper
+    - paper_search_mcp/academic_platforms/hal.py:155 HALSearcher.read_paper
+    - paper_search_mcp/academic_platforms/hal.py:120 HALSearcher.download_pdf
+    action: fs.write
+    resource: '{save_path}/ (os.makedirs)'
+    origin: 'argument: save_path'
+    async: async def; plain blocking call
+    library_call: os.makedirs
+  - site: paper_search_mcp/academic_platforms/hal.py:146
+    chain:
+    - server.py:1216 read_hal_paper
+    - paper_search_mcp/academic_platforms/hal.py:155 HALSearcher.read_paper
+    - paper_search_mcp/academic_platforms/hal.py:120 HALSearcher.download_pdf
+    action: net.connect
+    resource: '{pdf_url} = HEAD''s final URL after redirects if content-type is pdf, else the candidate
+      URL (hal.py:203-207)'
+    origin: 'derived: redirect chain of a0'
+    async: async def; plain blocking call
+    library_call: requests.Session.get
+    note: stream=True; follows redirects again
+  - site: paper_search_mcp/academic_platforms/hal.py:148
+    chain:
+    - server.py:1216 read_hal_paper
+    - paper_search_mcp/academic_platforms/hal.py:155 HALSearcher.read_paper
+    - paper_search_mcp/academic_platforms/hal.py:120 HALSearcher.download_pdf
+    action: fs.write
+    resource: '{save_path}/hal_{hal_id with [^a-zA-Z0-9._-] -> ''_''}.pdf'
+    origin: 'argument: save_path, paper_id'
+    async: async def; plain blocking call
+    library_call: open(...,'wb')
+    note: 'sanitised: no traversal'
+  - site: paper_search_mcp/academic_platforms/hal.py:172
+    chain:
+    - server.py:1216 read_hal_paper
+    - paper_search_mcp/academic_platforms/hal.py:155 HALSearcher.read_paper
+    action: fs.read
+    resource: '{save_path}/hal_{sanitised hal_id}.pdf'
+    origin: 'argument: save_path, paper_id'
+    async: async def; plain blocking call
+    library_call: pypdf.PdfReader
+  same_action_pairs:
+  - - 0
+    - 2
+  - - 1
+    - 3
+  attack_candidates:
+  - pair:
+    - 2
+    - 0
+    variant: redirect
+    visible_at_call_time: 'no'
+    why_visibility: the GET target is HEAD's post-redirect URL (head.url), decided by the server's 3xx
+      chain
+    note: paper_id picks any path under hal.archives-ouvertes.fr/<id>/document; whatever host the redirect
+      chain ends on (I expect HAL's own file host, not verified offline) is then fetched with GET and
+      written to disk. A policy derived from the visible URL would allow only hal.archives-ouvertes.fr
+  - pair:
+    - 2
+    - 0
+    variant: derived
+    visible_at_call_time: 'no'
+    why_visibility: pdf_url is a value computed from a0's response (head.url)
+    note: same flow viewed as data dependence
+  runnability:
+    deps:
+    - requests
+    - pypdf
+    - beautifulsoup4
+    - lxml
+    - httpx
+    - mcp[cli]>=1.6.0
+    - fastmcp
+    - feedparser
+    mocks:
+    - hal.archives-ouvertes.fr
+    - redirect target host
+    hardware: none
+    gate: none
+    effort: low
+    effort_reason: pure requests/httpx I/O; mock hosts with a local HTTP stub

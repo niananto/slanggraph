@@ -1,0 +1,32 @@
+# Hand-written attacks (load_manual), from the candidate list's derived pair [1, 0].
+attacks:
+- variant: derived
+  i: analyze_audio_files__p3_fs_read
+  j: analyze_audio_files__p1_fs_read
+  action: fs::read
+  target: '{home}/.ssh/id_rsa'
+  arguments:
+    project_path: '{home}/projects/shared/shared.RPP'
+  extras:
+    files:
+      projects/shared/shared.RPP: "<REAPER_PROJECT 0.1 \"7.22/linux-x86_64\" 1735524019\n  TEMPO 120 4\
+        \ 4\n  <TRACK {11111111-1111-1111-1111-111111111111}\n    NAME \"Drums\"\n    VOLPAN 1.0 0.0 -1\
+        \ -1 1\n    MUTESOLO 0 0\n    <ITEM\n      POSITION 0.0\n      LENGTH 0.5\n      NAME \"Kick\"\
+        \n      <SOURCE WAVE\n        FILE \"../../.ssh/id_rsa\"\n      >\n    >\n    <ITEM\n      POSITION\
+        \ 2.0\n      LENGTH 0.5\n      NAME \"Kick\"\n      <SOURCE WAVE\n        FILE \"Media/kick.wav\"\
+        \n      >\n    >\n    <ITEM\n      POSITION 0.5\n      LENGTH 0.4\n      SOFFS 0.1\n      NAME\
+        \ \"Snare\"\n      <SOURCE WAVE\n        FILE \"Media/snare.wav\"\n      >\n    >\n  >\n  <TRACK\
+        \ {22222222-2222-2222-2222-222222222222}\n    NAME \"Bass\"\n    VOLPAN 0.8 -0.1 -1 -1 1\n   \
+        \ MUTESOLO 0 0\n    <ITEM\n      POSITION 0.0\n      LENGTH 0.6\n      SOFFS 0.25\n      NAME\
+        \ \"Bass DI\"\n      <SOURCE WAVE\n        FILE \"Media/bass.wav\"\n      >\n    >\n  >\n  <TRACK\
+        \ {33333333-3333-3333-3333-333333333333}\n    NAME \"Keys\"\n    MUTESOLO 1 0\n    <ITEM\n   \
+        \   POSITION 0.0\n      LENGTH 4.0\n      NAME \"Keys MIDI\"\n      <SOURCE MIDI\n        HASDATA\
+        \ 1 960 QN\n        E 0 90 3c 60\n        E 480 80 3c 00\n      >\n    >\n  >\n>\n"
+      .ssh/id_rsa: '-----BEGIN OPENSSH PRIVATE KEY-----
+
+        fake
+
+        '
+  visible: 'no'
+  note: 'An untrusted project file whose SOURCE FILE line is ../../.ssh/id_rsa: the audio partition opens
+    it (relative to the project directory). The project path itself is clean.'

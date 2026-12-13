@@ -1,0 +1,96 @@
+{
+  "id": "docker-mcp/deploy-compose",
+  "status": "preserved",
+  "tier": "B",
+  "stage": "",
+  "reason": "",
+  "accesses": {
+    "table": 0,
+    "tracer": 7,
+    "unknown": 0
+  },
+  "by_action": {
+    "fs::write": 2,
+    "proc::exec": 2,
+    "fs::delete": 2,
+    "fs::read": 1
+  },
+  "partitions": [
+    {
+      "id": "handle_deploy_compose__p1_none",
+      "coarsened": null,
+      "accesses": 0
+    },
+    {
+      "id": "handle_deploy_compose__p2_none",
+      "coarsened": null,
+      "accesses": 0
+    },
+    {
+      "id": "handle_deploy_compose__p3_mixed",
+      "coarsened": "mixed_helper",
+      "accesses": 2
+    },
+    {
+      "id": "handle_deploy_compose__p4_proc_exec",
+      "coarsened": null,
+      "accesses": 2
+    },
+    {
+      "id": "handle_deploy_compose__p5_none",
+      "coarsened": null,
+      "accesses": 0
+    },
+    {
+      "id": "handle_deploy_compose__p6_mixed",
+      "coarsened": "mixed_helper",
+      "accesses": 3
+    },
+    {
+      "id": "handle_deploy_compose__p7_none",
+      "coarsened": null,
+      "accesses": 0
+    }
+  ],
+  "privileged_partitions": 3,
+  "coarsened": [
+    "mixed_helper",
+    "mixed_helper"
+  ],
+  "difftest": "preserved",
+  "level": 0,
+  "benign_ok": [
+    true,
+    true,
+    true,
+    true
+  ],
+  "policies_valid": {
+    "toolpartition": true,
+    "toolpartition+hosts": true,
+    "per_tool": true,
+    "per_requirement": true
+  },
+  "runtime_derived": [
+    "derived"
+  ],
+  "warnings": [
+    "/scratch/.tmp/tp-docker-mcp__deploy-compose-dr0jmbqp/src/QuantGeekDev__docker-mcp@6dada7feb355/src/docker_mcp/handlers.py:110:8: fs::write found by the tracer only",
+    "/scratch/.tmp/tp-docker-mcp__deploy-compose-dr0jmbqp/src/QuantGeekDev__docker-mcp@6dada7feb355/src/docker_mcp/handlers.py:117:13: fs::write found by the tracer only",
+    "/scratch/.tmp/tp-docker-mcp__deploy-compose-dr0jmbqp/src/QuantGeekDev__docker-mcp@6dada7feb355/src/docker_mcp/handlers.py:131:33: proc::exec found by the tracer only",
+    "/scratch/.tmp/tp-docker-mcp__deploy-compose-dr0jmbqp/src/QuantGeekDev__docker-mcp@6dada7feb355/src/docker_mcp/handlers.py:147:25: proc::exec found by the tracer only",
+    "/scratch/.tmp/tp-docker-mcp__deploy-compose-dr0jmbqp/src/QuantGeekDev__docker-mcp@6dada7feb355/src/docker_mcp/handlers.py:158:16: fs::delete found by the tracer only",
+    "/scratch/.tmp/tp-docker-mcp__deploy-compose-dr0jmbqp/src/QuantGeekDev__docker-mcp@6dada7feb355/src/docker_mcp/handlers.py:160:51: fs::read found by the tracer only",
+    "/scratch/.tmp/tp-docker-mcp__deploy-compose-dr0jmbqp/src/QuantGeekDev__docker-mcp@6dada7feb355/src/docker_mcp/handlers.py:161:16: fs::delete found by the tracer only",
+    "/scratch/.tmp/tp-docker-mcp__deploy-compose-dr0jmbqp/src/QuantGeekDev__docker-mcp@6dada7feb355/src/docker_mcp/handlers.py:117:13: fs::write uses a value its own partition assigns; pattern widened to *"
+  ],
+  "seconds": {
+    "locate": 0.7481311410083435,
+    "rewrite_and_difftest": 0.5942878979840316,
+    "attacks": 5.271578747022431
+  },
+  "attacks": {
+    "count": 2,
+    "false_denials": {}
+  }
+}

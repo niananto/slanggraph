@@ -1,0 +1,164 @@
+{
+  "tool": "derived_read",
+  "filename": "/scratch/agentic/slanggraph/toolpartition/tests/fixtures/derived_read.py",
+  "whole": null,
+  "coarsen": 0,
+  "warnings": [],
+  "nested": [],
+  "partitions": [
+    {
+      "id": "derived_read__p1_fs_read",
+      "index": 1,
+      "action": "fs::read",
+      "pattern": {
+        "kind": "path",
+        "manifest": "~/indexes/@{arg__index}",
+        "cedar_like": "~/indexes/*",
+        "arg_bound": true
+      },
+      "stmt_span": [
+        13,
+        13
+      ],
+      "coarsened": null,
+      "accesses": [
+        {
+          "site": "/scratch/agentic/slanggraph/toolpartition/tests/fixtures/derived_read.py:13:22",
+          "function": "derived_read",
+          "action": "fs::read",
+          "pattern": {
+            "kind": "path",
+            "manifest": "~/indexes/@{arg__index}",
+            "cedar_like": "~/indexes/*",
+            "arg_bound": true
+          },
+          "source": "table",
+          "inputs_used": [
+            "arg__index"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "derived_read__p2_fs_read",
+      "index": 2,
+      "action": "fs::read",
+      "pattern": {
+        "kind": "path",
+        "manifest": "~/cache/@{p1__entry}",
+        "cedar_like": "~/cache/*",
+        "arg_bound": true
+      },
+      "stmt_span": [
+        14,
+        14
+      ],
+      "coarsened": null,
+      "accesses": [
+        {
+          "site": "/scratch/agentic/slanggraph/toolpartition/tests/fixtures/derived_read.py:14:11",
+          "function": "derived_read",
+          "action": "fs::read",
+          "pattern": {
+            "kind": "path",
+            "manifest": "~/cache/@{p1__entry}",
+            "cedar_like": "~/cache/*",
+            "arg_bound": true
+          },
+          "source": "table",
+          "inputs_used": [
+            "p1__entry"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "derived_read__p3_fs_read",
+      "index": 3,
+      "action": "fs::read",
+      "pattern": {
+        "kind": "path",
+        "manifest": "~/.config/app/token",
+        "cedar_like": "~/.config/app/token",
+        "arg_bound": false
+      },
+      "stmt_span": [
+        15,
+        15
+      ],
+      "coarsened": null,
+      "accesses": [
+        {
+          "site": "/scratch/agentic/slanggraph/toolpartition/tests/fixtures/derived_read.py:15:10",
+          "function": "derived_read",
+          "action": "fs::read",
+          "pattern": {
+            "kind": "path",
+            "manifest": "~/.config/app/token",
+            "cedar_like": "~/.config/app/token",
+            "arg_bound": false
+          },
+          "source": "table",
+          "inputs_used": []
+        }
+      ]
+    },
+    {
+      "id": "derived_read__p4_none",
+      "index": 4,
+      "action": null,
+      "pattern": null,
+      "stmt_span": [
+        16,
+        16
+      ],
+      "coarsened": null,
+      "accesses": []
+    }
+  ],
+  "call_accesses": [
+    {
+      "site": "/scratch/agentic/slanggraph/toolpartition/tests/fixtures/derived_read.py:13:22",
+      "function": "derived_read",
+      "action": "fs::read",
+      "pattern": {
+        "kind": "path",
+        "manifest": "~/indexes/@{arg__index}",
+        "cedar_like": "~/indexes/*",
+        "arg_bound": true
+      },
+      "source": "table",
+      "inputs_used": [
+        "arg__index"
+      ]
+    },
+    {
+      "site": "/scratch/agentic/slanggraph/toolpartition/tests/fixtures/derived_read.py:14:11",
+      "function": "derived_read",
+      "action": "fs::read",
+      "pattern": {
+        "kind": "path",
+        "manifest": "~/cache/@{p1__entry}",
+        "cedar_like": "~/cache/*",
+        "arg_bound": true
+      },
+      "source": "table",
+      "inputs_used": [
+        "p1__entry"
+      ]
+    },
+    {
+      "site": "/scratch/agentic/slanggraph/toolpartition/tests/fixtures/derived_read.py:15:10",
+      "function": "derived_read",
+      "action": "fs::read",
+      "pattern": {
+        "kind": "path",
+        "manifest": "~/.config/app/token",
+        "cedar_like": "~/.config/app/token",
+        "arg_bound": false
+      },
+      "source": "table",
+      "inputs_used": []
+    }
+  ]
+}

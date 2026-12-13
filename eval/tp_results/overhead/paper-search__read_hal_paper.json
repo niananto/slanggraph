@@ -1,0 +1,53 @@
+{
+  "tool": "paper-search/read_hal_paper",
+  "examples": 3,
+  "requested_calls": 200,
+  "warmup_calls": 5,
+  "backend": "cedarpy",
+  "budget_seconds": 600.0,
+  "privileged_partitions": 5,
+  "partitions": 18,
+  "rewrite_ms": 203.69115797802806,
+  "calls": {
+    "original": {
+      "n": 200,
+      "median_ms": 5.321119504515082,
+      "p95_ms": 5.681790004018694,
+      "mean_ms": 5.458511810284108,
+      "failures": 0
+    },
+    "per_tool": {
+      "n": 200,
+      "median_ms": 9.1141709999647,
+      "p95_ms": 9.786297974642366,
+      "mean_ms": 9.213930692931172,
+      "failures": 0,
+      "authorizations_per_call": 1.0,
+      "cache_hits_per_call": 0.0,
+      "cedarpy_calls_per_call": 8.0,
+      "cedarpy_requests_per_call": 16.0
+    },
+    "toolpartition": {
+      "n": 200,
+      "median_ms": 11.891871487023309,
+      "p95_ms": 12.752143025863916,
+      "mean_ms": 12.00825952400919,
+      "failures": 0,
+      "authorizations_per_call": 5.0,
+      "cache_hits_per_call": 0.0,
+      "cedarpy_calls_per_call": 21.0,
+      "cedarpy_requests_per_call": 23.0
+    },
+    "toolpartition_cached": {
+      "n": 200,
+      "median_ms": 7.718653971096501,
+      "p95_ms": 8.246185025200248,
+      "mean_ms": 7.794458360876888,
+      "failures": 0,
+      "authorizations_per_call": 0.0,
+      "cache_hits_per_call": 5.0,
+      "cedarpy_calls_per_call": 0.0,
+      "cedarpy_requests_per_call": 0.0
+    }
+  }
+}

@@ -1,0 +1,71 @@
+{
+  "id": "reaper/analyze_audio_files",
+  "status": "preserved",
+  "tier": "A",
+  "stage": "",
+  "reason": "",
+  "accesses": {
+    "table": 0,
+    "tracer": 2,
+    "unknown": 0
+  },
+  "by_action": {
+    "fs::read": 2
+  },
+  "partitions": [
+    {
+      "id": "analyze_audio_files__p1_fs_read",
+      "coarsened": null,
+      "accesses": 1
+    },
+    {
+      "id": "analyze_audio_files__p2_none",
+      "coarsened": null,
+      "accesses": 0
+    },
+    {
+      "id": "analyze_audio_files__p3_fs_read",
+      "coarsened": null,
+      "accesses": 1
+    },
+    {
+      "id": "analyze_audio_files__p4_none",
+      "coarsened": null,
+      "accesses": 0
+    }
+  ],
+  "privileged_partitions": 2,
+  "coarsened": [],
+  "difftest": "preserved",
+  "level": 0,
+  "benign_ok": [
+    true,
+    true,
+    true,
+    true,
+    true
+  ],
+  "policies_valid": {
+    "toolpartition": true,
+    "toolpartition+hosts": true,
+    "per_tool": true,
+    "per_requirement": true
+  },
+  "runtime_derived": [
+    "derived",
+    "traversal"
+  ],
+  "warnings": [
+    "/scratch/.tmp/tp-reaper__analyze_audio_files-se5voebb/src/dschuler36__reaper-mcp-server@96be16df70c4/src/reaper_mcp_server/server.py:59:21: fs::read found by the tracer only",
+    "/scratch/.tmp/tp-reaper__analyze_audio_files-se5voebb/src/dschuler36__reaper-mcp-server@96be16df70c4/src/reaper_mcp_server/server.py:103:33: fs::read found by the tracer only"
+  ],
+  "seconds": {
+    "locate": 1.764183530001901,
+    "rewrite_and_difftest": 0.7834991420386359,
+    "attacks": 3.6327012309920974
+  },
+  "attacks": {
+    "count": 1,
+    "false_denials": {}
+  }
+}

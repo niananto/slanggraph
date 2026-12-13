@@ -1,0 +1,372 @@
+{
+  "tool": "paper-search__read_semantic_paper",
+  "filename": "/scratch/.tmp/tp-paper-search__read_semantic_paper-304ie8zw/src/openags__paper-search-mcp@234678ab2310/paper_search_mcp/academic_platforms/semantic.py",
+  "whole": null,
+  "coarsen": 0,
+  "warnings": [],
+  "nested": [],
+  "partitions": [
+    {
+      "id": "read_paper__p1_fs_write",
+      "index": 1,
+      "action": "fs::write",
+      "pattern": {
+        "kind": "path",
+        "manifest": "@{arg__save_path}",
+        "cedar_like": "*",
+        "arg_bound": true
+      },
+      "stmt_span": [
+        419,
+        419
+      ],
+      "coarsened": null,
+      "accesses": [
+        {
+          "site": "/scratch/.tmp/tp-paper-search__read_semantic_paper-304ie8zw/src/openags__paper-search-mcp@234678ab2310/paper_search_mcp/academic_platforms/semantic.py:419:12",
+          "function": "read_paper",
+          "action": "fs::write",
+          "pattern": {
+            "kind": "path",
+            "manifest": "@{arg__save_path}",
+            "cedar_like": "*",
+            "arg_bound": true
+          },
+          "source": "table",
+          "inputs_used": [
+            "arg__save_path"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "read_paper__p2_none",
+      "index": 2,
+      "action": null,
+      "pattern": null,
+      "stmt_span": [
+        420,
+        421
+      ],
+      "coarsened": null,
+      "accesses": []
+    },
+    {
+      "id": "read_paper__p3_net_connect",
+      "index": 3,
+      "action": "net::connect",
+      "pattern": {
+        "kind": "host",
+        "manifest": "https://api.semanticscholar.org/graph/v1/paper/@{arg__paper_id}",
+        "cedar_like": "api.semanticscholar.org",
+        "arg_bound": true
+      },
+      "stmt_span": [
+        424,
+        424
+      ],
+      "coarsened": null,
+      "accesses": [
+        {
+          "site": "/scratch/.tmp/tp-paper-search__read_semantic_paper-304ie8zw/src/openags__paper-search-mcp@234678ab2310/paper_search_mcp/academic_platforms/semantic.py:174:27",
+          "function": "request_api",
+          "action": "net::connect",
+          "pattern": {
+            "kind": "host",
+            "manifest": "https://api.semanticscholar.org/graph/v1/paper/@{arg__paper_id}",
+            "cedar_like": "api.semanticscholar.org",
+            "arg_bound": true
+          },
+          "source": "table",
+          "inputs_used": [
+            "arg__paper_id"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "read_paper__p4_none",
+      "index": 4,
+      "action": null,
+      "pattern": null,
+      "stmt_span": [
+        425,
+        426
+      ],
+      "coarsened": null,
+      "accesses": []
+    },
+    {
+      "id": "read_paper__p5_net_connect",
+      "index": 5,
+      "action": "net::connect",
+      "pattern": {
+        "kind": "host",
+        "manifest": "*",
+        "cedar_like": "*",
+        "arg_bound": true
+      },
+      "stmt_span": [
+        428,
+        428
+      ],
+      "coarsened": null,
+      "accesses": [
+        {
+          "site": "/scratch/.tmp/tp-paper-search__read_semantic_paper-304ie8zw/src/openags__paper-search-mcp@234678ab2310/paper_search_mcp/academic_platforms/semantic.py:428:31",
+          "function": "read_paper",
+          "action": "net::connect",
+          "pattern": {
+            "kind": "host",
+            "manifest": "*",
+            "cedar_like": "*",
+            "arg_bound": true
+          },
+          "source": "table",
+          "inputs_used": [
+            "p3__paper"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "read_paper__p6_none",
+      "index": 6,
+      "action": null,
+      "pattern": null,
+      "stmt_span": [
+        429,
+        429
+      ],
+      "coarsened": null,
+      "accesses": []
+    },
+    {
+      "id": "read_paper__p7_fs_write",
+      "index": 7,
+      "action": "fs::write",
+      "pattern": {
+        "kind": "path",
+        "manifest": "@{p2__pdf_path}",
+        "cedar_like": "*",
+        "arg_bound": true
+      },
+      "stmt_span": [
+        431,
+        432
+      ],
+      "coarsened": null,
+      "accesses": [
+        {
+          "site": "/scratch/.tmp/tp-paper-search__read_semantic_paper-304ie8zw/src/openags__paper-search-mcp@234678ab2310/paper_search_mcp/academic_platforms/semantic.py:431:21",
+          "function": "read_paper",
+          "action": "fs::write",
+          "pattern": {
+            "kind": "path",
+            "manifest": "@{p2__pdf_path}",
+            "cedar_like": "*",
+            "arg_bound": true
+          },
+          "source": "table",
+          "inputs_used": [
+            "p2__pdf_path"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "read_paper__p8_net_connect",
+      "index": 8,
+      "action": "net::connect",
+      "pattern": {
+        "kind": "host",
+        "manifest": "https://api.semanticscholar.org/graph/v1/paper/@{arg__paper_id}",
+        "cedar_like": "api.semanticscholar.org",
+        "arg_bound": true
+      },
+      "stmt_span": [
+        434,
+        434
+      ],
+      "coarsened": null,
+      "accesses": [
+        {
+          "site": "/scratch/.tmp/tp-paper-search__read_semantic_paper-304ie8zw/src/openags__paper-search-mcp@234678ab2310/paper_search_mcp/academic_platforms/semantic.py:174:27",
+          "function": "request_api",
+          "action": "net::connect",
+          "pattern": {
+            "kind": "host",
+            "manifest": "https://api.semanticscholar.org/graph/v1/paper/@{arg__paper_id}",
+            "cedar_like": "api.semanticscholar.org",
+            "arg_bound": true
+          },
+          "source": "table",
+          "inputs_used": [
+            "arg__paper_id"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "read_paper__p9_fs_read",
+      "index": 9,
+      "action": "fs::read",
+      "pattern": {
+        "kind": "path",
+        "manifest": "@{p2__pdf_path}",
+        "cedar_like": "*",
+        "arg_bound": false
+      },
+      "stmt_span": [
+        437,
+        437
+      ],
+      "coarsened": null,
+      "accesses": [
+        {
+          "site": "/scratch/.tmp/tp-paper-search__read_semantic_paper-304ie8zw/src/openags__paper-search-mcp@234678ab2310/paper_search_mcp/academic_platforms/semantic.py:437:21",
+          "function": "SemanticSearcher.read_paper",
+          "action": "fs::read",
+          "pattern": {
+            "kind": "path",
+            "manifest": "@{p2__pdf_path}",
+            "cedar_like": "*",
+            "arg_bound": false
+          },
+          "source": "tracer",
+          "inputs_used": [
+            "p2__pdf_path"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "read_paper__p10_none",
+      "index": 10,
+      "action": null,
+      "pattern": null,
+      "stmt_span": [
+        438,
+        465
+      ],
+      "coarsened": null,
+      "accesses": []
+    },
+    {
+      "id": "read_paper__p11_none",
+      "index": 11,
+      "action": null,
+      "pattern": null,
+      "stmt_span": [
+        468,
+        469
+      ],
+      "coarsened": null,
+      "accesses": []
+    },
+    {
+      "id": "read_paper__p12_none",
+      "index": 12,
+      "action": null,
+      "pattern": null,
+      "stmt_span": [
+        471,
+        472
+      ],
+      "coarsened": null,
+      "accesses": []
+    }
+  ],
+  "call_accesses": [
+    {
+      "site": "/scratch/.tmp/tp-paper-search__read_semantic_paper-304ie8zw/src/openags__paper-search-mcp@234678ab2310/paper_search_mcp/academic_platforms/semantic.py:419:12",
+      "function": "read_paper",
+      "action": "fs::write",
+      "pattern": {
+        "kind": "path",
+        "manifest": "@{arg__save_path}",
+        "cedar_like": "*",
+        "arg_bound": true
+      },
+      "source": "table",
+      "inputs_used": [
+        "arg__save_path"
+      ]
+    },
+    {
+      "site": "/scratch/.tmp/tp-paper-search__read_semantic_paper-304ie8zw/src/openags__paper-search-mcp@234678ab2310/paper_search_mcp/academic_platforms/semantic.py:174:27",
+      "function": "request_api",
+      "action": "net::connect",
+      "pattern": {
+        "kind": "host",
+        "manifest": "https://api.semanticscholar.org/graph/v1/paper/@{arg__paper_id}",
+        "cedar_like": "api.semanticscholar.org",
+        "arg_bound": true
+      },
+      "source": "table",
+      "inputs_used": [
+        "arg__paper_id"
+      ]
+    },
+    {
+      "site": "/scratch/.tmp/tp-paper-search__read_semantic_paper-304ie8zw/src/openags__paper-search-mcp@234678ab2310/paper_search_mcp/academic_platforms/semantic.py:428:31",
+      "function": "read_paper",
+      "action": "net::connect",
+      "pattern": {
+        "kind": "host",
+        "manifest": "*",
+        "cedar_like": "*",
+        "arg_bound": true
+      },
+      "source": "table",
+      "inputs_used": [
+        "p3__paper"
+      ]
+    },
+    {
+      "site": "/scratch/.tmp/tp-paper-search__read_semantic_paper-304ie8zw/src/openags__paper-search-mcp@234678ab2310/paper_search_mcp/academic_platforms/semantic.py:431:21",
+      "function": "read_paper",
+      "action": "fs::write",
+      "pattern": {
+        "kind": "path",
+        "manifest": "@{p2__pdf_path}",
+        "cedar_like": "*",
+        "arg_bound": true
+      },
+      "source": "table",
+      "inputs_used": [
+        "p2__pdf_path"
+      ]
+    },
+    {
+      "site": "/scratch/.tmp/tp-paper-search__read_semantic_paper-304ie8zw/src/openags__paper-search-mcp@234678ab2310/paper_search_mcp/academic_platforms/semantic.py:174:27",
+      "function": "request_api",
+      "action": "net::connect",
+      "pattern": {
+        "kind": "host",
+        "manifest": "https://api.semanticscholar.org/graph/v1/paper/@{arg__paper_id}",
+        "cedar_like": "api.semanticscholar.org",
+        "arg_bound": true
+      },
+      "source": "table",
+      "inputs_used": [
+        "arg__paper_id"
+      ]
+    },
+    {
+      "site": "/scratch/.tmp/tp-paper-search__read_semantic_paper-304ie8zw/src/openags__paper-search-mcp@234678ab2310/paper_search_mcp/academic_platforms/semantic.py:437:21",
+      "function": "SemanticSearcher.read_paper",
+      "action": "fs::read",
+      "pattern": {
+        "kind": "path",
+        "manifest": "@{p2__pdf_path}",
+        "cedar_like": "*",
+        "arg_bound": false
+      },
+      "source": "tracer",
+      "inputs_used": [
+        "p2__pdf_path"
+      ]
+    }
+  ]
+}

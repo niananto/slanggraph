@@ -1,0 +1,292 @@
+{
+  "meta": {
+    "commit": "40e24e978f9ec2e8f061abb21077e2251583f5e5",
+    "branch": "tool-partition",
+    "dirty": true,
+    "python": "3.12.3",
+    "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.39",
+    "cedar": "cedar-policy-cli 4.14.1",
+    "packages": {
+      "libcst": "1.9.0",
+      "matplotlib": "3.11.2",
+      "pyyaml": "6.0.3"
+    },
+    "seed": 0,
+    "inputs": [
+      "corpus/*.json",
+      "plans/*.json",
+      "tracer_learned_apis.csv"
+    ]
+  },
+  "tools": 49,
+  "accesses": 304,
+  "by_source": {
+    "table": 140,
+    "tracer": 164,
+    "unknown": 0
+  },
+  "by_source_share": {
+    "table": 0.4605263157894737,
+    "tracer": 0.5394736842105263,
+    "unknown": 0.0
+  },
+  "located_tool_level": {
+    "accesses": 282,
+    "by_source": {
+      "table": 152,
+      "tracer": 130,
+      "unknown": 0
+    }
+  },
+  "by_action": {
+    "fs::write": 85,
+    "proc::exec": 25,
+    "fs::delete": 7,
+    "fs::read": 61,
+    "net::connect": 96,
+    "env::read": 8
+  },
+  "plan_accesses_by_action_and_source": {
+    "fs::write": {
+      "tracer": 39,
+      "table": 52
+    },
+    "proc::exec": {
+      "tracer": 9,
+      "table": 17
+    },
+    "fs::delete": {
+      "tracer": 5,
+      "table": 4
+    },
+    "fs::read": {
+      "tracer": 58,
+      "table": 19
+    },
+    "net::connect": {
+      "table": 41,
+      "tracer": 53
+    },
+    "env::read": {
+      "table": 7
+    }
+  },
+  "per_tool": [
+    {
+      "id": "docker-mcp__deploy-compose",
+      "tracer": 7
+    },
+    {
+      "id": "dune-analytics-mcp__run_query",
+      "table": 3
+    },
+    {
+      "id": "gemini-image__generate_image_from_text",
+      "table": 1,
+      "tracer": 4
+    },
+    {
+      "id": "gemini-image__transform_image_from_encoded",
+      "table": 2,
+      "tracer": 5
+    },
+    {
+      "id": "gemini-image__transform_image_from_file",
+      "tracer": 6,
+      "table": 2
+    },
+    {
+      "id": "google_workspace_mcp__create_drive_file",
+      "tracer": 12,
+      "table": 1
+    },
+    {
+      "id": "google_workspace_mcp__download_chat_attachment",
+      "tracer": 8
+    },
+    {
+      "id": "google_workspace_mcp__draft_gmail_message",
+      "tracer": 8,
+      "table": 2
+    },
+    {
+      "id": "google_workspace_mcp__import_to_google_doc",
+      "tracer": 6
+    },
+    {
+      "id": "google_workspace_mcp__import_to_google_sheets",
+      "tracer": 6
+    },
+    {
+      "id": "google_workspace_mcp__import_to_google_slides",
+      "tracer": 6
+    },
+    {
+      "id": "google_workspace_mcp__send_gmail_message",
+      "tracer": 12,
+      "table": 3
+    },
+    {
+      "id": "google_workspace_mcp__update_drive_file",
+      "tracer": 10
+    },
+    {
+      "id": "image-gen-server__generate_image",
+      "table": 3,
+      "tracer": 1
+    },
+    {
+      "id": "imagesorcery__blur",
+      "table": 3,
+      "tracer": 2
+    },
+    {
+      "id": "imagesorcery__crop",
+      "table": 3
+    },
+    {
+      "id": "imagesorcery__detect",
+      "tracer": 8,
+      "table": 4
+    },
+    {
+      "id": "imagesorcery__fill",
+      "table": 6
+    },
+    {
+      "id": "imagesorcery__overlay",
+      "table": 5
+    },
+    {
+      "id": "imagesorcery__resize",
+      "tracer": 2,
+      "table": 3
+    },
+    {
+      "id": "lucidity-mcp__analyze_changes",
+      "table": 5
+    },
+    {
+      "id": "mcp-git-ingest__git_directory_structure",
+      "table": 5,
+      "tracer": 6
+    },
+    {
+      "id": "mcp-git-ingest__git_read_important_files",
+      "table": 4,
+      "tracer": 6
+    },
+    {
+      "id": "paper-search__download_arxiv",
+      "table": 3
+    },
+    {
+      "id": "paper-search__download_citeseerx",
+      "table": 6
+    },
+    {
+      "id": "paper-search__download_doaj",
+      "table": 4
+    },
+    {
+      "id": "paper-search__download_hal",
+      "table": 4,
+      "tracer": 1
+    },
+    {
+      "id": "paper-search__download_scihub",
+      "tracer": 3
+    },
+    {
+      "id": "paper-search__download_semantic",
+      "table": 4
+    },
+    {
+      "id": "paper-search__download_ssrn",
+      "table": 4
+    },
+    {
+      "id": "paper-search__download_with_fallback",
+      "tracer": 12,
+      "table": 8
+    },
+    {
+      "id": "paper-search__download_zenodo",
+      "table": 4
+    },
+    {
+      "id": "paper-search__read_arxiv_paper",
+      "tracer": 1,
+      "table": 3
+    },
+    {
+      "id": "paper-search__read_citeseerx_paper",
+      "table": 8
+    },
+    {
+      "id": "paper-search__read_doaj_paper",
+      "tracer": 1,
+      "table": 4
+    },
+    {
+      "id": "paper-search__read_hal_paper",
+      "tracer": 2,
+      "table": 4
+    },
+    {
+      "id": "paper-search__read_iacr_paper",
+      "table": 4,
+      "tracer": 1
+    },
+    {
+      "id": "paper-search__read_semantic_paper",
+      "table": 5,
+      "tracer": 1
+    },
+    {
+      "id": "paper-search__read_ssrn_paper",
+      "tracer": 1,
+      "table": 4
+    },
+    {
+      "id": "paper-search__read_zenodo_paper",
+      "tracer": 1,
+      "table": 4
+    },
+    {
+      "id": "python-interpreter__install_package",
+      "table": 4,
+      "tracer": 6
+    },
+    {
+      "id": "python-interpreter__list_installed_packages",
+      "table": 4,
+      "tracer": 6
+    },
+    {
+      "id": "python-interpreter__run_python_file",
+      "table": 4,
+      "tracer": 6
+    },
+    {
+      "id": "reaper__analyze_audio_files",
+      "tracer": 2
+    },
+    {
+      "id": "strava-mcp-server__get_activities",
+      "tracer": 2
+    },
+    {
+      "id": "uml-mcp__generate_uml",
+      "tracer": 2
+    },
+    {
+      "id": "uml-mcp__generate_uml_image",
+      "tracer": 1
+    }
+  ],
+  "tracer_learned_apis": 48,
+  "notes": [
+    "`accesses` and `by_source` count the accesses in the partition plans, as RQ1 does. `located_tool_level` counts the tool-level merge of the corpus reports: it misses accesses found only when a helper is located on its own (D50) and the decorators' (D60), and counts once a helper access that the plan splits by helper site."
+  ]
+}

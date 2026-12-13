@@ -1,0 +1,27 @@
+{
+  "tool": "strava-mcp-server/get_activities",
+  "schemes": [
+    "none",
+    "per_tool",
+    "per_requirement",
+    "progent_basic",
+    "progent_expert",
+    "toolpartition",
+    "toolpartition+hosts",
+    "progent_expert+toolpartition"
+  ],
+  "results": [],
+  "false_denials": {},
+  "false_denial_details": [],
+  "benign_runs": 5,
+  "observed": {
+    "get_activities__p1_none": [],
+    "get_activities__p2_net_connect": [
+      [
+        "net::connect",
+        "www.strava.com"
+      ]
+    ]
+  },
+  "delivery": "direct"
+}

@@ -1,0 +1,57 @@
+{
+  "tool": "imagesorcery/detect",
+  "examples": 5,
+  "requested_calls": 200,
+  "warmup_calls": 5,
+  "backend": "cedarpy",
+  "budget_seconds": 600.0,
+  "privileged_partitions": 7,
+  "partitions": 14,
+  "rewrite_ms": 73.09930748306215,
+  "calls": {
+    "original": {
+      "n": 200,
+      "median_ms": 20.504765474470332,
+      "p95_ms": 21.13258099416271,
+      "mean_ms": 17.745016725093592,
+      "failures": 40,
+      "first_error": "RuntimeError: Model yoloe-11l-seg-pf.pt not found. Available local models: None\nTo use this tool, you need to download the model first using:\ndownload-yolo-models --ultralytics MODEL_NAME\nor\ndownload-yolo-models --huggingface REPO_ID[:FILENAME]\nModels will be downloaded to the 'models' directory in the project root."
+    },
+    "per_tool": {
+      "n": 200,
+      "median_ms": 35.21155699854717,
+      "p95_ms": 36.086433043237776,
+      "mean_ms": 30.120235435897484,
+      "failures": 40,
+      "first_error": "RuntimeError: Model yoloe-11l-seg-pf.pt not found. Available local models: None\nTo use this tool, you need to download the model first using:\ndownload-yolo-models --ultralytics MODEL_NAME\nor\ndownload-yolo-models --huggingface REPO_ID[:FILENAME]\nModels will be downloaded to the 'models' directory in the project root.",
+      "authorizations_per_call": 1.0,
+      "cache_hits_per_call": 0.0,
+      "cedarpy_calls_per_call": 10.0,
+      "cedarpy_requests_per_call": 22.0
+    },
+    "toolpartition": {
+      "n": 200,
+      "median_ms": 40.34458001842722,
+      "p95_ms": 41.21789202326909,
+      "mean_ms": 34.02186119084945,
+      "failures": 40,
+      "first_error": "RuntimeError: Model yoloe-11l-seg-pf.pt not found. Available local models: None\nTo use this tool, you need to download the model first using:\ndownload-yolo-models --ultralytics MODEL_NAME\nor\ndownload-yolo-models --huggingface REPO_ID[:FILENAME]\nModels will be downloaded to the 'models' directory in the project root.",
+      "authorizations_per_call": 6.0,
+      "cache_hits_per_call": 0.0,
+      "cedarpy_calls_per_call": 27.4,
+      "cedarpy_requests_per_call": 34.2
+    },
+    "toolpartition_cached": {
+      "n": 200,
+      "median_ms": 33.323193463729694,
+      "p95_ms": 34.08576000947505,
+      "mean_ms": 27.4288137248368,
+      "failures": 40,
+      "first_error": "RuntimeError: Model yoloe-11l-seg-pf.pt not found. Available local models: None\nTo use this tool, you need to download the model first using:\ndownload-yolo-models --ultralytics MODEL_NAME\nor\ndownload-yolo-models --huggingface REPO_ID[:FILENAME]\nModels will be downloaded to the 'models' directory in the project root.",
+      "authorizations_per_call": 0.0,
+      "cache_hits_per_call": 6.0,
+      "cedarpy_calls_per_call": 0.0,
+      "cedarpy_requests_per_call": 0.0
+    }
+  }
+}

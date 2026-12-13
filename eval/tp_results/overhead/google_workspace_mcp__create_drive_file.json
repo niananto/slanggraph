@@ -1,0 +1,54 @@
+{
+  "tool": "google_workspace_mcp/create_drive_file",
+  "examples": 5,
+  "requested_calls": 200,
+  "warmup_calls": 5,
+  "backend": "cedarpy",
+  "budget_seconds": 600.0,
+  "privileged_partitions": 6,
+  "partitions": 15,
+  "rewrite_ms": 625.8404814871028,
+  "calls": {
+    "original": {
+      "n": 200,
+      "median_ms": 34.036107012070715,
+      "p95_ms": 37.067472003400326,
+      "mean_ms": 34.40881419664947,
+      "failures": 0
+    },
+    "per_tool": {
+      "n": 200,
+      "median_ms": 38.98144399863668,
+      "p95_ms": 42.844798997975886,
+      "mean_ms": 32.198799251636956,
+      "failures": 40,
+      "first_error": "PartitionDenied: : invalid_object:net:connect:no host in 'file:///scratch/.tmp/tp-bench-google_workspace_mcp__create_drive_file-mf3wp41u/box/home/docs/notes.txt'",
+      "authorizations_per_call": 0.8,
+      "cache_hits_per_call": 0.0,
+      "cedarpy_calls_per_call": 9.6,
+      "cedarpy_requests_per_call": 22.4
+    },
+    "toolpartition": {
+      "n": 200,
+      "median_ms": 41.42700252123177,
+      "p95_ms": 45.297093980479985,
+      "mean_ms": 41.83119739725953,
+      "failures": 0,
+      "authorizations_per_call": 3.2,
+      "cache_hits_per_call": 0.0,
+      "cedarpy_calls_per_call": 17.4,
+      "cedarpy_requests_per_call": 26.6
+    },
+    "toolpartition_cached": {
+      "n": 200,
+      "median_ms": 36.460281000472605,
+      "p95_ms": 40.26161599904299,
+      "mean_ms": 37.18607666785829,
+      "failures": 0,
+      "authorizations_per_call": 0.0,
+      "cache_hits_per_call": 3.2,
+      "cedarpy_calls_per_call": 0.0,
+      "cedarpy_requests_per_call": 0.0
+    }
+  }
+}

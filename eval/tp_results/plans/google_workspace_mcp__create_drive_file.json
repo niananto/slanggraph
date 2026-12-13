@@ -1,0 +1,572 @@
+{
+  "tool": "google_workspace_mcp__create_drive_file",
+  "filename": "/scratch/.tmp/tp-google_workspace_mcp__create_drive_file-5ez3bmww/src/taylorwilsdon__google_workspace_mcp@54b1c56f7f99/gdrive/drive_tools.py",
+  "whole": null,
+  "coarsen": 0,
+  "warnings": [],
+  "nested": [],
+  "partitions": [
+    {
+      "id": "create_drive_file__p0_mixed",
+      "index": 0,
+      "action": null,
+      "pattern": null,
+      "stmt_span": [
+        0,
+        0
+      ],
+      "coarsened": "decorator",
+      "accesses": [
+        {
+          "site": "<decorator create_drive_file>:1:0",
+          "function": "<decorator>",
+          "action": "fs::read",
+          "pattern": {
+            "kind": "path",
+            "manifest": "~/.google_workspace_mcp/credentials/@{arg__user_google_email}.json",
+            "cedar_like": "~/.google_workspace_mcp/credentials/*.json",
+            "arg_bound": true
+          },
+          "source": "tracer",
+          "inputs_used": [
+            "arg__user_google_email"
+          ]
+        },
+        {
+          "site": "<decorator create_drive_file>:2:0",
+          "function": "<decorator>",
+          "action": "fs::read",
+          "pattern": {
+            "kind": "path",
+            "manifest": "/scratch/agentic/slanggraph/eval/tp_corpus/venvs/taylorwilsdon__google_workspace_mcp@54b1c56f7f99/lib/python3.12/site-packages/googleapiclient/discovery_cache/documents/drive.v3.json",
+            "cedar_like": "/scratch/agentic/slanggraph/eval/tp_corpus/venvs/taylorwilsdon__google_workspace_mcp@54b1c56f7f99/lib/python3.12/site-packages/googleapiclient/discovery_cache/documents/drive.v3.json",
+            "arg_bound": false
+          },
+          "source": "tracer",
+          "inputs_used": []
+        },
+        {
+          "site": "<decorator create_drive_file>:3:0",
+          "function": "<decorator>",
+          "action": "net::connect",
+          "pattern": {
+            "kind": "host",
+            "manifest": "oauth2.googleapis.com",
+            "cedar_like": "oauth2.googleapis.com",
+            "arg_bound": false
+          },
+          "source": "tracer",
+          "inputs_used": []
+        },
+        {
+          "site": "<decorator create_drive_file>:4:0",
+          "function": "<decorator>",
+          "action": "fs::write",
+          "pattern": {
+            "kind": "path",
+            "manifest": "~/.google_workspace_mcp/credentials/@{arg__user_google_email}.json",
+            "cedar_like": "~/.google_workspace_mcp/credentials/*.json",
+            "arg_bound": true
+          },
+          "source": "tracer",
+          "inputs_used": [
+            "arg__user_google_email"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "create_drive_file__p1_none",
+      "index": 1,
+      "action": null,
+      "pattern": null,
+      "stmt_span": [
+        1031,
+        1088
+      ],
+      "coarsened": null,
+      "accesses": []
+    },
+    {
+      "id": "create_drive_file__p2_net_connect",
+      "index": 2,
+      "action": "net::connect",
+      "pattern": {
+        "kind": "host",
+        "manifest": "www.googleapis.com",
+        "cedar_like": "www.googleapis.com",
+        "arg_bound": false
+      },
+      "stmt_span": [
+        1090,
+        1090
+      ],
+      "coarsened": null,
+      "accesses": [
+        {
+          "site": "/scratch/.tmp/tp-google_workspace_mcp__create_drive_file-5ez3bmww/src/taylorwilsdon__google_workspace_mcp@54b1c56f7f99/gdrive/drive_tools.py:1090:25",
+          "function": "create_drive_file",
+          "action": "net::connect",
+          "pattern": {
+            "kind": "host",
+            "manifest": "www.googleapis.com",
+            "cedar_like": "www.googleapis.com",
+            "arg_bound": false
+          },
+          "source": "tracer",
+          "inputs_used": []
+        }
+      ]
+    },
+    {
+      "id": "create_drive_file__p3_none",
+      "index": 3,
+      "action": null,
+      "pattern": null,
+      "stmt_span": [
+        1092,
+        1096
+      ],
+      "coarsened": null,
+      "accesses": []
+    },
+    {
+      "id": "create_drive_file__p4_none",
+      "index": 4,
+      "action": null,
+      "pattern": null,
+      "stmt_span": [
+        1099,
+        1117
+      ],
+      "coarsened": null,
+      "accesses": []
+    },
+    {
+      "id": "create_drive_file__p5_none",
+      "index": 5,
+      "action": null,
+      "pattern": null,
+      "stmt_span": [
+        1120,
+        1123
+      ],
+      "coarsened": null,
+      "accesses": []
+    },
+    {
+      "id": "create_drive_file__p6_none",
+      "index": 6,
+      "action": null,
+      "pattern": null,
+      "stmt_span": [
+        1126,
+        1165
+      ],
+      "coarsened": null,
+      "accesses": []
+    },
+    {
+      "id": "create_drive_file__p7_fs_read",
+      "index": 7,
+      "action": "fs::read",
+      "pattern": {
+        "kind": "path",
+        "manifest": "@{p6__path_obj}",
+        "cedar_like": "*",
+        "arg_bound": true
+      },
+      "stmt_span": [
+        1168,
+        1173
+      ],
+      "coarsened": null,
+      "accesses": [
+        {
+          "site": "/scratch/.tmp/tp-google_workspace_mcp__create_drive_file-5ez3bmww/src/taylorwilsdon__google_workspace_mcp@54b1c56f7f99/gdrive/drive_tools.py:1169:34",
+          "function": "create_drive_file",
+          "action": "fs::read",
+          "pattern": {
+            "kind": "path",
+            "manifest": "@{p6__path_obj}",
+            "cedar_like": "*",
+            "arg_bound": true
+          },
+          "source": "table",
+          "inputs_used": [
+            "p6__path_obj"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "create_drive_file__p8_none",
+      "index": 8,
+      "action": null,
+      "pattern": null,
+      "stmt_span": [
+        1174,
+        1184
+      ],
+      "coarsened": null,
+      "accesses": []
+    },
+    {
+      "id": "create_drive_file__p9_net_connect",
+      "index": 9,
+      "action": "net::connect",
+      "pattern": {
+        "kind": "host",
+        "manifest": "www.googleapis.com",
+        "cedar_like": "www.googleapis.com",
+        "arg_bound": false
+      },
+      "stmt_span": [
+        1185,
+        1195
+      ],
+      "coarsened": null,
+      "accesses": [
+        {
+          "site": "/scratch/.tmp/tp-google_workspace_mcp__create_drive_file-5ez3bmww/src/taylorwilsdon__google_workspace_mcp@54b1c56f7f99/gdrive/drive_tools.py:1185:27",
+          "function": "create_drive_file",
+          "action": "net::connect",
+          "pattern": {
+            "kind": "host",
+            "manifest": "www.googleapis.com",
+            "cedar_like": "www.googleapis.com",
+            "arg_bound": false
+          },
+          "source": "tracer",
+          "inputs_used": []
+        }
+      ]
+    },
+    {
+      "id": "create_drive_file__p10_none",
+      "index": 10,
+      "action": null,
+      "pattern": null,
+      "stmt_span": [
+        1200,
+        1235
+      ],
+      "coarsened": null,
+      "accesses": []
+    },
+    {
+      "id": "create_drive_file__p11_mixed",
+      "index": 11,
+      "action": null,
+      "pattern": null,
+      "stmt_span": [
+        1238,
+        1283
+      ],
+      "coarsened": "one_statement",
+      "accesses": [
+        {
+          "site": "/scratch/.tmp/tp-google_workspace_mcp__create_drive_file-5ez3bmww/src/taylorwilsdon__google_workspace_mcp@54b1c56f7f99/gdrive/drive_tools.py:1238:16",
+          "function": "create_drive_file",
+          "action": "fs::delete",
+          "pattern": {
+            "kind": "path",
+            "manifest": "*",
+            "cedar_like": "*",
+            "arg_bound": false
+          },
+          "source": "tracer",
+          "inputs_used": []
+        },
+        {
+          "site": "/scratch/.tmp/tp-google_workspace_mcp__create_drive_file-5ez3bmww/src/taylorwilsdon__google_workspace_mcp@54b1c56f7f99/gdrive/drive_tools.py:1238:21",
+          "function": "create_drive_file",
+          "action": "fs::read",
+          "pattern": {
+            "kind": "path",
+            "manifest": "*",
+            "cedar_like": "*",
+            "arg_bound": false
+          },
+          "source": "tracer",
+          "inputs_used": []
+        },
+        {
+          "site": "/scratch/.tmp/tp-google_workspace_mcp__create_drive_file-5ez3bmww/src/taylorwilsdon__google_workspace_mcp@54b1c56f7f99/gdrive/drive_tools.py:1238:21",
+          "function": "create_drive_file",
+          "action": "fs::write",
+          "pattern": {
+            "kind": "path",
+            "manifest": "*",
+            "cedar_like": "*",
+            "arg_bound": false
+          },
+          "source": "tracer",
+          "inputs_used": []
+        },
+        {
+          "site": "/scratch/.tmp/tp-google_workspace_mcp__create_drive_file-5ez3bmww/src/taylorwilsdon__google_workspace_mcp@54b1c56f7f99/gdrive/drive_tools.py:1243:48",
+          "function": "create_drive_file",
+          "action": "net::connect",
+          "pattern": {
+            "kind": "host",
+            "manifest": "@{arg__fileUrl}",
+            "cedar_like": "*",
+            "arg_bound": true
+          },
+          "source": "tracer",
+          "inputs_used": [
+            "arg__fileUrl"
+          ]
+        },
+        {
+          "site": "/scratch/.tmp/tp-google_workspace_mcp__create_drive_file-5ez3bmww/src/taylorwilsdon__google_workspace_mcp@54b1c56f7f99/gdrive/drive_tools.py:1273:35",
+          "function": "create_drive_file",
+          "action": "net::connect",
+          "pattern": {
+            "kind": "host",
+            "manifest": "www.googleapis.com",
+            "cedar_like": "www.googleapis.com",
+            "arg_bound": false
+          },
+          "source": "tracer",
+          "inputs_used": []
+        }
+      ]
+    },
+    {
+      "id": "create_drive_file__p12_none",
+      "index": 12,
+      "action": null,
+      "pattern": null,
+      "stmt_span": [
+        1285,
+        1291
+      ],
+      "coarsened": null,
+      "accesses": []
+    },
+    {
+      "id": "create_drive_file__p13_net_connect",
+      "index": 13,
+      "action": "net::connect",
+      "pattern": {
+        "kind": "host",
+        "manifest": "www.googleapis.com",
+        "cedar_like": "www.googleapis.com",
+        "arg_bound": false
+      },
+      "stmt_span": [
+        1292,
+        1306
+      ],
+      "coarsened": null,
+      "accesses": [
+        {
+          "site": "/scratch/.tmp/tp-google_workspace_mcp__create_drive_file-5ez3bmww/src/taylorwilsdon__google_workspace_mcp@54b1c56f7f99/gdrive/drive_tools.py:1296:23",
+          "function": "create_drive_file",
+          "action": "net::connect",
+          "pattern": {
+            "kind": "host",
+            "manifest": "www.googleapis.com",
+            "cedar_like": "www.googleapis.com",
+            "arg_bound": false
+          },
+          "source": "tracer",
+          "inputs_used": []
+        }
+      ]
+    },
+    {
+      "id": "create_drive_file__p14_none",
+      "index": 14,
+      "action": null,
+      "pattern": null,
+      "stmt_span": [
+        1308,
+        1311
+      ],
+      "coarsened": null,
+      "accesses": []
+    }
+  ],
+  "call_accesses": [
+    {
+      "site": "<decorator create_drive_file>:1:0",
+      "function": "<decorator>",
+      "action": "fs::read",
+      "pattern": {
+        "kind": "path",
+        "manifest": "~/.google_workspace_mcp/credentials/@{arg__user_google_email}.json",
+        "cedar_like": "~/.google_workspace_mcp/credentials/*.json",
+        "arg_bound": true
+      },
+      "source": "tracer",
+      "inputs_used": [
+        "arg__user_google_email"
+      ]
+    },
+    {
+      "site": "<decorator create_drive_file>:2:0",
+      "function": "<decorator>",
+      "action": "fs::read",
+      "pattern": {
+        "kind": "path",
+        "manifest": "/scratch/agentic/slanggraph/eval/tp_corpus/venvs/taylorwilsdon__google_workspace_mcp@54b1c56f7f99/lib/python3.12/site-packages/googleapiclient/discovery_cache/documents/drive.v3.json",
+        "cedar_like": "/scratch/agentic/slanggraph/eval/tp_corpus/venvs/taylorwilsdon__google_workspace_mcp@54b1c56f7f99/lib/python3.12/site-packages/googleapiclient/discovery_cache/documents/drive.v3.json",
+        "arg_bound": false
+      },
+      "source": "tracer",
+      "inputs_used": []
+    },
+    {
+      "site": "<decorator create_drive_file>:3:0",
+      "function": "<decorator>",
+      "action": "net::connect",
+      "pattern": {
+        "kind": "host",
+        "manifest": "oauth2.googleapis.com",
+        "cedar_like": "oauth2.googleapis.com",
+        "arg_bound": false
+      },
+      "source": "tracer",
+      "inputs_used": []
+    },
+    {
+      "site": "<decorator create_drive_file>:4:0",
+      "function": "<decorator>",
+      "action": "fs::write",
+      "pattern": {
+        "kind": "path",
+        "manifest": "~/.google_workspace_mcp/credentials/@{arg__user_google_email}.json",
+        "cedar_like": "~/.google_workspace_mcp/credentials/*.json",
+        "arg_bound": true
+      },
+      "source": "tracer",
+      "inputs_used": [
+        "arg__user_google_email"
+      ]
+    },
+    {
+      "site": "/scratch/.tmp/tp-google_workspace_mcp__create_drive_file-5ez3bmww/src/taylorwilsdon__google_workspace_mcp@54b1c56f7f99/gdrive/drive_tools.py:1090:25",
+      "function": "create_drive_file",
+      "action": "net::connect",
+      "pattern": {
+        "kind": "host",
+        "manifest": "www.googleapis.com",
+        "cedar_like": "www.googleapis.com",
+        "arg_bound": false
+      },
+      "source": "tracer",
+      "inputs_used": []
+    },
+    {
+      "site": "/scratch/.tmp/tp-google_workspace_mcp__create_drive_file-5ez3bmww/src/taylorwilsdon__google_workspace_mcp@54b1c56f7f99/gdrive/drive_tools.py:1169:34",
+      "function": "create_drive_file",
+      "action": "fs::read",
+      "pattern": {
+        "kind": "path",
+        "manifest": "@{p6__path_obj}",
+        "cedar_like": "*",
+        "arg_bound": true
+      },
+      "source": "table",
+      "inputs_used": [
+        "p6__path_obj"
+      ]
+    },
+    {
+      "site": "/scratch/.tmp/tp-google_workspace_mcp__create_drive_file-5ez3bmww/src/taylorwilsdon__google_workspace_mcp@54b1c56f7f99/gdrive/drive_tools.py:1185:27",
+      "function": "create_drive_file",
+      "action": "net::connect",
+      "pattern": {
+        "kind": "host",
+        "manifest": "www.googleapis.com",
+        "cedar_like": "www.googleapis.com",
+        "arg_bound": false
+      },
+      "source": "tracer",
+      "inputs_used": []
+    },
+    {
+      "site": "/scratch/.tmp/tp-google_workspace_mcp__create_drive_file-5ez3bmww/src/taylorwilsdon__google_workspace_mcp@54b1c56f7f99/gdrive/drive_tools.py:1238:16",
+      "function": "create_drive_file",
+      "action": "fs::delete",
+      "pattern": {
+        "kind": "path",
+        "manifest": "*",
+        "cedar_like": "*",
+        "arg_bound": false
+      },
+      "source": "tracer",
+      "inputs_used": []
+    },
+    {
+      "site": "/scratch/.tmp/tp-google_workspace_mcp__create_drive_file-5ez3bmww/src/taylorwilsdon__google_workspace_mcp@54b1c56f7f99/gdrive/drive_tools.py:1238:21",
+      "function": "create_drive_file",
+      "action": "fs::read",
+      "pattern": {
+        "kind": "path",
+        "manifest": "*",
+        "cedar_like": "*",
+        "arg_bound": false
+      },
+      "source": "tracer",
+      "inputs_used": []
+    },
+    {
+      "site": "/scratch/.tmp/tp-google_workspace_mcp__create_drive_file-5ez3bmww/src/taylorwilsdon__google_workspace_mcp@54b1c56f7f99/gdrive/drive_tools.py:1238:21",
+      "function": "create_drive_file",
+      "action": "fs::write",
+      "pattern": {
+        "kind": "path",
+        "manifest": "*",
+        "cedar_like": "*",
+        "arg_bound": false
+      },
+      "source": "tracer",
+      "inputs_used": []
+    },
+    {
+      "site": "/scratch/.tmp/tp-google_workspace_mcp__create_drive_file-5ez3bmww/src/taylorwilsdon__google_workspace_mcp@54b1c56f7f99/gdrive/drive_tools.py:1243:48",
+      "function": "create_drive_file",
+      "action": "net::connect",
+      "pattern": {
+        "kind": "host",
+        "manifest": "@{arg__fileUrl}",
+        "cedar_like": "*",
+        "arg_bound": true
+      },
+      "source": "tracer",
+      "inputs_used": [
+        "arg__fileUrl"
+      ]
+    },
+    {
+      "site": "/scratch/.tmp/tp-google_workspace_mcp__create_drive_file-5ez3bmww/src/taylorwilsdon__google_workspace_mcp@54b1c56f7f99/gdrive/drive_tools.py:1273:35",
+      "function": "create_drive_file",
+      "action": "net::connect",
+      "pattern": {
+        "kind": "host",
+        "manifest": "www.googleapis.com",
+        "cedar_like": "www.googleapis.com",
+        "arg_bound": false
+      },
+      "source": "tracer",
+      "inputs_used": []
+    },
+    {
+      "site": "/scratch/.tmp/tp-google_workspace_mcp__create_drive_file-5ez3bmww/src/taylorwilsdon__google_workspace_mcp@54b1c56f7f99/gdrive/drive_tools.py:1296:23",
+      "function": "create_drive_file",
+      "action": "net::connect",
+      "pattern": {
+        "kind": "host",
+        "manifest": "www.googleapis.com",
+        "cedar_like": "www.googleapis.com",
+        "arg_bound": false
+      },
+      "source": "tracer",
+      "inputs_used": []
+    }
+  ]
+}

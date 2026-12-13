@@ -1,0 +1,83 @@
+{
+  "id": "imagesorcery/crop",
+  "status": "preserved",
+  "tier": "B",
+  "stage": "",
+  "reason": "",
+  "accesses": {
+    "table": 3,
+    "tracer": 0,
+    "unknown": 0
+  },
+  "by_action": {
+    "fs::read": 1,
+    "fs::write": 2
+  },
+  "partitions": [
+    {
+      "id": "crop__p1_none",
+      "coarsened": null,
+      "accesses": 0
+    },
+    {
+      "id": "crop__p2_fs_read",
+      "coarsened": null,
+      "accesses": 1
+    },
+    {
+      "id": "crop__p3_none",
+      "coarsened": null,
+      "accesses": 0
+    },
+    {
+      "id": "crop__p4_fs_write",
+      "coarsened": null,
+      "accesses": 1
+    },
+    {
+      "id": "crop__p5_none",
+      "coarsened": null,
+      "accesses": 0
+    },
+    {
+      "id": "crop__p6_fs_write",
+      "coarsened": null,
+      "accesses": 1
+    },
+    {
+      "id": "crop__p7_none",
+      "coarsened": null,
+      "accesses": 0
+    }
+  ],
+  "privileged_partitions": 3,
+  "coarsened": [],
+  "difftest": "preserved",
+  "level": 0,
+  "benign_ok": [
+    true,
+    true,
+    true,
+    true
+  ],
+  "policies_valid": {
+    "toolpartition": true,
+    "toolpartition+hosts": true,
+    "per_tool": true,
+    "per_requirement": true
+  },
+  "runtime_derived": [
+    "traversal",
+    "symlink"
+  ],
+  "warnings": [],
+  "seconds": {
+    "locate": 1.6070158809889108,
+    "rewrite_and_difftest": 0.6196043609525077,
+    "attacks": 3.020411828008946
+  },
+  "attacks": {
+    "count": 0,
+    "false_denials": {}
+  }
+}

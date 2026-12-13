@@ -1,0 +1,57 @@
+{
+  "tool": "imagesorcery/resize",
+  "examples": 4,
+  "requested_calls": 200,
+  "warmup_calls": 5,
+  "backend": "cedarpy",
+  "budget_seconds": 600.0,
+  "privileged_partitions": 4,
+  "partitions": 8,
+  "rewrite_ms": 49.476123007480055,
+  "calls": {
+    "original": {
+      "n": 200,
+      "median_ms": 0.35573000786826015,
+      "p95_ms": 0.38225098978728056,
+      "mean_ms": 0.29333508398849517,
+      "failures": 50,
+      "first_error": "FileNotFoundError: Input file not found: /scratch/.tmp/tp-bench-imagesorcery__resize-sfkbgpv4/box/home/images/missing.png. Please provide a full path to the file."
+    },
+    "per_tool": {
+      "n": 200,
+      "median_ms": 2.2714435181114823,
+      "p95_ms": 2.325834007933736,
+      "mean_ms": 2.175374355283566,
+      "failures": 50,
+      "first_error": "FileNotFoundError: Input file not found: /scratch/.tmp/tp-bench-imagesorcery__resize-sfkbgpv4/box/home/images/missing.png. Please provide a full path to the file.",
+      "authorizations_per_call": 1.0,
+      "cache_hits_per_call": 0.0,
+      "cedarpy_calls_per_call": 7.0,
+      "cedarpy_requests_per_call": 13.0
+    },
+    "toolpartition": {
+      "n": 200,
+      "median_ms": 4.26209598663263,
+      "p95_ms": 4.330986994318664,
+      "mean_ms": 3.5428247289382853,
+      "failures": 50,
+      "first_error": "FileNotFoundError: Input file not found: /scratch/.tmp/tp-bench-imagesorcery__resize-sfkbgpv4/box/home/images/missing.png. Please provide a full path to the file.",
+      "authorizations_per_call": 3.2536585365853656,
+      "cache_hits_per_call": 0.0,
+      "cedarpy_calls_per_call": 14.014634146341463,
+      "cedarpy_requests_per_call": 16.014634146341464
+    },
+    "toolpartition_cached": {
+      "n": 200,
+      "median_ms": 0.840126012917608,
+      "p95_ms": 0.8695819997228682,
+      "mean_ms": 0.6922787279472686,
+      "failures": 50,
+      "first_error": "FileNotFoundError: Input file not found: /scratch/.tmp/tp-bench-imagesorcery__resize-sfkbgpv4/box/home/images/missing.png. Please provide a full path to the file.",
+      "authorizations_per_call": 0.0,
+      "cache_hits_per_call": 3.2536585365853656,
+      "cedarpy_calls_per_call": 0.0,
+      "cedarpy_requests_per_call": 0.0
+    }
+  }
+}

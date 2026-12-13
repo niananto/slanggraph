@@ -1,0 +1,37 @@
+{
+  "tool": "imagesorcery/crop",
+  "schemes": [
+    "none",
+    "per_tool",
+    "per_requirement",
+    "progent_basic",
+    "progent_expert",
+    "toolpartition",
+    "toolpartition+hosts",
+    "progent_expert+toolpartition"
+  ],
+  "results": [],
+  "false_denials": {},
+  "false_denial_details": [],
+  "benign_runs": 4,
+  "observed": {
+    "crop__p1_none": [],
+    "crop__p2_fs_read": [
+      [
+        "fs::read",
+        "/scratch/.tmp/tp-imagesorcery__crop-onhcy23a/box/home/images/photo.png"
+      ]
+    ],
+    "crop__p3_none": [],
+    "crop__p4_fs_write": [],
+    "crop__p5_none": [],
+    "crop__p6_fs_write": [
+      [
+        "fs::write",
+        "/scratch/.tmp/tp-imagesorcery__crop-onhcy23a/box/home/images/photo_cropped.png"
+      ]
+    ],
+    "crop__p7_none": []
+  },
+  "delivery": "direct"
+}

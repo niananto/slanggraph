@@ -1,0 +1,141 @@
+{
+  "tool": "paper-search__download_scihub",
+  "filename": "/scratch/.tmp/tp-paper-search__download_scihub-jpc6q8mm/src/openags__paper-search-mcp@234678ab2310/paper_search_mcp/server.py",
+  "whole": null,
+  "coarsen": 0,
+  "warnings": [],
+  "nested": [],
+  "partitions": [
+    {
+      "id": "download_scihub__p1_fs_write",
+      "index": 1,
+      "action": "fs::write",
+      "pattern": {
+        "kind": "path",
+        "manifest": "@{arg__save_path}",
+        "cedar_like": "*",
+        "arg_bound": true
+      },
+      "stmt_span": [
+        749,
+        749
+      ],
+      "coarsened": null,
+      "accesses": [
+        {
+          "site": "/scratch/.tmp/tp-paper-search__download_scihub-jpc6q8mm/src/openags__paper-search-mcp@234678ab2310/paper_search_mcp/server.py:749:14",
+          "function": "download_scihub",
+          "action": "fs::write",
+          "pattern": {
+            "kind": "path",
+            "manifest": "@{arg__save_path}",
+            "cedar_like": "*",
+            "arg_bound": true
+          },
+          "source": "tracer",
+          "inputs_used": [
+            "arg__save_path"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "download_scihub__p2_mixed",
+      "index": 2,
+      "action": null,
+      "pattern": null,
+      "stmt_span": [
+        750,
+        750
+      ],
+      "coarsened": "one_statement",
+      "accesses": [
+        {
+          "site": "/scratch/.tmp/tp-paper-search__download_scihub-jpc6q8mm/src/openags__paper-search-mcp@234678ab2310/paper_search_mcp/server.py:750:13",
+          "function": "download_scihub",
+          "action": "net::connect",
+          "pattern": {
+            "kind": "host",
+            "manifest": "*",
+            "cedar_like": "*",
+            "arg_bound": false
+          },
+          "source": "tracer",
+          "inputs_used": []
+        },
+        {
+          "site": "/scratch/.tmp/tp-paper-search__download_scihub-jpc6q8mm/src/openags__paper-search-mcp@234678ab2310/paper_search_mcp/server.py:750:13",
+          "function": "download_scihub",
+          "action": "fs::write",
+          "pattern": {
+            "kind": "path",
+            "manifest": "@{arg__save_path}/*",
+            "cedar_like": "*/*",
+            "arg_bound": true
+          },
+          "source": "tracer",
+          "inputs_used": [
+            "arg__save_path"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "download_scihub__p3_none",
+      "index": 3,
+      "action": null,
+      "pattern": null,
+      "stmt_span": [
+        751,
+        753
+      ],
+      "coarsened": null,
+      "accesses": []
+    }
+  ],
+  "call_accesses": [
+    {
+      "site": "/scratch/.tmp/tp-paper-search__download_scihub-jpc6q8mm/src/openags__paper-search-mcp@234678ab2310/paper_search_mcp/server.py:749:14",
+      "function": "download_scihub",
+      "action": "fs::write",
+      "pattern": {
+        "kind": "path",
+        "manifest": "@{arg__save_path}",
+        "cedar_like": "*",
+        "arg_bound": true
+      },
+      "source": "tracer",
+      "inputs_used": [
+        "arg__save_path"
+      ]
+    },
+    {
+      "site": "/scratch/.tmp/tp-paper-search__download_scihub-jpc6q8mm/src/openags__paper-search-mcp@234678ab2310/paper_search_mcp/server.py:750:13",
+      "function": "download_scihub",
+      "action": "net::connect",
+      "pattern": {
+        "kind": "host",
+        "manifest": "*",
+        "cedar_like": "*",
+        "arg_bound": false
+      },
+      "source": "tracer",
+      "inputs_used": []
+    },
+    {
+      "site": "/scratch/.tmp/tp-paper-search__download_scihub-jpc6q8mm/src/openags__paper-search-mcp@234678ab2310/paper_search_mcp/server.py:750:13",
+      "function": "download_scihub",
+      "action": "fs::write",
+      "pattern": {
+        "kind": "path",
+        "manifest": "@{arg__save_path}/*",
+        "cedar_like": "*/*",
+        "arg_bound": true
+      },
+      "source": "tracer",
+      "inputs_used": [
+        "arg__save_path"
+      ]
+    }
+  ]
+}

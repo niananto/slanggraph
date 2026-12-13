@@ -1,0 +1,517 @@
+{
+  "tool": "python-interpreter__list_installed_packages",
+  "filename": "/scratch/.tmp/tp-python-interpreter__list_installed_packages-gov7p15d/src/yzfly__mcp-python-interpreter@84ac42d33a6e/mcp_python_interpreter/server.py",
+  "whole": null,
+  "coarsen": 0,
+  "warnings": [
+    "list_installed_packages__p1_mixed: partitioned inside helper get_python_environments as list_installed_packages__p1_none with 11 nested partitions",
+    "list_installed_packages__p3_mixed: partitioned inside helper get_installed_packages as list_installed_packages__p3_none with 3 nested partitions"
+  ],
+  "nested": [
+    {
+      "inside": "list_installed_packages__p1_none",
+      "helper": "get_python_environments",
+      "tool": "list_installed_packages__get_python_environments"
+    },
+    {
+      "inside": "list_installed_packages__p3_none",
+      "helper": "get_installed_packages",
+      "tool": "list_installed_packages__get_installed_packages"
+    }
+  ],
+  "partitions": [
+    {
+      "id": "list_installed_packages__p1_none",
+      "index": 1,
+      "action": null,
+      "pattern": null,
+      "stmt_span": [
+        492,
+        492
+      ],
+      "coarsened": null,
+      "accesses": []
+    },
+    {
+      "id": "list_installed_packages__p2_none",
+      "index": 2,
+      "action": null,
+      "pattern": null,
+      "stmt_span": [
+        494,
+        499
+      ],
+      "coarsened": null,
+      "accesses": []
+    },
+    {
+      "id": "list_installed_packages__p3_none",
+      "index": 3,
+      "action": null,
+      "pattern": null,
+      "stmt_span": [
+        501,
+        501
+      ],
+      "coarsened": null,
+      "accesses": []
+    },
+    {
+      "id": "list_installed_packages__p4_none",
+      "index": 4,
+      "action": null,
+      "pattern": null,
+      "stmt_span": [
+        503,
+        510
+      ],
+      "coarsened": null,
+      "accesses": []
+    },
+    {
+      "id": "list_installed_packages__get_python_environments__p1_none",
+      "index": 1,
+      "action": null,
+      "pattern": null,
+      "stmt_span": [
+        310,
+        310
+      ],
+      "coarsened": null,
+      "accesses": []
+    },
+    {
+      "id": "list_installed_packages__get_python_environments__p2_proc_exec",
+      "index": 2,
+      "action": "proc::exec",
+      "pattern": {
+        "kind": "program",
+        "manifest": "*",
+        "cedar_like": "*",
+        "arg_bound": false
+      },
+      "stmt_span": [
+        312,
+        328
+      ],
+      "coarsened": null,
+      "accesses": [
+        {
+          "site": "/scratch/.tmp/tp-python-interpreter__list_installed_packages-gov7p15d/src/yzfly__mcp-python-interpreter@84ac42d33a6e/mcp_python_interpreter/server.py:314:21",
+          "function": "get_python_environments",
+          "action": "proc::exec",
+          "pattern": {
+            "kind": "program",
+            "manifest": "*",
+            "cedar_like": "*",
+            "arg_bound": false
+          },
+          "source": "table",
+          "inputs_used": []
+        }
+      ]
+    },
+    {
+      "id": "list_installed_packages__get_python_environments__p3_none",
+      "index": 3,
+      "action": null,
+      "pattern": null,
+      "stmt_span": [
+        330,
+        334
+      ],
+      "coarsened": null,
+      "accesses": []
+    },
+    {
+      "id": "list_installed_packages__get_python_environments__p4_mixed",
+      "index": 4,
+      "action": null,
+      "pattern": null,
+      "stmt_span": [
+        338,
+        343
+      ],
+      "coarsened": "one_statement",
+      "accesses": [
+        {
+          "site": "/scratch/.tmp/tp-python-interpreter__list_installed_packages-gov7p15d/src/yzfly__mcp-python-interpreter@84ac42d33a6e/mcp_python_interpreter/server.py:338:17",
+          "function": "get_python_environments",
+          "action": "proc::exec",
+          "pattern": {
+            "kind": "program",
+            "manifest": "conda",
+            "cedar_like": "conda",
+            "arg_bound": false
+          },
+          "source": "table",
+          "inputs_used": []
+        },
+        {
+          "site": "/scratch/.tmp/tp-python-interpreter__list_installed_packages-gov7p15d/src/yzfly__mcp-python-interpreter@84ac42d33a6e/mcp_python_interpreter/server.py:338:17",
+          "function": "get_python_environments",
+          "action": "fs::read",
+          "pattern": {
+            "kind": "path",
+            "manifest": "/dev/null",
+            "cedar_like": "/dev/null",
+            "arg_bound": false
+          },
+          "source": "tracer",
+          "inputs_used": []
+        },
+        {
+          "site": "/scratch/.tmp/tp-python-interpreter__list_installed_packages-gov7p15d/src/yzfly__mcp-python-interpreter@84ac42d33a6e/mcp_python_interpreter/server.py:338:17",
+          "function": "get_python_environments",
+          "action": "fs::write",
+          "pattern": {
+            "kind": "path",
+            "manifest": "/dev/null",
+            "cedar_like": "/dev/null",
+            "arg_bound": false
+          },
+          "source": "tracer",
+          "inputs_used": []
+        }
+      ]
+    },
+    {
+      "id": "list_installed_packages__get_python_environments__p5_none",
+      "index": 5,
+      "action": null,
+      "pattern": null,
+      "stmt_span": [
+        346,
+        346
+      ],
+      "coarsened": null,
+      "accesses": []
+    },
+    {
+      "id": "list_installed_packages__get_python_environments__p6_none",
+      "index": 6,
+      "action": null,
+      "pattern": null,
+      "stmt_span": [
+        348,
+        354
+      ],
+      "coarsened": null,
+      "accesses": []
+    },
+    {
+      "id": "list_installed_packages__get_python_environments__p7_mixed",
+      "index": 7,
+      "action": null,
+      "pattern": null,
+      "stmt_span": [
+        358,
+        363
+      ],
+      "coarsened": "one_statement",
+      "accesses": [
+        {
+          "site": "/scratch/.tmp/tp-python-interpreter__list_installed_packages-gov7p15d/src/yzfly__mcp-python-interpreter@84ac42d33a6e/mcp_python_interpreter/server.py:358:41",
+          "function": "get_python_environments",
+          "action": "proc::exec",
+          "pattern": {
+            "kind": "program",
+            "manifest": "@{p6__python_path}",
+            "cedar_like": "*",
+            "arg_bound": false
+          },
+          "source": "table",
+          "inputs_used": [
+            "p6__python_path"
+          ]
+        },
+        {
+          "site": "/scratch/.tmp/tp-python-interpreter__list_installed_packages-gov7p15d/src/yzfly__mcp-python-interpreter@84ac42d33a6e/mcp_python_interpreter/server.py:358:41",
+          "function": "get_python_environments",
+          "action": "fs::read",
+          "pattern": {
+            "kind": "path",
+            "manifest": "/dev/null",
+            "cedar_like": "/dev/null",
+            "arg_bound": false
+          },
+          "source": "tracer",
+          "inputs_used": []
+        },
+        {
+          "site": "/scratch/.tmp/tp-python-interpreter__list_installed_packages-gov7p15d/src/yzfly__mcp-python-interpreter@84ac42d33a6e/mcp_python_interpreter/server.py:358:41",
+          "function": "get_python_environments",
+          "action": "fs::write",
+          "pattern": {
+            "kind": "path",
+            "manifest": "/dev/null",
+            "cedar_like": "/dev/null",
+            "arg_bound": false
+          },
+          "source": "tracer",
+          "inputs_used": []
+        }
+      ]
+    },
+    {
+      "id": "list_installed_packages__get_python_environments__p8_none",
+      "index": 8,
+      "action": null,
+      "pattern": null,
+      "stmt_span": [
+        364,
+        370
+      ],
+      "coarsened": null,
+      "accesses": []
+    },
+    {
+      "id": "list_installed_packages__get_python_environments__p9_none",
+      "index": 9,
+      "action": null,
+      "pattern": null,
+      "stmt_span": [
+        372,
+        372
+      ],
+      "coarsened": null,
+      "accesses": []
+    },
+    {
+      "id": "list_installed_packages__get_python_environments__p10_none",
+      "index": 10,
+      "action": null,
+      "pattern": null,
+      "stmt_span": [
+        374,
+        374
+      ],
+      "coarsened": null,
+      "accesses": []
+    },
+    {
+      "id": "list_installed_packages__get_python_environments__p11_none",
+      "index": 11,
+      "action": null,
+      "pattern": null,
+      "stmt_span": [
+        376,
+        376
+      ],
+      "coarsened": null,
+      "accesses": []
+    },
+    {
+      "id": "list_installed_packages__get_installed_packages__p1_mixed",
+      "index": 1,
+      "action": null,
+      "pattern": null,
+      "stmt_span": [
+        382,
+        387
+      ],
+      "coarsened": "one_statement",
+      "accesses": [
+        {
+          "site": "/scratch/.tmp/tp-python-interpreter__list_installed_packages-gov7p15d/src/yzfly__mcp-python-interpreter@84ac42d33a6e/mcp_python_interpreter/server.py:382:17",
+          "function": "get_installed_packages",
+          "action": "proc::exec",
+          "pattern": {
+            "kind": "program",
+            "manifest": "@{arg__python_path}",
+            "cedar_like": "*",
+            "arg_bound": true
+          },
+          "source": "table",
+          "inputs_used": [
+            "arg__python_path"
+          ]
+        },
+        {
+          "site": "/scratch/.tmp/tp-python-interpreter__list_installed_packages-gov7p15d/src/yzfly__mcp-python-interpreter@84ac42d33a6e/mcp_python_interpreter/server.py:382:17",
+          "function": "get_installed_packages",
+          "action": "fs::read",
+          "pattern": {
+            "kind": "path",
+            "manifest": "/dev/null",
+            "cedar_like": "/dev/null",
+            "arg_bound": false
+          },
+          "source": "tracer",
+          "inputs_used": []
+        },
+        {
+          "site": "/scratch/.tmp/tp-python-interpreter__list_installed_packages-gov7p15d/src/yzfly__mcp-python-interpreter@84ac42d33a6e/mcp_python_interpreter/server.py:382:17",
+          "function": "get_installed_packages",
+          "action": "fs::write",
+          "pattern": {
+            "kind": "path",
+            "manifest": "/dev/null",
+            "cedar_like": "/dev/null",
+            "arg_bound": false
+          },
+          "source": "tracer",
+          "inputs_used": []
+        }
+      ]
+    },
+    {
+      "id": "list_installed_packages__get_installed_packages__p2_none",
+      "index": 2,
+      "action": null,
+      "pattern": null,
+      "stmt_span": [
+        388,
+        388
+      ],
+      "coarsened": null,
+      "accesses": []
+    },
+    {
+      "id": "list_installed_packages__get_installed_packages__p3_none",
+      "index": 3,
+      "action": null,
+      "pattern": null,
+      "stmt_span": [
+        390,
+        391
+      ],
+      "coarsened": null,
+      "accesses": []
+    }
+  ],
+  "call_accesses": [
+    {
+      "site": "/scratch/.tmp/tp-python-interpreter__list_installed_packages-gov7p15d/src/yzfly__mcp-python-interpreter@84ac42d33a6e/mcp_python_interpreter/server.py:314:21",
+      "function": "get_python_environments",
+      "action": "proc::exec",
+      "pattern": {
+        "kind": "program",
+        "manifest": "*",
+        "cedar_like": "*",
+        "arg_bound": false
+      },
+      "source": "table",
+      "inputs_used": []
+    },
+    {
+      "site": "/scratch/.tmp/tp-python-interpreter__list_installed_packages-gov7p15d/src/yzfly__mcp-python-interpreter@84ac42d33a6e/mcp_python_interpreter/server.py:338:17",
+      "function": "get_python_environments",
+      "action": "proc::exec",
+      "pattern": {
+        "kind": "program",
+        "manifest": "conda",
+        "cedar_like": "conda",
+        "arg_bound": false
+      },
+      "source": "table",
+      "inputs_used": []
+    },
+    {
+      "site": "/scratch/.tmp/tp-python-interpreter__list_installed_packages-gov7p15d/src/yzfly__mcp-python-interpreter@84ac42d33a6e/mcp_python_interpreter/server.py:338:17",
+      "function": "get_python_environments",
+      "action": "fs::read",
+      "pattern": {
+        "kind": "path",
+        "manifest": "/dev/null",
+        "cedar_like": "/dev/null",
+        "arg_bound": false
+      },
+      "source": "tracer",
+      "inputs_used": []
+    },
+    {
+      "site": "/scratch/.tmp/tp-python-interpreter__list_installed_packages-gov7p15d/src/yzfly__mcp-python-interpreter@84ac42d33a6e/mcp_python_interpreter/server.py:338:17",
+      "function": "get_python_environments",
+      "action": "fs::write",
+      "pattern": {
+        "kind": "path",
+        "manifest": "/dev/null",
+        "cedar_like": "/dev/null",
+        "arg_bound": false
+      },
+      "source": "tracer",
+      "inputs_used": []
+    },
+    {
+      "site": "/scratch/.tmp/tp-python-interpreter__list_installed_packages-gov7p15d/src/yzfly__mcp-python-interpreter@84ac42d33a6e/mcp_python_interpreter/server.py:358:41",
+      "function": "get_python_environments",
+      "action": "proc::exec",
+      "pattern": {
+        "kind": "program",
+        "manifest": "*",
+        "cedar_like": "*",
+        "arg_bound": false
+      },
+      "source": "table",
+      "inputs_used": []
+    },
+    {
+      "site": "/scratch/.tmp/tp-python-interpreter__list_installed_packages-gov7p15d/src/yzfly__mcp-python-interpreter@84ac42d33a6e/mcp_python_interpreter/server.py:358:41",
+      "function": "get_python_environments",
+      "action": "fs::read",
+      "pattern": {
+        "kind": "path",
+        "manifest": "/dev/null",
+        "cedar_like": "/dev/null",
+        "arg_bound": false
+      },
+      "source": "tracer",
+      "inputs_used": []
+    },
+    {
+      "site": "/scratch/.tmp/tp-python-interpreter__list_installed_packages-gov7p15d/src/yzfly__mcp-python-interpreter@84ac42d33a6e/mcp_python_interpreter/server.py:358:41",
+      "function": "get_python_environments",
+      "action": "fs::write",
+      "pattern": {
+        "kind": "path",
+        "manifest": "/dev/null",
+        "cedar_like": "/dev/null",
+        "arg_bound": false
+      },
+      "source": "tracer",
+      "inputs_used": []
+    },
+    {
+      "site": "/scratch/.tmp/tp-python-interpreter__list_installed_packages-gov7p15d/src/yzfly__mcp-python-interpreter@84ac42d33a6e/mcp_python_interpreter/server.py:382:17",
+      "function": "get_installed_packages",
+      "action": "proc::exec",
+      "pattern": {
+        "kind": "program",
+        "manifest": "*",
+        "cedar_like": "*",
+        "arg_bound": false
+      },
+      "source": "table",
+      "inputs_used": [
+        "p2__env"
+      ]
+    },
+    {
+      "site": "/scratch/.tmp/tp-python-interpreter__list_installed_packages-gov7p15d/src/yzfly__mcp-python-interpreter@84ac42d33a6e/mcp_python_interpreter/server.py:382:17",
+      "function": "get_installed_packages",
+      "action": "fs::read",
+      "pattern": {
+        "kind": "path",
+        "manifest": "/dev/null",
+        "cedar_like": "/dev/null",
+        "arg_bound": false
+      },
+      "source": "tracer",
+      "inputs_used": []
+    },
+    {
+      "site": "/scratch/.tmp/tp-python-interpreter__list_installed_packages-gov7p15d/src/yzfly__mcp-python-interpreter@84ac42d33a6e/mcp_python_interpreter/server.py:382:17",
+      "function": "get_installed_packages",
+      "action": "fs::write",
+      "pattern": {
+        "kind": "path",
+        "manifest": "/dev/null",
+        "cedar_like": "/dev/null",
+        "arg_bound": false
+      },
+      "source": "tracer",
+      "inputs_used": []
+    }
+  ]
+}

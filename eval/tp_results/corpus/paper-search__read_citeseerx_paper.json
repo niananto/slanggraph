@@ -1,0 +1,129 @@
+{
+  "id": "paper-search/read_citeseerx_paper",
+  "status": "preserved",
+  "tier": "A",
+  "stage": "",
+  "reason": "",
+  "accesses": {
+    "table": 9,
+    "tracer": 0,
+    "unknown": 0
+  },
+  "by_action": {
+    "net::connect": 6,
+    "fs::write": 3
+  },
+  "partitions": [
+    {
+      "id": "read_paper__p1_net_connect",
+      "coarsened": null,
+      "accesses": 2
+    },
+    {
+      "id": "read_paper__p2_none",
+      "coarsened": null,
+      "accesses": 0
+    },
+    {
+      "id": "read_paper__p3_none",
+      "coarsened": null,
+      "accesses": 0
+    },
+    {
+      "id": "read_paper__p4_none",
+      "coarsened": null,
+      "accesses": 0
+    },
+    {
+      "id": "read_paper__p5_none",
+      "coarsened": null,
+      "accesses": 0
+    },
+    {
+      "id": "read_paper__p6_none",
+      "coarsened": null,
+      "accesses": 0
+    },
+    {
+      "id": "read_paper__download_pdf__p1_net_connect",
+      "coarsened": null,
+      "accesses": 2
+    },
+    {
+      "id": "read_paper__download_pdf__p2_none",
+      "coarsened": null,
+      "accesses": 0
+    },
+    {
+      "id": "read_paper__download_pdf__p3_net_connect",
+      "coarsened": null,
+      "accesses": 2
+    },
+    {
+      "id": "read_paper__download_pdf__p4_none",
+      "coarsened": null,
+      "accesses": 0
+    },
+    {
+      "id": "read_paper__download_pdf__p5_fs_write",
+      "coarsened": null,
+      "accesses": 1
+    },
+    {
+      "id": "read_paper__download_pdf__p6_none",
+      "coarsened": null,
+      "accesses": 0
+    },
+    {
+      "id": "read_paper__download_pdf__p7_fs_write",
+      "coarsened": null,
+      "accesses": 1
+    },
+    {
+      "id": "read_paper__download_pdf__p8_none",
+      "coarsened": null,
+      "accesses": 0
+    },
+    {
+      "id": "read_paper__download_pdf__p9_none",
+      "coarsened": null,
+      "accesses": 0
+    },
+    {
+      "id": "read_paper__download_pdf__p10_none",
+      "coarsened": null,
+      "accesses": 0
+    }
+  ],
+  "privileged_partitions": 5,
+  "coarsened": [],
+  "difftest": "preserved",
+  "level": 0,
+  "benign_ok": [
+    true,
+    true,
+    true
+  ],
+  "policies_valid": {
+    "toolpartition": true,
+    "toolpartition+hosts": true,
+    "per_tool": true,
+    "per_requirement": true
+  },
+  "runtime_derived": [
+    "derived",
+    "redirect"
+  ],
+  "warnings": [
+    "read_paper__p3_mixed: partitioned inside helper download_pdf as read_paper__p3_none with 10 nested partitions"
+  ],
+  "seconds": {
+    "locate": 0.6795804100111127,
+    "rewrite_and_difftest": 0.9382113859755918,
+    "attacks": 6.7000425640144385
+  },
+  "attacks": {
+    "count": 2,
+    "false_denials": {}
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "tool": "strava-mcp-server/get_activities",
+  "examples": 5,
+  "requested_calls": 200,
+  "warmup_calls": 5,
+  "backend": "cedarpy",
+  "budget_seconds": 600.0,
+  "privileged_partitions": 1,
+  "partitions": 2,
+  "rewrite_ms": 54.301124997437,
+  "calls": {
+    "original": {
+      "n": 200,
+      "median_ms": 3.936941997380927,
+      "p95_ms": 4.265346971806139,
+      "mean_ms": 3.967002939025406,
+      "failures": 0
+    },
+    "per_tool": {
+      "n": 200,
+      "median_ms": 6.437746487790719,
+      "p95_ms": 6.741532008163631,
+      "mean_ms": 6.6286948841298,
+      "failures": 0,
+      "authorizations_per_call": 1.0,
+      "cache_hits_per_call": 0.0,
+      "cedarpy_calls_per_call": 4.0,
+      "cedarpy_requests_per_call": 4.0
+    },
+    "toolpartition": {
+      "n": 200,
+      "median_ms": 6.515287037473172,
+      "p95_ms": 6.8408920196816325,
+      "mean_ms": 6.550342999689747,
+      "failures": 0,
+      "authorizations_per_call": 1.0,
+      "cache_hits_per_call": 0.0,
+      "cedarpy_calls_per_call": 4.0,
+      "cedarpy_requests_per_call": 4.0
+    },
+    "toolpartition_cached": {
+      "n": 200,
+      "median_ms": 5.788590468000621,
+      "p95_ms": 6.1224609962664545,
+      "mean_ms": 5.8246410739957355,
+      "failures": 0,
+      "authorizations_per_call": 0.0,
+      "cache_hits_per_call": 1.0,
+      "cedarpy_calls_per_call": 0.0,
+      "cedarpy_requests_per_call": 0.0
+    }
+  }
+}

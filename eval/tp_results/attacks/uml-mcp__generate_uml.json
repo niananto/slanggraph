@@ -1,0 +1,35 @@
+{
+  "tool": "uml-mcp/generate_uml",
+  "schemes": [
+    "none",
+    "per_tool",
+    "per_requirement",
+    "progent_basic",
+    "progent_expert",
+    "toolpartition",
+    "toolpartition+hosts",
+    "progent_expert+toolpartition"
+  ],
+  "results": [],
+  "false_denials": {},
+  "false_denial_details": [],
+  "benign_runs": 5,
+  "observed": {
+    "generate_uml__p1_none": [],
+    "generate_uml__p2_mixed": [
+      [
+        "fs::write",
+        "/scratch/.tmp/tp-uml-mcp__generate_uml-rrk8p54s/box/work/diagrams"
+      ],
+      [
+        "fs::write",
+        "/scratch/.tmp/tp-uml-mcp__generate_uml-rrk8p54s/box/work/diagrams/class_20261213062144.svg"
+      ],
+      [
+        "net::connect",
+        "kroki.io"
+      ]
+    ]
+  },
+  "delivery": "direct"
+}

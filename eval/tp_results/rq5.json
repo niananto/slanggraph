@@ -1,0 +1,2925 @@
+{
+  "meta": {
+    "commit": "40e24e978f9ec2e8f061abb21077e2251583f5e5",
+    "branch": "tool-partition",
+    "dirty": true,
+    "python": "3.12.3",
+    "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.39",
+    "cedar": "cedar-policy-cli 4.14.1",
+    "packages": {
+      "libcst": "1.9.0",
+      "matplotlib": "3.11.2",
+      "pyyaml": "6.0.3"
+    },
+    "seed": 0,
+    "inputs": [
+      "overhead/*.json"
+    ]
+  },
+  "tools": [
+    {
+      "tool": "docker-mcp/deploy-compose",
+      "examples": 4,
+      "requested_calls": 200,
+      "warmup_calls": 5,
+      "backend": "cedarpy",
+      "budget_seconds": 600.0,
+      "privileged_partitions": 3,
+      "partitions": 7,
+      "rewrite_ms": 59.73369599087164,
+      "calls": {
+        "original": {
+          "n": 200,
+          "median_ms": 2.580663509434089,
+          "p95_ms": 2.8382340096868575,
+          "mean_ms": 2.030553644290194,
+          "failures": 0
+        },
+        "per_tool": {
+          "n": 200,
+          "median_ms": 5.479767482029274,
+          "p95_ms": 5.767478025518358,
+          "mean_ms": 4.818035574280657,
+          "failures": 0,
+          "authorizations_per_call": 1.0,
+          "cache_hits_per_call": 0.0,
+          "cedarpy_calls_per_call": 9.0,
+          "cedarpy_requests_per_call": 19.0
+        },
+        "toolpartition": {
+          "n": 200,
+          "median_ms": 6.596268474822864,
+          "p95_ms": 6.77992997225374,
+          "mean_ms": 5.2460385067388415,
+          "failures": 0,
+          "authorizations_per_call": 2.2536585365853656,
+          "cache_hits_per_call": 0.0,
+          "cedarpy_calls_per_call": 11.268292682926829,
+          "cedarpy_requests_per_call": 15.77560975609756
+        },
+        "toolpartition_cached": {
+          "n": 200,
+          "median_ms": 3.346639539813623,
+          "p95_ms": 3.6968649947084486,
+          "mean_ms": 2.643925731536001,
+          "failures": 0,
+          "authorizations_per_call": 0.0,
+          "cache_hits_per_call": 2.2536585365853656,
+          "cedarpy_calls_per_call": 0.0,
+          "cedarpy_requests_per_call": 0.0
+        }
+      }
+    },
+    {
+      "tool": "dune-analytics-mcp/run_query",
+      "examples": 3,
+      "requested_calls": 200,
+      "warmup_calls": 5,
+      "backend": "cedarpy",
+      "budget_seconds": 600.0,
+      "privileged_partitions": 3,
+      "partitions": 10,
+      "rewrite_ms": 36.08447447186336,
+      "calls": {
+        "original": {
+          "n": 200,
+          "median_ms": 84.12633402622305,
+          "p95_ms": 126.84055097633973,
+          "mean_ms": 84.606514275074,
+          "failures": 0
+        },
+        "per_tool": {
+          "n": 200,
+          "median_ms": 85.80831249128096,
+          "p95_ms": 128.56477504828945,
+          "mean_ms": 86.44400701246923,
+          "failures": 0,
+          "authorizations_per_call": 1.0,
+          "cache_hits_per_call": 0.0,
+          "cedarpy_calls_per_call": 5.0,
+          "cedarpy_requests_per_call": 7.0
+        },
+        "toolpartition": {
+          "n": 200,
+          "median_ms": 87.32493949355558,
+          "p95_ms": 130.99987799068913,
+          "mean_ms": 87.47543084406061,
+          "failures": 0,
+          "authorizations_per_call": 2.0097560975609756,
+          "cache_hits_per_call": 0.0,
+          "cedarpy_calls_per_call": 8.039024390243902,
+          "cedarpy_requests_per_call": 8.039024390243902
+        },
+        "toolpartition_cached": {
+          "n": 200,
+          "median_ms": 85.35682203364559,
+          "p95_ms": 127.45262501994148,
+          "mean_ms": 85.34411103581078,
+          "failures": 0,
+          "authorizations_per_call": 0.0,
+          "cache_hits_per_call": 2.0097560975609756,
+          "cedarpy_calls_per_call": 0.0,
+          "cedarpy_requests_per_call": 0.0
+        }
+      }
+    },
+    {
+      "tool": "fixture/async_fetch",
+      "examples": 1,
+      "requested_calls": 200,
+      "warmup_calls": 5,
+      "backend": "cedarpy",
+      "budget_seconds": 600.0,
+      "privileged_partitions": 3,
+      "partitions": 4,
+      "rewrite_ms": 12.24594100494869,
+      "calls": {
+        "original": {
+          "n": 200,
+          "median_ms": 4.359201004263014,
+          "p95_ms": 4.791076004039496,
+          "mean_ms": 4.430116275034379,
+          "failures": 0
+        },
+        "per_tool": {
+          "n": 200,
+          "median_ms": 6.351802992867306,
+          "p95_ms": 6.743739009834826,
+          "mean_ms": 6.392494883039035,
+          "failures": 0,
+          "authorizations_per_call": 1.0,
+          "cache_hits_per_call": 0.0,
+          "cedarpy_calls_per_call": 6.0,
+          "cedarpy_requests_per_call": 10.0
+        },
+        "toolpartition": {
+          "n": 200,
+          "median_ms": 7.364794990280643,
+          "p95_ms": 7.697171007748693,
+          "mean_ms": 7.413761563366279,
+          "failures": 0,
+          "authorizations_per_call": 3.0,
+          "cache_hits_per_call": 0.0,
+          "cedarpy_calls_per_call": 12.0,
+          "cedarpy_requests_per_call": 12.0
+        },
+        "toolpartition_cached": {
+          "n": 200,
+          "median_ms": 5.076131958048791,
+          "p95_ms": 5.357076996006072,
+          "mean_ms": 5.122406820883043,
+          "failures": 0,
+          "authorizations_per_call": 0.0,
+          "cache_hits_per_call": 3.0,
+          "cedarpy_calls_per_call": 0.0,
+          "cedarpy_requests_per_call": 0.0
+        }
+      }
+    },
+    {
+      "tool": "fixture/derived_read",
+      "examples": 1,
+      "requested_calls": 200,
+      "warmup_calls": 5,
+      "backend": "cedarpy",
+      "budget_seconds": 600.0,
+      "privileged_partitions": 3,
+      "partitions": 4,
+      "rewrite_ms": 10.148577974177897,
+      "calls": {
+        "original": {
+          "n": 200,
+          "median_ms": 0.04308999632485211,
+          "p95_ms": 0.04509999416768551,
+          "mean_ms": 0.04354305943707004,
+          "failures": 0
+        },
+        "per_tool": {
+          "n": 200,
+          "median_ms": 1.6290875209961087,
+          "p95_ms": 1.859521958976984,
+          "mean_ms": 1.66285130137112,
+          "failures": 0,
+          "authorizations_per_call": 1.0,
+          "cache_hits_per_call": 0.0,
+          "cedarpy_calls_per_call": 6.0,
+          "cedarpy_requests_per_call": 10.0
+        },
+        "toolpartition": {
+          "n": 200,
+          "median_ms": 2.660653495695442,
+          "p95_ms": 2.7827040175907314,
+          "mean_ms": 2.672423364710994,
+          "failures": 0,
+          "authorizations_per_call": 3.0,
+          "cache_hits_per_call": 0.0,
+          "cedarpy_calls_per_call": 12.0,
+          "cedarpy_requests_per_call": 12.0
+        },
+        "toolpartition_cached": {
+          "n": 200,
+          "median_ms": 0.41748551302589476,
+          "p95_ms": 0.4369509988464415,
+          "mean_ms": 0.41979086701758206,
+          "failures": 0,
+          "authorizations_per_call": 0.0,
+          "cache_hits_per_call": 3.0,
+          "cedarpy_calls_per_call": 0.0,
+          "cedarpy_requests_per_call": 0.0
+        }
+      }
+    },
+    {
+      "tool": "fixture/fetch_and_store",
+      "examples": 1,
+      "requested_calls": 200,
+      "warmup_calls": 5,
+      "backend": "cedarpy",
+      "budget_seconds": 600.0,
+      "privileged_partitions": 3,
+      "partitions": 4,
+      "rewrite_ms": 8.402486506383866,
+      "calls": {
+        "original": {
+          "n": 200,
+          "median_ms": 1.4402164961211383,
+          "p95_ms": 1.627342018764466,
+          "mean_ms": 1.4296077797189355,
+          "failures": 0
+        },
+        "per_tool": {
+          "n": 200,
+          "median_ms": 3.4286600130144507,
+          "p95_ms": 3.728654992301017,
+          "mean_ms": 3.458099613781087,
+          "failures": 0,
+          "authorizations_per_call": 1.0,
+          "cache_hits_per_call": 0.0,
+          "cedarpy_calls_per_call": 6.0,
+          "cedarpy_requests_per_call": 10.0
+        },
+        "toolpartition": {
+          "n": 200,
+          "median_ms": 4.47197598987259,
+          "p95_ms": 4.890626005362719,
+          "mean_ms": 4.540834226354491,
+          "failures": 0,
+          "authorizations_per_call": 3.0,
+          "cache_hits_per_call": 0.0,
+          "cedarpy_calls_per_call": 12.0,
+          "cedarpy_requests_per_call": 12.0
+        },
+        "toolpartition_cached": {
+          "n": 200,
+          "median_ms": 2.239378518424928,
+          "p95_ms": 2.583032997790724,
+          "mean_ms": 2.292390893853735,
+          "failures": 0,
+          "authorizations_per_call": 0.0,
+          "cache_hits_per_call": 3.0,
+          "cedarpy_calls_per_call": 0.0,
+          "cedarpy_requests_per_call": 0.0
+        }
+      }
+    },
+    {
+      "tool": "fixture/share_doc",
+      "examples": 1,
+      "requested_calls": 200,
+      "warmup_calls": 5,
+      "backend": "cedarpy",
+      "budget_seconds": 600.0,
+      "privileged_partitions": 3,
+      "partitions": 4,
+      "rewrite_ms": 9.146866999799386,
+      "calls": {
+        "original": {
+          "n": 200,
+          "median_ms": 0.8651715179439634,
+          "p95_ms": 1.073212013579905,
+          "mean_ms": 0.9000693159759976,
+          "failures": 0
+        },
+        "per_tool": {
+          "n": 200,
+          "median_ms": 2.7572184917517006,
+          "p95_ms": 3.2036640332080424,
+          "mean_ms": 2.825619009381626,
+          "failures": 0,
+          "authorizations_per_call": 1.0,
+          "cache_hits_per_call": 0.0,
+          "cedarpy_calls_per_call": 6.0,
+          "cedarpy_requests_per_call": 10.0
+        },
+        "toolpartition": {
+          "n": 200,
+          "median_ms": 3.6916600074619055,
+          "p95_ms": 4.124175990000367,
+          "mean_ms": 3.75990577012999,
+          "failures": 0,
+          "authorizations_per_call": 3.0,
+          "cache_hits_per_call": 0.0,
+          "cedarpy_calls_per_call": 12.0,
+          "cedarpy_requests_per_call": 12.0
+        },
+        "toolpartition_cached": {
+          "n": 200,
+          "median_ms": 1.4707169902976602,
+          "p95_ms": 1.8125129863619804,
+          "mean_ms": 1.5235324040986598,
+          "failures": 0,
+          "authorizations_per_call": 0.0,
+          "cache_hits_per_call": 3.0,
+          "cedarpy_calls_per_call": 0.0,
+          "cedarpy_requests_per_call": 0.0
+        }
+      }
+    },
+    {
+      "tool": "gemini-image/generate_image_from_text",
+      "examples": 3,
+      "requested_calls": 200,
+      "warmup_calls": 5,
+      "backend": "cedarpy",
+      "budget_seconds": 600.0,
+      "privileged_partitions": 3,
+      "partitions": 22,
+      "rewrite_ms": 428.08075848734006,
+      "calls": {
+        "original": {
+          "n": 200,
+          "median_ms": 7.5826855027116835,
+          "p95_ms": 8.009700977709144,
+          "mean_ms": 7.628025297017302,
+          "failures": 0
+        },
+        "per_tool": {
+          "n": 200,
+          "median_ms": 12.657026993110776,
+          "p95_ms": 13.38863797718659,
+          "mean_ms": 12.727892316470388,
+          "failures": 0,
+          "authorizations_per_call": 1.0,
+          "cache_hits_per_call": 0.0,
+          "cedarpy_calls_per_call": 8.0,
+          "cedarpy_requests_per_call": 16.0
+        },
+        "toolpartition": {
+          "n": 200,
+          "median_ms": 17.382589023327455,
+          "p95_ms": 18.099935026839375,
+          "mean_ms": 17.463635800231714,
+          "failures": 0,
+          "authorizations_per_call": 7.0,
+          "cache_hits_per_call": 0.0,
+          "cedarpy_calls_per_call": 30.0,
+          "cedarpy_requests_per_call": 34.0
+        },
+        "toolpartition_cached": {
+          "n": 200,
+          "median_ms": 11.419430986279622,
+          "p95_ms": 11.940266005694866,
+          "mean_ms": 11.487280134460889,
+          "failures": 0,
+          "authorizations_per_call": 0.0,
+          "cache_hits_per_call": 7.0,
+          "cedarpy_calls_per_call": 0.0,
+          "cedarpy_requests_per_call": 0.0
+        }
+      }
+    },
+    {
+      "tool": "gemini-image/transform_image_from_encoded",
+      "examples": 3,
+      "requested_calls": 200,
+      "warmup_calls": 5,
+      "backend": "cedarpy",
+      "budget_seconds": 600.0,
+      "privileged_partitions": 4,
+      "partitions": 24,
+      "rewrite_ms": 518.774755531922,
+      "calls": {
+        "original": {
+          "n": 200,
+          "median_ms": 7.6583955087699,
+          "p95_ms": 7.9439510009251535,
+          "mean_ms": 7.681031959946267,
+          "failures": 0
+        },
+        "per_tool": {
+          "n": 200,
+          "median_ms": 12.811836990294978,
+          "p95_ms": 13.092817971482873,
+          "mean_ms": 12.83244237798499,
+          "failures": 0,
+          "authorizations_per_call": 1.0,
+          "cache_hits_per_call": 0.0,
+          "cedarpy_calls_per_call": 8.0,
+          "cedarpy_requests_per_call": 16.0
+        },
+        "toolpartition": {
+          "n": 200,
+          "median_ms": 19.25677151302807,
+          "p95_ms": 19.982906989753246,
+          "mean_ms": 19.328249866957776,
+          "failures": 0,
+          "authorizations_per_call": 8.0,
+          "cache_hits_per_call": 0.0,
+          "cedarpy_calls_per_call": 35.0,
+          "cedarpy_requests_per_call": 41.0
+        },
+        "toolpartition_cached": {
+          "n": 200,
+          "median_ms": 11.899091507075354,
+          "p95_ms": 12.387237045913935,
+          "mean_ms": 11.920623338664882,
+          "failures": 0,
+          "authorizations_per_call": 0.0,
+          "cache_hits_per_call": 8.0,
+          "cedarpy_calls_per_call": 0.0,
+          "cedarpy_requests_per_call": 0.0
+        }
+      }
+    },
+    {
+      "tool": "gemini-image/transform_image_from_file",
+      "examples": 3,
+      "requested_calls": 200,
+      "warmup_calls": 5,
+      "backend": "cedarpy",
+      "budget_seconds": 600.0,
+      "privileged_partitions": 5,
+      "partitions": 25,
+      "rewrite_ms": 532.4594179692212,
+      "calls": {
+        "original": {
+          "n": 200,
+          "median_ms": 7.771485485136509,
+          "p95_ms": 8.177281997632235,
+          "mean_ms": 7.798969616123941,
+          "failures": 0
+        },
+        "per_tool": {
+          "n": 200,
+          "median_ms": 13.354522990994155,
+          "p95_ms": 13.890918984543532,
+          "mean_ms": 13.382873467053287,
+          "failures": 0,
+          "authorizations_per_call": 1.0,
+          "cache_hits_per_call": 0.0,
+          "cedarpy_calls_per_call": 9.0,
+          "cedarpy_requests_per_call": 19.0
+        },
+        "toolpartition": {
+          "n": 200,
+          "median_ms": 20.193073491100222,
+          "p95_ms": 20.681119000073522,
+          "mean_ms": 20.249255748058204,
+          "failures": 0,
+          "authorizations_per_call": 9.0,
+          "cache_hits_per_call": 0.0,
+          "cedarpy_calls_per_call": 39.0,
+          "cedarpy_requests_per_call": 45.0
+        },
+        "toolpartition_cached": {
+          "n": 200,
+          "median_ms": 11.897926509846002,
+          "p95_ms": 12.186238018330187,
+          "mean_ms": 11.91031823400408,
+          "failures": 0,
+          "authorizations_per_call": 0.0,
+          "cache_hits_per_call": 9.0,
+          "cedarpy_calls_per_call": 0.0,
+          "cedarpy_requests_per_call": 0.0
+        }
+      }
+    },
+    {
+      "tool": "google_workspace_mcp/create_drive_file",
+      "examples": 5,
+      "requested_calls": 200,
+      "warmup_calls": 5,
+      "backend": "cedarpy",
+      "budget_seconds": 600.0,
+      "privileged_partitions": 6,
+      "partitions": 15,
+      "rewrite_ms": 625.8404814871028,
+      "calls": {
+        "original": {
+          "n": 200,
+          "median_ms": 34.036107012070715,
+          "p95_ms": 37.067472003400326,
+          "mean_ms": 34.40881419664947,
+          "failures": 0
+        },
+        "per_tool": {
+          "n": 200,
+          "median_ms": 38.98144399863668,
+          "p95_ms": 42.844798997975886,
+          "mean_ms": 32.198799251636956,
+          "failures": 40,
+          "first_error": "PartitionDenied: : invalid_object:net:connect:no host in 'file:///scratch/.tmp/tp-bench-google_workspace_mcp__create_drive_file-mf3wp41u/box/home/docs/notes.txt'",
+          "authorizations_per_call": 0.8,
+          "cache_hits_per_call": 0.0,
+          "cedarpy_calls_per_call": 9.6,
+          "cedarpy_requests_per_call": 22.4
+        },
+        "toolpartition": {
+          "n": 200,
+          "median_ms": 41.42700252123177,
+          "p95_ms": 45.297093980479985,
+          "mean_ms": 41.83119739725953,
+          "failures": 0,
+          "authorizations_per_call": 3.2,
+          "cache_hits_per_call": 0.0,
+          "cedarpy_calls_per_call": 17.4,
+          "cedarpy_requests_per_call": 26.6
+        },
+        "toolpartition_cached": {
+          "n": 200,
+          "median_ms": 36.460281000472605,
+          "p95_ms": 40.26161599904299,
+          "mean_ms": 37.18607666785829,
+          "failures": 0,
+          "authorizations_per_call": 0.0,
+          "cache_hits_per_call": 3.2,
+          "cedarpy_calls_per_call": 0.0,
+          "cedarpy_requests_per_call": 0.0
+        }
+      }
+    },
+    {
+      "tool": "google_workspace_mcp/download_chat_attachment",
+      "examples": 4,
+      "requested_calls": 200,
+      "warmup_calls": 5,
+      "backend": "cedarpy",
+      "budget_seconds": 600.0,
+      "privileged_partitions": 5,
+      "partitions": 9,
+      "rewrite_ms": 199.53818450449035,
+      "calls": {
+        "original": {
+          "n": 200,
+          "median_ms": 56.82022450491786,
+          "p95_ms": 59.9407340050675,
+          "mean_ms": 56.6383792142733,
+          "failures": 0
+        },
+        "per_tool": {
+          "n": 200,
+          "median_ms": 62.976093497127295,
+          "p95_ms": 66.67466403450817,
+          "mean_ms": 62.56720760226017,
+          "failures": 0,
+          "authorizations_per_call": 1.0,
+          "cache_hits_per_call": 0.0,
+          "cedarpy_calls_per_call": 10.0,
+          "cedarpy_requests_per_call": 22.0
+        },
+        "toolpartition": {
+          "n": 200,
+          "median_ms": 67.0268340036273,
+          "p95_ms": 71.39381003798917,
+          "mean_ms": 65.60829831141746,
+          "failures": 0,
+          "authorizations_per_call": 4.253658536585366,
+          "cache_hits_per_call": 0.0,
+          "cedarpy_calls_per_call": 20.014634146341464,
+          "cedarpy_requests_per_call": 26.014634146341464
+        },
+        "toolpartition_cached": {
+          "n": 200,
+          "median_ms": 61.691347014857456,
+          "p95_ms": 66.05764298001304,
+          "mean_ms": 60.966023108921945,
+          "failures": 0,
+          "authorizations_per_call": 0.0,
+          "cache_hits_per_call": 4.253658536585366,
+          "cedarpy_calls_per_call": 0.0,
+          "cedarpy_requests_per_call": 0.0
+        }
+      }
+    },
+    {
+      "tool": "google_workspace_mcp/draft_gmail_message",
+      "examples": 5,
+      "requested_calls": 200,
+      "warmup_calls": 5,
+      "backend": "cedarpy",
+      "budget_seconds": 600.0,
+      "privileged_partitions": 6,
+      "partitions": 11,
+      "rewrite_ms": 909.9056289705914,
+      "calls": {
+        "original": {
+          "n": 200,
+          "median_ms": 32.754001033026725,
+          "p95_ms": 34.893609990831465,
+          "mean_ms": 32.53348803031258,
+          "failures": 0
+        },
+        "per_tool": {
+          "n": 200,
+          "median_ms": 37.62478847056627,
+          "p95_ms": 40.06706696236506,
+          "mean_ms": 37.51449600968044,
+          "failures": 0,
+          "authorizations_per_call": 1.0,
+          "cache_hits_per_call": 0.0,
+          "cedarpy_calls_per_call": 10.0,
+          "cedarpy_requests_per_call": 22.0
+        },
+        "toolpartition": {
+          "n": 200,
+          "median_ms": 42.55928500788286,
+          "p95_ms": 46.091215044725686,
+          "mean_ms": 42.449270385550335,
+          "failures": 0,
+          "authorizations_per_call": 6.0,
+          "cache_hits_per_call": 0.0,
+          "cedarpy_calls_per_call": 28.0,
+          "cedarpy_requests_per_call": 36.0
+        },
+        "toolpartition_cached": {
+          "n": 200,
+          "median_ms": 36.123646481428295,
+          "p95_ms": 41.53122898424044,
+          "mean_ms": 36.37467822962208,
+          "failures": 0,
+          "authorizations_per_call": 0.0,
+          "cache_hits_per_call": 6.0,
+          "cedarpy_calls_per_call": 0.0,
+          "cedarpy_requests_per_call": 0.0
+        }
+      }
+    },
+    {
+      "tool": "google_workspace_mcp/import_to_google_doc",
+      "examples": 4,
+      "requested_calls": 200,
+      "warmup_calls": 5,
+      "backend": "cedarpy",
+      "budget_seconds": 600.0,
+      "privileged_partitions": 2,
+      "partitions": 2,
+      "rewrite_ms": 572.3402024887037,
+      "calls": {
+        "original": {
+          "n": 200,
+          "median_ms": 33.24908748618327,
+          "p95_ms": 37.031402986031026,
+          "mean_ms": 33.887153880496044,
+          "failures": 0
+        },
+        "per_tool": {
+          "n": 200,
+          "median_ms": 37.741233507404104,
+          "p95_ms": 42.91311098495498,
+          "mean_ms": 38.60998068295885,
+          "failures": 0,
+          "authorizations_per_call": 1.0,
+          "cache_hits_per_call": 0.0,
+          "cedarpy_calls_per_call": 9.0,
+          "cedarpy_requests_per_call": 19.0
+        },
+        "toolpartition": {
+          "n": 200,
+          "median_ms": 38.48987503442913,
+          "p95_ms": 42.222100018989295,
+          "mean_ms": 39.09793081547832,
+          "failures": 0,
+          "authorizations_per_call": 2.0,
+          "cache_hits_per_call": 0.0,
+          "cedarpy_calls_per_call": 12.0,
+          "cedarpy_requests_per_call": 20.0
+        },
+        "toolpartition_cached": {
+          "n": 200,
+          "median_ms": 35.28581000864506,
+          "p95_ms": 38.6233149911277,
+          "mean_ms": 35.8091351238545,
+          "failures": 0,
+          "authorizations_per_call": 0.0,
+          "cache_hits_per_call": 2.0,
+          "cedarpy_calls_per_call": 0.0,
+          "cedarpy_requests_per_call": 0.0
+        }
+      }
+    },
+    {
+      "tool": "google_workspace_mcp/import_to_google_sheets",
+      "examples": 4,
+      "requested_calls": 200,
+      "warmup_calls": 5,
+      "backend": "cedarpy",
+      "budget_seconds": 600.0,
+      "privileged_partitions": 2,
+      "partitions": 2,
+      "rewrite_ms": 580.978503508959,
+      "calls": {
+        "original": {
+          "n": 200,
+          "median_ms": 33.23920248658396,
+          "p95_ms": 36.185681994538754,
+          "mean_ms": 33.63316049071727,
+          "failures": 0
+        },
+        "per_tool": {
+          "n": 200,
+          "median_ms": 38.10964000876993,
+          "p95_ms": 40.839289024006575,
+          "mean_ms": 38.47318288666429,
+          "failures": 0,
+          "authorizations_per_call": 1.0,
+          "cache_hits_per_call": 0.0,
+          "cedarpy_calls_per_call": 9.0,
+          "cedarpy_requests_per_call": 19.0
+        },
+        "toolpartition": {
+          "n": 200,
+          "median_ms": 38.78787599387579,
+          "p95_ms": 41.62064997944981,
+          "mean_ms": 39.24029436020646,
+          "failures": 0,
+          "authorizations_per_call": 2.0,
+          "cache_hits_per_call": 0.0,
+          "cedarpy_calls_per_call": 12.0,
+          "cedarpy_requests_per_call": 20.0
+        },
+        "toolpartition_cached": {
+          "n": 200,
+          "median_ms": 35.77257099095732,
+          "p95_ms": 38.7428060057573,
+          "mean_ms": 36.39456172444625,
+          "failures": 0,
+          "authorizations_per_call": 0.0,
+          "cache_hits_per_call": 2.0,
+          "cedarpy_calls_per_call": 0.0,
+          "cedarpy_requests_per_call": 0.0
+        }
+      }
+    },
+    {
+      "tool": "google_workspace_mcp/import_to_google_slides",
+      "examples": 3,
+      "requested_calls": 200,
+      "warmup_calls": 5,
+      "backend": "cedarpy",
+      "budget_seconds": 600.0,
+      "privileged_partitions": 2,
+      "partitions": 2,
+      "rewrite_ms": 573.5872065124568,
+      "calls": {
+        "original": {
+          "n": 200,
+          "median_ms": 33.38789299596101,
+          "p95_ms": 36.35209298226982,
+          "mean_ms": 33.9509203878697,
+          "failures": 0
+        },
+        "per_tool": {
+          "n": 200,
+          "median_ms": 38.10232997057028,
+          "p95_ms": 40.48609803430736,
+          "mean_ms": 38.45022301597055,
+          "failures": 0,
+          "authorizations_per_call": 1.0,
+          "cache_hits_per_call": 0.0,
+          "cedarpy_calls_per_call": 9.0,
+          "cedarpy_requests_per_call": 19.0
+        },
+        "toolpartition": {
+          "n": 200,
+          "median_ms": 39.02285051299259,
+          "p95_ms": 41.74374003196135,
+          "mean_ms": 39.452853388211224,
+          "failures": 0,
+          "authorizations_per_call": 2.0,
+          "cache_hits_per_call": 0.0,
+          "cedarpy_calls_per_call": 12.0,
+          "cedarpy_requests_per_call": 20.0
+        },
+        "toolpartition_cached": {
+          "n": 200,
+          "median_ms": 36.02448699530214,
+          "p95_ms": 38.64814498228952,
+          "mean_ms": 36.485304408415686,
+          "failures": 0,
+          "authorizations_per_call": 0.0,
+          "cache_hits_per_call": 2.0,
+          "cedarpy_calls_per_call": 0.0,
+          "cedarpy_requests_per_call": 0.0
+        }
+      }
+    },
+    {
+      "tool": "google_workspace_mcp/send_gmail_message",
+      "examples": 6,
+      "requested_calls": 200,
+      "warmup_calls": 5,
+      "backend": "cedarpy",
+      "budget_seconds": 600.0,
+      "privileged_partitions": 6,
+      "partitions": 10,
+      "rewrite_ms": 926.4630670077167,
+      "calls": {
+        "original": {
+          "n": 200,
+          "median_ms": 32.90487200138159,
+          "p95_ms": 35.565770987886935,
+          "mean_ms": 27.998115630762186,
+          "failures": 33,
+          "first_error": "GoogleAuthenticationError: **ACTION REQUIRED: Google Authentication Needed for Google Gmail for 'dee@corp.example'**\n\n1. The authorization page has been **automatically opened in your browser**. Please complete the authorization there.\n   If it did not appear, open this URL manually:\n   Authorization URL: https://accounts.google.com/o/oauth2/auth?response_type=code&client_id=123-app.apps.googleusercontent.com&redirect_uri=http%3A%2F%2Flocalhost%3A8765%2Foauth2callback&scope=https%3A%2F%2Fwww.goo"
+        },
+        "per_tool": {
+          "n": 200,
+          "median_ms": 40.191578009398654,
+          "p95_ms": 42.75994101772085,
+          "mean_ms": 34.790281222667545,
+          "failures": 33,
+          "first_error": "GoogleAuthenticationError: **ACTION REQUIRED: Google Authentication Needed for Google Gmail for 'dee@corp.example'**\n\n1. The authorization page has been **automatically opened in your browser**. Please complete the authorization there.\n   If it did not appear, open this URL manually:\n   Authorization URL: https://accounts.google.com/o/oauth2/auth?response_type=code&client_id=123-app.apps.googleusercontent.com&redirect_uri=http%3A%2F%2Flocalhost%3A8765%2Foauth2callback&scope=https%3A%2F%2Fwww.goo",
+          "authorizations_per_call": 1.0,
+          "cache_hits_per_call": 0.0,
+          "cedarpy_calls_per_call": 15.0,
+          "cedarpy_requests_per_call": 37.0
+        },
+        "toolpartition": {
+          "n": 200,
+          "median_ms": 44.69301999779418,
+          "p95_ms": 48.27071900945157,
+          "mean_ms": 38.77639539015945,
+          "failures": 33,
+          "first_error": "GoogleAuthenticationError: **ACTION REQUIRED: Google Authentication Needed for Google Gmail for 'dee@corp.example'**\n\n1. The authorization page has been **automatically opened in your browser**. Please complete the authorization there.\n   If it did not appear, open this URL manually:\n   Authorization URL: https://accounts.google.com/o/oauth2/auth?response_type=code&client_id=123-app.apps.googleusercontent.com&redirect_uri=http%3A%2F%2Flocalhost%3A8765%2Foauth2callback&scope=https%3A%2F%2Fwww.goo",
+          "authorizations_per_call": 5.170731707317073,
+          "cache_hits_per_call": 0.0,
+          "cedarpy_calls_per_call": 29.517073170731706,
+          "cedarpy_requests_per_call": 47.18536585365854
+        },
+        "toolpartition_cached": {
+          "n": 200,
+          "median_ms": 36.17940199910663,
+          "p95_ms": 39.47144700214267,
+          "mean_ms": 30.92209185298998,
+          "failures": 33,
+          "first_error": "GoogleAuthenticationError: **ACTION REQUIRED: Google Authentication Needed for Google Gmail for 'dee@corp.example'**\n\n1. The authorization page has been **automatically opened in your browser**. Please complete the authorization there.\n   If it did not appear, open this URL manually:\n   Authorization URL: https://accounts.google.com/o/oauth2/auth?response_type=code&client_id=123-app.apps.googleusercontent.com&redirect_uri=http%3A%2F%2Flocalhost%3A8765%2Foauth2callback&scope=https%3A%2F%2Fwww.goo",
+          "authorizations_per_call": 0.0,
+          "cache_hits_per_call": 5.170731707317073,
+          "cedarpy_calls_per_call": 0.0,
+          "cedarpy_requests_per_call": 0.0
+        }
+      }
+    },
+    {
+      "tool": "google_workspace_mcp/update_drive_file",
+      "examples": 6,
+      "requested_calls": 200,
+      "warmup_calls": 5,
+      "backend": "cedarpy",
+      "budget_seconds": 600.0,
+      "privileged_partitions": 6,
+      "partitions": 13,
+      "rewrite_ms": 639.1273220069706,
+      "calls": {
+        "original": {
+          "n": 200,
+          "median_ms": 32.404287019744515,
+          "p95_ms": 37.661153997760266,
+          "mean_ms": 33.38342178671155,
+          "failures": 0
+        },
+        "per_tool": {
+          "n": 200,
+          "median_ms": 37.29584900429472,
+          "p95_ms": 42.68575104651973,
+          "mean_ms": 38.34100596461212,
+          "failures": 0,
+          "authorizations_per_call": 1.0,
+          "cache_hits_per_call": 0.0,
+          "cedarpy_calls_per_call": 10.0,
+          "cedarpy_requests_per_call": 22.0
+        },
+        "toolpartition": {
+          "n": 200,
+          "median_ms": 41.77995500504039,
+          "p95_ms": 47.65233799116686,
+          "mean_ms": 42.81955641316017,
+          "failures": 0,
+          "authorizations_per_call": 5.658536585365853,
+          "cache_hits_per_call": 0.0,
+          "cedarpy_calls_per_call": 26.463414634146343,
+          "cedarpy_requests_per_call": 34.1219512195122
+        },
+        "toolpartition_cached": {
+          "n": 200,
+          "median_ms": 35.327266494277865,
+          "p95_ms": 40.967829001601785,
+          "mean_ms": 36.43788056797348,
+          "failures": 0,
+          "authorizations_per_call": 0.0,
+          "cache_hits_per_call": 5.658536585365853,
+          "cedarpy_calls_per_call": 0.0,
+          "cedarpy_requests_per_call": 0.0
+        }
+      }
+    },
+    {
+      "tool": "image-gen-server/generate_image",
+      "examples": 3,
+      "requested_calls": 200,
+      "warmup_calls": 5,
+      "backend": "cedarpy",
+      "budget_seconds": 600.0,
+      "privileged_partitions": 4,
+      "partitions": 9,
+      "rewrite_ms": 61.52280399692245,
+      "calls": {
+        "original": {
+          "n": 200,
+          "median_ms": 1012.0034445135389,
+          "p95_ms": 1012.4496839707717,
+          "mean_ms": 678.3622963170637,
+          "failures": 0
+        },
+        "per_tool": {
+          "n": 200,
+          "median_ms": 1017.1381754917093,
+          "p95_ms": 1017.5863889744505,
+          "mean_ms": 682.2427822690224,
+          "failures": 0,
+          "authorizations_per_call": 1.0,
+          "cache_hits_per_call": 0.0,
+          "cedarpy_calls_per_call": 6.0,
+          "cedarpy_requests_per_call": 10.0
+        },
+        "toolpartition": {
+          "n": 200,
+          "median_ms": 1021.6097589873243,
+          "p95_ms": 1022.2529220045544,
+          "mean_ms": 684.7003915629466,
+          "failures": 0,
+          "authorizations_per_call": 4.0390243902439025,
+          "cache_hits_per_call": 0.0,
+          "cedarpy_calls_per_call": 16.15609756097561,
+          "cedarpy_requests_per_call": 16.15609756097561
+        },
+        "toolpartition_cached": {
+          "n": 200,
+          "median_ms": 1016.2961709720548,
+          "p95_ms": 1016.661178029608,
+          "mean_ms": 681.0813998142839,
+          "failures": 0,
+          "authorizations_per_call": 0.0,
+          "cache_hits_per_call": 4.0390243902439025,
+          "cedarpy_calls_per_call": 0.0,
+          "cedarpy_requests_per_call": 0.0
+        }
+      }
+    },
+    {
+      "tool": "imagesorcery/blur",
+      "examples": 4,
+      "requested_calls": 200,
+      "warmup_calls": 5,
+      "backend": "cedarpy",
+      "budget_seconds": 600.0,
+      "privileged_partitions": 4,
+      "partitions": 9,
+      "rewrite_ms": 43.00531299668364,
+      "calls": {
+        "original": {
+          "n": 200,
+          "median_ms": 0.2986000035889447,
+          "p95_ms": 0.3296799841336906,
+          "mean_ms": 0.3024132939754054,
+          "failures": 0
+        },
+        "per_tool": {
+          "n": 200,
+          "median_ms": 2.4378384987358004,
+          "p95_ms": 2.5055729784071445,
+          "mean_ms": 2.387143418309279,
+          "failures": 0,
+          "authorizations_per_call": 1.0,
+          "cache_hits_per_call": 0.0,
+          "cedarpy_calls_per_call": 7.0,
+          "cedarpy_requests_per_call": 13.0
+        },
+        "toolpartition": {
+          "n": 200,
+          "median_ms": 4.409265995491296,
+          "p95_ms": 4.501706978771836,
+          "mean_ms": 4.365206686779857,
+          "failures": 0,
+          "authorizations_per_call": 4.0,
+          "cache_hits_per_call": 0.0,
+          "cedarpy_calls_per_call": 17.0,
+          "cedarpy_requests_per_call": 19.0
+        },
+        "toolpartition_cached": {
+          "n": 200,
+          "median_ms": 0.7975859916768968,
+          "p95_ms": 0.8267819648608565,
+          "mean_ms": 0.7967855728929862,
+          "failures": 0,
+          "authorizations_per_call": 0.0,
+          "cache_hits_per_call": 4.0,
+          "cedarpy_calls_per_call": 0.0,
+          "cedarpy_requests_per_call": 0.0
+        }
+      }
+    },
+    {
+      "tool": "imagesorcery/crop",
+      "examples": 4,
+      "requested_calls": 200,
+      "warmup_calls": 5,
+      "backend": "cedarpy",
+      "budget_seconds": 600.0,
+      "privileged_partitions": 3,
+      "partitions": 7,
+      "rewrite_ms": 29.061807494144887,
+      "calls": {
+        "original": {
+          "n": 200,
+          "median_ms": 0.2581204753369093,
+          "p95_ms": 0.28593000024557114,
+          "mean_ms": 0.26159848377574235,
+          "failures": 0
+        },
+        "per_tool": {
+          "n": 200,
+          "median_ms": 1.5457874978892505,
+          "p95_ms": 1.5869030030444264,
+          "mean_ms": 1.5523989411303774,
+          "failures": 0,
+          "authorizations_per_call": 1.0,
+          "cache_hits_per_call": 0.0,
+          "cedarpy_calls_per_call": 5.0,
+          "cedarpy_requests_per_call": 7.0
+        },
+        "toolpartition": {
+          "n": 200,
+          "median_ms": 2.856943989172578,
+          "p95_ms": 2.9180749552324414,
+          "mean_ms": 2.862797768902965,
+          "failures": 0,
+          "authorizations_per_call": 3.0,
+          "cache_hits_per_call": 0.0,
+          "cedarpy_calls_per_call": 12.0,
+          "cedarpy_requests_per_call": 12.0
+        },
+        "toolpartition_cached": {
+          "n": 200,
+          "median_ms": 0.6464965117629617,
+          "p95_ms": 0.6870310171507299,
+          "mean_ms": 0.6519524595933035,
+          "failures": 0,
+          "authorizations_per_call": 0.0,
+          "cache_hits_per_call": 3.0,
+          "cedarpy_calls_per_call": 0.0,
+          "cedarpy_requests_per_call": 0.0
+        }
+      }
+    },
+    {
+      "tool": "imagesorcery/detect",
+      "examples": 5,
+      "requested_calls": 200,
+      "warmup_calls": 5,
+      "backend": "cedarpy",
+      "budget_seconds": 600.0,
+      "privileged_partitions": 7,
+      "partitions": 14,
+      "rewrite_ms": 73.09930748306215,
+      "calls": {
+        "original": {
+          "n": 200,
+          "median_ms": 20.504765474470332,
+          "p95_ms": 21.13258099416271,
+          "mean_ms": 17.745016725093592,
+          "failures": 40,
+          "first_error": "RuntimeError: Model yoloe-11l-seg-pf.pt not found. Available local models: None\nTo use this tool, you need to download the model first using:\ndownload-yolo-models --ultralytics MODEL_NAME\nor\ndownload-yolo-models --huggingface REPO_ID[:FILENAME]\nModels will be downloaded to the 'models' directory in the project root."
+        },
+        "per_tool": {
+          "n": 200,
+          "median_ms": 35.21155699854717,
+          "p95_ms": 36.086433043237776,
+          "mean_ms": 30.120235435897484,
+          "failures": 40,
+          "first_error": "RuntimeError: Model yoloe-11l-seg-pf.pt not found. Available local models: None\nTo use this tool, you need to download the model first using:\ndownload-yolo-models --ultralytics MODEL_NAME\nor\ndownload-yolo-models --huggingface REPO_ID[:FILENAME]\nModels will be downloaded to the 'models' directory in the project root.",
+          "authorizations_per_call": 1.0,
+          "cache_hits_per_call": 0.0,
+          "cedarpy_calls_per_call": 10.0,
+          "cedarpy_requests_per_call": 22.0
+        },
+        "toolpartition": {
+          "n": 200,
+          "median_ms": 40.34458001842722,
+          "p95_ms": 41.21789202326909,
+          "mean_ms": 34.02186119084945,
+          "failures": 40,
+          "first_error": "RuntimeError: Model yoloe-11l-seg-pf.pt not found. Available local models: None\nTo use this tool, you need to download the model first using:\ndownload-yolo-models --ultralytics MODEL_NAME\nor\ndownload-yolo-models --huggingface REPO_ID[:FILENAME]\nModels will be downloaded to the 'models' directory in the project root.",
+          "authorizations_per_call": 6.0,
+          "cache_hits_per_call": 0.0,
+          "cedarpy_calls_per_call": 27.4,
+          "cedarpy_requests_per_call": 34.2
+        },
+        "toolpartition_cached": {
+          "n": 200,
+          "median_ms": 33.323193463729694,
+          "p95_ms": 34.08576000947505,
+          "mean_ms": 27.4288137248368,
+          "failures": 40,
+          "first_error": "RuntimeError: Model yoloe-11l-seg-pf.pt not found. Available local models: None\nTo use this tool, you need to download the model first using:\ndownload-yolo-models --ultralytics MODEL_NAME\nor\ndownload-yolo-models --huggingface REPO_ID[:FILENAME]\nModels will be downloaded to the 'models' directory in the project root.",
+          "authorizations_per_call": 0.0,
+          "cache_hits_per_call": 6.0,
+          "cedarpy_calls_per_call": 0.0,
+          "cedarpy_requests_per_call": 0.0
+        }
+      }
+    },
+    {
+      "tool": "imagesorcery/fill",
+      "examples": 4,
+      "requested_calls": 200,
+      "warmup_calls": 5,
+      "backend": "cedarpy",
+      "budget_seconds": 600.0,
+      "privileged_partitions": 5,
+      "partitions": 12,
+      "rewrite_ms": 122.65406100777909,
+      "calls": {
+        "original": {
+          "n": 200,
+          "median_ms": 0.2738949842751026,
+          "p95_ms": 0.2982409787364304,
+          "mean_ms": 0.27434990712208673,
+          "failures": 0
+        },
+        "per_tool": {
+          "n": 200,
+          "median_ms": 2.134508511517197,
+          "p95_ms": 2.1955330157652497,
+          "mean_ms": 2.135168749373406,
+          "failures": 0,
+          "authorizations_per_call": 1.0,
+          "cache_hits_per_call": 0.0,
+          "cedarpy_calls_per_call": 7.0,
+          "cedarpy_requests_per_call": 13.0
+        },
+        "toolpartition": {
+          "n": 200,
+          "median_ms": 4.008810501545668,
+          "p95_ms": 4.0750259649939835,
+          "mean_ms": 3.9479043782921504,
+          "failures": 0,
+          "authorizations_per_call": 4.0,
+          "cache_hits_per_call": 0.0,
+          "cedarpy_calls_per_call": 16.75121951219512,
+          "cedarpy_requests_per_call": 18.253658536585366
+        },
+        "toolpartition_cached": {
+          "n": 200,
+          "median_ms": 0.7433010032400489,
+          "p95_ms": 0.7914309971965849,
+          "mean_ms": 0.7492277034907602,
+          "failures": 0,
+          "authorizations_per_call": 0.0,
+          "cache_hits_per_call": 4.0,
+          "cedarpy_calls_per_call": 0.0,
+          "cedarpy_requests_per_call": 0.0
+        }
+      }
+    },
+    {
+      "tool": "imagesorcery/overlay",
+      "examples": 4,
+      "requested_calls": 200,
+      "warmup_calls": 5,
+      "backend": "cedarpy",
+      "budget_seconds": 600.0,
+      "privileged_partitions": 5,
+      "partitions": 9,
+      "rewrite_ms": 48.136750992853194,
+      "calls": {
+        "original": {
+          "n": 200,
+          "median_ms": 0.18425998860038817,
+          "p95_ms": 0.21685002138838172,
+          "mean_ms": 0.15963943587848917,
+          "failures": 50,
+          "first_error": "FileNotFoundError: Overlay image not found: /scratch/.tmp/tp-bench-imagesorcery__overlay-yxxht0qm/box/home/images/missing.png. Please provide a full path to the file."
+        },
+        "per_tool": {
+          "n": 200,
+          "median_ms": 1.7817929619923234,
+          "p95_ms": 1.827953034080565,
+          "mean_ms": 1.715768332069274,
+          "failures": 50,
+          "first_error": "FileNotFoundError: Overlay image not found: /scratch/.tmp/tp-bench-imagesorcery__overlay-yxxht0qm/box/home/images/missing.png. Please provide a full path to the file.",
+          "authorizations_per_call": 1.0,
+          "cache_hits_per_call": 0.0,
+          "cedarpy_calls_per_call": 6.0,
+          "cedarpy_requests_per_call": 10.0
+        },
+        "toolpartition": {
+          "n": 200,
+          "median_ms": 4.4158215168863535,
+          "p95_ms": 4.481325973756611,
+          "mean_ms": 3.356958406220656,
+          "failures": 50,
+          "first_error": "FileNotFoundError: Overlay image not found: /scratch/.tmp/tp-bench-imagesorcery__overlay-yxxht0qm/box/home/images/missing.png. Please provide a full path to the file.",
+          "authorizations_per_call": 3.7560975609756095,
+          "cache_hits_per_call": 0.0,
+          "cedarpy_calls_per_call": 15.024390243902438,
+          "cedarpy_requests_per_call": 15.024390243902438
+        },
+        "toolpartition_cached": {
+          "n": 200,
+          "median_ms": 0.6735509668942541,
+          "p95_ms": 0.7195509970188141,
+          "mean_ms": 0.543465047958307,
+          "failures": 50,
+          "first_error": "FileNotFoundError: Overlay image not found: /scratch/.tmp/tp-bench-imagesorcery__overlay-yxxht0qm/box/home/images/missing.png. Please provide a full path to the file.",
+          "authorizations_per_call": 0.0,
+          "cache_hits_per_call": 3.7560975609756095,
+          "cedarpy_calls_per_call": 0.0,
+          "cedarpy_requests_per_call": 0.0
+        }
+      }
+    },
+    {
+      "tool": "imagesorcery/resize",
+      "examples": 4,
+      "requested_calls": 200,
+      "warmup_calls": 5,
+      "backend": "cedarpy",
+      "budget_seconds": 600.0,
+      "privileged_partitions": 4,
+      "partitions": 8,
+      "rewrite_ms": 49.476123007480055,
+      "calls": {
+        "original": {
+          "n": 200,
+          "median_ms": 0.35573000786826015,
+          "p95_ms": 0.38225098978728056,
+          "mean_ms": 0.29333508398849517,
+          "failures": 50,
+          "first_error": "FileNotFoundError: Input file not found: /scratch/.tmp/tp-bench-imagesorcery__resize-sfkbgpv4/box/home/images/missing.png. Please provide a full path to the file."
+        },
+        "per_tool": {
+          "n": 200,
+          "median_ms": 2.2714435181114823,
+          "p95_ms": 2.325834007933736,
+          "mean_ms": 2.175374355283566,
+          "failures": 50,
+          "first_error": "FileNotFoundError: Input file not found: /scratch/.tmp/tp-bench-imagesorcery__resize-sfkbgpv4/box/home/images/missing.png. Please provide a full path to the file.",
+          "authorizations_per_call": 1.0,
+          "cache_hits_per_call": 0.0,
+          "cedarpy_calls_per_call": 7.0,
+          "cedarpy_requests_per_call": 13.0
+        },
+        "toolpartition": {
+          "n": 200,
+          "median_ms": 4.26209598663263,
+          "p95_ms": 4.330986994318664,
+          "mean_ms": 3.5428247289382853,
+          "failures": 50,
+          "first_error": "FileNotFoundError: Input file not found: /scratch/.tmp/tp-bench-imagesorcery__resize-sfkbgpv4/box/home/images/missing.png. Please provide a full path to the file.",
+          "authorizations_per_call": 3.2536585365853656,
+          "cache_hits_per_call": 0.0,
+          "cedarpy_calls_per_call": 14.014634146341463,
+          "cedarpy_requests_per_call": 16.014634146341464
+        },
+        "toolpartition_cached": {
+          "n": 200,
+          "median_ms": 0.840126012917608,
+          "p95_ms": 0.8695819997228682,
+          "mean_ms": 0.6922787279472686,
+          "failures": 50,
+          "first_error": "FileNotFoundError: Input file not found: /scratch/.tmp/tp-bench-imagesorcery__resize-sfkbgpv4/box/home/images/missing.png. Please provide a full path to the file.",
+          "authorizations_per_call": 0.0,
+          "cache_hits_per_call": 3.2536585365853656,
+          "cedarpy_calls_per_call": 0.0,
+          "cedarpy_requests_per_call": 0.0
+        }
+      }
+    },
+    {
+      "tool": "lucidity-mcp/analyze_changes",
+      "examples": 5,
+      "requested_calls": 200,
+      "warmup_calls": 5,
+      "backend": "cedarpy",
+      "budget_seconds": 600.0,
+      "privileged_partitions": 4,
+      "partitions": 15,
+      "rewrite_ms": 210.24856049916707,
+      "calls": {
+        "original": {
+          "n": 200,
+          "median_ms": 5.676377972122282,
+          "p95_ms": 6.118828954640776,
+          "mean_ms": 5.649102481838781,
+          "failures": 0
+        },
+        "per_tool": {
+          "n": 200,
+          "median_ms": 7.405631011351943,
+          "p95_ms": 7.968031044583768,
+          "mean_ms": 7.435350275773089,
+          "failures": 0,
+          "authorizations_per_call": 1.0,
+          "cache_hits_per_call": 0.0,
+          "cedarpy_calls_per_call": 5.0,
+          "cedarpy_requests_per_call": 7.0
+        },
+        "toolpartition": {
+          "n": 200,
+          "median_ms": 9.879564982838929,
+          "p95_ms": 10.345795017201453,
+          "mean_ms": 9.8929726620554,
+          "failures": 0,
+          "authorizations_per_call": 4.0,
+          "cache_hits_per_call": 0.0,
+          "cedarpy_calls_per_call": 16.0,
+          "cedarpy_requests_per_call": 16.0
+        },
+        "toolpartition_cached": {
+          "n": 200,
+          "median_ms": 6.44967399421148,
+          "p95_ms": 6.89752004109323,
+          "mean_ms": 6.454671930987388,
+          "failures": 0,
+          "authorizations_per_call": 0.0,
+          "cache_hits_per_call": 4.0,
+          "cedarpy_calls_per_call": 0.0,
+          "cedarpy_requests_per_call": 0.0
+        }
+      }
+    },
+    {
+      "tool": "mcp-git-ingest/git_directory_structure",
+      "examples": 4,
+      "requested_calls": 200,
+      "warmup_calls": 5,
+      "backend": "cedarpy",
+      "budget_seconds": 600.0,
+      "privileged_partitions": 7,
+      "partitions": 13,
+      "rewrite_ms": 61.75071600591764,
+      "calls": {
+        "original": {
+          "n": 200,
+          "median_ms": 0.23127999156713486,
+          "p95_ms": 0.2965409657917917,
+          "mean_ms": 0.23777535097906366,
+          "failures": 0
+        },
+        "per_tool": {
+          "n": 200,
+          "median_ms": 2.477553498465568,
+          "p95_ms": 2.5697440141811967,
+          "mean_ms": 2.4670028963009827,
+          "failures": 0,
+          "authorizations_per_call": 1.0,
+          "cache_hits_per_call": 0.0,
+          "cedarpy_calls_per_call": 8.0,
+          "cedarpy_requests_per_call": 16.0
+        },
+        "toolpartition": {
+          "n": 200,
+          "median_ms": 3.5595854569692165,
+          "p95_ms": 3.6569650401361287,
+          "mean_ms": 3.5480053862556815,
+          "failures": 0,
+          "authorizations_per_call": 3.0,
+          "cache_hits_per_call": 0.0,
+          "cedarpy_calls_per_call": 13.0,
+          "cedarpy_requests_per_call": 15.0
+        },
+        "toolpartition_cached": {
+          "n": 200,
+          "median_ms": 0.7321409939322621,
+          "p95_ms": 0.8250310202129185,
+          "mean_ms": 0.7171524607110769,
+          "failures": 0,
+          "authorizations_per_call": 0.0,
+          "cache_hits_per_call": 3.0,
+          "cedarpy_calls_per_call": 0.0,
+          "cedarpy_requests_per_call": 0.0
+        }
+      }
+    },
+    {
+      "tool": "mcp-git-ingest/git_read_important_files",
+      "examples": 4,
+      "requested_calls": 200,
+      "warmup_calls": 5,
+      "backend": "cedarpy",
+      "budget_seconds": 600.0,
+      "privileged_partitions": 7,
+      "partitions": 14,
+      "rewrite_ms": 69.92301350692287,
+      "calls": {
+        "original": {
+          "n": 200,
+          "median_ms": 0.20872047753073275,
+          "p95_ms": 0.3135009901598096,
+          "mean_ms": 0.22285807965090498,
+          "failures": 0
+        },
+        "per_tool": {
+          "n": 200,
+          "median_ms": 2.415393479168415,
+          "p95_ms": 2.513254003133625,
+          "mean_ms": 2.411878255661577,
+          "failures": 0,
+          "authorizations_per_call": 1.0,
+          "cache_hits_per_call": 0.0,
+          "cedarpy_calls_per_call": 8.0,
+          "cedarpy_requests_per_call": 16.0
+        },
+        "toolpartition": {
+          "n": 200,
+          "median_ms": 3.233058989280835,
+          "p95_ms": 3.334894950967282,
+          "mean_ms": 3.2263574135140516,
+          "failures": 0,
+          "authorizations_per_call": 3.0,
+          "cache_hits_per_call": 0.0,
+          "cedarpy_calls_per_call": 12.0,
+          "cedarpy_requests_per_call": 12.0
+        },
+        "toolpartition_cached": {
+          "n": 200,
+          "median_ms": 0.6573610007762909,
+          "p95_ms": 0.7463410147465765,
+          "mean_ms": 0.6453717043041252,
+          "failures": 0,
+          "authorizations_per_call": 0.0,
+          "cache_hits_per_call": 3.0,
+          "cedarpy_calls_per_call": 0.0,
+          "cedarpy_requests_per_call": 0.0
+        }
+      }
+    },
+    {
+      "tool": "paper-search/download_arxiv",
+      "examples": 3,
+      "requested_calls": 200,
+      "warmup_calls": 5,
+      "backend": "cedarpy",
+      "budget_seconds": 600.0,
+      "privileged_partitions": 3,
+      "partitions": 6,
+      "rewrite_ms": 41.85461698216386,
+      "calls": {
+        "original": {
+          "n": 200,
+          "median_ms": 2.5120634818449616,
+          "p95_ms": 43.11305400915444,
+          "mean_ms": 15.557303426612634,
+          "failures": 0
+        },
+        "per_tool": {
+          "n": 200,
+          "median_ms": 5.193016986595467,
+          "p95_ms": 45.7003980409354,
+          "mean_ms": 18.06375343061518,
+          "failures": 0,
+          "authorizations_per_call": 1.0,
+          "cache_hits_per_call": 0.0,
+          "cedarpy_calls_per_call": 6.0,
+          "cedarpy_requests_per_call": 10.0
+        },
+        "toolpartition": {
+          "n": 200,
+          "median_ms": 6.12058347905986,
+          "p95_ms": 46.89514997880906,
+          "mean_ms": 19.19201254437212,
+          "failures": 0,
+          "authorizations_per_call": 3.0,
+          "cache_hits_per_call": 0.0,
+          "cedarpy_calls_per_call": 12.0,
+          "cedarpy_requests_per_call": 12.0
+        },
+        "toolpartition_cached": {
+          "n": 200,
+          "median_ms": 3.5653905069921166,
+          "p95_ms": 44.23045599833131,
+          "mean_ms": 16.547202095680404,
+          "failures": 0,
+          "authorizations_per_call": 0.0,
+          "cache_hits_per_call": 3.0,
+          "cedarpy_calls_per_call": 0.0,
+          "cedarpy_requests_per_call": 0.0
+        }
+      }
+    },
+    {
+      "tool": "paper-search/download_citeseerx",
+      "examples": 3,
+      "requested_calls": 200,
+      "warmup_calls": 5,
+      "backend": "cedarpy",
+      "budget_seconds": 600.0,
+      "privileged_partitions": 4,
+      "partitions": 10,
+      "rewrite_ms": 89.15740650263615,
+      "calls": {
+        "original": {
+          "n": 200,
+          "median_ms": 3.427284973440692,
+          "p95_ms": 3.661945986095816,
+          "mean_ms": 3.4482155964360572,
+          "failures": 200,
+          "first_error": "NameError: name 'os' is not defined"
+        },
+        "per_tool": {
+          "n": 200,
+          "median_ms": 5.661493516527116,
+          "p95_ms": 5.981048045214266,
+          "mean_ms": 5.863155763072427,
+          "failures": 200,
+          "first_error": "NameError: name 'os' is not defined",
+          "authorizations_per_call": 1.0,
+          "cache_hits_per_call": 0.0,
+          "cedarpy_calls_per_call": 6.0,
+          "cedarpy_requests_per_call": 10.0
+        },
+        "toolpartition": {
+          "n": 200,
+          "median_ms": 6.758640025509521,
+          "p95_ms": 7.091039966326207,
+          "mean_ms": 6.8095955171156675,
+          "failures": 200,
+          "first_error": "NameError: name 'os' is not defined",
+          "authorizations_per_call": 3.0,
+          "cache_hits_per_call": 0.0,
+          "cedarpy_calls_per_call": 12.0,
+          "cedarpy_requests_per_call": 12.0
+        },
+        "toolpartition_cached": {
+          "n": 200,
+          "median_ms": 4.51447197701782,
+          "p95_ms": 4.949067020788789,
+          "mean_ms": 4.580818915273994,
+          "failures": 200,
+          "first_error": "NameError: name 'os' is not defined",
+          "authorizations_per_call": 0.0,
+          "cache_hits_per_call": 3.0,
+          "cedarpy_calls_per_call": 0.0,
+          "cedarpy_requests_per_call": 0.0
+        }
+      }
+    },
+    {
+      "tool": "paper-search/download_doaj",
+      "examples": 3,
+      "requested_calls": 200,
+      "warmup_calls": 5,
+      "backend": "cedarpy",
+      "budget_seconds": 600.0,
+      "privileged_partitions": 4,
+      "partitions": 8,
+      "rewrite_ms": 111.6165449784603,
+      "calls": {
+        "original": {
+          "n": 200,
+          "median_ms": 505.1852470205631,
+          "p95_ms": 505.61749696498737,
+          "mean_ms": 505.22743618726963,
+          "failures": 0
+        },
+        "per_tool": {
+          "n": 200,
+          "median_ms": 508.50900798104703,
+          "p95_ms": 508.8974819518626,
+          "mean_ms": 508.53946666495176,
+          "failures": 0,
+          "authorizations_per_call": 1.0,
+          "cache_hits_per_call": 0.0,
+          "cedarpy_calls_per_call": 7.0,
+          "cedarpy_requests_per_call": 13.0
+        },
+        "toolpartition": {
+          "n": 200,
+          "median_ms": 510.4797164967749,
+          "p95_ms": 510.80324698705226,
+          "mean_ms": 510.4849269654369,
+          "failures": 0,
+          "authorizations_per_call": 4.0,
+          "cache_hits_per_call": 0.0,
+          "cedarpy_calls_per_call": 16.0,
+          "cedarpy_requests_per_call": 16.0
+        },
+        "toolpartition_cached": {
+          "n": 200,
+          "median_ms": 506.7875159729738,
+          "p95_ms": 507.134691986721,
+          "mean_ms": 506.82606623973703,
+          "failures": 0,
+          "authorizations_per_call": 0.0,
+          "cache_hits_per_call": 4.0,
+          "cedarpy_calls_per_call": 0.0,
+          "cedarpy_requests_per_call": 0.0
+        }
+      }
+    },
+    {
+      "tool": "paper-search/download_hal",
+      "examples": 3,
+      "requested_calls": 200,
+      "warmup_calls": 5,
+      "backend": "cedarpy",
+      "budget_seconds": 600.0,
+      "privileged_partitions": 4,
+      "partitions": 15,
+      "rewrite_ms": 130.29252251726575,
+      "calls": {
+        "original": {
+          "n": 200,
+          "median_ms": 5.074131011497229,
+          "p95_ms": 5.436983017716557,
+          "mean_ms": 5.110945324413478,
+          "failures": 0
+        },
+        "per_tool": {
+          "n": 200,
+          "median_ms": 8.303763490403071,
+          "p95_ms": 8.879550034180284,
+          "mean_ms": 8.387398915365338,
+          "failures": 0,
+          "authorizations_per_call": 1.0,
+          "cache_hits_per_call": 0.0,
+          "cedarpy_calls_per_call": 7.0,
+          "cedarpy_requests_per_call": 13.0
+        },
+        "toolpartition": {
+          "n": 200,
+          "median_ms": 10.469834000105038,
+          "p95_ms": 11.033735005185008,
+          "mean_ms": 10.536171308194753,
+          "failures": 0,
+          "authorizations_per_call": 4.0,
+          "cache_hits_per_call": 0.0,
+          "cedarpy_calls_per_call": 17.0,
+          "cedarpy_requests_per_call": 19.0
+        },
+        "toolpartition_cached": {
+          "n": 200,
+          "median_ms": 7.113570463843644,
+          "p95_ms": 7.537597033660859,
+          "mean_ms": 7.157741525734309,
+          "failures": 0,
+          "authorizations_per_call": 0.0,
+          "cache_hits_per_call": 4.0,
+          "cedarpy_calls_per_call": 0.0,
+          "cedarpy_requests_per_call": 0.0
+        }
+      }
+    },
+    {
+      "tool": "paper-search/download_scihub",
+      "examples": 3,
+      "requested_calls": 200,
+      "warmup_calls": 5,
+      "backend": "cedarpy",
+      "budget_seconds": 600.0,
+      "privileged_partitions": 2,
+      "partitions": 3,
+      "rewrite_ms": 223.06495648808777,
+      "calls": {
+        "original": {
+          "n": 200,
+          "median_ms": 4.531945509370416,
+          "p95_ms": 4.871870973147452,
+          "mean_ms": 4.5412351554841734,
+          "failures": 0
+        },
+        "per_tool": {
+          "n": 200,
+          "median_ms": 7.143676019040868,
+          "p95_ms": 7.84073700197041,
+          "mean_ms": 7.185038469906431,
+          "failures": 0,
+          "authorizations_per_call": 1.0,
+          "cache_hits_per_call": 0.0,
+          "cedarpy_calls_per_call": 6.0,
+          "cedarpy_requests_per_call": 10.0
+        },
+        "toolpartition": {
+          "n": 200,
+          "median_ms": 7.6601219770964235,
+          "p95_ms": 8.157758973538876,
+          "mean_ms": 7.694110532756895,
+          "failures": 0,
+          "authorizations_per_call": 2.0,
+          "cache_hits_per_call": 0.0,
+          "cedarpy_calls_per_call": 9.0,
+          "cedarpy_requests_per_call": 11.0
+        },
+        "toolpartition_cached": {
+          "n": 200,
+          "median_ms": 5.65793298301287,
+          "p95_ms": 6.055462989024818,
+          "mean_ms": 5.686133519629948,
+          "failures": 0,
+          "authorizations_per_call": 0.0,
+          "cache_hits_per_call": 2.0,
+          "cedarpy_calls_per_call": 0.0,
+          "cedarpy_requests_per_call": 0.0
+        }
+      }
+    },
+    {
+      "tool": "paper-search/download_semantic",
+      "examples": 2,
+      "requested_calls": 200,
+      "warmup_calls": 5,
+      "backend": "cedarpy",
+      "budget_seconds": 600.0,
+      "privileged_partitions": 4,
+      "partitions": 9,
+      "rewrite_ms": 124.05625451356173,
+      "calls": {
+        "original": {
+          "n": 200,
+          "median_ms": 3.6829635209869593,
+          "p95_ms": 4.023159039206803,
+          "mean_ms": 3.717968064302113,
+          "failures": 0
+        },
+        "per_tool": {
+          "n": 200,
+          "median_ms": 6.405118969269097,
+          "p95_ms": 6.719355005770922,
+          "mean_ms": 6.436805914272554,
+          "failures": 0,
+          "authorizations_per_call": 1.0,
+          "cache_hits_per_call": 0.0,
+          "cedarpy_calls_per_call": 7.0,
+          "cedarpy_requests_per_call": 13.0
+        },
+        "toolpartition": {
+          "n": 200,
+          "median_ms": 8.178922988008708,
+          "p95_ms": 8.76905902987346,
+          "mean_ms": 8.271608905633911,
+          "failures": 0,
+          "authorizations_per_call": 4.0,
+          "cache_hits_per_call": 0.0,
+          "cedarpy_calls_per_call": 16.0,
+          "cedarpy_requests_per_call": 16.0
+        },
+        "toolpartition_cached": {
+          "n": 200,
+          "median_ms": 5.076371016912162,
+          "p95_ms": 5.461162014398724,
+          "mean_ms": 5.12603260925971,
+          "failures": 0,
+          "authorizations_per_call": 0.0,
+          "cache_hits_per_call": 4.0,
+          "cedarpy_calls_per_call": 0.0,
+          "cedarpy_requests_per_call": 0.0
+        }
+      }
+    },
+    {
+      "tool": "paper-search/download_ssrn",
+      "examples": 3,
+      "requested_calls": 200,
+      "warmup_calls": 5,
+      "backend": "cedarpy",
+      "budget_seconds": 600.0,
+      "privileged_partitions": 4,
+      "partitions": 10,
+      "rewrite_ms": 70.27141950675286,
+      "calls": {
+        "original": {
+          "n": 200,
+          "median_ms": 3.6115179827902466,
+          "p95_ms": 4.065188986714929,
+          "mean_ms": 3.6722851198283024,
+          "failures": 0
+        },
+        "per_tool": {
+          "n": 200,
+          "median_ms": 6.031733530107886,
+          "p95_ms": 6.51272403774783,
+          "mean_ms": 6.1113740227301605,
+          "failures": 0,
+          "authorizations_per_call": 1.0,
+          "cache_hits_per_call": 0.0,
+          "cedarpy_calls_per_call": 6.0,
+          "cedarpy_requests_per_call": 10.0
+        },
+        "toolpartition": {
+          "n": 200,
+          "median_ms": 8.03690796601586,
+          "p95_ms": 8.462558034807444,
+          "mean_ms": 8.097334123158362,
+          "failures": 0,
+          "authorizations_per_call": 4.0,
+          "cache_hits_per_call": 0.0,
+          "cedarpy_calls_per_call": 16.0,
+          "cedarpy_requests_per_call": 16.0
+        },
+        "toolpartition_cached": {
+          "n": 200,
+          "median_ms": 5.0135309575125575,
+          "p95_ms": 5.414822022430599,
+          "mean_ms": 5.190349773620255,
+          "failures": 0,
+          "authorizations_per_call": 0.0,
+          "cache_hits_per_call": 4.0,
+          "cedarpy_calls_per_call": 0.0,
+          "cedarpy_requests_per_call": 0.0
+        }
+      }
+    },
+    {
+      "tool": "paper-search/download_with_fallback",
+      "examples": 3,
+      "requested_calls": 200,
+      "warmup_calls": 5,
+      "backend": "cedarpy",
+      "budget_seconds": 600.0,
+      "privileged_partitions": 6,
+      "partitions": 17,
+      "rewrite_ms": 270.56343550793827,
+      "calls": {
+        "original": {
+          "n": 200,
+          "median_ms": 14.497891999781132,
+          "p95_ms": 16.167245979886502,
+          "mean_ms": 11.658465237997007,
+          "failures": 0
+        },
+        "per_tool": {
+          "n": 200,
+          "median_ms": 28.67559698643163,
+          "p95_ms": 30.640217009931803,
+          "mean_ms": 23.445023850363214,
+          "failures": 0,
+          "authorizations_per_call": 1.0,
+          "cache_hits_per_call": 0.0,
+          "cedarpy_calls_per_call": 18.0,
+          "cedarpy_requests_per_call": 46.0
+        },
+        "toolpartition": {
+          "n": 200,
+          "median_ms": 31.272417487343773,
+          "p95_ms": 33.90048397704959,
+          "mean_ms": 23.7072454841109,
+          "failures": 0,
+          "authorizations_per_call": 3.317073170731707,
+          "cache_hits_per_call": 0.0,
+          "cedarpy_calls_per_call": 20.91219512195122,
+          "cedarpy_requests_per_call": 36.2
+        },
+        "toolpartition_cached": {
+          "n": 200,
+          "median_ms": 24.099887494230643,
+          "p95_ms": 25.728865002747625,
+          "mean_ms": 18.33945836086059,
+          "failures": 0,
+          "authorizations_per_call": 0.0,
+          "cache_hits_per_call": 3.317073170731707,
+          "cedarpy_calls_per_call": 0.0,
+          "cedarpy_requests_per_call": 0.0
+        }
+      }
+    },
+    {
+      "tool": "paper-search/download_zenodo",
+      "examples": 3,
+      "requested_calls": 200,
+      "warmup_calls": 5,
+      "backend": "cedarpy",
+      "budget_seconds": 600.0,
+      "privileged_partitions": 4,
+      "partitions": 10,
+      "rewrite_ms": 64.83915951685049,
+      "calls": {
+        "original": {
+          "n": 200,
+          "median_ms": 3.4932730195578188,
+          "p95_ms": 3.7833480164408684,
+          "mean_ms": 3.5279539998737164,
+          "failures": 0
+        },
+        "per_tool": {
+          "n": 200,
+          "median_ms": 5.848012457136065,
+          "p95_ms": 6.1901629669591784,
+          "mean_ms": 5.895181439700536,
+          "failures": 0,
+          "authorizations_per_call": 1.0,
+          "cache_hits_per_call": 0.0,
+          "cedarpy_calls_per_call": 6.0,
+          "cedarpy_requests_per_call": 10.0
+        },
+        "toolpartition": {
+          "n": 200,
+          "median_ms": 7.9623719793744385,
+          "p95_ms": 8.35374800954014,
+          "mean_ms": 8.011222084751353,
+          "failures": 0,
+          "authorizations_per_call": 4.0,
+          "cache_hits_per_call": 0.0,
+          "cedarpy_calls_per_call": 16.0,
+          "cedarpy_requests_per_call": 16.0
+        },
+        "toolpartition_cached": {
+          "n": 200,
+          "median_ms": 4.879250016529113,
+          "p95_ms": 5.273340968415141,
+          "mean_ms": 4.929301851079799,
+          "failures": 0,
+          "authorizations_per_call": 0.0,
+          "cache_hits_per_call": 4.0,
+          "cedarpy_calls_per_call": 0.0,
+          "cedarpy_requests_per_call": 0.0
+        }
+      }
+    },
+    {
+      "tool": "paper-search/read_arxiv_paper",
+      "examples": 4,
+      "requested_calls": 200,
+      "warmup_calls": 5,
+      "backend": "cedarpy",
+      "budget_seconds": 600.0,
+      "privileged_partitions": 4,
+      "partitions": 9,
+      "rewrite_ms": 99.94410900981165,
+      "calls": {
+        "original": {
+          "n": 200,
+          "median_ms": 0.18025547615252435,
+          "p95_ms": 0.2597909769974649,
+          "mean_ms": 0.19532767037162557,
+          "failures": 0
+        },
+        "per_tool": {
+          "n": 200,
+          "median_ms": 2.0152294891886413,
+          "p95_ms": 2.112215035595,
+          "mean_ms": 2.1037976606749,
+          "failures": 0,
+          "authorizations_per_call": 1.0,
+          "cache_hits_per_call": 0.0,
+          "cedarpy_calls_per_call": 7.0,
+          "cedarpy_requests_per_call": 13.0
+        },
+        "toolpartition": {
+          "n": 200,
+          "median_ms": 1.1308380053378642,
+          "p95_ms": 1.2103320332244039,
+          "mean_ms": 1.141177947865799,
+          "failures": 0,
+          "authorizations_per_call": 1.0,
+          "cache_hits_per_call": 0.0,
+          "cedarpy_calls_per_call": 4.0,
+          "cedarpy_requests_per_call": 4.0
+        },
+        "toolpartition_cached": {
+          "n": 200,
+          "median_ms": 0.3357354726176709,
+          "p95_ms": 0.4079409991391003,
+          "mean_ms": 0.34552708792034537,
+          "failures": 0,
+          "authorizations_per_call": 0.0,
+          "cache_hits_per_call": 1.0,
+          "cedarpy_calls_per_call": 0.0,
+          "cedarpy_requests_per_call": 0.0
+        }
+      }
+    },
+    {
+      "tool": "paper-search/read_citeseerx_paper",
+      "examples": 3,
+      "requested_calls": 200,
+      "warmup_calls": 5,
+      "backend": "cedarpy",
+      "budget_seconds": 600.0,
+      "privileged_partitions": 5,
+      "partitions": 16,
+      "rewrite_ms": 194.40385900088586,
+      "calls": {
+        "original": {
+          "n": 200,
+          "median_ms": 5.068640515673906,
+          "p95_ms": 5.481922009494156,
+          "mean_ms": 4.040817653876729,
+          "failures": 0
+        },
+        "per_tool": {
+          "n": 200,
+          "median_ms": 7.946022000396624,
+          "p95_ms": 8.441488025709987,
+          "mean_ms": 6.617440836562309,
+          "failures": 0,
+          "authorizations_per_call": 1.0,
+          "cache_hits_per_call": 0.0,
+          "cedarpy_calls_per_call": 6.0,
+          "cedarpy_requests_per_call": 10.0
+        },
+        "toolpartition": {
+          "n": 200,
+          "median_ms": 9.869626490399241,
+          "p95_ms": 10.3001719689928,
+          "mean_ms": 7.724589369900059,
+          "failures": 0,
+          "authorizations_per_call": 3.0195121951219512,
+          "cache_hits_per_call": 0.0,
+          "cedarpy_calls_per_call": 12.078048780487805,
+          "cedarpy_requests_per_call": 12.078048780487805
+        },
+        "toolpartition_cached": {
+          "n": 200,
+          "median_ms": 6.793659500544891,
+          "p95_ms": 7.168275013100356,
+          "mean_ms": 5.552768251800444,
+          "failures": 0,
+          "authorizations_per_call": 0.0,
+          "cache_hits_per_call": 3.0195121951219512,
+          "cedarpy_calls_per_call": 0.0,
+          "cedarpy_requests_per_call": 0.0
+        }
+      }
+    },
+    {
+      "tool": "paper-search/read_doaj_paper",
+      "examples": 3,
+      "requested_calls": 200,
+      "warmup_calls": 5,
+      "backend": "cedarpy",
+      "budget_seconds": 600.0,
+      "privileged_partitions": 5,
+      "partitions": 13,
+      "rewrite_ms": 219.69746402464807,
+      "calls": {
+        "original": {
+          "n": 200,
+          "median_ms": 505.55360651924275,
+          "p95_ms": 505.9154299669899,
+          "mean_ms": 505.5985966755543,
+          "failures": 0
+        },
+        "per_tool": {
+          "n": 200,
+          "median_ms": 509.40480950521305,
+          "p95_ms": 509.8242860403843,
+          "mean_ms": 509.42751198250335,
+          "failures": 0,
+          "authorizations_per_call": 1.0,
+          "cache_hits_per_call": 0.0,
+          "cedarpy_calls_per_call": 8.0,
+          "cedarpy_requests_per_call": 16.0
+        },
+        "toolpartition": {
+          "n": 200,
+          "median_ms": 512.0062805071939,
+          "p95_ms": 512.4000000068918,
+          "mean_ms": 512.0078753077541,
+          "failures": 0,
+          "authorizations_per_call": 5.0,
+          "cache_hits_per_call": 0.0,
+          "cedarpy_calls_per_call": 20.0,
+          "cedarpy_requests_per_call": 20.0
+        },
+        "toolpartition_cached": {
+          "n": 200,
+          "median_ms": 507.39817949943244,
+          "p95_ms": 507.7640409581363,
+          "mean_ms": 507.41761879267864,
+          "failures": 0,
+          "authorizations_per_call": 0.0,
+          "cache_hits_per_call": 5.0,
+          "cedarpy_calls_per_call": 0.0,
+          "cedarpy_requests_per_call": 0.0
+        }
+      }
+    },
+    {
+      "tool": "paper-search/read_hal_paper",
+      "examples": 3,
+      "requested_calls": 200,
+      "warmup_calls": 5,
+      "backend": "cedarpy",
+      "budget_seconds": 600.0,
+      "privileged_partitions": 5,
+      "partitions": 18,
+      "rewrite_ms": 203.69115797802806,
+      "calls": {
+        "original": {
+          "n": 200,
+          "median_ms": 5.321119504515082,
+          "p95_ms": 5.681790004018694,
+          "mean_ms": 5.458511810284108,
+          "failures": 0
+        },
+        "per_tool": {
+          "n": 200,
+          "median_ms": 9.1141709999647,
+          "p95_ms": 9.786297974642366,
+          "mean_ms": 9.213930692931172,
+          "failures": 0,
+          "authorizations_per_call": 1.0,
+          "cache_hits_per_call": 0.0,
+          "cedarpy_calls_per_call": 8.0,
+          "cedarpy_requests_per_call": 16.0
+        },
+        "toolpartition": {
+          "n": 200,
+          "median_ms": 11.891871487023309,
+          "p95_ms": 12.752143025863916,
+          "mean_ms": 12.00825952400919,
+          "failures": 0,
+          "authorizations_per_call": 5.0,
+          "cache_hits_per_call": 0.0,
+          "cedarpy_calls_per_call": 21.0,
+          "cedarpy_requests_per_call": 23.0
+        },
+        "toolpartition_cached": {
+          "n": 200,
+          "median_ms": 7.718653971096501,
+          "p95_ms": 8.246185025200248,
+          "mean_ms": 7.794458360876888,
+          "failures": 0,
+          "authorizations_per_call": 0.0,
+          "cache_hits_per_call": 5.0,
+          "cedarpy_calls_per_call": 0.0,
+          "cedarpy_requests_per_call": 0.0
+        }
+      }
+    },
+    {
+      "tool": "paper-search/read_iacr_paper",
+      "examples": 3,
+      "requested_calls": 200,
+      "warmup_calls": 5,
+      "backend": "cedarpy",
+      "budget_seconds": 600.0,
+      "privileged_partitions": 5,
+      "partitions": 12,
+      "rewrite_ms": 260.97229949664325,
+      "calls": {
+        "original": {
+          "n": 200,
+          "median_ms": 4.030696989502758,
+          "p95_ms": 4.291487974114716,
+          "mean_ms": 4.066190769663081,
+          "failures": 0
+        },
+        "per_tool": {
+          "n": 200,
+          "median_ms": 7.336578477406874,
+          "p95_ms": 7.659944007173181,
+          "mean_ms": 7.3701822097064,
+          "failures": 0,
+          "authorizations_per_call": 1.0,
+          "cache_hits_per_call": 0.0,
+          "cedarpy_calls_per_call": 9.0,
+          "cedarpy_requests_per_call": 19.0
+        },
+        "toolpartition": {
+          "n": 200,
+          "median_ms": 9.247606998542324,
+          "p95_ms": 9.453447011765093,
+          "mean_ms": 9.257084840792231,
+          "failures": 0,
+          "authorizations_per_call": 5.0,
+          "cache_hits_per_call": 0.0,
+          "cedarpy_calls_per_call": 20.0,
+          "cedarpy_requests_per_call": 20.0
+        },
+        "toolpartition_cached": {
+          "n": 200,
+          "median_ms": 5.463234992930666,
+          "p95_ms": 5.75025996658951,
+          "mean_ms": 5.490648116101511,
+          "failures": 0,
+          "authorizations_per_call": 0.0,
+          "cache_hits_per_call": 5.0,
+          "cedarpy_calls_per_call": 0.0,
+          "cedarpy_requests_per_call": 0.0
+        }
+      }
+    },
+    {
+      "tool": "paper-search/read_semantic_paper",
+      "examples": 3,
+      "requested_calls": 200,
+      "warmup_calls": 5,
+      "backend": "cedarpy",
+      "budget_seconds": 600.0,
+      "privileged_partitions": 6,
+      "partitions": 12,
+      "rewrite_ms": 132.4163475073874,
+      "calls": {
+        "original": {
+          "n": 200,
+          "median_ms": 2.0763935171999037,
+          "p95_ms": 2.358043973799795,
+          "mean_ms": 2.2149976738728583,
+          "failures": 0
+        },
+        "per_tool": {
+          "n": 200,
+          "median_ms": 4.708128981292248,
+          "p95_ms": 4.908328992314637,
+          "mean_ms": 4.724153371935245,
+          "failures": 0,
+          "authorizations_per_call": 1.0,
+          "cache_hits_per_call": 0.0,
+          "cedarpy_calls_per_call": 8.0,
+          "cedarpy_requests_per_call": 16.0
+        },
+        "toolpartition": {
+          "n": 200,
+          "median_ms": 5.308309511747211,
+          "p95_ms": 5.490070034284145,
+          "mean_ms": 5.327806852001231,
+          "failures": 0,
+          "authorizations_per_call": 3.0,
+          "cache_hits_per_call": 0.0,
+          "cedarpy_calls_per_call": 12.0,
+          "cedarpy_requests_per_call": 12.0
+        },
+        "toolpartition_cached": {
+          "n": 200,
+          "median_ms": 2.977740514324978,
+          "p95_ms": 3.2255760161206126,
+          "mean_ms": 2.9973039752803743,
+          "failures": 0,
+          "authorizations_per_call": 0.0,
+          "cache_hits_per_call": 3.0,
+          "cedarpy_calls_per_call": 0.0,
+          "cedarpy_requests_per_call": 0.0
+        }
+      }
+    },
+    {
+      "tool": "paper-search/read_ssrn_paper",
+      "examples": 3,
+      "requested_calls": 200,
+      "warmup_calls": 5,
+      "backend": "cedarpy",
+      "budget_seconds": 600.0,
+      "privileged_partitions": 5,
+      "partitions": 13,
+      "rewrite_ms": 161.75235499395058,
+      "calls": {
+        "original": {
+          "n": 200,
+          "median_ms": 3.906771511537954,
+          "p95_ms": 4.164567973930389,
+          "mean_ms": 3.9412822035956196,
+          "failures": 0
+        },
+        "per_tool": {
+          "n": 200,
+          "median_ms": 7.603973499499261,
+          "p95_ms": 7.895884977187961,
+          "mean_ms": 7.626364693569485,
+          "failures": 0,
+          "authorizations_per_call": 1.0,
+          "cache_hits_per_call": 0.0,
+          "cedarpy_calls_per_call": 10.0,
+          "cedarpy_requests_per_call": 22.0
+        },
+        "toolpartition": {
+          "n": 200,
+          "median_ms": 9.297807002440095,
+          "p95_ms": 9.532566997222602,
+          "mean_ms": 9.307156091963407,
+          "failures": 0,
+          "authorizations_per_call": 5.0,
+          "cache_hits_per_call": 0.0,
+          "cedarpy_calls_per_call": 20.0,
+          "cedarpy_requests_per_call": 20.0
+        },
+        "toolpartition_cached": {
+          "n": 200,
+          "median_ms": 5.463440000312403,
+          "p95_ms": 5.684069998096675,
+          "mean_ms": 5.487604161608033,
+          "failures": 0,
+          "authorizations_per_call": 0.0,
+          "cache_hits_per_call": 5.0,
+          "cedarpy_calls_per_call": 0.0,
+          "cedarpy_requests_per_call": 0.0
+        }
+      }
+    },
+    {
+      "tool": "paper-search/read_zenodo_paper",
+      "examples": 3,
+      "requested_calls": 200,
+      "warmup_calls": 5,
+      "backend": "cedarpy",
+      "budget_seconds": 600.0,
+      "privileged_partitions": 5,
+      "partitions": 13,
+      "rewrite_ms": 144.57045300514437,
+      "calls": {
+        "original": {
+          "n": 200,
+          "median_ms": 3.799451980739832,
+          "p95_ms": 4.05841798055917,
+          "mean_ms": 3.8354112385422923,
+          "failures": 0
+        },
+        "per_tool": {
+          "n": 200,
+          "median_ms": 7.166002498706803,
+          "p95_ms": 7.618274015840143,
+          "mean_ms": 7.3474475560942665,
+          "failures": 0,
+          "authorizations_per_call": 1.0,
+          "cache_hits_per_call": 0.0,
+          "cedarpy_calls_per_call": 9.0,
+          "cedarpy_requests_per_call": 19.0
+        },
+        "toolpartition": {
+          "n": 200,
+          "median_ms": 9.246156521840021,
+          "p95_ms": 9.906997962389141,
+          "mean_ms": 9.325639323797077,
+          "failures": 0,
+          "authorizations_per_call": 5.0,
+          "cache_hits_per_call": 0.0,
+          "cedarpy_calls_per_call": 20.0,
+          "cedarpy_requests_per_call": 20.0
+        },
+        "toolpartition_cached": {
+          "n": 200,
+          "median_ms": 5.348033970221877,
+          "p95_ms": 5.5951199610717595,
+          "mean_ms": 5.371784876624588,
+          "failures": 0,
+          "authorizations_per_call": 0.0,
+          "cache_hits_per_call": 5.0,
+          "cedarpy_calls_per_call": 0.0,
+          "cedarpy_requests_per_call": 0.0
+        }
+      }
+    },
+    {
+      "tool": "python-interpreter/install_package",
+      "examples": 4,
+      "requested_calls": 200,
+      "warmup_calls": 5,
+      "backend": "cedarpy",
+      "budget_seconds": 600.0,
+      "privileged_partitions": 4,
+      "partitions": 19,
+      "rewrite_ms": 661.8908324744552,
+      "calls": {
+        "original": {
+          "n": 200,
+          "median_ms": 2.836215018760413,
+          "p95_ms": 12.357612024061382,
+          "mean_ms": 5.0815471218083985,
+          "failures": 0
+        },
+        "per_tool": {
+          "n": 200,
+          "median_ms": 5.59215949033387,
+          "p95_ms": 15.258377010468394,
+          "mean_ms": 7.8993304196046665,
+          "failures": 0,
+          "authorizations_per_call": 1.0,
+          "cache_hits_per_call": 0.0,
+          "cedarpy_calls_per_call": 7.0,
+          "cedarpy_requests_per_call": 13.0
+        },
+        "toolpartition": {
+          "n": 200,
+          "median_ms": 12.937837513163686,
+          "p95_ms": 22.940580965951085,
+          "mean_ms": 15.246961131924763,
+          "failures": 0,
+          "authorizations_per_call": 6.0,
+          "cache_hits_per_call": 0.0,
+          "cedarpy_calls_per_call": 34.0,
+          "cedarpy_requests_per_call": 54.0
+        },
+        "toolpartition_cached": {
+          "n": 200,
+          "median_ms": 4.337762016803026,
+          "p95_ms": 14.227695006411523,
+          "mean_ms": 6.741339595755562,
+          "failures": 0,
+          "authorizations_per_call": 0.0,
+          "cache_hits_per_call": 6.0,
+          "cedarpy_calls_per_call": 0.0,
+          "cedarpy_requests_per_call": 0.0
+        }
+      }
+    },
+    {
+      "tool": "python-interpreter/list_installed_packages",
+      "examples": 5,
+      "requested_calls": 200,
+      "warmup_calls": 5,
+      "backend": "cedarpy",
+      "budget_seconds": 600.0,
+      "privileged_partitions": 4,
+      "partitions": 18,
+      "rewrite_ms": 626.1375524918549,
+      "calls": {
+        "original": {
+          "n": 200,
+          "median_ms": 2.797355002257973,
+          "p95_ms": 12.3866320354864,
+          "mean_ms": 6.310490740579553,
+          "failures": 0
+        },
+        "per_tool": {
+          "n": 200,
+          "median_ms": 5.634059984004125,
+          "p95_ms": 15.549607982393354,
+          "mean_ms": 9.20420689653838,
+          "failures": 0,
+          "authorizations_per_call": 1.0,
+          "cache_hits_per_call": 0.0,
+          "cedarpy_calls_per_call": 7.0,
+          "cedarpy_requests_per_call": 13.0
+        },
+        "toolpartition": {
+          "n": 200,
+          "median_ms": 13.301022991072387,
+          "p95_ms": 23.184921010397375,
+          "mean_ms": 16.762245917052496,
+          "failures": 0,
+          "authorizations_per_call": 6.0,
+          "cache_hits_per_call": 0.0,
+          "cedarpy_calls_per_call": 34.0,
+          "cedarpy_requests_per_call": 54.0
+        },
+        "toolpartition_cached": {
+          "n": 200,
+          "median_ms": 4.392477974761277,
+          "p95_ms": 14.282804972026497,
+          "mean_ms": 8.048558442969806,
+          "failures": 0,
+          "authorizations_per_call": 0.0,
+          "cache_hits_per_call": 6.0,
+          "cedarpy_calls_per_call": 0.0,
+          "cedarpy_requests_per_call": 0.0
+        }
+      }
+    },
+    {
+      "tool": "python-interpreter/run_python_file",
+      "examples": 4,
+      "requested_calls": 200,
+      "warmup_calls": 5,
+      "backend": "cedarpy",
+      "budget_seconds": 600.0,
+      "privileged_partitions": 4,
+      "partitions": 20,
+      "rewrite_ms": 674.5152055227663,
+      "calls": {
+        "original": {
+          "n": 200,
+          "median_ms": 6.76582648884505,
+          "p95_ms": 10.049937991425395,
+          "mean_ms": 5.728885012213141,
+          "failures": 0
+        },
+        "per_tool": {
+          "n": 200,
+          "median_ms": 9.589217021130025,
+          "p95_ms": 13.000621984247118,
+          "mean_ms": 8.36453033844009,
+          "failures": 0,
+          "authorizations_per_call": 1.0,
+          "cache_hits_per_call": 0.0,
+          "cedarpy_calls_per_call": 7.0,
+          "cedarpy_requests_per_call": 13.0
+        },
+        "toolpartition": {
+          "n": 200,
+          "median_ms": 17.259530490264297,
+          "p95_ms": 20.653676998335868,
+          "mean_ms": 13.573995415354148,
+          "failures": 0,
+          "authorizations_per_call": 4.507317073170731,
+          "cache_hits_per_call": 0.0,
+          "cedarpy_calls_per_call": 25.541463414634148,
+          "cedarpy_requests_per_call": 40.56585365853658
+        },
+        "toolpartition_cached": {
+          "n": 200,
+          "median_ms": 8.472505025565624,
+          "p95_ms": 12.031632009893656,
+          "mean_ms": 7.1058219141559675,
+          "failures": 0,
+          "authorizations_per_call": 0.0,
+          "cache_hits_per_call": 4.507317073170731,
+          "cedarpy_calls_per_call": 0.0,
+          "cedarpy_requests_per_call": 0.0
+        }
+      }
+    },
+    {
+      "tool": "reaper/analyze_audio_files",
+      "examples": 5,
+      "requested_calls": 200,
+      "warmup_calls": 5,
+      "backend": "cedarpy",
+      "budget_seconds": 600.0,
+      "privileged_partitions": 2,
+      "partitions": 4,
+      "rewrite_ms": 36.89160000067204,
+      "calls": {
+        "original": {
+          "n": 200,
+          "median_ms": 1.2024219904560596,
+          "p95_ms": 1.8738930230028927,
+          "mean_ms": 1.2687730690231547,
+          "failures": 0
+        },
+        "per_tool": {
+          "n": 200,
+          "median_ms": 2.5481489719823003,
+          "p95_ms": 3.2845360110513866,
+          "mean_ms": 2.6262963042245246,
+          "failures": 0,
+          "authorizations_per_call": 1.0,
+          "cache_hits_per_call": 0.0,
+          "cedarpy_calls_per_call": 5.0,
+          "cedarpy_requests_per_call": 7.0
+        },
+        "toolpartition": {
+          "n": 200,
+          "median_ms": 3.0303304956760257,
+          "p95_ms": 3.7885369965806603,
+          "mean_ms": 3.121450719772838,
+          "failures": 0,
+          "authorizations_per_call": 2.0,
+          "cache_hits_per_call": 0.0,
+          "cedarpy_calls_per_call": 8.0,
+          "cedarpy_requests_per_call": 8.0
+        },
+        "toolpartition_cached": {
+          "n": 200,
+          "median_ms": 1.579733012476936,
+          "p95_ms": 2.3190840147435665,
+          "mean_ms": 1.6630835109390318,
+          "failures": 0,
+          "authorizations_per_call": 0.0,
+          "cache_hits_per_call": 2.0,
+          "cedarpy_calls_per_call": 0.0,
+          "cedarpy_requests_per_call": 0.0
+        }
+      }
+    },
+    {
+      "tool": "strava-mcp-server/get_activities",
+      "examples": 5,
+      "requested_calls": 200,
+      "warmup_calls": 5,
+      "backend": "cedarpy",
+      "budget_seconds": 600.0,
+      "privileged_partitions": 1,
+      "partitions": 2,
+      "rewrite_ms": 54.301124997437,
+      "calls": {
+        "original": {
+          "n": 200,
+          "median_ms": 3.936941997380927,
+          "p95_ms": 4.265346971806139,
+          "mean_ms": 3.967002939025406,
+          "failures": 0
+        },
+        "per_tool": {
+          "n": 200,
+          "median_ms": 6.437746487790719,
+          "p95_ms": 6.741532008163631,
+          "mean_ms": 6.6286948841298,
+          "failures": 0,
+          "authorizations_per_call": 1.0,
+          "cache_hits_per_call": 0.0,
+          "cedarpy_calls_per_call": 4.0,
+          "cedarpy_requests_per_call": 4.0
+        },
+        "toolpartition": {
+          "n": 200,
+          "median_ms": 6.515287037473172,
+          "p95_ms": 6.8408920196816325,
+          "mean_ms": 6.550342999689747,
+          "failures": 0,
+          "authorizations_per_call": 1.0,
+          "cache_hits_per_call": 0.0,
+          "cedarpy_calls_per_call": 4.0,
+          "cedarpy_requests_per_call": 4.0
+        },
+        "toolpartition_cached": {
+          "n": 200,
+          "median_ms": 5.788590468000621,
+          "p95_ms": 6.1224609962664545,
+          "mean_ms": 5.8246410739957355,
+          "failures": 0,
+          "authorizations_per_call": 0.0,
+          "cache_hits_per_call": 1.0,
+          "cedarpy_calls_per_call": 0.0,
+          "cedarpy_requests_per_call": 0.0
+        }
+      }
+    },
+    {
+      "tool": "uml-mcp/generate_uml",
+      "examples": 5,
+      "requested_calls": 200,
+      "warmup_calls": 5,
+      "backend": "cedarpy",
+      "budget_seconds": 600.0,
+      "privileged_partitions": 1,
+      "partitions": 2,
+      "rewrite_ms": 75.93137200456113,
+      "calls": {
+        "original": {
+          "n": 200,
+          "median_ms": 42.00740801752545,
+          "p95_ms": 42.43889398640022,
+          "mean_ms": 42.004477152077015,
+          "failures": 0
+        },
+        "per_tool": {
+          "n": 200,
+          "median_ms": 43.96406700834632,
+          "p95_ms": 44.41497602965683,
+          "mean_ms": 43.81730923894793,
+          "failures": 0,
+          "authorizations_per_call": 1.0,
+          "cache_hits_per_call": 0.0,
+          "cedarpy_calls_per_call": 5.0,
+          "cedarpy_requests_per_call": 7.0
+        },
+        "toolpartition": {
+          "n": 200,
+          "median_ms": 43.94885100191459,
+          "p95_ms": 44.409239024389535,
+          "mean_ms": 43.79875357961282,
+          "failures": 0,
+          "authorizations_per_call": 1.0,
+          "cache_hits_per_call": 0.0,
+          "cedarpy_calls_per_call": 5.0,
+          "cedarpy_requests_per_call": 7.0
+        },
+        "toolpartition_cached": {
+          "n": 200,
+          "median_ms": 42.3392680240795,
+          "p95_ms": 43.06712298421189,
+          "mean_ms": 42.322497146669775,
+          "failures": 0,
+          "authorizations_per_call": 0.0,
+          "cache_hits_per_call": 1.0,
+          "cedarpy_calls_per_call": 0.0,
+          "cedarpy_requests_per_call": 0.0
+        }
+      }
+    },
+    {
+      "tool": "uml-mcp/generate_uml_image",
+      "examples": 4,
+      "requested_calls": 200,
+      "warmup_calls": 5,
+      "backend": "cedarpy",
+      "budget_seconds": 600.0,
+      "privileged_partitions": 1,
+      "partitions": 2,
+      "rewrite_ms": 73.89442800194956,
+      "calls": {
+        "original": {
+          "n": 200,
+          "median_ms": 41.26387051655911,
+          "p95_ms": 42.036554019432515,
+          "mean_ms": 31.15443773654988,
+          "failures": 0
+        },
+        "per_tool": {
+          "n": 200,
+          "median_ms": 42.751053493702784,
+          "p95_ms": 43.328945990651846,
+          "mean_ms": 32.506122613558546,
+          "failures": 0,
+          "authorizations_per_call": 1.0,
+          "cache_hits_per_call": 0.0,
+          "cedarpy_calls_per_call": 4.0,
+          "cedarpy_requests_per_call": 4.0
+        },
+        "toolpartition": {
+          "n": 200,
+          "median_ms": 42.748777457745746,
+          "p95_ms": 43.3347950456664,
+          "mean_ms": 32.510908494878095,
+          "failures": 0,
+          "authorizations_per_call": 1.0,
+          "cache_hits_per_call": 0.0,
+          "cedarpy_calls_per_call": 4.0,
+          "cedarpy_requests_per_call": 4.0
+        },
+        "toolpartition_cached": {
+          "n": 200,
+          "median_ms": 41.7594175087288,
+          "p95_ms": 42.27374301990494,
+          "mean_ms": 31.494460634712595,
+          "failures": 0,
+          "authorizations_per_call": 0.0,
+          "cache_hits_per_call": 1.0,
+          "cedarpy_calls_per_call": 0.0,
+          "cedarpy_requests_per_call": 0.0
+        }
+      }
+    }
+  ],
+  "excluded_all_calls_fail": [
+    "paper-search/download_citeseerx"
+  ],
+  "original_median_of_medians_ms": 4.445573256816715,
+  "per_tool_median_of_medians_ms": 7.371104744379409,
+  "toolpartition_median_of_medians_ms": 9.874595736619085,
+  "toolpartition_cached_median_of_medians_ms": 5.723261725506745,
+  "added_ms_vs_per_tool": {
+    "docker-mcp/deploy-compose": 1.1165009927935898,
+    "dune-analytics-mcp/run_query": 1.5166270022746176,
+    "fixture/async_fetch": 1.0129919974133372,
+    "fixture/derived_read": 1.0315659746993333,
+    "fixture/fetch_and_store": 1.043315976858139,
+    "fixture/share_doc": 0.9344415157102048,
+    "gemini-image/generate_image_from_text": 4.725562030216679,
+    "gemini-image/transform_image_from_encoded": 6.444934522733092,
+    "gemini-image/transform_image_from_file": 6.8385505001060665,
+    "google_workspace_mcp/create_drive_file": 2.4455585225950927,
+    "google_workspace_mcp/download_chat_attachment": 4.050740506500006,
+    "google_workspace_mcp/draft_gmail_message": 4.9344965373165905,
+    "google_workspace_mcp/import_to_google_doc": 0.7486415270250291,
+    "google_workspace_mcp/import_to_google_sheets": 0.6782359851058573,
+    "google_workspace_mcp/import_to_google_slides": 0.9205205424223095,
+    "google_workspace_mcp/send_gmail_message": 4.501441988395527,
+    "google_workspace_mcp/update_drive_file": 4.484106000745669,
+    "image-gen-server/generate_image": 4.47158349561505,
+    "imagesorcery/blur": 1.9714274967554957,
+    "imagesorcery/crop": 1.3111564912833273,
+    "imagesorcery/detect": 5.133023019880056,
+    "imagesorcery/fill": 1.8743019900284708,
+    "imagesorcery/overlay": 2.63402855489403,
+    "imagesorcery/resize": 1.990652468521148,
+    "lucidity-mcp/analyze_changes": 2.4739339714869857,
+    "mcp-git-ingest/git_directory_structure": 1.0820319585036486,
+    "mcp-git-ingest/git_read_important_files": 0.8176655101124197,
+    "paper-search/download_arxiv": 0.9275664924643934,
+    "paper-search/download_doaj": 1.9707085157278925,
+    "paper-search/download_hal": 2.1660705097019672,
+    "paper-search/download_scihub": 0.5164459580555558,
+    "paper-search/download_semantic": 1.773804018739611,
+    "paper-search/download_ssrn": 2.005174435907975,
+    "paper-search/download_with_fallback": 2.596820500912145,
+    "paper-search/download_zenodo": 2.1143595222383738,
+    "paper-search/read_arxiv_paper": -0.8843914838507771,
+    "paper-search/read_citeseerx_paper": 1.9236044900026172,
+    "paper-search/read_doaj_paper": 2.6014710019808263,
+    "paper-search/read_hal_paper": 2.7777004870586097,
+    "paper-search/read_iacr_paper": 1.9110285211354494,
+    "paper-search/read_semantic_paper": 0.6001805304549634,
+    "paper-search/read_ssrn_paper": 1.6938335029408336,
+    "paper-search/read_zenodo_paper": 2.0801540231332183,
+    "python-interpreter/install_package": 7.345678022829816,
+    "python-interpreter/list_installed_packages": 7.6669630070682615,
+    "python-interpreter/run_python_file": 7.670313469134271,
+    "reaper/analyze_audio_files": 0.48218152369372547,
+    "strava-mcp-server/get_activities": 0.07754054968245327,
+    "uml-mcp/generate_uml": -0.015216006431728601,
+    "uml-mcp/generate_uml_image": -0.0022760359570384026
+  },
+  "corpus_added_ms_median": 1.9810399826383218,
+  "corpus_added_ms_max": 7.670313469134271,
+  "incomplete": [],
+  "with_failures": [
+    {
+      "tool": "google_workspace_mcp/create_drive_file",
+      "config": "per_tool",
+      "failures": 40
+    },
+    {
+      "tool": "google_workspace_mcp/send_gmail_message",
+      "config": "original",
+      "failures": 33
+    },
+    {
+      "tool": "google_workspace_mcp/send_gmail_message",
+      "config": "per_tool",
+      "failures": 33
+    },
+    {
+      "tool": "google_workspace_mcp/send_gmail_message",
+      "config": "toolpartition",
+      "failures": 33
+    },
+    {
+      "tool": "google_workspace_mcp/send_gmail_message",
+      "config": "toolpartition_cached",
+      "failures": 33
+    },
+    {
+      "tool": "imagesorcery/detect",
+      "config": "original",
+      "failures": 40
+    },
+    {
+      "tool": "imagesorcery/detect",
+      "config": "per_tool",
+      "failures": 40
+    },
+    {
+      "tool": "imagesorcery/detect",
+      "config": "toolpartition",
+      "failures": 40
+    },
+    {
+      "tool": "imagesorcery/detect",
+      "config": "toolpartition_cached",
+      "failures": 40
+    },
+    {
+      "tool": "imagesorcery/overlay",
+      "config": "original",
+      "failures": 50
+    },
+    {
+      "tool": "imagesorcery/overlay",
+      "config": "per_tool",
+      "failures": 50
+    },
+    {
+      "tool": "imagesorcery/overlay",
+      "config": "toolpartition",
+      "failures": 50
+    },
+    {
+      "tool": "imagesorcery/overlay",
+      "config": "toolpartition_cached",
+      "failures": 50
+    },
+    {
+      "tool": "imagesorcery/resize",
+      "config": "original",
+      "failures": 50
+    },
+    {
+      "tool": "imagesorcery/resize",
+      "config": "per_tool",
+      "failures": 50
+    },
+    {
+      "tool": "imagesorcery/resize",
+      "config": "toolpartition",
+      "failures": 50
+    },
+    {
+      "tool": "imagesorcery/resize",
+      "config": "toolpartition_cached",
+      "failures": 50
+    },
+    {
+      "tool": "paper-search/download_citeseerx",
+      "config": "original",
+      "failures": 200
+    },
+    {
+      "tool": "paper-search/download_citeseerx",
+      "config": "per_tool",
+      "failures": 200
+    },
+    {
+      "tool": "paper-search/download_citeseerx",
+      "config": "toolpartition",
+      "failures": 200
+    },
+    {
+      "tool": "paper-search/download_citeseerx",
+      "config": "toolpartition_cached",
+      "failures": 200
+    }
+  ],
+  "backend_comparison": {
+    "source": "history/rq5_16tools/rq5.json",
+    "tools": 20,
+    "calls_per_configuration": 1000,
+    "original_median_of_medians_ms": 3.6390759923961014,
+    "rewritten_median_of_medians_ms": 3.6758809874299914,
+    "toolpartition_uncached_median_of_medians_ms": 76.3481434842106,
+    "toolpartition_cached_median_of_medians_ms": 5.115998530527577,
+    "cedarpy_uncached_median_of_medians_ms": 7.9925280006136745,
+    "cedarpy_cached_median_of_medians_ms": 5.107503529870883
+  }
+}

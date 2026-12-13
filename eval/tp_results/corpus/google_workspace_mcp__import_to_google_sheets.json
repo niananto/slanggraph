@@ -1,0 +1,63 @@
+{
+  "id": "google_workspace_mcp/import_to_google_sheets",
+  "status": "preserved",
+  "tier": "A",
+  "stage": "",
+  "reason": "",
+  "accesses": {
+    "table": 0,
+    "tracer": 2,
+    "unknown": 0
+  },
+  "by_action": {
+    "net::connect": 1,
+    "fs::read": 1
+  },
+  "partitions": [
+    {
+      "id": "import_to_google_sheets__p0_mixed",
+      "coarsened": "decorator",
+      "accesses": 4
+    },
+    {
+      "id": "import_to_google_sheets__p1_mixed",
+      "coarsened": "one_statement",
+      "accesses": 2
+    }
+  ],
+  "privileged_partitions": 2,
+  "coarsened": [
+    "decorator",
+    "one_statement"
+  ],
+  "difftest": "preserved",
+  "level": 0,
+  "benign_ok": [
+    true,
+    true,
+    true,
+    true
+  ],
+  "policies_valid": {
+    "toolpartition": true,
+    "toolpartition+hosts": true,
+    "per_tool": true,
+    "per_requirement": true
+  },
+  "runtime_derived": [
+    "redirect"
+  ],
+  "warnings": [
+    "/scratch/.tmp/tp-google_workspace_mcp__import_to_google_sheets-qflbyc5q/src/taylorwilsdon__google_workspace_mcp@54b1c56f7f99/gdrive/drive_tools.py:1628:11: net::connect found by the tracer only",
+    "/scratch/.tmp/tp-google_workspace_mcp__import_to_google_sheets-qflbyc5q/src/taylorwilsdon__google_workspace_mcp@54b1c56f7f99/gdrive/drive_tools.py:1628:11: fs::read found by the tracer only"
+  ],
+  "seconds": {
+    "locate": 2.5990539719932713,
+    "rewrite_and_difftest": 4.643814219976775,
+    "attacks": 31.0765172339743
+  },
+  "attacks": {
+    "count": 3,
+    "false_denials": {}
+  }
+}

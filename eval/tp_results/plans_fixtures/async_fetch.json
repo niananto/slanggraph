@@ -1,0 +1,164 @@
+{
+  "tool": "async_fetch",
+  "filename": "/scratch/agentic/slanggraph/toolpartition/tests/fixtures/async_fetch.py",
+  "whole": null,
+  "coarsen": 0,
+  "warnings": [],
+  "nested": [],
+  "partitions": [
+    {
+      "id": "async_fetch__p1_net_connect",
+      "index": 1,
+      "action": "net::connect",
+      "pattern": {
+        "kind": "host",
+        "manifest": "@{arg__url}",
+        "cedar_like": "*",
+        "arg_bound": true
+      },
+      "stmt_span": [
+        19,
+        19
+      ],
+      "coarsened": null,
+      "accesses": [
+        {
+          "site": "/scratch/agentic/slanggraph/toolpartition/tests/fixtures/async_fetch.py:19:22",
+          "function": "async_fetch",
+          "action": "net::connect",
+          "pattern": {
+            "kind": "host",
+            "manifest": "@{arg__url}",
+            "cedar_like": "*",
+            "arg_bound": true
+          },
+          "source": "table",
+          "inputs_used": [
+            "arg__url"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "async_fetch__p2_fs_read",
+      "index": 2,
+      "action": "fs::read",
+      "pattern": {
+        "kind": "path",
+        "manifest": "~/docs/@{arg__name}",
+        "cedar_like": "~/docs/*",
+        "arg_bound": true
+      },
+      "stmt_span": [
+        20,
+        22
+      ],
+      "coarsened": null,
+      "accesses": [
+        {
+          "site": "/scratch/agentic/slanggraph/toolpartition/tests/fixtures/async_fetch.py:12:9",
+          "function": "_read",
+          "action": "fs::read",
+          "pattern": {
+            "kind": "path",
+            "manifest": "~/docs/@{arg__name}",
+            "cedar_like": "~/docs/*",
+            "arg_bound": true
+          },
+          "source": "table",
+          "inputs_used": [
+            "arg__name"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "async_fetch__p3_net_connect",
+      "index": 3,
+      "action": "net::connect",
+      "pattern": {
+        "kind": "host",
+        "manifest": "https://store.internal/items",
+        "cedar_like": "store.internal",
+        "arg_bound": false
+      },
+      "stmt_span": [
+        23,
+        23
+      ],
+      "coarsened": null,
+      "accesses": [
+        {
+          "site": "/scratch/agentic/slanggraph/toolpartition/tests/fixtures/async_fetch.py:23:23",
+          "function": "async_fetch",
+          "action": "net::connect",
+          "pattern": {
+            "kind": "host",
+            "manifest": "https://store.internal/items",
+            "cedar_like": "store.internal",
+            "arg_bound": false
+          },
+          "source": "table",
+          "inputs_used": []
+        }
+      ]
+    },
+    {
+      "id": "async_fetch__p4_none",
+      "index": 4,
+      "action": null,
+      "pattern": null,
+      "stmt_span": [
+        24,
+        24
+      ],
+      "coarsened": null,
+      "accesses": []
+    }
+  ],
+  "call_accesses": [
+    {
+      "site": "/scratch/agentic/slanggraph/toolpartition/tests/fixtures/async_fetch.py:19:22",
+      "function": "async_fetch",
+      "action": "net::connect",
+      "pattern": {
+        "kind": "host",
+        "manifest": "@{arg__url}",
+        "cedar_like": "*",
+        "arg_bound": true
+      },
+      "source": "table",
+      "inputs_used": [
+        "arg__url"
+      ]
+    },
+    {
+      "site": "/scratch/agentic/slanggraph/toolpartition/tests/fixtures/async_fetch.py:12:9",
+      "function": "_read",
+      "action": "fs::read",
+      "pattern": {
+        "kind": "path",
+        "manifest": "~/docs/@{arg__name}",
+        "cedar_like": "~/docs/*",
+        "arg_bound": true
+      },
+      "source": "table",
+      "inputs_used": [
+        "arg__name"
+      ]
+    },
+    {
+      "site": "/scratch/agentic/slanggraph/toolpartition/tests/fixtures/async_fetch.py:23:23",
+      "function": "async_fetch",
+      "action": "net::connect",
+      "pattern": {
+        "kind": "host",
+        "manifest": "https://store.internal/items",
+        "cedar_like": "store.internal",
+        "arg_bound": false
+      },
+      "source": "table",
+      "inputs_used": []
+    }
+  ]
+}

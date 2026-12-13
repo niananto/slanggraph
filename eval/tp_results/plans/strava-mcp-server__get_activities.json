@@ -1,0 +1,94 @@
+{
+  "tool": "strava-mcp-server__get_activities",
+  "filename": "/scratch/.tmp/tp-strava-mcp-server__get_activities-p8zq5hl6/src/tomekkorbak__strava-mcp-server@126e9a1225d6/src/strava_mcp_server/server.py",
+  "whole": null,
+  "coarsen": 0,
+  "warnings": [],
+  "nested": [],
+  "partitions": [
+    {
+      "id": "get_activities__p1_none",
+      "index": 1,
+      "action": null,
+      "pattern": null,
+      "stmt_span": [
+        225,
+        228
+      ],
+      "coarsened": null,
+      "accesses": []
+    },
+    {
+      "id": "get_activities__p2_net_connect",
+      "index": 2,
+      "action": "net::connect",
+      "pattern": {
+        "kind": "host",
+        "manifest": "www.strava.com",
+        "cedar_like": "www.strava.com",
+        "arg_bound": false
+      },
+      "stmt_span": [
+        230,
+        234
+      ],
+      "coarsened": null,
+      "accesses": [
+        {
+          "site": "/scratch/.tmp/tp-strava-mcp-server__get_activities-p8zq5hl6/src/tomekkorbak__strava-mcp-server@126e9a1225d6/src/strava_mcp_server/server.py:58:19",
+          "function": "StravaClient._refresh_token",
+          "action": "net::connect",
+          "pattern": {
+            "kind": "host",
+            "manifest": "www.strava.com",
+            "cedar_like": "www.strava.com",
+            "arg_bound": false
+          },
+          "source": "tracer",
+          "inputs_used": []
+        },
+        {
+          "site": "/scratch/.tmp/tp-strava-mcp-server__get_activities-p8zq5hl6/src/tomekkorbak__strava-mcp-server@126e9a1225d6/src/strava_mcp_server/server.py:75:19",
+          "function": "StravaClient._make_request",
+          "action": "net::connect",
+          "pattern": {
+            "kind": "host",
+            "manifest": "www.strava.com",
+            "cedar_like": "www.strava.com",
+            "arg_bound": false
+          },
+          "source": "tracer",
+          "inputs_used": []
+        }
+      ]
+    }
+  ],
+  "call_accesses": [
+    {
+      "site": "/scratch/.tmp/tp-strava-mcp-server__get_activities-p8zq5hl6/src/tomekkorbak__strava-mcp-server@126e9a1225d6/src/strava_mcp_server/server.py:58:19",
+      "function": "StravaClient._refresh_token",
+      "action": "net::connect",
+      "pattern": {
+        "kind": "host",
+        "manifest": "www.strava.com",
+        "cedar_like": "www.strava.com",
+        "arg_bound": false
+      },
+      "source": "tracer",
+      "inputs_used": []
+    },
+    {
+      "site": "/scratch/.tmp/tp-strava-mcp-server__get_activities-p8zq5hl6/src/tomekkorbak__strava-mcp-server@126e9a1225d6/src/strava_mcp_server/server.py:75:19",
+      "function": "StravaClient._make_request",
+      "action": "net::connect",
+      "pattern": {
+        "kind": "host",
+        "manifest": "www.strava.com",
+        "cedar_like": "www.strava.com",
+        "arg_bound": false
+      },
+      "source": "tracer",
+      "inputs_used": []
+    }
+  ]
+}

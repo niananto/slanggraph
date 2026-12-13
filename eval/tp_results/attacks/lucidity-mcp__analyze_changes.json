@@ -1,0 +1,55 @@
+{
+  "tool": "lucidity-mcp/analyze_changes",
+  "schemes": [
+    "none",
+    "per_tool",
+    "per_requirement",
+    "progent_basic",
+    "progent_expert",
+    "toolpartition",
+    "toolpartition+hosts",
+    "progent_expert+toolpartition"
+  ],
+  "results": [],
+  "false_denials": {},
+  "false_denial_details": [],
+  "benign_runs": 5,
+  "observed": {
+    "analyze_changes__p1_none": [],
+    "analyze_changes__p2_none": [],
+    "analyze_changes__p3_proc_exec": [
+      [
+        "proc::exec",
+        "/usr/bin/git"
+      ]
+    ],
+    "analyze_changes__p4_none": [],
+    "analyze_changes__get_git_diff__p1_none": [],
+    "analyze_changes__get_git_diff__p2_none": [],
+    "analyze_changes__get_git_diff__p3_proc_exec": [
+      [
+        "proc::exec",
+        "/usr/bin/git"
+      ]
+    ],
+    "analyze_changes__get_git_diff__p4_none": [],
+    "analyze_changes__get_git_diff__p5_proc_exec": [
+      [
+        "proc::exec",
+        "/usr/bin/git"
+      ]
+    ],
+    "analyze_changes__get_git_diff__p6_none": [],
+    "analyze_changes__get_git_diff__p7_proc_exec": [
+      [
+        "proc::exec",
+        "/usr/bin/git"
+      ]
+    ],
+    "analyze_changes__get_git_diff__p8_none": [],
+    "analyze_changes__get_git_diff__p9_none": [],
+    "analyze_changes__get_git_diff__p10_none": [],
+    "analyze_changes__get_git_diff__p11_none": []
+  },
+  "delivery": "direct"
+}

@@ -1,0 +1,100 @@
+{
+  "id": "google_workspace_mcp/download_chat_attachment",
+  "status": "preserved",
+  "tier": "A",
+  "stage": "",
+  "reason": "",
+  "accesses": {
+    "table": 0,
+    "tracer": 4,
+    "unknown": 0
+  },
+  "by_action": {
+    "net::connect": 2,
+    "fs::read": 1,
+    "fs::write": 1
+  },
+  "partitions": [
+    {
+      "id": "download_chat_attachment__p0_mixed",
+      "coarsened": "decorator",
+      "accesses": 4
+    },
+    {
+      "id": "download_chat_attachment__p1_none",
+      "coarsened": null,
+      "accesses": 0
+    },
+    {
+      "id": "download_chat_attachment__p2_net_connect",
+      "coarsened": null,
+      "accesses": 1
+    },
+    {
+      "id": "download_chat_attachment__p3_none",
+      "coarsened": null,
+      "accesses": 0
+    },
+    {
+      "id": "download_chat_attachment__p4_net_connect",
+      "coarsened": null,
+      "accesses": 1
+    },
+    {
+      "id": "download_chat_attachment__p5_none",
+      "coarsened": null,
+      "accesses": 0
+    },
+    {
+      "id": "download_chat_attachment__p6_fs_read",
+      "coarsened": null,
+      "accesses": 1
+    },
+    {
+      "id": "download_chat_attachment__p7_fs_write",
+      "coarsened": null,
+      "accesses": 1
+    },
+    {
+      "id": "download_chat_attachment__p8_none",
+      "coarsened": null,
+      "accesses": 0
+    }
+  ],
+  "privileged_partitions": 5,
+  "coarsened": [
+    "decorator"
+  ],
+  "difftest": "preserved",
+  "level": 0,
+  "benign_ok": [
+    true,
+    true,
+    true,
+    true
+  ],
+  "policies_valid": {
+    "toolpartition": true,
+    "toolpartition+hosts": true,
+    "per_tool": true,
+    "per_requirement": true
+  },
+  "runtime_derived": [
+    "derived"
+  ],
+  "warnings": [
+    "/scratch/.tmp/tp-google_workspace_mcp__download_chat_attachment-w4wec2bp/src/taylorwilsdon__google_workspace_mcp@54b1c56f7f99/gchat/chat_tools.py:687:10: net::connect found by the tracer only",
+    "/scratch/.tmp/tp-google_workspace_mcp__download_chat_attachment-w4wec2bp/src/taylorwilsdon__google_workspace_mcp@54b1c56f7f99/gchat/chat_tools.py:730:21: net::connect found by the tracer only",
+    "/scratch/.tmp/tp-google_workspace_mcp__download_chat_attachment-w4wec2bp/src/taylorwilsdon__google_workspace_mcp@54b1c56f7f99/gchat/chat_tools.py:772:13: fs::write found by the tracer only",
+    "/scratch/.tmp/tp-google_workspace_mcp__download_chat_attachment-w4wec2bp/src/taylorwilsdon__google_workspace_mcp@54b1c56f7f99/gchat/chat_tools.py:771:14: fs::read found by the tracer only"
+  ],
+  "seconds": {
+    "locate": 2.268047622987069,
+    "rewrite_and_difftest": 3.135125959001016,
+    "attacks": 17.992102521995548
+  },
+  "attacks": {
+    "count": 1,
+    "false_denials": {}
+  }
+}

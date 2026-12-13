@@ -1,0 +1,47 @@
+{
+  "id": "paper-search/read_base_paper",
+  "status": "failed_preservation",
+  "tier": "A",
+  "stage": "difftest",
+  "reason": "rewrite: method uses super() or __class__",
+  "accesses": {
+    "table": 0,
+    "tracer": 4,
+    "unknown": 0
+  },
+  "by_action": {
+    "net::connect": 2,
+    "fs::write": 1,
+    "fs::read": 1
+  },
+  "partitions": [],
+  "privileged_partitions": 0,
+  "coarsened": [],
+  "difftest": "failed_preservation",
+  "level": 3,
+  "benign_ok": [
+    true,
+    true,
+    true
+  ],
+  "policies_valid": {},
+  "runtime_derived": [
+    "derived",
+    "redirect"
+  ],
+  "warnings": [
+    "/scratch/.tmp/tp-paper-search__read_base_paper-y4u4kt9n/src/openags__paper-search-mcp@234678ab2310/paper_search_mcp/academic_platforms/base_search.py:59:17: net::connect found by the tracer only",
+    "/scratch/.tmp/tp-paper-search__read_base_paper-y4u4kt9n/src/openags__paper-search-mcp@234678ab2310/paper_search_mcp/academic_platforms/base_search.py:172:19: net::connect found by the tracer only",
+    "/scratch/.tmp/tp-paper-search__read_base_paper-y4u4kt9n/src/openags__paper-search-mcp@234678ab2310/paper_search_mcp/academic_platforms/base_search.py:172:19: fs::write found by the tracer only",
+    "/scratch/.tmp/tp-paper-search__read_base_paper-y4u4kt9n/src/openags__paper-search-mcp@234678ab2310/paper_search_mcp/academic_platforms/base_search.py:218:19: fs::read found by the tracer only",
+    "difftest level 0: rewrite: method uses super() or __class__",
+    "difftest level 1: rewrite: method uses super() or __class__",
+    "difftest level 2: rewrite: method uses super() or __class__",
+    "difftest level 3: rewrite: method uses super() or __class__"
+  ],
+  "seconds": {
+    "locate": 0.5978279130067676,
+    "rewrite_and_difftest": 0.1587028349749744
+  },
+  "attacks": {}
+}

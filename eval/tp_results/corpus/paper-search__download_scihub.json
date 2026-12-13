@@ -1,0 +1,70 @@
+{
+  "id": "paper-search/download_scihub",
+  "status": "preserved",
+  "tier": "A",
+  "stage": "",
+  "reason": "",
+  "accesses": {
+    "table": 0,
+    "tracer": 3,
+    "unknown": 0
+  },
+  "by_action": {
+    "fs::write": 2,
+    "net::connect": 1
+  },
+  "partitions": [
+    {
+      "id": "download_scihub__p1_fs_write",
+      "coarsened": null,
+      "accesses": 1
+    },
+    {
+      "id": "download_scihub__p2_mixed",
+      "coarsened": "one_statement",
+      "accesses": 2
+    },
+    {
+      "id": "download_scihub__p3_none",
+      "coarsened": null,
+      "accesses": 0
+    }
+  ],
+  "privileged_partitions": 2,
+  "coarsened": [
+    "one_statement"
+  ],
+  "difftest": "preserved",
+  "level": 0,
+  "benign_ok": [
+    true,
+    true,
+    true
+  ],
+  "policies_valid": {
+    "toolpartition": true,
+    "toolpartition+hosts": true,
+    "per_tool": true,
+    "per_requirement": true
+  },
+  "runtime_derived": [
+    "derived",
+    "redirect"
+  ],
+  "warnings": [
+    "/scratch/.tmp/tp-paper-search__download_scihub-jpc6q8mm/src/openags__paper-search-mcp@234678ab2310/paper_search_mcp/server.py:749:14: fs::write found by the tracer only",
+    "/scratch/.tmp/tp-paper-search__download_scihub-jpc6q8mm/src/openags__paper-search-mcp@234678ab2310/paper_search_mcp/server.py:750:13: net::connect found by the tracer only",
+    "/scratch/.tmp/tp-paper-search__download_scihub-jpc6q8mm/src/openags__paper-search-mcp@234678ab2310/paper_search_mcp/server.py:750:13: fs::write found by the tracer only"
+  ],
+  "seconds": {
+    "locate": 1.177182458981406,
+    "rewrite_and_difftest": 1.071616253000684,
+    "attacks": 10.566746021970175
+  },
+  "attacks": {
+    "count": 3,
+    "false_denials": {
+      "toolpartition+hosts": 2
+    }
+  }
+}

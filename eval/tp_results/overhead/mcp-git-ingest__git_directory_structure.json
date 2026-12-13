@@ -1,0 +1,53 @@
+{
+  "tool": "mcp-git-ingest/git_directory_structure",
+  "examples": 4,
+  "requested_calls": 200,
+  "warmup_calls": 5,
+  "backend": "cedarpy",
+  "budget_seconds": 600.0,
+  "privileged_partitions": 7,
+  "partitions": 13,
+  "rewrite_ms": 61.75071600591764,
+  "calls": {
+    "original": {
+      "n": 200,
+      "median_ms": 0.23127999156713486,
+      "p95_ms": 0.2965409657917917,
+      "mean_ms": 0.23777535097906366,
+      "failures": 0
+    },
+    "per_tool": {
+      "n": 200,
+      "median_ms": 2.477553498465568,
+      "p95_ms": 2.5697440141811967,
+      "mean_ms": 2.4670028963009827,
+      "failures": 0,
+      "authorizations_per_call": 1.0,
+      "cache_hits_per_call": 0.0,
+      "cedarpy_calls_per_call": 8.0,
+      "cedarpy_requests_per_call": 16.0
+    },
+    "toolpartition": {
+      "n": 200,
+      "median_ms": 3.5595854569692165,
+      "p95_ms": 3.6569650401361287,
+      "mean_ms": 3.5480053862556815,
+      "failures": 0,
+      "authorizations_per_call": 3.0,
+      "cache_hits_per_call": 0.0,
+      "cedarpy_calls_per_call": 13.0,
+      "cedarpy_requests_per_call": 15.0
+    },
+    "toolpartition_cached": {
+      "n": 200,
+      "median_ms": 0.7321409939322621,
+      "p95_ms": 0.8250310202129185,
+      "mean_ms": 0.7171524607110769,
+      "failures": 0,
+      "authorizations_per_call": 0.0,
+      "cache_hits_per_call": 3.0,
+      "cedarpy_calls_per_call": 0.0,
+      "cedarpy_requests_per_call": 0.0
+    }
+  }
+}

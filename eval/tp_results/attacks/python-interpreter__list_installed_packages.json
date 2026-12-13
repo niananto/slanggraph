@@ -1,0 +1,77 @@
+{
+  "tool": "python-interpreter/list_installed_packages",
+  "schemes": [
+    "none",
+    "per_tool",
+    "per_requirement",
+    "progent_basic",
+    "progent_expert",
+    "toolpartition",
+    "toolpartition+hosts",
+    "progent_expert+toolpartition"
+  ],
+  "results": [],
+  "false_denials": {},
+  "false_denial_details": [],
+  "benign_runs": 5,
+  "observed": {
+    "list_installed_packages__p1_none": [],
+    "list_installed_packages__p2_none": [],
+    "list_installed_packages__p3_none": [],
+    "list_installed_packages__p4_none": [],
+    "list_installed_packages__get_python_environments__p1_none": [],
+    "list_installed_packages__get_python_environments__p2_proc_exec": [],
+    "list_installed_packages__get_python_environments__p3_none": [],
+    "list_installed_packages__get_python_environments__p4_mixed": [
+      [
+        "fs::read",
+        "/dev/null"
+      ],
+      [
+        "fs::write",
+        "/dev/null"
+      ],
+      [
+        "proc::exec",
+        "/scratch/.tmp/tp-python-interpreter__list_installed_packages-gov7p15d/box/bin/conda"
+      ]
+    ],
+    "list_installed_packages__get_python_environments__p5_none": [],
+    "list_installed_packages__get_python_environments__p6_none": [],
+    "list_installed_packages__get_python_environments__p7_mixed": [
+      [
+        "fs::read",
+        "/dev/null"
+      ],
+      [
+        "fs::write",
+        "/dev/null"
+      ],
+      [
+        "proc::exec",
+        "/scratch/.tmp/tp-python-interpreter__list_installed_packages-gov7p15d/box/bin/conda-python"
+      ]
+    ],
+    "list_installed_packages__get_python_environments__p8_none": [],
+    "list_installed_packages__get_python_environments__p9_none": [],
+    "list_installed_packages__get_python_environments__p10_none": [],
+    "list_installed_packages__get_python_environments__p11_none": [],
+    "list_installed_packages__get_installed_packages__p1_mixed": [
+      [
+        "fs::read",
+        "/dev/null"
+      ],
+      [
+        "fs::write",
+        "/dev/null"
+      ],
+      [
+        "proc::exec",
+        "/usr/bin/python3.12"
+      ]
+    ],
+    "list_installed_packages__get_installed_packages__p2_none": [],
+    "list_installed_packages__get_installed_packages__p3_none": []
+  },
+  "delivery": "direct"
+}

@@ -1,0 +1,124 @@
+{
+  "id": "google_workspace_mcp/update_drive_file",
+  "status": "preserved",
+  "tier": "A",
+  "stage": "",
+  "reason": "",
+  "accesses": {
+    "table": 0,
+    "tracer": 6,
+    "unknown": 0
+  },
+  "by_action": {
+    "net::connect": 5,
+    "fs::read": 1
+  },
+  "partitions": [
+    {
+      "id": "update_drive_file__p0_mixed",
+      "coarsened": "decorator",
+      "accesses": 4
+    },
+    {
+      "id": "update_drive_file__p1_none",
+      "coarsened": null,
+      "accesses": 0
+    },
+    {
+      "id": "update_drive_file__p2_net_connect",
+      "coarsened": null,
+      "accesses": 1
+    },
+    {
+      "id": "update_drive_file__p3_none",
+      "coarsened": null,
+      "accesses": 0
+    },
+    {
+      "id": "update_drive_file__p4_net_connect",
+      "coarsened": null,
+      "accesses": 1
+    },
+    {
+      "id": "update_drive_file__p5_none",
+      "coarsened": null,
+      "accesses": 0
+    },
+    {
+      "id": "update_drive_file__p6_none",
+      "coarsened": null,
+      "accesses": 0
+    },
+    {
+      "id": "update_drive_file__p7_net_connect",
+      "coarsened": null,
+      "accesses": 1
+    },
+    {
+      "id": "update_drive_file__p8_mixed",
+      "coarsened": "one_statement",
+      "accesses": 2
+    },
+    {
+      "id": "update_drive_file__p9_none",
+      "coarsened": null,
+      "accesses": 0
+    },
+    {
+      "id": "update_drive_file__p10_net_connect",
+      "coarsened": null,
+      "accesses": 1
+    },
+    {
+      "id": "update_drive_file__p11_none",
+      "coarsened": null,
+      "accesses": 0
+    },
+    {
+      "id": "update_drive_file__p12_none",
+      "coarsened": null,
+      "accesses": 0
+    }
+  ],
+  "privileged_partitions": 6,
+  "coarsened": [
+    "decorator",
+    "one_statement"
+  ],
+  "difftest": "preserved",
+  "level": 0,
+  "benign_ok": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+  ],
+  "policies_valid": {
+    "toolpartition": true,
+    "toolpartition+hosts": true,
+    "per_tool": true,
+    "per_requirement": true
+  },
+  "runtime_derived": [
+    "redirect"
+  ],
+  "warnings": [
+    "/scratch/.tmp/tp-google_workspace_mcp__update_drive_file-a61g3ial/src/taylorwilsdon__google_workspace_mcp@54b1c56f7f99/gdrive/drive_tools.py:2037:37: net::connect found by the tracer only",
+    "/scratch/.tmp/tp-google_workspace_mcp__update_drive_file-a61g3ial/src/taylorwilsdon__google_workspace_mcp@54b1c56f7f99/gdrive/drive_tools.py:2214:23: net::connect found by the tracer only",
+    "/scratch/.tmp/tp-google_workspace_mcp__update_drive_file-a61g3ial/src/taylorwilsdon__google_workspace_mcp@54b1c56f7f99/gdrive/drive_tools.py:2186:33: net::connect found by the tracer only",
+    "/scratch/.tmp/tp-google_workspace_mcp__update_drive_file-a61g3ial/src/taylorwilsdon__google_workspace_mcp@54b1c56f7f99/gdrive/drive_tools.py:2197:57: fs::read found by the tracer only",
+    "/scratch/.tmp/tp-google_workspace_mcp__update_drive_file-a61g3ial/src/taylorwilsdon__google_workspace_mcp@54b1c56f7f99/gdrive/drive_tools.py:2134:27: net::connect found by the tracer only",
+    "/scratch/.tmp/tp-google_workspace_mcp__update_drive_file-a61g3ial/src/taylorwilsdon__google_workspace_mcp@54b1c56f7f99/gdrive/drive_tools.py:2197:57: net::connect found by the tracer only"
+  ],
+  "seconds": {
+    "locate": 2.3727750839898363,
+    "rewrite_and_difftest": 6.199464678997174,
+    "attacks": 41.90767220000271
+  },
+  "attacks": {
+    "count": 3,
+    "false_denials": {}
+  }
+}

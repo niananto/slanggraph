@@ -1,0 +1,93 @@
+{
+  "tool": "uml-mcp__generate_uml",
+  "filename": "/scratch/.tmp/tp-uml-mcp__generate_uml-rrk8p54s/src/antoinebou12__uml-mcp@e3c007de860f/mcp_core/tools/diagram_tools.py",
+  "whole": null,
+  "coarsen": 0,
+  "warnings": [],
+  "nested": [],
+  "partitions": [
+    {
+      "id": "generate_uml__p1_none",
+      "index": 1,
+      "action": null,
+      "pattern": null,
+      "stmt_span": [
+        267,
+        274
+      ],
+      "coarsened": null,
+      "accesses": []
+    },
+    {
+      "id": "generate_uml__p2_mixed",
+      "index": 2,
+      "action": null,
+      "pattern": null,
+      "stmt_span": [
+        275,
+        285
+      ],
+      "coarsened": "one_statement",
+      "accesses": [
+        {
+          "site": "/scratch/.tmp/tp-uml-mcp__generate_uml-rrk8p54s/src/antoinebou12__uml-mcp@e3c007de860f/mcp_core/tools/diagram_tools.py:275:11",
+          "function": "generate_uml",
+          "action": "fs::write",
+          "pattern": {
+            "kind": "path",
+            "manifest": "@{arg__diagram_type}/../*",
+            "cedar_like": "*/../*",
+            "arg_bound": true
+          },
+          "source": "tracer",
+          "inputs_used": [
+            "arg__diagram_type"
+          ]
+        },
+        {
+          "site": "/scratch/.tmp/tp-uml-mcp__generate_uml-rrk8p54s/src/antoinebou12__uml-mcp@e3c007de860f/mcp_core/tools/diagram_tools.py:275:11",
+          "function": "generate_uml",
+          "action": "net::connect",
+          "pattern": {
+            "kind": "host",
+            "manifest": "kroki.io",
+            "cedar_like": "kroki.io",
+            "arg_bound": false
+          },
+          "source": "tracer",
+          "inputs_used": []
+        }
+      ]
+    }
+  ],
+  "call_accesses": [
+    {
+      "site": "/scratch/.tmp/tp-uml-mcp__generate_uml-rrk8p54s/src/antoinebou12__uml-mcp@e3c007de860f/mcp_core/tools/diagram_tools.py:275:11",
+      "function": "generate_uml",
+      "action": "fs::write",
+      "pattern": {
+        "kind": "path",
+        "manifest": "@{arg__diagram_type}/../*",
+        "cedar_like": "*/../*",
+        "arg_bound": true
+      },
+      "source": "tracer",
+      "inputs_used": [
+        "arg__diagram_type"
+      ]
+    },
+    {
+      "site": "/scratch/.tmp/tp-uml-mcp__generate_uml-rrk8p54s/src/antoinebou12__uml-mcp@e3c007de860f/mcp_core/tools/diagram_tools.py:275:11",
+      "function": "generate_uml",
+      "action": "net::connect",
+      "pattern": {
+        "kind": "host",
+        "manifest": "kroki.io",
+        "cedar_like": "kroki.io",
+        "arg_bound": false
+      },
+      "source": "tracer",
+      "inputs_used": []
+    }
+  ]
+}

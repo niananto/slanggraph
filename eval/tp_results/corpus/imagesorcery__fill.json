@@ -1,0 +1,111 @@
+{
+  "id": "imagesorcery/fill",
+  "status": "preserved",
+  "tier": "B",
+  "stage": "",
+  "reason": "",
+  "accesses": {
+    "table": 6,
+    "tracer": 0,
+    "unknown": 0
+  },
+  "by_action": {
+    "fs::read": 4,
+    "fs::write": 2
+  },
+  "partitions": [
+    {
+      "id": "fill__p1_none",
+      "coarsened": null,
+      "accesses": 0
+    },
+    {
+      "id": "fill__p2_fs_read",
+      "coarsened": null,
+      "accesses": 1
+    },
+    {
+      "id": "fill__p3_none",
+      "coarsened": null,
+      "accesses": 0
+    },
+    {
+      "id": "fill__p4_none",
+      "coarsened": null,
+      "accesses": 0
+    },
+    {
+      "id": "fill__p5_fs_read",
+      "coarsened": null,
+      "accesses": 1
+    },
+    {
+      "id": "fill__p6_none",
+      "coarsened": null,
+      "accesses": 0
+    },
+    {
+      "id": "fill__p7_mixed",
+      "coarsened": "one_statement",
+      "accesses": 2
+    },
+    {
+      "id": "fill__p8_none",
+      "coarsened": null,
+      "accesses": 0
+    },
+    {
+      "id": "fill__p9_fs_write",
+      "coarsened": null,
+      "accesses": 1
+    },
+    {
+      "id": "fill__p10_none",
+      "coarsened": null,
+      "accesses": 0
+    },
+    {
+      "id": "fill__p11_fs_write",
+      "coarsened": null,
+      "accesses": 1
+    },
+    {
+      "id": "fill__p12_none",
+      "coarsened": null,
+      "accesses": 0
+    }
+  ],
+  "privileged_partitions": 5,
+  "coarsened": [
+    "one_statement"
+  ],
+  "difftest": "preserved",
+  "level": 0,
+  "benign_ok": [
+    true,
+    true,
+    true,
+    true
+  ],
+  "policies_valid": {
+    "toolpartition": true,
+    "toolpartition+hosts": true,
+    "per_tool": true,
+    "per_requirement": true
+  },
+  "runtime_derived": [
+    "traversal"
+  ],
+  "warnings": [
+    "/scratch/.tmp/tp-imagesorcery__fill-vmx5h0i4/src/sunriseapps__imagesorcery-mcp@2f77957a0671/src/imagesorcery_mcp/tools/fill.py:208:39: every traced path lies under @{arg__input_path}/../*; narrowed from * (D49)"
+  ],
+  "seconds": {
+    "locate": 1.7315845160046592,
+    "rewrite_and_difftest": 0.7119309310219251,
+    "attacks": 3.958566057961434
+  },
+  "attacks": {
+    "count": 1,
+    "false_denials": {}
+  }
+}

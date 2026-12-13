@@ -1,0 +1,534 @@
+{
+  "tool": "gemini-image__transform_image_from_encoded",
+  "filename": "/scratch/.tmp/tp-gemini-image__transform_image_from_encoded-47_bxsyw/src/qhdrl12__mcp-server-gemini-image-generator@398037c39eae/src/mcp_server_gemini_image_generator/server.py",
+  "whole": null,
+  "coarsen": 0,
+  "warnings": [
+    "transform_image_from_encoded__p2_mixed: partitioned inside helper translate_prompt as transform_image_from_encoded__p2_none with 9 nested partitions",
+    "transform_image_from_encoded__translate_prompt__p2_mixed: partitioned inside helper call_gemini as transform_image_from_encoded__translate_prompt__p2_none with 5 nested partitions",
+    "transform_image_from_encoded__p3_mixed: partitioned inside helper process_image_transform as transform_image_from_encoded__p3_none with 15 nested partitions",
+    "transform_image_from_encoded__process_image_transform__p2_mixed: partitioned inside helper process_image_with_gemini as transform_image_from_encoded__process_image_transform__p2_none with 13 nested partitions",
+    "transform_image_from_encoded__process_image_with_gemini__p1_mixed: partitioned inside helper call_gemini as transform_image_from_encoded__process_image_with_gemini__p1_none with 5 nested partitions",
+    "transform_image_from_encoded__process_image_with_gemini__p2_mixed: partitioned inside helper convert_prompt_to_filename as transform_image_from_encoded__process_image_with_gemini__p2_none with 4 nested partitions"
+  ],
+  "nested": [
+    {
+      "inside": "transform_image_from_encoded__p2_none",
+      "helper": "translate_prompt",
+      "tool": "transform_image_from_encoded__translate_prompt"
+    },
+    {
+      "inside": "transform_image_from_encoded__p3_none",
+      "helper": "process_image_transform",
+      "tool": "transform_image_from_encoded__process_image_transform"
+    },
+    {
+      "inside": "transform_image_from_encoded__translate_prompt__p2_none",
+      "helper": "call_gemini",
+      "tool": "transform_image_from_encoded__call_gemini"
+    },
+    {
+      "inside": "transform_image_from_encoded__process_image_transform__p2_none",
+      "helper": "process_image_with_gemini",
+      "tool": "transform_image_from_encoded__process_image_with_gemini"
+    },
+    {
+      "inside": "transform_image_from_encoded__process_image_with_gemini__p1_none",
+      "helper": "call_gemini",
+      "tool": "transform_image_from_encoded__call_gemini"
+    },
+    {
+      "inside": "transform_image_from_encoded__process_image_with_gemini__p2_none",
+      "helper": "convert_prompt_to_filename",
+      "tool": "transform_image_from_encoded__convert_prompt_to_filename"
+    }
+  ],
+  "partitions": [
+    {
+      "id": "transform_image_from_encoded__p1_none",
+      "index": 1,
+      "action": null,
+      "pattern": null,
+      "stmt_span": [
+        292,
+        295
+      ],
+      "coarsened": null,
+      "accesses": []
+    },
+    {
+      "id": "transform_image_from_encoded__p2_none",
+      "index": 2,
+      "action": null,
+      "pattern": null,
+      "stmt_span": [
+        298,
+        298
+      ],
+      "coarsened": null,
+      "accesses": []
+    },
+    {
+      "id": "transform_image_from_encoded__p3_none",
+      "index": 3,
+      "action": null,
+      "pattern": null,
+      "stmt_span": [
+        301,
+        301
+      ],
+      "coarsened": null,
+      "accesses": []
+    },
+    {
+      "id": "transform_image_from_encoded__p4_none",
+      "index": 4,
+      "action": null,
+      "pattern": null,
+      "stmt_span": [
+        304,
+        306
+      ],
+      "coarsened": null,
+      "accesses": []
+    },
+    {
+      "id": "transform_image_from_encoded__p5_none",
+      "index": 5,
+      "action": null,
+      "pattern": null,
+      "stmt_span": [
+        308,
+        308
+      ],
+      "coarsened": null,
+      "accesses": []
+    },
+    {
+      "id": "transform_image_from_encoded__translate_prompt__p1_none",
+      "index": 1,
+      "action": null,
+      "pattern": null,
+      "stmt_span": [
+        135,
+        135
+      ],
+      "coarsened": null,
+      "accesses": []
+    },
+    {
+      "id": "transform_image_from_encoded__translate_prompt__p2_none",
+      "index": 2,
+      "action": null,
+      "pattern": null,
+      "stmt_span": [
+        138,
+        138
+      ],
+      "coarsened": null,
+      "accesses": []
+    },
+    {
+      "id": "transform_image_from_encoded__translate_prompt__p3_none",
+      "index": 3,
+      "action": null,
+      "pattern": null,
+      "stmt_span": [
+        139,
+        142
+      ],
+      "coarsened": null,
+      "accesses": []
+    },
+    {
+      "id": "transform_image_from_encoded__translate_prompt__p4_none",
+      "index": 4,
+      "action": null,
+      "pattern": null,
+      "stmt_span": [
+        145,
+        147
+      ],
+      "coarsened": null,
+      "accesses": []
+    },
+    {
+      "id": "transform_image_from_encoded__call_gemini__p1_env_read",
+      "index": 1,
+      "action": "env::read",
+      "pattern": {
+        "kind": "variable",
+        "manifest": "GEMINI_API_KEY",
+        "cedar_like": "GEMINI_API_KEY",
+        "arg_bound": false
+      },
+      "stmt_span": [
+        55,
+        55
+      ],
+      "coarsened": null,
+      "accesses": [
+        {
+          "site": "/scratch/.tmp/tp-gemini-image__transform_image_from_encoded-47_bxsyw/src/qhdrl12__mcp-server-gemini-image-generator@398037c39eae/src/mcp_server_gemini_image_generator/server.py:55:18",
+          "function": "call_gemini",
+          "action": "env::read",
+          "pattern": {
+            "kind": "variable",
+            "manifest": "GEMINI_API_KEY",
+            "cedar_like": "GEMINI_API_KEY",
+            "arg_bound": false
+          },
+          "source": "table",
+          "inputs_used": []
+        }
+      ]
+    },
+    {
+      "id": "transform_image_from_encoded__call_gemini__p2_none",
+      "index": 2,
+      "action": null,
+      "pattern": null,
+      "stmt_span": [
+        56,
+        59
+      ],
+      "coarsened": null,
+      "accesses": []
+    },
+    {
+      "id": "transform_image_from_encoded__call_gemini__p3_net_connect",
+      "index": 3,
+      "action": "net::connect",
+      "pattern": {
+        "kind": "host",
+        "manifest": "generativelanguage.googleapis.com",
+        "cedar_like": "generativelanguage.googleapis.com",
+        "arg_bound": false
+      },
+      "stmt_span": [
+        62,
+        66
+      ],
+      "coarsened": null,
+      "accesses": [
+        {
+          "site": "/scratch/.tmp/tp-gemini-image__transform_image_from_encoded-47_bxsyw/src/qhdrl12__mcp-server-gemini-image-generator@398037c39eae/src/mcp_server_gemini_image_generator/server.py:62:19",
+          "function": "call_gemini",
+          "action": "net::connect",
+          "pattern": {
+            "kind": "host",
+            "manifest": "generativelanguage.googleapis.com",
+            "cedar_like": "generativelanguage.googleapis.com",
+            "arg_bound": false
+          },
+          "source": "tracer",
+          "inputs_used": []
+        }
+      ]
+    },
+    {
+      "id": "transform_image_from_encoded__call_gemini__p4_none",
+      "index": 4,
+      "action": null,
+      "pattern": null,
+      "stmt_span": [
+        68,
+        79
+      ],
+      "coarsened": null,
+      "accesses": []
+    },
+    {
+      "id": "transform_image_from_encoded__call_gemini__p5_none",
+      "index": 5,
+      "action": null,
+      "pattern": null,
+      "stmt_span": [
+        82,
+        83
+      ],
+      "coarsened": null,
+      "accesses": []
+    },
+    {
+      "id": "transform_image_from_encoded__process_image_transform__p1_none",
+      "index": 1,
+      "action": null,
+      "pattern": null,
+      "stmt_span": [
+        203,
+        203
+      ],
+      "coarsened": null,
+      "accesses": []
+    },
+    {
+      "id": "transform_image_from_encoded__process_image_transform__p2_none",
+      "index": 2,
+      "action": null,
+      "pattern": null,
+      "stmt_span": [
+        206,
+        210
+      ],
+      "coarsened": null,
+      "accesses": []
+    },
+    {
+      "id": "transform_image_from_encoded__process_image_with_gemini__p1_none",
+      "index": 1,
+      "action": null,
+      "pattern": null,
+      "stmt_span": [
+        168,
+        174
+      ],
+      "coarsened": null,
+      "accesses": []
+    },
+    {
+      "id": "transform_image_from_encoded__process_image_with_gemini__p2_none",
+      "index": 2,
+      "action": null,
+      "pattern": null,
+      "stmt_span": [
+        177,
+        177
+      ],
+      "coarsened": null,
+      "accesses": []
+    },
+    {
+      "id": "transform_image_from_encoded__process_image_with_gemini__p3_mixed",
+      "index": 3,
+      "action": null,
+      "pattern": null,
+      "stmt_span": [
+        180,
+        180
+      ],
+      "coarsened": "one_statement",
+      "accesses": [
+        {
+          "site": "/scratch/.tmp/tp-gemini-image__transform_image_from_encoded-47_bxsyw/src/qhdrl12__mcp-server-gemini-image-generator@398037c39eae/src/mcp_server_gemini_image_generator/server.py:180:23",
+          "function": "process_image_with_gemini",
+          "action": "fs::read",
+          "pattern": {
+            "kind": "path",
+            "manifest": "*",
+            "cedar_like": "*",
+            "arg_bound": false
+          },
+          "source": "tracer",
+          "inputs_used": []
+        },
+        {
+          "site": "/scratch/.tmp/tp-gemini-image__transform_image_from_encoded-47_bxsyw/src/qhdrl12__mcp-server-gemini-image-generator@398037c39eae/src/mcp_server_gemini_image_generator/server.py:180:23",
+          "function": "process_image_with_gemini",
+          "action": "fs::write",
+          "pattern": {
+            "kind": "path",
+            "manifest": "*",
+            "cedar_like": "*",
+            "arg_bound": false
+          },
+          "source": "tracer",
+          "inputs_used": []
+        },
+        {
+          "site": "/scratch/.tmp/tp-gemini-image__transform_image_from_encoded-47_bxsyw/src/qhdrl12__mcp-server-gemini-image-generator@398037c39eae/src/mcp_server_gemini_image_generator/server.py:180:23",
+          "function": "process_image_with_gemini",
+          "action": "proc::exec",
+          "pattern": {
+            "kind": "program",
+            "manifest": "/scratch/.tmp/tp-gemini-image__transform_image_from_encoded-47_bxsyw/box/bin/xdg-open",
+            "cedar_like": "/scratch/.tmp/tp-gemini-image__transform_image_from_encoded-47_bxsyw/box/bin/xdg-open",
+            "arg_bound": false
+          },
+          "source": "tracer",
+          "inputs_used": []
+        }
+      ]
+    },
+    {
+      "id": "transform_image_from_encoded__process_image_with_gemini__p4_none",
+      "index": 4,
+      "action": null,
+      "pattern": null,
+      "stmt_span": [
+        182,
+        182
+      ],
+      "coarsened": null,
+      "accesses": []
+    },
+    {
+      "id": "transform_image_from_encoded__convert_prompt_to_filename__p1_none",
+      "index": 1,
+      "action": null,
+      "pattern": null,
+      "stmt_span": [
+        99,
+        108
+      ],
+      "coarsened": null,
+      "accesses": []
+    },
+    {
+      "id": "transform_image_from_encoded__convert_prompt_to_filename__p2_mixed",
+      "index": 2,
+      "action": null,
+      "pattern": null,
+      "stmt_span": [
+        111,
+        111
+      ],
+      "coarsened": "mixed_helper",
+      "accesses": [
+        {
+          "site": "/scratch/.tmp/tp-gemini-image__transform_image_from_encoded-47_bxsyw/src/qhdrl12__mcp-server-gemini-image-generator@398037c39eae/src/mcp_server_gemini_image_generator/server.py:62:19",
+          "function": "call_gemini",
+          "action": "net::connect",
+          "pattern": {
+            "kind": "host",
+            "manifest": "generativelanguage.googleapis.com",
+            "cedar_like": "generativelanguage.googleapis.com",
+            "arg_bound": false
+          },
+          "source": "tracer",
+          "inputs_used": []
+        },
+        {
+          "site": "/scratch/.tmp/tp-gemini-image__transform_image_from_encoded-47_bxsyw/src/qhdrl12__mcp-server-gemini-image-generator@398037c39eae/src/mcp_server_gemini_image_generator/server.py:55:18",
+          "function": "call_gemini",
+          "action": "env::read",
+          "pattern": {
+            "kind": "variable",
+            "manifest": "GEMINI_API_KEY",
+            "cedar_like": "GEMINI_API_KEY",
+            "arg_bound": false
+          },
+          "source": "table",
+          "inputs_used": []
+        }
+      ]
+    },
+    {
+      "id": "transform_image_from_encoded__convert_prompt_to_filename__p3_none",
+      "index": 3,
+      "action": null,
+      "pattern": null,
+      "stmt_span": [
+        112,
+        115
+      ],
+      "coarsened": null,
+      "accesses": []
+    },
+    {
+      "id": "transform_image_from_encoded__convert_prompt_to_filename__p4_none",
+      "index": 4,
+      "action": null,
+      "pattern": null,
+      "stmt_span": [
+        118,
+        121
+      ],
+      "coarsened": null,
+      "accesses": []
+    }
+  ],
+  "call_accesses": [
+    {
+      "site": "/scratch/.tmp/tp-gemini-image__transform_image_from_encoded-47_bxsyw/src/qhdrl12__mcp-server-gemini-image-generator@398037c39eae/src/mcp_server_gemini_image_generator/server.py:62:19",
+      "function": "call_gemini",
+      "action": "net::connect",
+      "pattern": {
+        "kind": "host",
+        "manifest": "generativelanguage.googleapis.com",
+        "cedar_like": "generativelanguage.googleapis.com",
+        "arg_bound": false
+      },
+      "source": "tracer",
+      "inputs_used": []
+    },
+    {
+      "site": "/scratch/.tmp/tp-gemini-image__transform_image_from_encoded-47_bxsyw/src/qhdrl12__mcp-server-gemini-image-generator@398037c39eae/src/mcp_server_gemini_image_generator/server.py:55:18",
+      "function": "call_gemini",
+      "action": "env::read",
+      "pattern": {
+        "kind": "variable",
+        "manifest": "GEMINI_API_KEY",
+        "cedar_like": "GEMINI_API_KEY",
+        "arg_bound": false
+      },
+      "source": "table",
+      "inputs_used": []
+    },
+    {
+      "site": "/scratch/.tmp/tp-gemini-image__transform_image_from_encoded-47_bxsyw/src/qhdrl12__mcp-server-gemini-image-generator@398037c39eae/src/mcp_server_gemini_image_generator/server.py:180:23",
+      "function": "process_image_with_gemini",
+      "action": "fs::read",
+      "pattern": {
+        "kind": "path",
+        "manifest": "*",
+        "cedar_like": "*",
+        "arg_bound": false
+      },
+      "source": "tracer",
+      "inputs_used": []
+    },
+    {
+      "site": "/scratch/.tmp/tp-gemini-image__transform_image_from_encoded-47_bxsyw/src/qhdrl12__mcp-server-gemini-image-generator@398037c39eae/src/mcp_server_gemini_image_generator/server.py:180:23",
+      "function": "process_image_with_gemini",
+      "action": "fs::write",
+      "pattern": {
+        "kind": "path",
+        "manifest": "*",
+        "cedar_like": "*",
+        "arg_bound": false
+      },
+      "source": "tracer",
+      "inputs_used": []
+    },
+    {
+      "site": "/scratch/.tmp/tp-gemini-image__transform_image_from_encoded-47_bxsyw/src/qhdrl12__mcp-server-gemini-image-generator@398037c39eae/src/mcp_server_gemini_image_generator/server.py:180:23",
+      "function": "process_image_with_gemini",
+      "action": "proc::exec",
+      "pattern": {
+        "kind": "program",
+        "manifest": "/scratch/.tmp/tp-gemini-image__transform_image_from_encoded-47_bxsyw/box/bin/xdg-open",
+        "cedar_like": "/scratch/.tmp/tp-gemini-image__transform_image_from_encoded-47_bxsyw/box/bin/xdg-open",
+        "arg_bound": false
+      },
+      "source": "tracer",
+      "inputs_used": []
+    },
+    {
+      "site": "/scratch/.tmp/tp-gemini-image__transform_image_from_encoded-47_bxsyw/src/qhdrl12__mcp-server-gemini-image-generator@398037c39eae/src/mcp_server_gemini_image_generator/server.py:62:19",
+      "function": "call_gemini",
+      "action": "net::connect",
+      "pattern": {
+        "kind": "host",
+        "manifest": "generativelanguage.googleapis.com",
+        "cedar_like": "generativelanguage.googleapis.com",
+        "arg_bound": false
+      },
+      "source": "tracer",
+      "inputs_used": []
+    },
+    {
+      "site": "/scratch/.tmp/tp-gemini-image__transform_image_from_encoded-47_bxsyw/src/qhdrl12__mcp-server-gemini-image-generator@398037c39eae/src/mcp_server_gemini_image_generator/server.py:55:18",
+      "function": "call_gemini",
+      "action": "env::read",
+      "pattern": {
+        "kind": "variable",
+        "manifest": "GEMINI_API_KEY",
+        "cedar_like": "GEMINI_API_KEY",
+        "arg_bound": false
+      },
+      "source": "table",
+      "inputs_used": []
+    }
+  ]
+}

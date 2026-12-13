@@ -1,0 +1,204 @@
+{
+  "tool": "imagesorcery__crop",
+  "filename": "/scratch/.tmp/tp-imagesorcery__crop-onhcy23a/src/sunriseapps__imagesorcery-mcp@2f77957a0671/src/imagesorcery_mcp/tools/crop.py",
+  "whole": null,
+  "coarsen": 0,
+  "warnings": [],
+  "nested": [],
+  "partitions": [
+    {
+      "id": "crop__p1_none",
+      "index": 1,
+      "action": null,
+      "pattern": null,
+      "stmt_span": [
+        50,
+        64
+      ],
+      "coarsened": null,
+      "accesses": []
+    },
+    {
+      "id": "crop__p2_fs_read",
+      "index": 2,
+      "action": "fs::read",
+      "pattern": {
+        "kind": "path",
+        "manifest": "@{arg__input_path}",
+        "cedar_like": "*",
+        "arg_bound": true
+      },
+      "stmt_span": [
+        65,
+        65
+      ],
+      "coarsened": null,
+      "accesses": [
+        {
+          "site": "/scratch/.tmp/tp-imagesorcery__crop-onhcy23a/src/sunriseapps__imagesorcery-mcp@2f77957a0671/src/imagesorcery_mcp/tools/crop.py:65:14",
+          "function": "crop",
+          "action": "fs::read",
+          "pattern": {
+            "kind": "path",
+            "manifest": "@{arg__input_path}",
+            "cedar_like": "*",
+            "arg_bound": true
+          },
+          "source": "table",
+          "inputs_used": [
+            "arg__input_path"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "crop__p3_none",
+      "index": 3,
+      "action": null,
+      "pattern": null,
+      "stmt_span": [
+        66,
+        77
+      ],
+      "coarsened": null,
+      "accesses": []
+    },
+    {
+      "id": "crop__p4_fs_write",
+      "index": 4,
+      "action": "fs::write",
+      "pattern": {
+        "kind": "path",
+        "manifest": "@{p3__output_dir}",
+        "cedar_like": "*",
+        "arg_bound": true
+      },
+      "stmt_span": [
+        78,
+        81
+      ],
+      "coarsened": null,
+      "accesses": [
+        {
+          "site": "/scratch/.tmp/tp-imagesorcery__crop-onhcy23a/src/sunriseapps__imagesorcery-mcp@2f77957a0671/src/imagesorcery_mcp/tools/crop.py:80:12",
+          "function": "crop",
+          "action": "fs::write",
+          "pattern": {
+            "kind": "path",
+            "manifest": "@{p3__output_dir}",
+            "cedar_like": "*",
+            "arg_bound": true
+          },
+          "source": "table",
+          "inputs_used": [
+            "p3__output_dir"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "crop__p5_none",
+      "index": 5,
+      "action": null,
+      "pattern": null,
+      "stmt_span": [
+        84,
+        84
+      ],
+      "coarsened": null,
+      "accesses": []
+    },
+    {
+      "id": "crop__p6_fs_write",
+      "index": 6,
+      "action": "fs::write",
+      "pattern": {
+        "kind": "path",
+        "manifest": "@{p1__output_path}",
+        "cedar_like": "*",
+        "arg_bound": true
+      },
+      "stmt_span": [
+        85,
+        85
+      ],
+      "coarsened": null,
+      "accesses": [
+        {
+          "site": "/scratch/.tmp/tp-imagesorcery__crop-onhcy23a/src/sunriseapps__imagesorcery-mcp@2f77957a0671/src/imagesorcery_mcp/tools/crop.py:85:8",
+          "function": "crop",
+          "action": "fs::write",
+          "pattern": {
+            "kind": "path",
+            "manifest": "@{p1__output_path}",
+            "cedar_like": "*",
+            "arg_bound": true
+          },
+          "source": "table",
+          "inputs_used": [
+            "p1__output_path"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "crop__p7_none",
+      "index": 7,
+      "action": null,
+      "pattern": null,
+      "stmt_span": [
+        86,
+        88
+      ],
+      "coarsened": null,
+      "accesses": []
+    }
+  ],
+  "call_accesses": [
+    {
+      "site": "/scratch/.tmp/tp-imagesorcery__crop-onhcy23a/src/sunriseapps__imagesorcery-mcp@2f77957a0671/src/imagesorcery_mcp/tools/crop.py:65:14",
+      "function": "crop",
+      "action": "fs::read",
+      "pattern": {
+        "kind": "path",
+        "manifest": "@{arg__input_path}",
+        "cedar_like": "*",
+        "arg_bound": true
+      },
+      "source": "table",
+      "inputs_used": [
+        "arg__input_path"
+      ]
+    },
+    {
+      "site": "/scratch/.tmp/tp-imagesorcery__crop-onhcy23a/src/sunriseapps__imagesorcery-mcp@2f77957a0671/src/imagesorcery_mcp/tools/crop.py:80:12",
+      "function": "crop",
+      "action": "fs::write",
+      "pattern": {
+        "kind": "path",
+        "manifest": "@{p3__output_dir}",
+        "cedar_like": "*",
+        "arg_bound": true
+      },
+      "source": "table",
+      "inputs_used": [
+        "p3__output_dir"
+      ]
+    },
+    {
+      "site": "/scratch/.tmp/tp-imagesorcery__crop-onhcy23a/src/sunriseapps__imagesorcery-mcp@2f77957a0671/src/imagesorcery_mcp/tools/crop.py:85:8",
+      "function": "crop",
+      "action": "fs::write",
+      "pattern": {
+        "kind": "path",
+        "manifest": "@{p1__output_path}",
+        "cedar_like": "*",
+        "arg_bound": true
+      },
+      "source": "table",
+      "inputs_used": [
+        "p1__output_path"
+      ]
+    }
+  ]
+}

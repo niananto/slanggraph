@@ -1,0 +1,156 @@
+{
+  "id": "python-interpreter/list_installed_packages",
+  "status": "preserved",
+  "tier": "C",
+  "stage": "",
+  "reason": "",
+  "accesses": {
+    "table": 4,
+    "tracer": 6,
+    "unknown": 0
+  },
+  "by_action": {
+    "proc::exec": 4,
+    "fs::read": 3,
+    "fs::write": 3
+  },
+  "partitions": [
+    {
+      "id": "list_installed_packages__p1_none",
+      "coarsened": null,
+      "accesses": 0
+    },
+    {
+      "id": "list_installed_packages__p2_none",
+      "coarsened": null,
+      "accesses": 0
+    },
+    {
+      "id": "list_installed_packages__p3_none",
+      "coarsened": null,
+      "accesses": 0
+    },
+    {
+      "id": "list_installed_packages__p4_none",
+      "coarsened": null,
+      "accesses": 0
+    },
+    {
+      "id": "list_installed_packages__get_python_environments__p1_none",
+      "coarsened": null,
+      "accesses": 0
+    },
+    {
+      "id": "list_installed_packages__get_python_environments__p2_proc_exec",
+      "coarsened": null,
+      "accesses": 1
+    },
+    {
+      "id": "list_installed_packages__get_python_environments__p3_none",
+      "coarsened": null,
+      "accesses": 0
+    },
+    {
+      "id": "list_installed_packages__get_python_environments__p4_mixed",
+      "coarsened": "one_statement",
+      "accesses": 3
+    },
+    {
+      "id": "list_installed_packages__get_python_environments__p5_none",
+      "coarsened": null,
+      "accesses": 0
+    },
+    {
+      "id": "list_installed_packages__get_python_environments__p6_none",
+      "coarsened": null,
+      "accesses": 0
+    },
+    {
+      "id": "list_installed_packages__get_python_environments__p7_mixed",
+      "coarsened": "one_statement",
+      "accesses": 3
+    },
+    {
+      "id": "list_installed_packages__get_python_environments__p8_none",
+      "coarsened": null,
+      "accesses": 0
+    },
+    {
+      "id": "list_installed_packages__get_python_environments__p9_none",
+      "coarsened": null,
+      "accesses": 0
+    },
+    {
+      "id": "list_installed_packages__get_python_environments__p10_none",
+      "coarsened": null,
+      "accesses": 0
+    },
+    {
+      "id": "list_installed_packages__get_python_environments__p11_none",
+      "coarsened": null,
+      "accesses": 0
+    },
+    {
+      "id": "list_installed_packages__get_installed_packages__p1_mixed",
+      "coarsened": "one_statement",
+      "accesses": 3
+    },
+    {
+      "id": "list_installed_packages__get_installed_packages__p2_none",
+      "coarsened": null,
+      "accesses": 0
+    },
+    {
+      "id": "list_installed_packages__get_installed_packages__p3_none",
+      "coarsened": null,
+      "accesses": 0
+    }
+  ],
+  "privileged_partitions": 4,
+  "coarsened": [
+    "one_statement",
+    "one_statement",
+    "one_statement"
+  ],
+  "difftest": "preserved",
+  "level": 0,
+  "benign_ok": [
+    true,
+    true,
+    true,
+    true,
+    true
+  ],
+  "policies_valid": {
+    "toolpartition": true,
+    "toolpartition+hosts": true,
+    "per_tool": true,
+    "per_requirement": true
+  },
+  "runtime_derived": [],
+  "warnings": [
+    "/scratch/.tmp/tp-python-interpreter__list_installed_packages-gov7p15d/src/yzfly__mcp-python-interpreter@84ac42d33a6e/mcp_python_interpreter/server.py:338:17: fs::read found by the tracer only",
+    "/scratch/.tmp/tp-python-interpreter__list_installed_packages-gov7p15d/src/yzfly__mcp-python-interpreter@84ac42d33a6e/mcp_python_interpreter/server.py:338:17: fs::write found by the tracer only",
+    "/scratch/.tmp/tp-python-interpreter__list_installed_packages-gov7p15d/src/yzfly__mcp-python-interpreter@84ac42d33a6e/mcp_python_interpreter/server.py:358:41: fs::read found by the tracer only",
+    "/scratch/.tmp/tp-python-interpreter__list_installed_packages-gov7p15d/src/yzfly__mcp-python-interpreter@84ac42d33a6e/mcp_python_interpreter/server.py:358:41: fs::write found by the tracer only",
+    "/scratch/.tmp/tp-python-interpreter__list_installed_packages-gov7p15d/src/yzfly__mcp-python-interpreter@84ac42d33a6e/mcp_python_interpreter/server.py:382:17: fs::read found by the tracer only",
+    "/scratch/.tmp/tp-python-interpreter__list_installed_packages-gov7p15d/src/yzfly__mcp-python-interpreter@84ac42d33a6e/mcp_python_interpreter/server.py:382:17: fs::write found by the tracer only",
+    "[get_python_environments] /scratch/.tmp/tp-python-interpreter__list_installed_packages-gov7p15d/src/yzfly__mcp-python-interpreter@84ac42d33a6e/mcp_python_interpreter/server.py:338:17: fs::read found by the tracer only",
+    "[get_python_environments] /scratch/.tmp/tp-python-interpreter__list_installed_packages-gov7p15d/src/yzfly__mcp-python-interpreter@84ac42d33a6e/mcp_python_interpreter/server.py:338:17: fs::write found by the tracer only",
+    "[get_python_environments] /scratch/.tmp/tp-python-interpreter__list_installed_packages-gov7p15d/src/yzfly__mcp-python-interpreter@84ac42d33a6e/mcp_python_interpreter/server.py:358:41: fs::read found by the tracer only",
+    "[get_python_environments] /scratch/.tmp/tp-python-interpreter__list_installed_packages-gov7p15d/src/yzfly__mcp-python-interpreter@84ac42d33a6e/mcp_python_interpreter/server.py:358:41: fs::write found by the tracer only",
+    "[get_installed_packages] /scratch/.tmp/tp-python-interpreter__list_installed_packages-gov7p15d/src/yzfly__mcp-python-interpreter@84ac42d33a6e/mcp_python_interpreter/server.py:382:17: fs::read found by the tracer only",
+    "[get_installed_packages] /scratch/.tmp/tp-python-interpreter__list_installed_packages-gov7p15d/src/yzfly__mcp-python-interpreter@84ac42d33a6e/mcp_python_interpreter/server.py:382:17: fs::write found by the tracer only",
+    "list_installed_packages__p1_mixed: partitioned inside helper get_python_environments as list_installed_packages__p1_none with 11 nested partitions",
+    "list_installed_packages__p3_mixed: partitioned inside helper get_installed_packages as list_installed_packages__p3_none with 3 nested partitions"
+  ],
+  "seconds": {
+    "locate": 0.9053193189902231,
+    "rewrite_and_difftest": 1.3464966830215417,
+    "attacks": 4.9952976680360734
+  },
+  "attacks": {
+    "count": 0,
+    "false_denials": {}
+  }
+}

@@ -1,0 +1,163 @@
+{
+  "id": "python-interpreter/install_package",
+  "status": "preserved",
+  "tier": "A",
+  "stage": "",
+  "reason": "",
+  "accesses": {
+    "table": 4,
+    "tracer": 6,
+    "unknown": 0
+  },
+  "by_action": {
+    "proc::exec": 4,
+    "fs::read": 3,
+    "fs::write": 3
+  },
+  "partitions": [
+    {
+      "id": "install_package__p1_none",
+      "coarsened": null,
+      "accesses": 0
+    },
+    {
+      "id": "install_package__p2_none",
+      "coarsened": null,
+      "accesses": 0
+    },
+    {
+      "id": "install_package__p3_none",
+      "coarsened": null,
+      "accesses": 0
+    },
+    {
+      "id": "install_package__p4_none",
+      "coarsened": null,
+      "accesses": 0
+    },
+    {
+      "id": "install_package__get_python_environments__p1_none",
+      "coarsened": null,
+      "accesses": 0
+    },
+    {
+      "id": "install_package__get_python_environments__p2_proc_exec",
+      "coarsened": null,
+      "accesses": 1
+    },
+    {
+      "id": "install_package__get_python_environments__p3_none",
+      "coarsened": null,
+      "accesses": 0
+    },
+    {
+      "id": "install_package__get_python_environments__p4_mixed",
+      "coarsened": "one_statement",
+      "accesses": 3
+    },
+    {
+      "id": "install_package__get_python_environments__p5_none",
+      "coarsened": null,
+      "accesses": 0
+    },
+    {
+      "id": "install_package__get_python_environments__p6_none",
+      "coarsened": null,
+      "accesses": 0
+    },
+    {
+      "id": "install_package__get_python_environments__p7_mixed",
+      "coarsened": "one_statement",
+      "accesses": 3
+    },
+    {
+      "id": "install_package__get_python_environments__p8_none",
+      "coarsened": null,
+      "accesses": 0
+    },
+    {
+      "id": "install_package__get_python_environments__p9_none",
+      "coarsened": null,
+      "accesses": 0
+    },
+    {
+      "id": "install_package__get_python_environments__p10_none",
+      "coarsened": null,
+      "accesses": 0
+    },
+    {
+      "id": "install_package__get_python_environments__p11_none",
+      "coarsened": null,
+      "accesses": 0
+    },
+    {
+      "id": "install_package__run_subprocess_async__p1_none",
+      "coarsened": null,
+      "accesses": 0
+    },
+    {
+      "id": "install_package__run_subprocess_async__p2_mixed",
+      "coarsened": "one_statement",
+      "accesses": 3
+    },
+    {
+      "id": "install_package__run_subprocess_async__p3_none",
+      "coarsened": null,
+      "accesses": 0
+    },
+    {
+      "id": "install_package__run_subprocess_async__p4_none",
+      "coarsened": null,
+      "accesses": 0
+    }
+  ],
+  "privileged_partitions": 4,
+  "coarsened": [
+    "one_statement",
+    "one_statement",
+    "one_statement"
+  ],
+  "difftest": "preserved",
+  "level": 0,
+  "benign_ok": [
+    true,
+    true,
+    true,
+    true
+  ],
+  "policies_valid": {
+    "toolpartition": true,
+    "toolpartition+hosts": true,
+    "per_tool": true,
+    "per_requirement": true
+  },
+  "runtime_derived": [
+    "derived",
+    "formatting"
+  ],
+  "warnings": [
+    "/scratch/.tmp/tp-python-interpreter__install_package-6wtmp335/src/yzfly__mcp-python-interpreter@84ac42d33a6e/mcp_python_interpreter/server.py:338:17: fs::read found by the tracer only",
+    "/scratch/.tmp/tp-python-interpreter__install_package-6wtmp335/src/yzfly__mcp-python-interpreter@84ac42d33a6e/mcp_python_interpreter/server.py:338:17: fs::write found by the tracer only",
+    "/scratch/.tmp/tp-python-interpreter__install_package-6wtmp335/src/yzfly__mcp-python-interpreter@84ac42d33a6e/mcp_python_interpreter/server.py:358:41: fs::read found by the tracer only",
+    "/scratch/.tmp/tp-python-interpreter__install_package-6wtmp335/src/yzfly__mcp-python-interpreter@84ac42d33a6e/mcp_python_interpreter/server.py:358:41: fs::write found by the tracer only",
+    "/scratch/.tmp/tp-python-interpreter__install_package-6wtmp335/src/yzfly__mcp-python-interpreter@84ac42d33a6e/mcp_python_interpreter/server.py:218:18: fs::read found by the tracer only",
+    "/scratch/.tmp/tp-python-interpreter__install_package-6wtmp335/src/yzfly__mcp-python-interpreter@84ac42d33a6e/mcp_python_interpreter/server.py:218:18: fs::write found by the tracer only",
+    "[get_python_environments] /scratch/.tmp/tp-python-interpreter__install_package-6wtmp335/src/yzfly__mcp-python-interpreter@84ac42d33a6e/mcp_python_interpreter/server.py:338:17: fs::read found by the tracer only",
+    "[get_python_environments] /scratch/.tmp/tp-python-interpreter__install_package-6wtmp335/src/yzfly__mcp-python-interpreter@84ac42d33a6e/mcp_python_interpreter/server.py:338:17: fs::write found by the tracer only",
+    "[get_python_environments] /scratch/.tmp/tp-python-interpreter__install_package-6wtmp335/src/yzfly__mcp-python-interpreter@84ac42d33a6e/mcp_python_interpreter/server.py:358:41: fs::read found by the tracer only",
+    "[get_python_environments] /scratch/.tmp/tp-python-interpreter__install_package-6wtmp335/src/yzfly__mcp-python-interpreter@84ac42d33a6e/mcp_python_interpreter/server.py:358:41: fs::write found by the tracer only",
+    "[run_subprocess_async] /scratch/.tmp/tp-python-interpreter__install_package-6wtmp335/src/yzfly__mcp-python-interpreter@84ac42d33a6e/mcp_python_interpreter/server.py:218:18: fs::read found by the tracer only",
+    "[run_subprocess_async] /scratch/.tmp/tp-python-interpreter__install_package-6wtmp335/src/yzfly__mcp-python-interpreter@84ac42d33a6e/mcp_python_interpreter/server.py:218:18: fs::write found by the tracer only",
+    "install_package__p1_mixed: partitioned inside helper get_python_environments as install_package__p1_none with 11 nested partitions",
+    "install_package__p3_mixed: partitioned inside helper run_subprocess_async as install_package__p3_none with 4 nested partitions"
+  ],
+  "seconds": {
+    "locate": 0.6617769809672609,
+    "rewrite_and_difftest": 1.2691139120142907,
+    "attacks": 5.011095986003056
+  },
+  "attacks": {
+    "count": 1,
+    "false_denials": {}
+  }
+}

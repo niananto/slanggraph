@@ -1,0 +1,125 @@
+{
+  "id": "lucidity-mcp/analyze_changes",
+  "status": "preserved",
+  "tier": "A",
+  "stage": "",
+  "reason": "",
+  "accesses": {
+    "table": 5,
+    "tracer": 0,
+    "unknown": 0
+  },
+  "by_action": {
+    "proc::exec": 5
+  },
+  "partitions": [
+    {
+      "id": "analyze_changes__p1_none",
+      "coarsened": null,
+      "accesses": 0
+    },
+    {
+      "id": "analyze_changes__p2_none",
+      "coarsened": null,
+      "accesses": 0
+    },
+    {
+      "id": "analyze_changes__p3_proc_exec",
+      "coarsened": null,
+      "accesses": 2
+    },
+    {
+      "id": "analyze_changes__p4_none",
+      "coarsened": null,
+      "accesses": 0
+    },
+    {
+      "id": "analyze_changes__get_git_diff__p1_none",
+      "coarsened": null,
+      "accesses": 0
+    },
+    {
+      "id": "analyze_changes__get_git_diff__p2_none",
+      "coarsened": null,
+      "accesses": 0
+    },
+    {
+      "id": "analyze_changes__get_git_diff__p3_proc_exec",
+      "coarsened": null,
+      "accesses": 1
+    },
+    {
+      "id": "analyze_changes__get_git_diff__p4_none",
+      "coarsened": null,
+      "accesses": 0
+    },
+    {
+      "id": "analyze_changes__get_git_diff__p5_proc_exec",
+      "coarsened": null,
+      "accesses": 1
+    },
+    {
+      "id": "analyze_changes__get_git_diff__p6_none",
+      "coarsened": null,
+      "accesses": 0
+    },
+    {
+      "id": "analyze_changes__get_git_diff__p7_proc_exec",
+      "coarsened": null,
+      "accesses": 1
+    },
+    {
+      "id": "analyze_changes__get_git_diff__p8_none",
+      "coarsened": null,
+      "accesses": 0
+    },
+    {
+      "id": "analyze_changes__get_git_diff__p9_none",
+      "coarsened": null,
+      "accesses": 0
+    },
+    {
+      "id": "analyze_changes__get_git_diff__p10_none",
+      "coarsened": null,
+      "accesses": 0
+    },
+    {
+      "id": "analyze_changes__get_git_diff__p11_none",
+      "coarsened": null,
+      "accesses": 0
+    }
+  ],
+  "privileged_partitions": 4,
+  "coarsened": [],
+  "difftest": "preserved",
+  "level": 0,
+  "benign_ok": [
+    true,
+    true,
+    true,
+    true,
+    true
+  ],
+  "policies_valid": {
+    "toolpartition": true,
+    "toolpartition+hosts": true,
+    "per_tool": true,
+    "per_requirement": true
+  },
+  "runtime_derived": [
+    "formatting",
+    "derived"
+  ],
+  "warnings": [
+    "analyze_changes__p2_mixed: partitioned inside helper get_git_diff as analyze_changes__p2_none with 11 nested partitions"
+  ],
+  "seconds": {
+    "locate": 0.47954854497220367,
+    "rewrite_and_difftest": 0.9351359000429511,
+    "attacks": 3.766186616034247
+  },
+  "attacks": {
+    "count": 0,
+    "false_denials": {}
+  }
+}

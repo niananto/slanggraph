@@ -1,0 +1,53 @@
+{
+  "tool": "docker-mcp/deploy-compose",
+  "examples": 4,
+  "requested_calls": 200,
+  "warmup_calls": 5,
+  "backend": "cedarpy",
+  "budget_seconds": 600.0,
+  "privileged_partitions": 3,
+  "partitions": 7,
+  "rewrite_ms": 59.73369599087164,
+  "calls": {
+    "original": {
+      "n": 200,
+      "median_ms": 2.580663509434089,
+      "p95_ms": 2.8382340096868575,
+      "mean_ms": 2.030553644290194,
+      "failures": 0
+    },
+    "per_tool": {
+      "n": 200,
+      "median_ms": 5.479767482029274,
+      "p95_ms": 5.767478025518358,
+      "mean_ms": 4.818035574280657,
+      "failures": 0,
+      "authorizations_per_call": 1.0,
+      "cache_hits_per_call": 0.0,
+      "cedarpy_calls_per_call": 9.0,
+      "cedarpy_requests_per_call": 19.0
+    },
+    "toolpartition": {
+      "n": 200,
+      "median_ms": 6.596268474822864,
+      "p95_ms": 6.77992997225374,
+      "mean_ms": 5.2460385067388415,
+      "failures": 0,
+      "authorizations_per_call": 2.2536585365853656,
+      "cache_hits_per_call": 0.0,
+      "cedarpy_calls_per_call": 11.268292682926829,
+      "cedarpy_requests_per_call": 15.77560975609756
+    },
+    "toolpartition_cached": {
+      "n": 200,
+      "median_ms": 3.346639539813623,
+      "p95_ms": 3.6968649947084486,
+      "mean_ms": 2.643925731536001,
+      "failures": 0,
+      "authorizations_per_call": 0.0,
+      "cache_hits_per_call": 2.2536585365853656,
+      "cedarpy_calls_per_call": 0.0,
+      "cedarpy_requests_per_call": 0.0
+    }
+  }
+}

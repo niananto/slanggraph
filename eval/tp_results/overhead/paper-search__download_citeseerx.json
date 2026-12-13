@@ -1,0 +1,57 @@
+{
+  "tool": "paper-search/download_citeseerx",
+  "examples": 3,
+  "requested_calls": 200,
+  "warmup_calls": 5,
+  "backend": "cedarpy",
+  "budget_seconds": 600.0,
+  "privileged_partitions": 4,
+  "partitions": 10,
+  "rewrite_ms": 89.15740650263615,
+  "calls": {
+    "original": {
+      "n": 200,
+      "median_ms": 3.427284973440692,
+      "p95_ms": 3.661945986095816,
+      "mean_ms": 3.4482155964360572,
+      "failures": 200,
+      "first_error": "NameError: name 'os' is not defined"
+    },
+    "per_tool": {
+      "n": 200,
+      "median_ms": 5.661493516527116,
+      "p95_ms": 5.981048045214266,
+      "mean_ms": 5.863155763072427,
+      "failures": 200,
+      "first_error": "NameError: name 'os' is not defined",
+      "authorizations_per_call": 1.0,
+      "cache_hits_per_call": 0.0,
+      "cedarpy_calls_per_call": 6.0,
+      "cedarpy_requests_per_call": 10.0
+    },
+    "toolpartition": {
+      "n": 200,
+      "median_ms": 6.758640025509521,
+      "p95_ms": 7.091039966326207,
+      "mean_ms": 6.8095955171156675,
+      "failures": 200,
+      "first_error": "NameError: name 'os' is not defined",
+      "authorizations_per_call": 3.0,
+      "cache_hits_per_call": 0.0,
+      "cedarpy_calls_per_call": 12.0,
+      "cedarpy_requests_per_call": 12.0
+    },
+    "toolpartition_cached": {
+      "n": 200,
+      "median_ms": 4.51447197701782,
+      "p95_ms": 4.949067020788789,
+      "mean_ms": 4.580818915273994,
+      "failures": 200,
+      "first_error": "NameError: name 'os' is not defined",
+      "authorizations_per_call": 0.0,
+      "cache_hits_per_call": 3.0,
+      "cedarpy_calls_per_call": 0.0,
+      "cedarpy_requests_per_call": 0.0
+    }
+  }
+}

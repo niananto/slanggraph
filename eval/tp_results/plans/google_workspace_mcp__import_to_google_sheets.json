@@ -1,0 +1,202 @@
+{
+  "tool": "google_workspace_mcp__import_to_google_sheets",
+  "filename": "/scratch/.tmp/tp-google_workspace_mcp__import_to_google_sheets-qflbyc5q/src/taylorwilsdon__google_workspace_mcp@54b1c56f7f99/gdrive/drive_tools.py",
+  "whole": null,
+  "coarsen": 0,
+  "warnings": [],
+  "nested": [],
+  "partitions": [
+    {
+      "id": "import_to_google_sheets__p0_mixed",
+      "index": 0,
+      "action": null,
+      "pattern": null,
+      "stmt_span": [
+        0,
+        0
+      ],
+      "coarsened": "decorator",
+      "accesses": [
+        {
+          "site": "<decorator import_to_google_sheets>:1:0",
+          "function": "<decorator>",
+          "action": "fs::read",
+          "pattern": {
+            "kind": "path",
+            "manifest": "~/.google_workspace_mcp/credentials/@{arg__user_google_email}.json",
+            "cedar_like": "~/.google_workspace_mcp/credentials/*.json",
+            "arg_bound": true
+          },
+          "source": "tracer",
+          "inputs_used": [
+            "arg__user_google_email"
+          ]
+        },
+        {
+          "site": "<decorator import_to_google_sheets>:2:0",
+          "function": "<decorator>",
+          "action": "fs::read",
+          "pattern": {
+            "kind": "path",
+            "manifest": "/scratch/agentic/slanggraph/eval/tp_corpus/venvs/taylorwilsdon__google_workspace_mcp@54b1c56f7f99/lib/python3.12/site-packages/googleapiclient/discovery_cache/documents/drive.v3.json",
+            "cedar_like": "/scratch/agentic/slanggraph/eval/tp_corpus/venvs/taylorwilsdon__google_workspace_mcp@54b1c56f7f99/lib/python3.12/site-packages/googleapiclient/discovery_cache/documents/drive.v3.json",
+            "arg_bound": false
+          },
+          "source": "tracer",
+          "inputs_used": []
+        },
+        {
+          "site": "<decorator import_to_google_sheets>:3:0",
+          "function": "<decorator>",
+          "action": "net::connect",
+          "pattern": {
+            "kind": "host",
+            "manifest": "oauth2.googleapis.com",
+            "cedar_like": "oauth2.googleapis.com",
+            "arg_bound": false
+          },
+          "source": "tracer",
+          "inputs_used": []
+        },
+        {
+          "site": "<decorator import_to_google_sheets>:4:0",
+          "function": "<decorator>",
+          "action": "fs::write",
+          "pattern": {
+            "kind": "path",
+            "manifest": "~/.google_workspace_mcp/credentials/@{arg__user_google_email}.json",
+            "cedar_like": "~/.google_workspace_mcp/credentials/*.json",
+            "arg_bound": true
+          },
+          "source": "tracer",
+          "inputs_used": [
+            "arg__user_google_email"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "import_to_google_sheets__p1_mixed",
+      "index": 1,
+      "action": null,
+      "pattern": null,
+      "stmt_span": [
+        1628,
+        1644
+      ],
+      "coarsened": "one_statement",
+      "accesses": [
+        {
+          "site": "/scratch/.tmp/tp-google_workspace_mcp__import_to_google_sheets-qflbyc5q/src/taylorwilsdon__google_workspace_mcp@54b1c56f7f99/gdrive/drive_tools.py:1628:11",
+          "function": "import_to_google_sheets",
+          "action": "net::connect",
+          "pattern": {
+            "kind": "host",
+            "manifest": "*",
+            "cedar_like": "*",
+            "arg_bound": false
+          },
+          "source": "tracer",
+          "inputs_used": []
+        },
+        {
+          "site": "/scratch/.tmp/tp-google_workspace_mcp__import_to_google_sheets-qflbyc5q/src/taylorwilsdon__google_workspace_mcp@54b1c56f7f99/gdrive/drive_tools.py:1628:11",
+          "function": "import_to_google_sheets",
+          "action": "fs::read",
+          "pattern": {
+            "kind": "path",
+            "manifest": "*",
+            "cedar_like": "*",
+            "arg_bound": false
+          },
+          "source": "tracer",
+          "inputs_used": []
+        }
+      ]
+    }
+  ],
+  "call_accesses": [
+    {
+      "site": "<decorator import_to_google_sheets>:1:0",
+      "function": "<decorator>",
+      "action": "fs::read",
+      "pattern": {
+        "kind": "path",
+        "manifest": "~/.google_workspace_mcp/credentials/@{arg__user_google_email}.json",
+        "cedar_like": "~/.google_workspace_mcp/credentials/*.json",
+        "arg_bound": true
+      },
+      "source": "tracer",
+      "inputs_used": [
+        "arg__user_google_email"
+      ]
+    },
+    {
+      "site": "<decorator import_to_google_sheets>:2:0",
+      "function": "<decorator>",
+      "action": "fs::read",
+      "pattern": {
+        "kind": "path",
+        "manifest": "/scratch/agentic/slanggraph/eval/tp_corpus/venvs/taylorwilsdon__google_workspace_mcp@54b1c56f7f99/lib/python3.12/site-packages/googleapiclient/discovery_cache/documents/drive.v3.json",
+        "cedar_like": "/scratch/agentic/slanggraph/eval/tp_corpus/venvs/taylorwilsdon__google_workspace_mcp@54b1c56f7f99/lib/python3.12/site-packages/googleapiclient/discovery_cache/documents/drive.v3.json",
+        "arg_bound": false
+      },
+      "source": "tracer",
+      "inputs_used": []
+    },
+    {
+      "site": "<decorator import_to_google_sheets>:3:0",
+      "function": "<decorator>",
+      "action": "net::connect",
+      "pattern": {
+        "kind": "host",
+        "manifest": "oauth2.googleapis.com",
+        "cedar_like": "oauth2.googleapis.com",
+        "arg_bound": false
+      },
+      "source": "tracer",
+      "inputs_used": []
+    },
+    {
+      "site": "<decorator import_to_google_sheets>:4:0",
+      "function": "<decorator>",
+      "action": "fs::write",
+      "pattern": {
+        "kind": "path",
+        "manifest": "~/.google_workspace_mcp/credentials/@{arg__user_google_email}.json",
+        "cedar_like": "~/.google_workspace_mcp/credentials/*.json",
+        "arg_bound": true
+      },
+      "source": "tracer",
+      "inputs_used": [
+        "arg__user_google_email"
+      ]
+    },
+    {
+      "site": "/scratch/.tmp/tp-google_workspace_mcp__import_to_google_sheets-qflbyc5q/src/taylorwilsdon__google_workspace_mcp@54b1c56f7f99/gdrive/drive_tools.py:1628:11",
+      "function": "import_to_google_sheets",
+      "action": "net::connect",
+      "pattern": {
+        "kind": "host",
+        "manifest": "*",
+        "cedar_like": "*",
+        "arg_bound": false
+      },
+      "source": "tracer",
+      "inputs_used": []
+    },
+    {
+      "site": "/scratch/.tmp/tp-google_workspace_mcp__import_to_google_sheets-qflbyc5q/src/taylorwilsdon__google_workspace_mcp@54b1c56f7f99/gdrive/drive_tools.py:1628:11",
+      "function": "import_to_google_sheets",
+      "action": "fs::read",
+      "pattern": {
+        "kind": "path",
+        "manifest": "*",
+        "cedar_like": "*",
+        "arg_bound": false
+      },
+      "source": "tracer",
+      "inputs_used": []
+    }
+  ]
+}

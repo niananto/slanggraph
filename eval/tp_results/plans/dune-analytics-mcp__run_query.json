@@ -1,0 +1,240 @@
+{
+  "tool": "dune-analytics-mcp__run_query",
+  "filename": "/scratch/.tmp/tp-dune-analytics-mcp__run_query-k5ofxpdt/src/kukapay__dune-analytics-mcp@6425872d69ce/main.py",
+  "whole": null,
+  "coarsen": 0,
+  "warnings": [],
+  "nested": [],
+  "partitions": [
+    {
+      "id": "run_query__p1_none",
+      "index": 1,
+      "action": null,
+      "pattern": null,
+      "stmt_span": [
+        52,
+        52
+      ],
+      "coarsened": null,
+      "accesses": []
+    },
+    {
+      "id": "run_query__p2_net_connect",
+      "index": 2,
+      "action": "net::connect",
+      "pattern": {
+        "kind": "host",
+        "manifest": "https://api.dune.com/api/v1/query/execute/@{arg__query_id}",
+        "cedar_like": "api.dune.com",
+        "arg_bound": true
+      },
+      "stmt_span": [
+        54,
+        54
+      ],
+      "coarsened": null,
+      "accesses": [
+        {
+          "site": "/scratch/.tmp/tp-dune-analytics-mcp__run_query-k5ofxpdt/src/kukapay__dune-analytics-mcp@6425872d69ce/main.py:54:31",
+          "function": "run_query",
+          "action": "net::connect",
+          "pattern": {
+            "kind": "host",
+            "manifest": "https://api.dune.com/api/v1/query/execute/@{arg__query_id}",
+            "cedar_like": "api.dune.com",
+            "arg_bound": true
+          },
+          "source": "table",
+          "inputs_used": [
+            "arg__query_id"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "run_query__p3_none",
+      "index": 3,
+      "action": null,
+      "pattern": null,
+      "stmt_span": [
+        55,
+        63
+      ],
+      "coarsened": null,
+      "accesses": []
+    },
+    {
+      "id": "run_query__p4_net_connect",
+      "index": 4,
+      "action": "net::connect",
+      "pattern": {
+        "kind": "host",
+        "manifest": "@{p3__status_url}",
+        "cedar_like": "*",
+        "arg_bound": true
+      },
+      "stmt_span": [
+        64,
+        75
+      ],
+      "coarsened": null,
+      "accesses": [
+        {
+          "site": "/scratch/.tmp/tp-dune-analytics-mcp__run_query-k5ofxpdt/src/kukapay__dune-analytics-mcp@6425872d69ce/main.py:65:34",
+          "function": "run_query",
+          "action": "net::connect",
+          "pattern": {
+            "kind": "host",
+            "manifest": "@{p3__status_url}",
+            "cedar_like": "*",
+            "arg_bound": true
+          },
+          "source": "table",
+          "inputs_used": [
+            "p3__status_url"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "run_query__p5_none",
+      "index": 5,
+      "action": null,
+      "pattern": null,
+      "stmt_span": [
+        78,
+        78
+      ],
+      "coarsened": null,
+      "accesses": []
+    },
+    {
+      "id": "run_query__p6_net_connect",
+      "index": 6,
+      "action": "net::connect",
+      "pattern": {
+        "kind": "host",
+        "manifest": "@{p5__results_url}",
+        "cedar_like": "*",
+        "arg_bound": true
+      },
+      "stmt_span": [
+        79,
+        79
+      ],
+      "coarsened": null,
+      "accesses": [
+        {
+          "site": "/scratch/.tmp/tp-dune-analytics-mcp__run_query-k5ofxpdt/src/kukapay__dune-analytics-mcp@6425872d69ce/main.py:79:31",
+          "function": "run_query",
+          "action": "net::connect",
+          "pattern": {
+            "kind": "host",
+            "manifest": "@{p5__results_url}",
+            "cedar_like": "*",
+            "arg_bound": true
+          },
+          "source": "table",
+          "inputs_used": [
+            "p5__results_url"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "run_query__p7_none",
+      "index": 7,
+      "action": null,
+      "pattern": null,
+      "stmt_span": [
+        80,
+        81
+      ],
+      "coarsened": null,
+      "accesses": []
+    },
+    {
+      "id": "run_query__p8_none",
+      "index": 8,
+      "action": null,
+      "pattern": null,
+      "stmt_span": [
+        84,
+        89
+      ],
+      "coarsened": null,
+      "accesses": []
+    },
+    {
+      "id": "run_query__p9_none",
+      "index": 9,
+      "action": null,
+      "pattern": null,
+      "stmt_span": [
+        91,
+        91
+      ],
+      "coarsened": null,
+      "accesses": []
+    },
+    {
+      "id": "run_query__p10_none",
+      "index": 10,
+      "action": null,
+      "pattern": null,
+      "stmt_span": [
+        93,
+        93
+      ],
+      "coarsened": null,
+      "accesses": []
+    }
+  ],
+  "call_accesses": [
+    {
+      "site": "/scratch/.tmp/tp-dune-analytics-mcp__run_query-k5ofxpdt/src/kukapay__dune-analytics-mcp@6425872d69ce/main.py:54:31",
+      "function": "run_query",
+      "action": "net::connect",
+      "pattern": {
+        "kind": "host",
+        "manifest": "https://api.dune.com/api/v1/query/execute/@{arg__query_id}",
+        "cedar_like": "api.dune.com",
+        "arg_bound": true
+      },
+      "source": "table",
+      "inputs_used": [
+        "arg__query_id"
+      ]
+    },
+    {
+      "site": "/scratch/.tmp/tp-dune-analytics-mcp__run_query-k5ofxpdt/src/kukapay__dune-analytics-mcp@6425872d69ce/main.py:65:34",
+      "function": "run_query",
+      "action": "net::connect",
+      "pattern": {
+        "kind": "host",
+        "manifest": "@{p3__status_url}",
+        "cedar_like": "*",
+        "arg_bound": true
+      },
+      "source": "table",
+      "inputs_used": [
+        "p3__status_url"
+      ]
+    },
+    {
+      "site": "/scratch/.tmp/tp-dune-analytics-mcp__run_query-k5ofxpdt/src/kukapay__dune-analytics-mcp@6425872d69ce/main.py:79:31",
+      "function": "run_query",
+      "action": "net::connect",
+      "pattern": {
+        "kind": "host",
+        "manifest": "@{p5__results_url}",
+        "cedar_like": "*",
+        "arg_bound": true
+      },
+      "source": "table",
+      "inputs_used": [
+        "p5__results_url"
+      ]
+    }
+  ]
+}

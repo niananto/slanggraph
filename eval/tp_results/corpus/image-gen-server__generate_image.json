@@ -1,0 +1,91 @@
+{
+  "id": "image-gen-server/generate_image",
+  "status": "preserved",
+  "tier": "B",
+  "stage": "",
+  "reason": "",
+  "accesses": {
+    "table": 3,
+    "tracer": 1,
+    "unknown": 0
+  },
+  "by_action": {
+    "fs::write": 2,
+    "net::connect": 2
+  },
+  "partitions": [
+    {
+      "id": "generate_image__p1_none",
+      "coarsened": null,
+      "accesses": 0
+    },
+    {
+      "id": "generate_image__p2_fs_write",
+      "coarsened": null,
+      "accesses": 1
+    },
+    {
+      "id": "generate_image__p3_net_connect",
+      "coarsened": null,
+      "accesses": 1
+    },
+    {
+      "id": "generate_image__p4_none",
+      "coarsened": null,
+      "accesses": 0
+    },
+    {
+      "id": "generate_image__p5_none",
+      "coarsened": null,
+      "accesses": 0
+    },
+    {
+      "id": "generate_image__p6_net_connect",
+      "coarsened": null,
+      "accesses": 1
+    },
+    {
+      "id": "generate_image__p7_fs_write",
+      "coarsened": null,
+      "accesses": 1
+    },
+    {
+      "id": "generate_image__p8_none",
+      "coarsened": null,
+      "accesses": 0
+    },
+    {
+      "id": "generate_image__p9_none",
+      "coarsened": null,
+      "accesses": 0
+    }
+  ],
+  "privileged_partitions": 4,
+  "coarsened": [],
+  "difftest": "preserved",
+  "level": 0,
+  "benign_ok": [
+    true,
+    true,
+    true
+  ],
+  "policies_valid": {
+    "toolpartition": true,
+    "toolpartition+hosts": true,
+    "per_tool": true,
+    "per_requirement": true
+  },
+  "runtime_derived": [],
+  "warnings": [
+    "/scratch/.tmp/tp-image-gen-server__generate_image-n77iwfja/src/fengin__image-gen-server@4ec89fefef82/server.py:163:21: net::connect found by the tracer only"
+  ],
+  "seconds": {
+    "locate": 2.7702829320332967,
+    "rewrite_and_difftest": 5.026202242006548,
+    "attacks": 52.02196021005511
+  },
+  "attacks": {
+    "count": 3,
+    "false_denials": {}
+  }
+}

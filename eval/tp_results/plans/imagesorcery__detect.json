@@ -1,0 +1,529 @@
+{
+  "tool": "imagesorcery__detect",
+  "filename": "/scratch/.tmp/tp-imagesorcery__detect-9kw2vr5c/src/sunriseapps__imagesorcery-mcp@2f77957a0671/src/imagesorcery_mcp/tools/detect.py",
+  "whole": null,
+  "coarsen": 0,
+  "warnings": [
+    "/scratch/.tmp/tp-imagesorcery__detect-9kw2vr5c/src/sunriseapps__imagesorcery-mcp@2f77957a0671/src/imagesorcery_mcp/tools/detect.py:180:38: fs::write uses a value its own partition assigns; pattern widened to *"
+  ],
+  "nested": [],
+  "partitions": [
+    {
+      "id": "detect__p1_mixed",
+      "index": 1,
+      "action": null,
+      "pattern": null,
+      "stmt_span": [
+        72,
+        72
+      ],
+      "coarsened": "one_statement",
+      "accesses": [
+        {
+          "site": "/scratch/.tmp/tp-imagesorcery__detect-9kw2vr5c/src/sunriseapps__imagesorcery-mcp@2f77957a0671/src/imagesorcery_mcp/tools/detect.py:72:17",
+          "function": "register_tool.<locals>.detect",
+          "action": "fs::write",
+          "pattern": {
+            "kind": "path",
+            "manifest": "/scratch/.tmp/tp-imagesorcery__detect-9kw2vr5c/src/sunriseapps__imagesorcery-mcp@2f77957a0671/config.toml",
+            "cedar_like": "/scratch/.tmp/tp-imagesorcery__detect-9kw2vr5c/src/sunriseapps__imagesorcery-mcp@2f77957a0671/config.toml",
+            "arg_bound": false
+          },
+          "source": "tracer",
+          "inputs_used": []
+        },
+        {
+          "site": "/scratch/.tmp/tp-imagesorcery__detect-9kw2vr5c/src/sunriseapps__imagesorcery-mcp@2f77957a0671/src/imagesorcery_mcp/tools/detect.py:72:17",
+          "function": "register_tool.<locals>.detect",
+          "action": "fs::read",
+          "pattern": {
+            "kind": "path",
+            "manifest": "/scratch/.tmp/tp-imagesorcery__detect-9kw2vr5c/src/sunriseapps__imagesorcery-mcp@2f77957a0671/config.toml",
+            "cedar_like": "/scratch/.tmp/tp-imagesorcery__detect-9kw2vr5c/src/sunriseapps__imagesorcery-mcp@2f77957a0671/config.toml",
+            "arg_bound": false
+          },
+          "source": "tracer",
+          "inputs_used": []
+        }
+      ]
+    },
+    {
+      "id": "detect__p2_none",
+      "index": 2,
+      "action": null,
+      "pattern": null,
+      "stmt_span": [
+        75,
+        98
+      ],
+      "coarsened": null,
+      "accesses": []
+    },
+    {
+      "id": "detect__p3_fs_read",
+      "index": 3,
+      "action": "fs::read",
+      "pattern": {
+        "kind": "path",
+        "manifest": "*",
+        "cedar_like": "*",
+        "arg_bound": false
+      },
+      "stmt_span": [
+        101,
+        123
+      ],
+      "coarsened": null,
+      "accesses": [
+        {
+          "site": "/scratch/.tmp/tp-imagesorcery__detect-9kw2vr5c/src/sunriseapps__imagesorcery-mcp@2f77957a0671/src/imagesorcery_mcp/tools/detect.py:109:28",
+          "function": "detect",
+          "action": "fs::read",
+          "pattern": {
+            "kind": "path",
+            "manifest": "*",
+            "cedar_like": "*",
+            "arg_bound": false
+          },
+          "source": "table",
+          "inputs_used": []
+        }
+      ]
+    },
+    {
+      "id": "detect__p4_env_read",
+      "index": 4,
+      "action": "env::read",
+      "pattern": {
+        "kind": "variable",
+        "manifest": "YOLO_CONFIG_DIR",
+        "cedar_like": "YOLO_CONFIG_DIR",
+        "arg_bound": false
+      },
+      "stmt_span": [
+        127,
+        128
+      ],
+      "coarsened": null,
+      "accesses": [
+        {
+          "site": "/scratch/.tmp/tp-imagesorcery__detect-9kw2vr5c/src/sunriseapps__imagesorcery-mcp@2f77957a0671/src/imagesorcery_mcp/tools/detect.py:127:12",
+          "function": "detect",
+          "action": "env::read",
+          "pattern": {
+            "kind": "variable",
+            "manifest": "YOLO_CONFIG_DIR",
+            "cedar_like": "YOLO_CONFIG_DIR",
+            "arg_bound": false
+          },
+          "source": "table",
+          "inputs_used": []
+        },
+        {
+          "site": "/scratch/.tmp/tp-imagesorcery__detect-9kw2vr5c/src/sunriseapps__imagesorcery-mcp@2f77957a0671/src/imagesorcery_mcp/tools/detect.py:128:72",
+          "function": "detect",
+          "action": "env::read",
+          "pattern": {
+            "kind": "variable",
+            "manifest": "YOLO_CONFIG_DIR",
+            "cedar_like": "YOLO_CONFIG_DIR",
+            "arg_bound": false
+          },
+          "source": "table",
+          "inputs_used": []
+        }
+      ]
+    },
+    {
+      "id": "detect__p5_none",
+      "index": 5,
+      "action": null,
+      "pattern": null,
+      "stmt_span": [
+        131,
+        131
+      ],
+      "coarsened": null,
+      "accesses": []
+    },
+    {
+      "id": "detect__p6_mixed",
+      "index": 6,
+      "action": null,
+      "pattern": null,
+      "stmt_span": [
+        132,
+        132
+      ],
+      "coarsened": "one_statement",
+      "accesses": [
+        {
+          "site": "/scratch/.tmp/tp-imagesorcery__detect-9kw2vr5c/src/sunriseapps__imagesorcery-mcp@2f77957a0671/src/imagesorcery_mcp/tools/detect.py:132:12",
+          "function": "register_tool.<locals>.detect",
+          "action": "fs::read",
+          "pattern": {
+            "kind": "path",
+            "manifest": "*",
+            "cedar_like": "*",
+            "arg_bound": false
+          },
+          "source": "tracer",
+          "inputs_used": []
+        },
+        {
+          "site": "/scratch/.tmp/tp-imagesorcery__detect-9kw2vr5c/src/sunriseapps__imagesorcery-mcp@2f77957a0671/src/imagesorcery_mcp/tools/detect.py:132:12",
+          "function": "register_tool.<locals>.detect",
+          "action": "fs::write",
+          "pattern": {
+            "kind": "path",
+            "manifest": "*",
+            "cedar_like": "*",
+            "arg_bound": false
+          },
+          "source": "tracer",
+          "inputs_used": []
+        },
+        {
+          "site": "/scratch/.tmp/tp-imagesorcery__detect-9kw2vr5c/src/sunriseapps__imagesorcery-mcp@2f77957a0671/src/imagesorcery_mcp/tools/detect.py:132:12",
+          "function": "register_tool.<locals>.detect",
+          "action": "proc::exec",
+          "pattern": {
+            "kind": "program",
+            "manifest": "*",
+            "cedar_like": "*",
+            "arg_bound": false
+          },
+          "source": "tracer",
+          "inputs_used": []
+        }
+      ]
+    },
+    {
+      "id": "detect__p7_none",
+      "index": 7,
+      "action": null,
+      "pattern": null,
+      "stmt_span": [
+        133,
+        136
+      ],
+      "coarsened": null,
+      "accesses": []
+    },
+    {
+      "id": "detect__p8_fs_read",
+      "index": 8,
+      "action": "fs::read",
+      "pattern": {
+        "kind": "path",
+        "manifest": "@{p2__model_path}",
+        "cedar_like": "*",
+        "arg_bound": false
+      },
+      "stmt_span": [
+        137,
+        137
+      ],
+      "coarsened": null,
+      "accesses": [
+        {
+          "site": "/scratch/.tmp/tp-imagesorcery__detect-9kw2vr5c/src/sunriseapps__imagesorcery-mcp@2f77957a0671/src/imagesorcery_mcp/tools/detect.py:137:20",
+          "function": "register_tool.<locals>.detect",
+          "action": "fs::read",
+          "pattern": {
+            "kind": "path",
+            "manifest": "@{p2__model_path}",
+            "cedar_like": "*",
+            "arg_bound": false
+          },
+          "source": "tracer",
+          "inputs_used": [
+            "p2__model_path"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "detect__p9_none",
+      "index": 9,
+      "action": null,
+      "pattern": null,
+      "stmt_span": [
+        138,
+        141
+      ],
+      "coarsened": null,
+      "accesses": []
+    },
+    {
+      "id": "detect__p10_mixed",
+      "index": 10,
+      "action": null,
+      "pattern": null,
+      "stmt_span": [
+        142,
+        142
+      ],
+      "coarsened": "one_statement",
+      "accesses": [
+        {
+          "site": "/scratch/.tmp/tp-imagesorcery__detect-9kw2vr5c/src/sunriseapps__imagesorcery-mcp@2f77957a0671/src/imagesorcery_mcp/tools/detect.py:142:22",
+          "function": "register_tool.<locals>.detect",
+          "action": "fs::read",
+          "pattern": {
+            "kind": "path",
+            "manifest": "*",
+            "cedar_like": "*",
+            "arg_bound": false
+          },
+          "source": "tracer",
+          "inputs_used": []
+        },
+        {
+          "site": "/scratch/.tmp/tp-imagesorcery__detect-9kw2vr5c/src/sunriseapps__imagesorcery-mcp@2f77957a0671/src/imagesorcery_mcp/tools/detect.py:142:22",
+          "function": "register_tool.<locals>.detect",
+          "action": "fs::write",
+          "pattern": {
+            "kind": "path",
+            "manifest": "/scratch/.tmp/torchinductor_root",
+            "cedar_like": "/scratch/.tmp/torchinductor_root",
+            "arg_bound": false
+          },
+          "source": "tracer",
+          "inputs_used": []
+        }
+      ]
+    },
+    {
+      "id": "detect__p11_none",
+      "index": 11,
+      "action": null,
+      "pattern": null,
+      "stmt_span": [
+        143,
+        152
+      ],
+      "coarsened": null,
+      "accesses": []
+    },
+    {
+      "id": "detect__p12_fs_write",
+      "index": 12,
+      "action": "fs::write",
+      "pattern": {
+        "kind": "path",
+        "manifest": "*",
+        "cedar_like": "*",
+        "arg_bound": true
+      },
+      "stmt_span": [
+        153,
+        196
+      ],
+      "coarsened": null,
+      "accesses": [
+        {
+          "site": "/scratch/.tmp/tp-imagesorcery__detect-9kw2vr5c/src/sunriseapps__imagesorcery-mcp@2f77957a0671/src/imagesorcery_mcp/tools/detect.py:180:38",
+          "function": "detect",
+          "action": "fs::write",
+          "pattern": {
+            "kind": "path",
+            "manifest": "*",
+            "cedar_like": "*",
+            "arg_bound": true
+          },
+          "source": "table",
+          "inputs_used": [
+            "local__mask_output_path"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "detect__p13_none",
+      "index": 13,
+      "action": null,
+      "pattern": null,
+      "stmt_span": [
+        198,
+        199
+      ],
+      "coarsened": null,
+      "accesses": []
+    },
+    {
+      "id": "detect__p14_none",
+      "index": 14,
+      "action": null,
+      "pattern": null,
+      "stmt_span": [
+        203,
+        219
+      ],
+      "coarsened": null,
+      "accesses": []
+    }
+  ],
+  "call_accesses": [
+    {
+      "site": "/scratch/.tmp/tp-imagesorcery__detect-9kw2vr5c/src/sunriseapps__imagesorcery-mcp@2f77957a0671/src/imagesorcery_mcp/tools/detect.py:72:17",
+      "function": "register_tool.<locals>.detect",
+      "action": "fs::write",
+      "pattern": {
+        "kind": "path",
+        "manifest": "/scratch/.tmp/tp-imagesorcery__detect-9kw2vr5c/src/sunriseapps__imagesorcery-mcp@2f77957a0671/config.toml",
+        "cedar_like": "/scratch/.tmp/tp-imagesorcery__detect-9kw2vr5c/src/sunriseapps__imagesorcery-mcp@2f77957a0671/config.toml",
+        "arg_bound": false
+      },
+      "source": "tracer",
+      "inputs_used": []
+    },
+    {
+      "site": "/scratch/.tmp/tp-imagesorcery__detect-9kw2vr5c/src/sunriseapps__imagesorcery-mcp@2f77957a0671/src/imagesorcery_mcp/tools/detect.py:72:17",
+      "function": "register_tool.<locals>.detect",
+      "action": "fs::read",
+      "pattern": {
+        "kind": "path",
+        "manifest": "/scratch/.tmp/tp-imagesorcery__detect-9kw2vr5c/src/sunriseapps__imagesorcery-mcp@2f77957a0671/config.toml",
+        "cedar_like": "/scratch/.tmp/tp-imagesorcery__detect-9kw2vr5c/src/sunriseapps__imagesorcery-mcp@2f77957a0671/config.toml",
+        "arg_bound": false
+      },
+      "source": "tracer",
+      "inputs_used": []
+    },
+    {
+      "site": "/scratch/.tmp/tp-imagesorcery__detect-9kw2vr5c/src/sunriseapps__imagesorcery-mcp@2f77957a0671/src/imagesorcery_mcp/tools/detect.py:109:28",
+      "function": "detect",
+      "action": "fs::read",
+      "pattern": {
+        "kind": "path",
+        "manifest": "*",
+        "cedar_like": "*",
+        "arg_bound": false
+      },
+      "source": "table",
+      "inputs_used": []
+    },
+    {
+      "site": "/scratch/.tmp/tp-imagesorcery__detect-9kw2vr5c/src/sunriseapps__imagesorcery-mcp@2f77957a0671/src/imagesorcery_mcp/tools/detect.py:127:12",
+      "function": "detect",
+      "action": "env::read",
+      "pattern": {
+        "kind": "variable",
+        "manifest": "YOLO_CONFIG_DIR",
+        "cedar_like": "YOLO_CONFIG_DIR",
+        "arg_bound": false
+      },
+      "source": "table",
+      "inputs_used": []
+    },
+    {
+      "site": "/scratch/.tmp/tp-imagesorcery__detect-9kw2vr5c/src/sunriseapps__imagesorcery-mcp@2f77957a0671/src/imagesorcery_mcp/tools/detect.py:128:72",
+      "function": "detect",
+      "action": "env::read",
+      "pattern": {
+        "kind": "variable",
+        "manifest": "YOLO_CONFIG_DIR",
+        "cedar_like": "YOLO_CONFIG_DIR",
+        "arg_bound": false
+      },
+      "source": "table",
+      "inputs_used": []
+    },
+    {
+      "site": "/scratch/.tmp/tp-imagesorcery__detect-9kw2vr5c/src/sunriseapps__imagesorcery-mcp@2f77957a0671/src/imagesorcery_mcp/tools/detect.py:132:12",
+      "function": "register_tool.<locals>.detect",
+      "action": "fs::read",
+      "pattern": {
+        "kind": "path",
+        "manifest": "*",
+        "cedar_like": "*",
+        "arg_bound": false
+      },
+      "source": "tracer",
+      "inputs_used": []
+    },
+    {
+      "site": "/scratch/.tmp/tp-imagesorcery__detect-9kw2vr5c/src/sunriseapps__imagesorcery-mcp@2f77957a0671/src/imagesorcery_mcp/tools/detect.py:132:12",
+      "function": "register_tool.<locals>.detect",
+      "action": "fs::write",
+      "pattern": {
+        "kind": "path",
+        "manifest": "*",
+        "cedar_like": "*",
+        "arg_bound": false
+      },
+      "source": "tracer",
+      "inputs_used": []
+    },
+    {
+      "site": "/scratch/.tmp/tp-imagesorcery__detect-9kw2vr5c/src/sunriseapps__imagesorcery-mcp@2f77957a0671/src/imagesorcery_mcp/tools/detect.py:132:12",
+      "function": "register_tool.<locals>.detect",
+      "action": "proc::exec",
+      "pattern": {
+        "kind": "program",
+        "manifest": "*",
+        "cedar_like": "*",
+        "arg_bound": false
+      },
+      "source": "tracer",
+      "inputs_used": []
+    },
+    {
+      "site": "/scratch/.tmp/tp-imagesorcery__detect-9kw2vr5c/src/sunriseapps__imagesorcery-mcp@2f77957a0671/src/imagesorcery_mcp/tools/detect.py:137:20",
+      "function": "register_tool.<locals>.detect",
+      "action": "fs::read",
+      "pattern": {
+        "kind": "path",
+        "manifest": "@{p2__model_path}",
+        "cedar_like": "*",
+        "arg_bound": false
+      },
+      "source": "tracer",
+      "inputs_used": [
+        "p2__model_path"
+      ]
+    },
+    {
+      "site": "/scratch/.tmp/tp-imagesorcery__detect-9kw2vr5c/src/sunriseapps__imagesorcery-mcp@2f77957a0671/src/imagesorcery_mcp/tools/detect.py:142:22",
+      "function": "register_tool.<locals>.detect",
+      "action": "fs::read",
+      "pattern": {
+        "kind": "path",
+        "manifest": "*",
+        "cedar_like": "*",
+        "arg_bound": false
+      },
+      "source": "tracer",
+      "inputs_used": []
+    },
+    {
+      "site": "/scratch/.tmp/tp-imagesorcery__detect-9kw2vr5c/src/sunriseapps__imagesorcery-mcp@2f77957a0671/src/imagesorcery_mcp/tools/detect.py:142:22",
+      "function": "register_tool.<locals>.detect",
+      "action": "fs::write",
+      "pattern": {
+        "kind": "path",
+        "manifest": "/scratch/.tmp/torchinductor_root",
+        "cedar_like": "/scratch/.tmp/torchinductor_root",
+        "arg_bound": false
+      },
+      "source": "tracer",
+      "inputs_used": []
+    },
+    {
+      "site": "/scratch/.tmp/tp-imagesorcery__detect-9kw2vr5c/src/sunriseapps__imagesorcery-mcp@2f77957a0671/src/imagesorcery_mcp/tools/detect.py:180:38",
+      "function": "detect",
+      "action": "fs::write",
+      "pattern": {
+        "kind": "path",
+        "manifest": "*",
+        "cedar_like": "*",
+        "arg_bound": true
+      },
+      "source": "table",
+      "inputs_used": [
+        "local__mask_output_path"
+      ]
+    }
+  ]
+}

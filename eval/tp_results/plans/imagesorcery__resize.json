@@ -1,0 +1,269 @@
+{
+  "tool": "imagesorcery__resize",
+  "filename": "/scratch/.tmp/tp-imagesorcery__resize-tnsf77ue/src/sunriseapps__imagesorcery-mcp@2f77957a0671/src/imagesorcery_mcp/tools/resize.py",
+  "whole": null,
+  "coarsen": 0,
+  "warnings": [],
+  "nested": [],
+  "partitions": [
+    {
+      "id": "resize__p1_mixed",
+      "index": 1,
+      "action": null,
+      "pattern": null,
+      "stmt_span": [
+        79,
+        79
+      ],
+      "coarsened": "one_statement",
+      "accesses": [
+        {
+          "site": "/scratch/.tmp/tp-imagesorcery__resize-tnsf77ue/src/sunriseapps__imagesorcery-mcp@2f77957a0671/src/imagesorcery_mcp/tools/resize.py:79:17",
+          "function": "register_tool.<locals>.resize",
+          "action": "fs::write",
+          "pattern": {
+            "kind": "path",
+            "manifest": "/scratch/.tmp/tp-imagesorcery__resize-tnsf77ue/src/sunriseapps__imagesorcery-mcp@2f77957a0671/config.toml",
+            "cedar_like": "/scratch/.tmp/tp-imagesorcery__resize-tnsf77ue/src/sunriseapps__imagesorcery-mcp@2f77957a0671/config.toml",
+            "arg_bound": false
+          },
+          "source": "tracer",
+          "inputs_used": []
+        },
+        {
+          "site": "/scratch/.tmp/tp-imagesorcery__resize-tnsf77ue/src/sunriseapps__imagesorcery-mcp@2f77957a0671/src/imagesorcery_mcp/tools/resize.py:79:17",
+          "function": "register_tool.<locals>.resize",
+          "action": "fs::read",
+          "pattern": {
+            "kind": "path",
+            "manifest": "/scratch/.tmp/tp-imagesorcery__resize-tnsf77ue/src/sunriseapps__imagesorcery-mcp@2f77957a0671/config.toml",
+            "cedar_like": "/scratch/.tmp/tp-imagesorcery__resize-tnsf77ue/src/sunriseapps__imagesorcery-mcp@2f77957a0671/config.toml",
+            "arg_bound": false
+          },
+          "source": "tracer",
+          "inputs_used": []
+        }
+      ]
+    },
+    {
+      "id": "resize__p2_none",
+      "index": 2,
+      "action": null,
+      "pattern": null,
+      "stmt_span": [
+        82,
+        101
+      ],
+      "coarsened": null,
+      "accesses": []
+    },
+    {
+      "id": "resize__p3_fs_read",
+      "index": 3,
+      "action": "fs::read",
+      "pattern": {
+        "kind": "path",
+        "manifest": "@{arg__input_path}",
+        "cedar_like": "*",
+        "arg_bound": true
+      },
+      "stmt_span": [
+        102,
+        102
+      ],
+      "coarsened": null,
+      "accesses": [
+        {
+          "site": "/scratch/.tmp/tp-imagesorcery__resize-tnsf77ue/src/sunriseapps__imagesorcery-mcp@2f77957a0671/src/imagesorcery_mcp/tools/resize.py:102:14",
+          "function": "resize",
+          "action": "fs::read",
+          "pattern": {
+            "kind": "path",
+            "manifest": "@{arg__input_path}",
+            "cedar_like": "*",
+            "arg_bound": true
+          },
+          "source": "table",
+          "inputs_used": [
+            "arg__input_path"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "resize__p4_none",
+      "index": 4,
+      "action": null,
+      "pattern": null,
+      "stmt_span": [
+        103,
+        164
+      ],
+      "coarsened": null,
+      "accesses": []
+    },
+    {
+      "id": "resize__p5_fs_write",
+      "index": 5,
+      "action": "fs::write",
+      "pattern": {
+        "kind": "path",
+        "manifest": "@{p4__output_dir}",
+        "cedar_like": "*",
+        "arg_bound": true
+      },
+      "stmt_span": [
+        165,
+        168
+      ],
+      "coarsened": null,
+      "accesses": [
+        {
+          "site": "/scratch/.tmp/tp-imagesorcery__resize-tnsf77ue/src/sunriseapps__imagesorcery-mcp@2f77957a0671/src/imagesorcery_mcp/tools/resize.py:167:12",
+          "function": "resize",
+          "action": "fs::write",
+          "pattern": {
+            "kind": "path",
+            "manifest": "@{p4__output_dir}",
+            "cedar_like": "*",
+            "arg_bound": true
+          },
+          "source": "table",
+          "inputs_used": [
+            "p4__output_dir"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "resize__p6_none",
+      "index": 6,
+      "action": null,
+      "pattern": null,
+      "stmt_span": [
+        171,
+        171
+      ],
+      "coarsened": null,
+      "accesses": []
+    },
+    {
+      "id": "resize__p7_fs_write",
+      "index": 7,
+      "action": "fs::write",
+      "pattern": {
+        "kind": "path",
+        "manifest": "@{p2__output_path}",
+        "cedar_like": "*",
+        "arg_bound": true
+      },
+      "stmt_span": [
+        172,
+        172
+      ],
+      "coarsened": null,
+      "accesses": [
+        {
+          "site": "/scratch/.tmp/tp-imagesorcery__resize-tnsf77ue/src/sunriseapps__imagesorcery-mcp@2f77957a0671/src/imagesorcery_mcp/tools/resize.py:172:8",
+          "function": "resize",
+          "action": "fs::write",
+          "pattern": {
+            "kind": "path",
+            "manifest": "@{p2__output_path}",
+            "cedar_like": "*",
+            "arg_bound": true
+          },
+          "source": "table",
+          "inputs_used": [
+            "p2__output_path"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "resize__p8_none",
+      "index": 8,
+      "action": null,
+      "pattern": null,
+      "stmt_span": [
+        173,
+        175
+      ],
+      "coarsened": null,
+      "accesses": []
+    }
+  ],
+  "call_accesses": [
+    {
+      "site": "/scratch/.tmp/tp-imagesorcery__resize-tnsf77ue/src/sunriseapps__imagesorcery-mcp@2f77957a0671/src/imagesorcery_mcp/tools/resize.py:79:17",
+      "function": "register_tool.<locals>.resize",
+      "action": "fs::write",
+      "pattern": {
+        "kind": "path",
+        "manifest": "/scratch/.tmp/tp-imagesorcery__resize-tnsf77ue/src/sunriseapps__imagesorcery-mcp@2f77957a0671/config.toml",
+        "cedar_like": "/scratch/.tmp/tp-imagesorcery__resize-tnsf77ue/src/sunriseapps__imagesorcery-mcp@2f77957a0671/config.toml",
+        "arg_bound": false
+      },
+      "source": "tracer",
+      "inputs_used": []
+    },
+    {
+      "site": "/scratch/.tmp/tp-imagesorcery__resize-tnsf77ue/src/sunriseapps__imagesorcery-mcp@2f77957a0671/src/imagesorcery_mcp/tools/resize.py:79:17",
+      "function": "register_tool.<locals>.resize",
+      "action": "fs::read",
+      "pattern": {
+        "kind": "path",
+        "manifest": "/scratch/.tmp/tp-imagesorcery__resize-tnsf77ue/src/sunriseapps__imagesorcery-mcp@2f77957a0671/config.toml",
+        "cedar_like": "/scratch/.tmp/tp-imagesorcery__resize-tnsf77ue/src/sunriseapps__imagesorcery-mcp@2f77957a0671/config.toml",
+        "arg_bound": false
+      },
+      "source": "tracer",
+      "inputs_used": []
+    },
+    {
+      "site": "/scratch/.tmp/tp-imagesorcery__resize-tnsf77ue/src/sunriseapps__imagesorcery-mcp@2f77957a0671/src/imagesorcery_mcp/tools/resize.py:102:14",
+      "function": "resize",
+      "action": "fs::read",
+      "pattern": {
+        "kind": "path",
+        "manifest": "@{arg__input_path}",
+        "cedar_like": "*",
+        "arg_bound": true
+      },
+      "source": "table",
+      "inputs_used": [
+        "arg__input_path"
+      ]
+    },
+    {
+      "site": "/scratch/.tmp/tp-imagesorcery__resize-tnsf77ue/src/sunriseapps__imagesorcery-mcp@2f77957a0671/src/imagesorcery_mcp/tools/resize.py:167:12",
+      "function": "resize",
+      "action": "fs::write",
+      "pattern": {
+        "kind": "path",
+        "manifest": "@{p4__output_dir}",
+        "cedar_like": "*",
+        "arg_bound": true
+      },
+      "source": "table",
+      "inputs_used": [
+        "p4__output_dir"
+      ]
+    },
+    {
+      "site": "/scratch/.tmp/tp-imagesorcery__resize-tnsf77ue/src/sunriseapps__imagesorcery-mcp@2f77957a0671/src/imagesorcery_mcp/tools/resize.py:172:8",
+      "function": "resize",
+      "action": "fs::write",
+      "pattern": {
+        "kind": "path",
+        "manifest": "@{p2__output_path}",
+        "cedar_like": "*",
+        "arg_bound": true
+      },
+      "source": "table",
+      "inputs_used": [
+        "p2__output_path"
+      ]
+    }
+  ]
+}

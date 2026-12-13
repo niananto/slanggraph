@@ -1,0 +1,545 @@
+{
+  "meta": {
+    "commit": "40e24e978f9ec2e8f061abb21077e2251583f5e5",
+    "branch": "tool-partition",
+    "dirty": true,
+    "python": "3.12.3",
+    "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.39",
+    "cedar": "cedar-policy-cli 4.14.1",
+    "packages": {
+      "libcst": "1.9.0",
+      "matplotlib": "3.11.2",
+      "pyyaml": "6.0.3"
+    },
+    "seed": 0,
+    "inputs": [
+      "corpus/*.json"
+    ]
+  },
+  "tools": 50,
+  "status": {
+    "preserved": 47,
+    "failed_setup": 1,
+    "failed_preservation": 2
+  },
+  "preserved_rate": 0.94,
+  "difftest_levels": {
+    "0": 48,
+    "3": 2
+  },
+  "coarsened_cuts": {
+    "mixed_helper": 9,
+    "one_statement": 31,
+    "generator": 0,
+    "global": 0,
+    "nested_function": 0,
+    "difftest": 0,
+    "async": 0,
+    "decorator": 8
+  },
+  "tools_with_reason": {
+    "mixed_helper": 7,
+    "one_statement": 22,
+    "generator": 0,
+    "global": 0,
+    "nested_function": 0,
+    "difftest": 0,
+    "async": 0
+  },
+  "failed": [
+    {
+      "id": "imagesorcery/find",
+      "status": "failed_setup",
+      "reason": "needs the `clip` package (ultralytics' CLIP fork, a git dependency installed from GitHub), a MobileCLIP `mobileclip_blt.ts` in the server's working directory (the scratch copy of the repository, which the sandbox cannot write) and real YOLOE/MobileCLIP weights; all need downloads, and no offline sub"
+    },
+    {
+      "id": "paper-search/download_base",
+      "status": "failed_preservation",
+      "reason": "rewrite: method uses super() or __class__"
+    },
+    {
+      "id": "paper-search/read_base_paper",
+      "status": "failed_preservation",
+      "reason": "rewrite: method uses super() or __class__"
+    }
+  ],
+  "per_tool": [
+    {
+      "id": "docker-mcp/deploy-compose",
+      "status": "preserved",
+      "level": 0,
+      "partitions": 7,
+      "privileged": 3,
+      "coarsened": [
+        "mixed_helper",
+        "mixed_helper"
+      ]
+    },
+    {
+      "id": "dune-analytics-mcp/run_query",
+      "status": "preserved",
+      "level": 0,
+      "partitions": 10,
+      "privileged": 3,
+      "coarsened": []
+    },
+    {
+      "id": "gemini-image/generate_image_from_text",
+      "status": "preserved",
+      "level": 0,
+      "partitions": 22,
+      "privileged": 3,
+      "coarsened": [
+        "one_statement"
+      ]
+    },
+    {
+      "id": "gemini-image/transform_image_from_encoded",
+      "status": "preserved",
+      "level": 0,
+      "partitions": 24,
+      "privileged": 4,
+      "coarsened": [
+        "one_statement",
+        "mixed_helper"
+      ]
+    },
+    {
+      "id": "gemini-image/transform_image_from_file",
+      "status": "preserved",
+      "level": 0,
+      "partitions": 25,
+      "privileged": 5,
+      "coarsened": [
+        "one_statement",
+        "mixed_helper"
+      ]
+    },
+    {
+      "id": "google_workspace_mcp/create_drive_file",
+      "status": "preserved",
+      "level": 0,
+      "partitions": 15,
+      "privileged": 6,
+      "coarsened": [
+        "decorator",
+        "one_statement"
+      ]
+    },
+    {
+      "id": "google_workspace_mcp/download_chat_attachment",
+      "status": "preserved",
+      "level": 0,
+      "partitions": 9,
+      "privileged": 5,
+      "coarsened": [
+        "decorator"
+      ]
+    },
+    {
+      "id": "google_workspace_mcp/draft_gmail_message",
+      "status": "preserved",
+      "level": 0,
+      "partitions": 11,
+      "privileged": 6,
+      "coarsened": [
+        "decorator",
+        "mixed_helper"
+      ]
+    },
+    {
+      "id": "google_workspace_mcp/import_to_google_doc",
+      "status": "preserved",
+      "level": 0,
+      "partitions": 2,
+      "privileged": 2,
+      "coarsened": [
+        "decorator",
+        "one_statement"
+      ]
+    },
+    {
+      "id": "google_workspace_mcp/import_to_google_sheets",
+      "status": "preserved",
+      "level": 0,
+      "partitions": 2,
+      "privileged": 2,
+      "coarsened": [
+        "decorator",
+        "one_statement"
+      ]
+    },
+    {
+      "id": "google_workspace_mcp/import_to_google_slides",
+      "status": "preserved",
+      "level": 0,
+      "partitions": 2,
+      "privileged": 2,
+      "coarsened": [
+        "decorator",
+        "one_statement"
+      ]
+    },
+    {
+      "id": "google_workspace_mcp/send_gmail_message",
+      "status": "preserved",
+      "level": 0,
+      "partitions": 10,
+      "privileged": 6,
+      "coarsened": [
+        "decorator",
+        "mixed_helper"
+      ]
+    },
+    {
+      "id": "google_workspace_mcp/update_drive_file",
+      "status": "preserved",
+      "level": 0,
+      "partitions": 13,
+      "privileged": 6,
+      "coarsened": [
+        "decorator",
+        "one_statement"
+      ]
+    },
+    {
+      "id": "image-gen-server/generate_image",
+      "status": "preserved",
+      "level": 0,
+      "partitions": 9,
+      "privileged": 4,
+      "coarsened": []
+    },
+    {
+      "id": "imagesorcery/blur",
+      "status": "preserved",
+      "level": 0,
+      "partitions": 9,
+      "privileged": 4,
+      "coarsened": [
+        "one_statement"
+      ]
+    },
+    {
+      "id": "imagesorcery/crop",
+      "status": "preserved",
+      "level": 0,
+      "partitions": 7,
+      "privileged": 3,
+      "coarsened": []
+    },
+    {
+      "id": "imagesorcery/detect",
+      "status": "preserved",
+      "level": 0,
+      "partitions": 14,
+      "privileged": 7,
+      "coarsened": [
+        "one_statement",
+        "one_statement",
+        "one_statement"
+      ]
+    },
+    {
+      "id": "imagesorcery/fill",
+      "status": "preserved",
+      "level": 0,
+      "partitions": 12,
+      "privileged": 5,
+      "coarsened": [
+        "one_statement"
+      ]
+    },
+    {
+      "id": "imagesorcery/find",
+      "status": "failed_setup",
+      "level": 0,
+      "partitions": 0,
+      "privileged": 0,
+      "coarsened": []
+    },
+    {
+      "id": "imagesorcery/overlay",
+      "status": "preserved",
+      "level": 0,
+      "partitions": 9,
+      "privileged": 5,
+      "coarsened": []
+    },
+    {
+      "id": "imagesorcery/resize",
+      "status": "preserved",
+      "level": 0,
+      "partitions": 8,
+      "privileged": 4,
+      "coarsened": [
+        "one_statement"
+      ]
+    },
+    {
+      "id": "lucidity-mcp/analyze_changes",
+      "status": "preserved",
+      "level": 0,
+      "partitions": 15,
+      "privileged": 4,
+      "coarsened": []
+    },
+    {
+      "id": "mcp-git-ingest/git_directory_structure",
+      "status": "preserved",
+      "level": 0,
+      "partitions": 13,
+      "privileged": 7,
+      "coarsened": [
+        "mixed_helper",
+        "one_statement"
+      ]
+    },
+    {
+      "id": "mcp-git-ingest/git_read_important_files",
+      "status": "preserved",
+      "level": 0,
+      "partitions": 14,
+      "privileged": 7,
+      "coarsened": [
+        "one_statement"
+      ]
+    },
+    {
+      "id": "paper-search/download_arxiv",
+      "status": "preserved",
+      "level": 0,
+      "partitions": 6,
+      "privileged": 3,
+      "coarsened": []
+    },
+    {
+      "id": "paper-search/download_base",
+      "status": "failed_preservation",
+      "level": 3,
+      "partitions": 0,
+      "privileged": 0,
+      "coarsened": []
+    },
+    {
+      "id": "paper-search/download_citeseerx",
+      "status": "preserved",
+      "level": 0,
+      "partitions": 10,
+      "privileged": 4,
+      "coarsened": []
+    },
+    {
+      "id": "paper-search/download_doaj",
+      "status": "preserved",
+      "level": 0,
+      "partitions": 8,
+      "privileged": 4,
+      "coarsened": []
+    },
+    {
+      "id": "paper-search/download_hal",
+      "status": "preserved",
+      "level": 0,
+      "partitions": 15,
+      "privileged": 4,
+      "coarsened": [
+        "one_statement"
+      ]
+    },
+    {
+      "id": "paper-search/download_scihub",
+      "status": "preserved",
+      "level": 0,
+      "partitions": 3,
+      "privileged": 2,
+      "coarsened": [
+        "one_statement"
+      ]
+    },
+    {
+      "id": "paper-search/download_semantic",
+      "status": "preserved",
+      "level": 0,
+      "partitions": 9,
+      "privileged": 4,
+      "coarsened": []
+    },
+    {
+      "id": "paper-search/download_ssrn",
+      "status": "preserved",
+      "level": 0,
+      "partitions": 10,
+      "privileged": 4,
+      "coarsened": []
+    },
+    {
+      "id": "paper-search/download_with_fallback",
+      "status": "preserved",
+      "level": 0,
+      "partitions": 17,
+      "privileged": 6,
+      "coarsened": [
+        "one_statement",
+        "mixed_helper",
+        "mixed_helper",
+        "one_statement"
+      ]
+    },
+    {
+      "id": "paper-search/download_zenodo",
+      "status": "preserved",
+      "level": 0,
+      "partitions": 10,
+      "privileged": 4,
+      "coarsened": []
+    },
+    {
+      "id": "paper-search/read_arxiv_paper",
+      "status": "preserved",
+      "level": 0,
+      "partitions": 9,
+      "privileged": 4,
+      "coarsened": []
+    },
+    {
+      "id": "paper-search/read_base_paper",
+      "status": "failed_preservation",
+      "level": 3,
+      "partitions": 0,
+      "privileged": 0,
+      "coarsened": []
+    },
+    {
+      "id": "paper-search/read_citeseerx_paper",
+      "status": "preserved",
+      "level": 0,
+      "partitions": 16,
+      "privileged": 5,
+      "coarsened": []
+    },
+    {
+      "id": "paper-search/read_doaj_paper",
+      "status": "preserved",
+      "level": 0,
+      "partitions": 13,
+      "privileged": 5,
+      "coarsened": []
+    },
+    {
+      "id": "paper-search/read_hal_paper",
+      "status": "preserved",
+      "level": 0,
+      "partitions": 18,
+      "privileged": 5,
+      "coarsened": [
+        "one_statement"
+      ]
+    },
+    {
+      "id": "paper-search/read_iacr_paper",
+      "status": "preserved",
+      "level": 0,
+      "partitions": 12,
+      "privileged": 5,
+      "coarsened": []
+    },
+    {
+      "id": "paper-search/read_semantic_paper",
+      "status": "preserved",
+      "level": 0,
+      "partitions": 12,
+      "privileged": 6,
+      "coarsened": []
+    },
+    {
+      "id": "paper-search/read_ssrn_paper",
+      "status": "preserved",
+      "level": 0,
+      "partitions": 13,
+      "privileged": 5,
+      "coarsened": []
+    },
+    {
+      "id": "paper-search/read_zenodo_paper",
+      "status": "preserved",
+      "level": 0,
+      "partitions": 13,
+      "privileged": 5,
+      "coarsened": []
+    },
+    {
+      "id": "python-interpreter/install_package",
+      "status": "preserved",
+      "level": 0,
+      "partitions": 19,
+      "privileged": 4,
+      "coarsened": [
+        "one_statement",
+        "one_statement",
+        "one_statement"
+      ]
+    },
+    {
+      "id": "python-interpreter/list_installed_packages",
+      "status": "preserved",
+      "level": 0,
+      "partitions": 18,
+      "privileged": 4,
+      "coarsened": [
+        "one_statement",
+        "one_statement",
+        "one_statement"
+      ]
+    },
+    {
+      "id": "python-interpreter/run_python_file",
+      "status": "preserved",
+      "level": 0,
+      "partitions": 20,
+      "privileged": 4,
+      "coarsened": [
+        "one_statement",
+        "one_statement",
+        "one_statement"
+      ]
+    },
+    {
+      "id": "reaper/analyze_audio_files",
+      "status": "preserved",
+      "level": 0,
+      "partitions": 4,
+      "privileged": 2,
+      "coarsened": []
+    },
+    {
+      "id": "strava-mcp-server/get_activities",
+      "status": "preserved",
+      "level": 0,
+      "partitions": 2,
+      "privileged": 1,
+      "coarsened": []
+    },
+    {
+      "id": "uml-mcp/generate_uml",
+      "status": "preserved",
+      "level": 0,
+      "partitions": 2,
+      "privileged": 1,
+      "coarsened": [
+        "one_statement"
+      ]
+    },
+    {
+      "id": "uml-mcp/generate_uml_image",
+      "status": "preserved",
+      "level": 0,
+      "partitions": 2,
+      "privileged": 1,
+      "coarsened": []
+    }
+  ],
+  "notes": [
+    "`async` is listed for completeness: since D31 async tools are cut like sync ones, so it never occurs."
+  ]
+}

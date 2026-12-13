@@ -1,0 +1,399 @@
+{
+  "tool": "paper-search__read_ssrn_paper",
+  "filename": "/scratch/.tmp/tp-paper-search__read_ssrn_paper-kv185tv7/src/openags__paper-search-mcp@234678ab2310/paper_search_mcp/academic_platforms/ssrn.py",
+  "whole": null,
+  "coarsen": 0,
+  "warnings": [
+    "read_paper__p1_mixed: partitioned inside helper download_pdf as read_paper__p1_none with 10 nested partitions"
+  ],
+  "nested": [
+    {
+      "inside": "read_paper__p1_none",
+      "helper": "download_pdf",
+      "tool": "read_paper__download_pdf"
+    }
+  ],
+  "partitions": [
+    {
+      "id": "read_paper__p1_none",
+      "index": 1,
+      "action": null,
+      "pattern": null,
+      "stmt_span": [
+        166,
+        166
+      ],
+      "coarsened": null,
+      "accesses": []
+    },
+    {
+      "id": "read_paper__p2_none",
+      "index": 2,
+      "action": null,
+      "pattern": null,
+      "stmt_span": [
+        167,
+        168
+      ],
+      "coarsened": null,
+      "accesses": []
+    },
+    {
+      "id": "read_paper__p3_fs_read",
+      "index": 3,
+      "action": "fs::read",
+      "pattern": {
+        "kind": "path",
+        "manifest": "@{p1__pdf_path}",
+        "cedar_like": "*",
+        "arg_bound": false
+      },
+      "stmt_span": [
+        170,
+        184
+      ],
+      "coarsened": null,
+      "accesses": [
+        {
+          "site": "/scratch/.tmp/tp-paper-search__read_ssrn_paper-kv185tv7/src/openags__paper-search-mcp@234678ab2310/paper_search_mcp/academic_platforms/ssrn.py:173:21",
+          "function": "SSRNSearcher.read_paper",
+          "action": "fs::read",
+          "pattern": {
+            "kind": "path",
+            "manifest": "@{p1__pdf_path}",
+            "cedar_like": "*",
+            "arg_bound": false
+          },
+          "source": "tracer",
+          "inputs_used": [
+            "p1__pdf_path"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "read_paper__download_pdf__p1_none",
+      "index": 1,
+      "action": null,
+      "pattern": null,
+      "stmt_span": [
+        120,
+        122
+      ],
+      "coarsened": null,
+      "accesses": []
+    },
+    {
+      "id": "read_paper__download_pdf__p2_net_connect",
+      "index": 2,
+      "action": "net::connect",
+      "pattern": {
+        "kind": "host",
+        "manifest": "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=@{p1__abstract_id}",
+        "cedar_like": "papers.ssrn.com",
+        "arg_bound": true
+      },
+      "stmt_span": [
+        124,
+        124
+      ],
+      "coarsened": null,
+      "accesses": [
+        {
+          "site": "/scratch/.tmp/tp-paper-search__read_ssrn_paper-kv185tv7/src/openags__paper-search-mcp@234678ab2310/paper_search_mcp/academic_platforms/ssrn.py:258:23",
+          "function": "_resolve_pdf_url",
+          "action": "net::connect",
+          "pattern": {
+            "kind": "host",
+            "manifest": "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=@{p1__abstract_id}",
+            "cedar_like": "papers.ssrn.com",
+            "arg_bound": true
+          },
+          "source": "table",
+          "inputs_used": [
+            "p1__abstract_id"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "read_paper__download_pdf__p3_none",
+      "index": 3,
+      "action": null,
+      "pattern": null,
+      "stmt_span": [
+        125,
+        129
+      ],
+      "coarsened": null,
+      "accesses": []
+    },
+    {
+      "id": "read_paper__download_pdf__p4_fs_write",
+      "index": 4,
+      "action": "fs::write",
+      "pattern": {
+        "kind": "path",
+        "manifest": "@{arg__save_path}",
+        "cedar_like": "*",
+        "arg_bound": true
+      },
+      "stmt_span": [
+        131,
+        131
+      ],
+      "coarsened": null,
+      "accesses": [
+        {
+          "site": "/scratch/.tmp/tp-paper-search__read_ssrn_paper-kv185tv7/src/openags__paper-search-mcp@234678ab2310/paper_search_mcp/academic_platforms/ssrn.py:131:8",
+          "function": "download_pdf",
+          "action": "fs::write",
+          "pattern": {
+            "kind": "path",
+            "manifest": "@{arg__save_path}",
+            "cedar_like": "*",
+            "arg_bound": true
+          },
+          "source": "table",
+          "inputs_used": [
+            "arg__save_path"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "read_paper__download_pdf__p5_none",
+      "index": 5,
+      "action": null,
+      "pattern": null,
+      "stmt_span": [
+        132,
+        132
+      ],
+      "coarsened": null,
+      "accesses": []
+    },
+    {
+      "id": "read_paper__download_pdf__p6_net_connect",
+      "index": 6,
+      "action": "net::connect",
+      "pattern": {
+        "kind": "host",
+        "manifest": "@{p2__pdf_url}",
+        "cedar_like": "*",
+        "arg_bound": true
+      },
+      "stmt_span": [
+        135,
+        135
+      ],
+      "coarsened": null,
+      "accesses": [
+        {
+          "site": "/scratch/.tmp/tp-paper-search__read_ssrn_paper-kv185tv7/src/openags__paper-search-mcp@234678ab2310/paper_search_mcp/academic_platforms/ssrn.py:135:23",
+          "function": "download_pdf",
+          "action": "net::connect",
+          "pattern": {
+            "kind": "host",
+            "manifest": "@{p2__pdf_url}",
+            "cedar_like": "*",
+            "arg_bound": true
+          },
+          "source": "table",
+          "inputs_used": [
+            "p2__pdf_url"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "read_paper__download_pdf__p7_none",
+      "index": 7,
+      "action": null,
+      "pattern": null,
+      "stmt_span": [
+        136,
+        144
+      ],
+      "coarsened": null,
+      "accesses": []
+    },
+    {
+      "id": "read_paper__download_pdf__p8_fs_write",
+      "index": 8,
+      "action": "fs::write",
+      "pattern": {
+        "kind": "path",
+        "manifest": "@{p5__output_path}",
+        "cedar_like": "*",
+        "arg_bound": true
+      },
+      "stmt_span": [
+        146,
+        151
+      ],
+      "coarsened": null,
+      "accesses": [
+        {
+          "site": "/scratch/.tmp/tp-paper-search__read_ssrn_paper-kv185tv7/src/openags__paper-search-mcp@234678ab2310/paper_search_mcp/academic_platforms/ssrn.py:146:17",
+          "function": "download_pdf",
+          "action": "fs::write",
+          "pattern": {
+            "kind": "path",
+            "manifest": "@{p5__output_path}",
+            "cedar_like": "*",
+            "arg_bound": true
+          },
+          "source": "table",
+          "inputs_used": [
+            "p5__output_path"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "read_paper__download_pdf__p9_none",
+      "index": 9,
+      "action": null,
+      "pattern": null,
+      "stmt_span": [
+        152,
+        152
+      ],
+      "coarsened": null,
+      "accesses": []
+    },
+    {
+      "id": "read_paper__download_pdf__p10_none",
+      "index": 10,
+      "action": null,
+      "pattern": null,
+      "stmt_span": [
+        154,
+        154
+      ],
+      "coarsened": null,
+      "accesses": []
+    }
+  ],
+  "call_accesses": [
+    {
+      "site": "/scratch/.tmp/tp-paper-search__read_ssrn_paper-kv185tv7/src/openags__paper-search-mcp@234678ab2310/paper_search_mcp/academic_platforms/ssrn.py:131:8",
+      "function": "download_pdf",
+      "action": "fs::write",
+      "pattern": {
+        "kind": "path",
+        "manifest": "@{arg__save_path}",
+        "cedar_like": "*",
+        "arg_bound": true
+      },
+      "source": "table",
+      "inputs_used": [
+        "arg__save_path"
+      ]
+    },
+    {
+      "site": "/scratch/.tmp/tp-paper-search__read_ssrn_paper-kv185tv7/src/openags__paper-search-mcp@234678ab2310/paper_search_mcp/academic_platforms/ssrn.py:135:23",
+      "function": "download_pdf",
+      "action": "net::connect",
+      "pattern": {
+        "kind": "host",
+        "manifest": "*",
+        "cedar_like": "*",
+        "arg_bound": false
+      },
+      "source": "table",
+      "inputs_used": []
+    },
+    {
+      "site": "/scratch/.tmp/tp-paper-search__read_ssrn_paper-kv185tv7/src/openags__paper-search-mcp@234678ab2310/paper_search_mcp/academic_platforms/ssrn.py:135:23",
+      "function": "download_pdf",
+      "action": "net::connect",
+      "pattern": {
+        "kind": "host",
+        "manifest": "*",
+        "cedar_like": "*",
+        "arg_bound": true
+      },
+      "source": "table",
+      "inputs_used": [
+        "arg__paper_id",
+        "arg__self"
+      ]
+    },
+    {
+      "site": "/scratch/.tmp/tp-paper-search__read_ssrn_paper-kv185tv7/src/openags__paper-search-mcp@234678ab2310/paper_search_mcp/academic_platforms/ssrn.py:146:17",
+      "function": "download_pdf",
+      "action": "fs::write",
+      "pattern": {
+        "kind": "path",
+        "manifest": "@{arg__save_path}/ssrn_.pdf",
+        "cedar_like": "*/ssrn_.pdf",
+        "arg_bound": true
+      },
+      "source": "table",
+      "inputs_used": [
+        "arg__save_path"
+      ]
+    },
+    {
+      "site": "/scratch/.tmp/tp-paper-search__read_ssrn_paper-kv185tv7/src/openags__paper-search-mcp@234678ab2310/paper_search_mcp/academic_platforms/ssrn.py:146:17",
+      "function": "download_pdf",
+      "action": "fs::write",
+      "pattern": {
+        "kind": "path",
+        "manifest": "@{arg__save_path}/*",
+        "cedar_like": "*/*",
+        "arg_bound": true
+      },
+      "source": "table",
+      "inputs_used": [
+        "arg__paper_id",
+        "arg__save_path"
+      ]
+    },
+    {
+      "site": "/scratch/.tmp/tp-paper-search__read_ssrn_paper-kv185tv7/src/openags__paper-search-mcp@234678ab2310/paper_search_mcp/academic_platforms/ssrn.py:258:23",
+      "function": "_resolve_pdf_url",
+      "action": "net::connect",
+      "pattern": {
+        "kind": "host",
+        "manifest": "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=",
+        "cedar_like": "papers.ssrn.com",
+        "arg_bound": false
+      },
+      "source": "table",
+      "inputs_used": []
+    },
+    {
+      "site": "/scratch/.tmp/tp-paper-search__read_ssrn_paper-kv185tv7/src/openags__paper-search-mcp@234678ab2310/paper_search_mcp/academic_platforms/ssrn.py:258:23",
+      "function": "_resolve_pdf_url",
+      "action": "net::connect",
+      "pattern": {
+        "kind": "host",
+        "manifest": "https://papers.ssrn.com/",
+        "cedar_like": "papers.ssrn.com",
+        "arg_bound": true
+      },
+      "source": "table",
+      "inputs_used": [
+        "arg__paper_id"
+      ]
+    },
+    {
+      "site": "/scratch/.tmp/tp-paper-search__read_ssrn_paper-kv185tv7/src/openags__paper-search-mcp@234678ab2310/paper_search_mcp/academic_platforms/ssrn.py:173:21",
+      "function": "SSRNSearcher.read_paper",
+      "action": "fs::read",
+      "pattern": {
+        "kind": "path",
+        "manifest": "@{p1__pdf_path}",
+        "cedar_like": "*",
+        "arg_bound": false
+      },
+      "source": "tracer",
+      "inputs_used": [
+        "p1__pdf_path"
+      ]
+    }
+  ]
+}

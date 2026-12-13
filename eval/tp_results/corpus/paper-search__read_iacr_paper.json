@@ -1,0 +1,111 @@
+{
+  "id": "paper-search/read_iacr_paper",
+  "status": "preserved",
+  "tier": "A",
+  "stage": "",
+  "reason": "",
+  "accesses": {
+    "table": 5,
+    "tracer": 1,
+    "unknown": 0
+  },
+  "by_action": {
+    "net::connect": 3,
+    "fs::write": 2,
+    "fs::read": 1
+  },
+  "partitions": [
+    {
+      "id": "read_paper__p1_none",
+      "coarsened": null,
+      "accesses": 0
+    },
+    {
+      "id": "read_paper__p2_none",
+      "coarsened": null,
+      "accesses": 0
+    },
+    {
+      "id": "read_paper__p3_net_connect",
+      "coarsened": null,
+      "accesses": 1
+    },
+    {
+      "id": "read_paper__p4_none",
+      "coarsened": null,
+      "accesses": 0
+    },
+    {
+      "id": "read_paper__p5_fs_write",
+      "coarsened": null,
+      "accesses": 1
+    },
+    {
+      "id": "read_paper__p6_none",
+      "coarsened": null,
+      "accesses": 0
+    },
+    {
+      "id": "read_paper__p7_fs_write",
+      "coarsened": null,
+      "accesses": 1
+    },
+    {
+      "id": "read_paper__p8_fs_read",
+      "coarsened": null,
+      "accesses": 1
+    },
+    {
+      "id": "read_paper__p9_none",
+      "coarsened": null,
+      "accesses": 0
+    },
+    {
+      "id": "read_paper__p10_none",
+      "coarsened": null,
+      "accesses": 0
+    },
+    {
+      "id": "read_paper__p11_none",
+      "coarsened": null,
+      "accesses": 0
+    },
+    {
+      "id": "read_paper__get_paper_details__p1_net_connect",
+      "coarsened": null,
+      "accesses": 1
+    }
+  ],
+  "privileged_partitions": 5,
+  "coarsened": [],
+  "difftest": "preserved",
+  "level": 0,
+  "benign_ok": [
+    true,
+    true,
+    true
+  ],
+  "policies_valid": {
+    "toolpartition": true,
+    "toolpartition+hosts": true,
+    "per_tool": true,
+    "per_requirement": true
+  },
+  "runtime_derived": [
+    "redirect"
+  ],
+  "warnings": [
+    "/scratch/.tmp/tp-paper-search__read_iacr_paper-3hmx5wlk/src/openags__paper-search-mcp@234678ab2310/paper_search_mcp/academic_platforms/iacr.py:257:21: fs::read found by the tracer only",
+    "read_paper__p1_mixed: partitioned inside helper get_paper_details as read_paper__p1_none with 1 nested partitions",
+    "/scratch/.tmp/tp-paper-search__read_iacr_paper-3hmx5wlk/src/openags__paper-search-mcp@234678ab2310/paper_search_mcp/academic_platforms/iacr.py:316:23: net::connect uses a value its own partition assigns; pattern widened to *"
+  ],
+  "seconds": {
+    "locate": 0.622793547983747,
+    "rewrite_and_difftest": 0.9440845649805851,
+    "attacks": 8.177513002010528
+  },
+  "attacks": {
+    "count": 2,
+    "false_denials": {}
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "tool": "dune-analytics-mcp/run_query",
+  "schemes": [
+    "none",
+    "per_tool",
+    "per_requirement",
+    "progent_basic",
+    "progent_expert",
+    "toolpartition",
+    "toolpartition+hosts",
+    "progent_expert+toolpartition"
+  ],
+  "results": [],
+  "false_denials": {},
+  "false_denial_details": [],
+  "benign_runs": 3,
+  "observed": {
+    "run_query__p1_none": [],
+    "run_query__p2_net_connect": [
+      [
+        "net::connect",
+        "api.dune.com"
+      ]
+    ],
+    "run_query__p3_none": [],
+    "run_query__p4_net_connect": [],
+    "run_query__p5_none": [],
+    "run_query__p6_net_connect": [],
+    "run_query__p7_none": [],
+    "run_query__p8_none": [],
+    "run_query__p9_none": [],
+    "run_query__p10_none": []
+  },
+  "delivery": "direct"
+}

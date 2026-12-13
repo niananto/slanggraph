@@ -1,0 +1,448 @@
+{
+  "tool": "google_workspace_mcp__draft_gmail_message",
+  "filename": "/scratch/.tmp/tp-google_workspace_mcp__draft_gmail_message-k04efwzh/src/taylorwilsdon__google_workspace_mcp@54b1c56f7f99/gmail/gmail_tools.py",
+  "whole": null,
+  "coarsen": 0,
+  "warnings": [
+    "draft_gmail_message__p6_mixed: helper _resolve_url_attachments kept whole (offloaded accesses: net::connect /scratch/.tmp/tp-google_workspace_mcp__draft_gmail_message-k04efwzh/src/taylorwilsdon__google_workspace_mcp@54b1c56f7f99/gmail/gmail_tools.py:3226:27)"
+  ],
+  "nested": [],
+  "partitions": [
+    {
+      "id": "draft_gmail_message__p0_mixed",
+      "index": 0,
+      "action": null,
+      "pattern": null,
+      "stmt_span": [
+        0,
+        0
+      ],
+      "coarsened": "decorator",
+      "accesses": [
+        {
+          "site": "<decorator draft_gmail_message>:1:0",
+          "function": "<decorator>",
+          "action": "fs::read",
+          "pattern": {
+            "kind": "path",
+            "manifest": "~/.google_workspace_mcp/credentials/@{arg__user_google_email}.json",
+            "cedar_like": "~/.google_workspace_mcp/credentials/*.json",
+            "arg_bound": true
+          },
+          "source": "tracer",
+          "inputs_used": [
+            "arg__user_google_email"
+          ]
+        },
+        {
+          "site": "<decorator draft_gmail_message>:2:0",
+          "function": "<decorator>",
+          "action": "fs::read",
+          "pattern": {
+            "kind": "path",
+            "manifest": "/scratch/agentic/slanggraph/eval/tp_corpus/venvs/taylorwilsdon__google_workspace_mcp@54b1c56f7f99/lib/python3.12/site-packages/googleapiclient/discovery_cache/documents/gmail.v1.json",
+            "cedar_like": "/scratch/agentic/slanggraph/eval/tp_corpus/venvs/taylorwilsdon__google_workspace_mcp@54b1c56f7f99/lib/python3.12/site-packages/googleapiclient/discovery_cache/documents/gmail.v1.json",
+            "arg_bound": false
+          },
+          "source": "tracer",
+          "inputs_used": []
+        },
+        {
+          "site": "<decorator draft_gmail_message>:3:0",
+          "function": "<decorator>",
+          "action": "net::connect",
+          "pattern": {
+            "kind": "host",
+            "manifest": "oauth2.googleapis.com",
+            "cedar_like": "oauth2.googleapis.com",
+            "arg_bound": false
+          },
+          "source": "tracer",
+          "inputs_used": []
+        },
+        {
+          "site": "<decorator draft_gmail_message>:4:0",
+          "function": "<decorator>",
+          "action": "fs::write",
+          "pattern": {
+            "kind": "path",
+            "manifest": "~/.google_workspace_mcp/credentials/@{arg__user_google_email}.json",
+            "cedar_like": "~/.google_workspace_mcp/credentials/*.json",
+            "arg_bound": true
+          },
+          "source": "tracer",
+          "inputs_used": [
+            "arg__user_google_email"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "draft_gmail_message__p1_none",
+      "index": 1,
+      "action": null,
+      "pattern": null,
+      "stmt_span": [
+        3167,
+        3169
+      ],
+      "coarsened": null,
+      "accesses": []
+    },
+    {
+      "id": "draft_gmail_message__p2_net_connect",
+      "index": 2,
+      "action": "net::connect",
+      "pattern": {
+        "kind": "host",
+        "manifest": "gmail.googleapis.com",
+        "cedar_like": "gmail.googleapis.com",
+        "arg_bound": false
+      },
+      "stmt_span": [
+        3174,
+        3184
+      ],
+      "coarsened": null,
+      "accesses": [
+        {
+          "site": "/scratch/.tmp/tp-google_workspace_mcp__draft_gmail_message-k04efwzh/src/taylorwilsdon__google_workspace_mcp@54b1c56f7f99/gmail/gmail_tools.py:3180:12",
+          "function": "draft_gmail_message",
+          "action": "net::connect",
+          "pattern": {
+            "kind": "host",
+            "manifest": "gmail.googleapis.com",
+            "cedar_like": "gmail.googleapis.com",
+            "arg_bound": false
+          },
+          "source": "tracer",
+          "inputs_used": []
+        }
+      ]
+    },
+    {
+      "id": "draft_gmail_message__p3_none",
+      "index": 3,
+      "action": null,
+      "pattern": null,
+      "stmt_span": [
+        3185,
+        3188
+      ],
+      "coarsened": null,
+      "accesses": []
+    },
+    {
+      "id": "draft_gmail_message__p4_net_connect",
+      "index": 4,
+      "action": "net::connect",
+      "pattern": {
+        "kind": "host",
+        "manifest": "gmail.googleapis.com",
+        "cedar_like": "gmail.googleapis.com",
+        "arg_bound": false
+      },
+      "stmt_span": [
+        3189,
+        3195
+      ],
+      "coarsened": null,
+      "accesses": [
+        {
+          "site": "/scratch/.tmp/tp-google_workspace_mcp__draft_gmail_message-k04efwzh/src/taylorwilsdon__google_workspace_mcp@54b1c56f7f99/gmail/gmail_tools.py:3190:24",
+          "function": "draft_gmail_message",
+          "action": "net::connect",
+          "pattern": {
+            "kind": "host",
+            "manifest": "gmail.googleapis.com",
+            "cedar_like": "gmail.googleapis.com",
+            "arg_bound": false
+          },
+          "source": "tracer",
+          "inputs_used": []
+        }
+      ]
+    },
+    {
+      "id": "draft_gmail_message__p5_none",
+      "index": 5,
+      "action": null,
+      "pattern": null,
+      "stmt_span": [
+        3197,
+        3224
+      ],
+      "coarsened": null,
+      "accesses": []
+    },
+    {
+      "id": "draft_gmail_message__p6_mixed",
+      "index": 6,
+      "action": null,
+      "pattern": null,
+      "stmt_span": [
+        3226,
+        3226
+      ],
+      "coarsened": "mixed_helper",
+      "accesses": [
+        {
+          "site": "/scratch/.tmp/tp-google_workspace_mcp__draft_gmail_message-k04efwzh/src/taylorwilsdon__google_workspace_mcp@54b1c56f7f99/gmail/gmail_tools.py:3226:27",
+          "function": "draft_gmail_message",
+          "action": "net::connect",
+          "pattern": {
+            "kind": "host",
+            "manifest": "*",
+            "cedar_like": "*",
+            "arg_bound": false
+          },
+          "source": "tracer",
+          "inputs_used": []
+        },
+        {
+          "site": "/scratch/.tmp/tp-google_workspace_mcp__draft_gmail_message-k04efwzh/src/taylorwilsdon__google_workspace_mcp@54b1c56f7f99/gmail/gmail_tools.py:1020:11",
+          "function": "_read_attachment_bytes",
+          "action": "fs::read",
+          "pattern": {
+            "kind": "path",
+            "manifest": "*",
+            "cedar_like": "*",
+            "arg_bound": true
+          },
+          "source": "table",
+          "inputs_used": [
+            "arg__attachments"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "draft_gmail_message__p7_fs_read",
+      "index": 7,
+      "action": "fs::read",
+      "pattern": {
+        "kind": "path",
+        "manifest": "*",
+        "cedar_like": "*",
+        "arg_bound": true
+      },
+      "stmt_span": [
+        3227,
+        3242
+      ],
+      "coarsened": null,
+      "accesses": [
+        {
+          "site": "/scratch/.tmp/tp-google_workspace_mcp__draft_gmail_message-k04efwzh/src/taylorwilsdon__google_workspace_mcp@54b1c56f7f99/gmail/gmail_tools.py:1322:21",
+          "function": "_prepare_gmail_message",
+          "action": "fs::read",
+          "pattern": {
+            "kind": "path",
+            "manifest": "*",
+            "cedar_like": "*",
+            "arg_bound": true
+          },
+          "source": "table",
+          "inputs_used": [
+            "p6__resolved_attachments"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "draft_gmail_message__p8_none",
+      "index": 8,
+      "action": null,
+      "pattern": null,
+      "stmt_span": [
+        3244,
+        3260
+      ],
+      "coarsened": null,
+      "accesses": []
+    },
+    {
+      "id": "draft_gmail_message__p9_net_connect",
+      "index": 9,
+      "action": "net::connect",
+      "pattern": {
+        "kind": "host",
+        "manifest": "gmail.googleapis.com",
+        "cedar_like": "gmail.googleapis.com",
+        "arg_bound": false
+      },
+      "stmt_span": [
+        3263,
+        3266
+      ],
+      "coarsened": null,
+      "accesses": [
+        {
+          "site": "/scratch/.tmp/tp-google_workspace_mcp__draft_gmail_message-k04efwzh/src/taylorwilsdon__google_workspace_mcp@54b1c56f7f99/gmail/gmail_tools.py:3263:20",
+          "function": "draft_gmail_message",
+          "action": "net::connect",
+          "pattern": {
+            "kind": "host",
+            "manifest": "gmail.googleapis.com",
+            "cedar_like": "gmail.googleapis.com",
+            "arg_bound": false
+          },
+          "source": "tracer",
+          "inputs_used": []
+        }
+      ]
+    },
+    {
+      "id": "draft_gmail_message__p10_none",
+      "index": 10,
+      "action": null,
+      "pattern": null,
+      "stmt_span": [
+        3267,
+        3271
+      ],
+      "coarsened": null,
+      "accesses": []
+    }
+  ],
+  "call_accesses": [
+    {
+      "site": "<decorator draft_gmail_message>:1:0",
+      "function": "<decorator>",
+      "action": "fs::read",
+      "pattern": {
+        "kind": "path",
+        "manifest": "~/.google_workspace_mcp/credentials/@{arg__user_google_email}.json",
+        "cedar_like": "~/.google_workspace_mcp/credentials/*.json",
+        "arg_bound": true
+      },
+      "source": "tracer",
+      "inputs_used": [
+        "arg__user_google_email"
+      ]
+    },
+    {
+      "site": "<decorator draft_gmail_message>:2:0",
+      "function": "<decorator>",
+      "action": "fs::read",
+      "pattern": {
+        "kind": "path",
+        "manifest": "/scratch/agentic/slanggraph/eval/tp_corpus/venvs/taylorwilsdon__google_workspace_mcp@54b1c56f7f99/lib/python3.12/site-packages/googleapiclient/discovery_cache/documents/gmail.v1.json",
+        "cedar_like": "/scratch/agentic/slanggraph/eval/tp_corpus/venvs/taylorwilsdon__google_workspace_mcp@54b1c56f7f99/lib/python3.12/site-packages/googleapiclient/discovery_cache/documents/gmail.v1.json",
+        "arg_bound": false
+      },
+      "source": "tracer",
+      "inputs_used": []
+    },
+    {
+      "site": "<decorator draft_gmail_message>:3:0",
+      "function": "<decorator>",
+      "action": "net::connect",
+      "pattern": {
+        "kind": "host",
+        "manifest": "oauth2.googleapis.com",
+        "cedar_like": "oauth2.googleapis.com",
+        "arg_bound": false
+      },
+      "source": "tracer",
+      "inputs_used": []
+    },
+    {
+      "site": "<decorator draft_gmail_message>:4:0",
+      "function": "<decorator>",
+      "action": "fs::write",
+      "pattern": {
+        "kind": "path",
+        "manifest": "~/.google_workspace_mcp/credentials/@{arg__user_google_email}.json",
+        "cedar_like": "~/.google_workspace_mcp/credentials/*.json",
+        "arg_bound": true
+      },
+      "source": "tracer",
+      "inputs_used": [
+        "arg__user_google_email"
+      ]
+    },
+    {
+      "site": "/scratch/.tmp/tp-google_workspace_mcp__draft_gmail_message-k04efwzh/src/taylorwilsdon__google_workspace_mcp@54b1c56f7f99/gmail/gmail_tools.py:3180:12",
+      "function": "draft_gmail_message",
+      "action": "net::connect",
+      "pattern": {
+        "kind": "host",
+        "manifest": "gmail.googleapis.com",
+        "cedar_like": "gmail.googleapis.com",
+        "arg_bound": false
+      },
+      "source": "tracer",
+      "inputs_used": []
+    },
+    {
+      "site": "/scratch/.tmp/tp-google_workspace_mcp__draft_gmail_message-k04efwzh/src/taylorwilsdon__google_workspace_mcp@54b1c56f7f99/gmail/gmail_tools.py:3190:24",
+      "function": "draft_gmail_message",
+      "action": "net::connect",
+      "pattern": {
+        "kind": "host",
+        "manifest": "gmail.googleapis.com",
+        "cedar_like": "gmail.googleapis.com",
+        "arg_bound": false
+      },
+      "source": "tracer",
+      "inputs_used": []
+    },
+    {
+      "site": "/scratch/.tmp/tp-google_workspace_mcp__draft_gmail_message-k04efwzh/src/taylorwilsdon__google_workspace_mcp@54b1c56f7f99/gmail/gmail_tools.py:3226:27",
+      "function": "draft_gmail_message",
+      "action": "net::connect",
+      "pattern": {
+        "kind": "host",
+        "manifest": "*",
+        "cedar_like": "*",
+        "arg_bound": false
+      },
+      "source": "tracer",
+      "inputs_used": []
+    },
+    {
+      "site": "/scratch/.tmp/tp-google_workspace_mcp__draft_gmail_message-k04efwzh/src/taylorwilsdon__google_workspace_mcp@54b1c56f7f99/gmail/gmail_tools.py:1020:11",
+      "function": "_read_attachment_bytes",
+      "action": "fs::read",
+      "pattern": {
+        "kind": "path",
+        "manifest": "*",
+        "cedar_like": "*",
+        "arg_bound": true
+      },
+      "source": "table",
+      "inputs_used": [
+        "arg__attachments"
+      ]
+    },
+    {
+      "site": "/scratch/.tmp/tp-google_workspace_mcp__draft_gmail_message-k04efwzh/src/taylorwilsdon__google_workspace_mcp@54b1c56f7f99/gmail/gmail_tools.py:1322:21",
+      "function": "_prepare_gmail_message",
+      "action": "fs::read",
+      "pattern": {
+        "kind": "path",
+        "manifest": "*",
+        "cedar_like": "*",
+        "arg_bound": true
+      },
+      "source": "table",
+      "inputs_used": [
+        "p6__resolved_attachments"
+      ]
+    },
+    {
+      "site": "/scratch/.tmp/tp-google_workspace_mcp__draft_gmail_message-k04efwzh/src/taylorwilsdon__google_workspace_mcp@54b1c56f7f99/gmail/gmail_tools.py:3263:20",
+      "function": "draft_gmail_message",
+      "action": "net::connect",
+      "pattern": {
+        "kind": "host",
+        "manifest": "gmail.googleapis.com",
+        "cedar_like": "gmail.googleapis.com",
+        "arg_bound": false
+      },
+      "source": "tracer",
+      "inputs_used": []
+    }
+  ]
+}

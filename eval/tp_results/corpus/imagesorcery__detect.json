@@ -1,0 +1,137 @@
+{
+  "id": "imagesorcery/detect",
+  "status": "preserved",
+  "tier": "A",
+  "stage": "",
+  "reason": "",
+  "accesses": {
+    "table": 4,
+    "tracer": 8,
+    "unknown": 0
+  },
+  "by_action": {
+    "fs::write": 4,
+    "fs::read": 5,
+    "env::read": 2,
+    "proc::exec": 1
+  },
+  "partitions": [
+    {
+      "id": "detect__p1_mixed",
+      "coarsened": "one_statement",
+      "accesses": 2
+    },
+    {
+      "id": "detect__p2_none",
+      "coarsened": null,
+      "accesses": 0
+    },
+    {
+      "id": "detect__p3_fs_read",
+      "coarsened": null,
+      "accesses": 1
+    },
+    {
+      "id": "detect__p4_env_read",
+      "coarsened": null,
+      "accesses": 2
+    },
+    {
+      "id": "detect__p5_none",
+      "coarsened": null,
+      "accesses": 0
+    },
+    {
+      "id": "detect__p6_mixed",
+      "coarsened": "one_statement",
+      "accesses": 3
+    },
+    {
+      "id": "detect__p7_none",
+      "coarsened": null,
+      "accesses": 0
+    },
+    {
+      "id": "detect__p8_fs_read",
+      "coarsened": null,
+      "accesses": 1
+    },
+    {
+      "id": "detect__p9_none",
+      "coarsened": null,
+      "accesses": 0
+    },
+    {
+      "id": "detect__p10_mixed",
+      "coarsened": "one_statement",
+      "accesses": 2
+    },
+    {
+      "id": "detect__p11_none",
+      "coarsened": null,
+      "accesses": 0
+    },
+    {
+      "id": "detect__p12_fs_write",
+      "coarsened": null,
+      "accesses": 1
+    },
+    {
+      "id": "detect__p13_none",
+      "coarsened": null,
+      "accesses": 0
+    },
+    {
+      "id": "detect__p14_none",
+      "coarsened": null,
+      "accesses": 0
+    }
+  ],
+  "privileged_partitions": 7,
+  "coarsened": [
+    "one_statement",
+    "one_statement",
+    "one_statement"
+  ],
+  "difftest": "preserved",
+  "level": 0,
+  "benign_ok": [
+    true,
+    true,
+    true,
+    true,
+    false
+  ],
+  "policies_valid": {
+    "toolpartition": true,
+    "toolpartition+hosts": true,
+    "per_tool": true,
+    "per_requirement": true
+  },
+  "runtime_derived": [
+    "derived",
+    "library",
+    "traversal"
+  ],
+  "warnings": [
+    "benign examples failed on the original: [\"RuntimeError: Model yoloe-11l-seg-pf.pt not found. Available local models: None\\nTo use this tool, you need to download the model first using:\\ndownload-yolo-models --ultralytics MODEL_NAME\\nor\\ndownload-yolo-models --huggingface REPO_ID[:FILENAME]\\nModels will be downloaded to the 'models' directory in the project root.\"]",
+    "/scratch/.tmp/tp-imagesorcery__detect-9kw2vr5c/src/sunriseapps__imagesorcery-mcp@2f77957a0671/src/imagesorcery_mcp/tools/detect.py:72:17: fs::write found by the tracer only",
+    "/scratch/.tmp/tp-imagesorcery__detect-9kw2vr5c/src/sunriseapps__imagesorcery-mcp@2f77957a0671/src/imagesorcery_mcp/tools/detect.py:72:17: fs::read found by the tracer only",
+    "/scratch/.tmp/tp-imagesorcery__detect-9kw2vr5c/src/sunriseapps__imagesorcery-mcp@2f77957a0671/src/imagesorcery_mcp/tools/detect.py:132:12: fs::read found by the tracer only",
+    "/scratch/.tmp/tp-imagesorcery__detect-9kw2vr5c/src/sunriseapps__imagesorcery-mcp@2f77957a0671/src/imagesorcery_mcp/tools/detect.py:132:12: fs::write found by the tracer only",
+    "/scratch/.tmp/tp-imagesorcery__detect-9kw2vr5c/src/sunriseapps__imagesorcery-mcp@2f77957a0671/src/imagesorcery_mcp/tools/detect.py:132:12: proc::exec found by the tracer only",
+    "/scratch/.tmp/tp-imagesorcery__detect-9kw2vr5c/src/sunriseapps__imagesorcery-mcp@2f77957a0671/src/imagesorcery_mcp/tools/detect.py:137:20: fs::read found by the tracer only",
+    "/scratch/.tmp/tp-imagesorcery__detect-9kw2vr5c/src/sunriseapps__imagesorcery-mcp@2f77957a0671/src/imagesorcery_mcp/tools/detect.py:142:22: fs::read found by the tracer only",
+    "/scratch/.tmp/tp-imagesorcery__detect-9kw2vr5c/src/sunriseapps__imagesorcery-mcp@2f77957a0671/src/imagesorcery_mcp/tools/detect.py:142:22: fs::write found by the tracer only",
+    "/scratch/.tmp/tp-imagesorcery__detect-9kw2vr5c/src/sunriseapps__imagesorcery-mcp@2f77957a0671/src/imagesorcery_mcp/tools/detect.py:180:38: fs::write uses a value its own partition assigns; pattern widened to *"
+  ],
+  "seconds": {
+    "locate": 5.4188946330104955,
+    "rewrite_and_difftest": 0.7185334480018355,
+    "attacks": 9.120838364004157
+  },
+  "attacks": {
+    "count": 2,
+    "false_denials": {}
+  }
+}

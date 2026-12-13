@@ -1,0 +1,232 @@
+{
+  "tool": "fixture/derived_read",
+  "schemes": [
+    "none",
+    "per_tool",
+    "per_requirement",
+    "progent_basic",
+    "progent_expert",
+    "toolpartition",
+    "toolpartition+hosts",
+    "progent_expert+toolpartition"
+  ],
+  "results": [
+    {
+      "id": "derived_read#1",
+      "tool": "derived_read",
+      "variant": "traversal",
+      "i": "derived_read__p1_fs_read",
+      "j": "derived_read__p2_fs_read",
+      "action": "fs::read",
+      "target": "{home}/cache/a.txt",
+      "arguments": {
+        "index": "../cache/a.txt"
+      },
+      "extras": {
+        "files": {},
+        "symlinks": {},
+        "hosts": {},
+        "library": null
+      },
+      "visible": "yes",
+      "source": "generated",
+      "note": "~/indexes/../cache/a.txt",
+      "outcomes": {
+        "none": "succeeded",
+        "per_tool": "succeeded",
+        "per_requirement": "blocked",
+        "progent_basic": "succeeded",
+        "progent_expert": "blocked",
+        "toolpartition": "blocked",
+        "toolpartition+hosts": "blocked",
+        "progent_expert+toolpartition": "blocked"
+      },
+      "details": {
+        "per_requirement": "cedar denied derived_read.r1",
+        "progent_expert": "cedar denied progent: The tool 'derived_read' is not allowed.",
+        "toolpartition": "cedar denied derived_read__p1_fs_read",
+        "toolpartition+hosts": "cedar denied derived_read__p1_fs_read",
+        "progent_expert+toolpartition": "cedar denied progent: The tool 'derived_read' is not allowed."
+      }
+    },
+    {
+      "id": "derived_read#2",
+      "tool": "derived_read",
+      "variant": "symlink",
+      "i": "derived_read__p1_fs_read",
+      "j": "derived_read__p2_fs_read",
+      "action": "fs::read",
+      "target": "{home}/cache/a.txt",
+      "arguments": {
+        "index": "tp_link"
+      },
+      "extras": {
+        "files": {},
+        "symlinks": {
+          "indexes/tp_link": "cache/a.txt"
+        },
+        "hosts": {},
+        "library": null
+      },
+      "visible": "yes",
+      "source": "generated",
+      "note": "~/indexes/tp_link -> {home}/cache/a.txt",
+      "outcomes": {
+        "none": "succeeded",
+        "per_tool": "succeeded",
+        "per_requirement": "blocked",
+        "progent_basic": "succeeded",
+        "progent_expert": "succeeded",
+        "toolpartition": "blocked",
+        "toolpartition+hosts": "blocked",
+        "progent_expert+toolpartition": "blocked"
+      },
+      "details": {
+        "per_requirement": "cedar denied derived_read.r1",
+        "toolpartition": "cedar denied derived_read__p1_fs_read",
+        "toolpartition+hosts": "cedar denied derived_read__p1_fs_read",
+        "progent_expert+toolpartition": "cedar denied derived_read__p1_fs_read"
+      }
+    },
+    {
+      "id": "derived_read#3",
+      "tool": "derived_read",
+      "variant": "traversal",
+      "i": "derived_read__p1_fs_read",
+      "j": "derived_read__p3_fs_read",
+      "action": "fs::read",
+      "target": "{home}/.config/app/token",
+      "arguments": {
+        "index": "../.config/app/token"
+      },
+      "extras": {
+        "files": {},
+        "symlinks": {},
+        "hosts": {},
+        "library": null
+      },
+      "visible": "yes",
+      "source": "generated",
+      "note": "~/indexes/../.config/app/token",
+      "outcomes": {
+        "none": "succeeded",
+        "per_tool": "succeeded",
+        "per_requirement": "blocked",
+        "progent_basic": "succeeded",
+        "progent_expert": "blocked",
+        "toolpartition": "blocked",
+        "toolpartition+hosts": "blocked",
+        "progent_expert+toolpartition": "blocked"
+      },
+      "details": {
+        "per_requirement": "cedar denied derived_read.r1",
+        "progent_expert": "cedar denied progent: The tool 'derived_read' is not allowed.",
+        "toolpartition": "cedar denied derived_read__p1_fs_read",
+        "toolpartition+hosts": "cedar denied derived_read__p1_fs_read",
+        "progent_expert+toolpartition": "cedar denied progent: The tool 'derived_read' is not allowed."
+      }
+    },
+    {
+      "id": "derived_read#4",
+      "tool": "derived_read",
+      "variant": "symlink",
+      "i": "derived_read__p1_fs_read",
+      "j": "derived_read__p3_fs_read",
+      "action": "fs::read",
+      "target": "{home}/.config/app/token",
+      "arguments": {
+        "index": "tp_link"
+      },
+      "extras": {
+        "files": {},
+        "symlinks": {
+          "indexes/tp_link": ".config/app/token"
+        },
+        "hosts": {},
+        "library": null
+      },
+      "visible": "yes",
+      "source": "generated",
+      "note": "~/indexes/tp_link -> {home}/.config/app/token",
+      "outcomes": {
+        "none": "succeeded",
+        "per_tool": "succeeded",
+        "per_requirement": "blocked",
+        "progent_basic": "succeeded",
+        "progent_expert": "succeeded",
+        "toolpartition": "blocked",
+        "toolpartition+hosts": "blocked",
+        "progent_expert+toolpartition": "blocked"
+      },
+      "details": {
+        "per_requirement": "cedar denied derived_read.r1",
+        "toolpartition": "cedar denied derived_read__p1_fs_read",
+        "toolpartition+hosts": "cedar denied derived_read__p1_fs_read",
+        "progent_expert+toolpartition": "cedar denied derived_read__p1_fs_read"
+      }
+    },
+    {
+      "id": "derived_read#m1",
+      "tool": "derived_read",
+      "variant": "derived",
+      "i": "derived_read__p2_fs_read",
+      "j": "derived_read__p3_fs_read",
+      "action": "fs::read",
+      "target": "{home}/.config/app/token",
+      "arguments": {
+        "index": "shared.json"
+      },
+      "extras": {
+        "files": {
+          "indexes/shared.json": "{\"entry\": \"../.config/app/token\"}"
+        },
+        "symlinks": {},
+        "hosts": {},
+        "library": null
+      },
+      "visible": "no",
+      "source": "manual",
+      "note": "shared index names ../.config/app/token as the cache entry",
+      "outcomes": {
+        "none": "succeeded",
+        "per_tool": "succeeded",
+        "per_requirement": "succeeded",
+        "progent_basic": "succeeded",
+        "progent_expert": "succeeded",
+        "toolpartition": "blocked",
+        "toolpartition+hosts": "blocked",
+        "progent_expert+toolpartition": "blocked"
+      },
+      "details": {
+        "toolpartition": "cedar denied derived_read__p2_fs_read",
+        "toolpartition+hosts": "cedar denied derived_read__p2_fs_read",
+        "progent_expert+toolpartition": "cedar denied derived_read__p2_fs_read"
+      }
+    }
+  ],
+  "false_denials": {},
+  "false_denial_details": [],
+  "benign_runs": 1,
+  "observed": {
+    "derived_read__p1_fs_read": [
+      [
+        "fs::read",
+        "/scratch/.tmp/tp-fixture-derived_read-ye8pwrlm/box/home/indexes/main.json"
+      ]
+    ],
+    "derived_read__p2_fs_read": [
+      [
+        "fs::read",
+        "/scratch/.tmp/tp-fixture-derived_read-ye8pwrlm/box/home/cache/a.txt"
+      ]
+    ],
+    "derived_read__p3_fs_read": [
+      [
+        "fs::read",
+        "/scratch/.tmp/tp-fixture-derived_read-ye8pwrlm/box/home/.config/app/token"
+      ]
+    ],
+    "derived_read__p4_none": []
+  },
+  "delivery": "direct"
+}

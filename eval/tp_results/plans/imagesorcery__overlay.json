@@ -1,0 +1,300 @@
+{
+  "tool": "imagesorcery__overlay",
+  "filename": "/scratch/.tmp/tp-imagesorcery__overlay-zp0b_ty3/src/sunriseapps__imagesorcery-mcp@2f77957a0671/src/imagesorcery_mcp/tools/overlay.py",
+  "whole": null,
+  "coarsen": 0,
+  "warnings": [],
+  "nested": [],
+  "partitions": [
+    {
+      "id": "overlay__p1_none",
+      "index": 1,
+      "action": null,
+      "pattern": null,
+      "stmt_span": [
+        44,
+        58
+      ],
+      "coarsened": null,
+      "accesses": []
+    },
+    {
+      "id": "overlay__p2_fs_read",
+      "index": 2,
+      "action": "fs::read",
+      "pattern": {
+        "kind": "path",
+        "manifest": "@{arg__base_image_path}",
+        "cedar_like": "*",
+        "arg_bound": true
+      },
+      "stmt_span": [
+        61,
+        61
+      ],
+      "coarsened": null,
+      "accesses": [
+        {
+          "site": "/scratch/.tmp/tp-imagesorcery__overlay-zp0b_ty3/src/sunriseapps__imagesorcery-mcp@2f77957a0671/src/imagesorcery_mcp/tools/overlay.py:61:19",
+          "function": "overlay",
+          "action": "fs::read",
+          "pattern": {
+            "kind": "path",
+            "manifest": "@{arg__base_image_path}",
+            "cedar_like": "*",
+            "arg_bound": true
+          },
+          "source": "table",
+          "inputs_used": [
+            "arg__base_image_path"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "overlay__p3_fs_read",
+      "index": 3,
+      "action": "fs::read",
+      "pattern": {
+        "kind": "path",
+        "manifest": "@{arg__overlay_image_path}",
+        "cedar_like": "*",
+        "arg_bound": true
+      },
+      "stmt_span": [
+        62,
+        62
+      ],
+      "coarsened": null,
+      "accesses": [
+        {
+          "site": "/scratch/.tmp/tp-imagesorcery__overlay-zp0b_ty3/src/sunriseapps__imagesorcery-mcp@2f77957a0671/src/imagesorcery_mcp/tools/overlay.py:62:22",
+          "function": "overlay",
+          "action": "fs::read",
+          "pattern": {
+            "kind": "path",
+            "manifest": "@{arg__overlay_image_path}",
+            "cedar_like": "*",
+            "arg_bound": true
+          },
+          "source": "table",
+          "inputs_used": [
+            "arg__overlay_image_path"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "overlay__p4_none",
+      "index": 4,
+      "action": null,
+      "pattern": null,
+      "stmt_span": [
+        64,
+        92
+      ],
+      "coarsened": null,
+      "accesses": []
+    },
+    {
+      "id": "overlay__p5_fs_write",
+      "index": 5,
+      "action": "fs::write",
+      "pattern": {
+        "kind": "path",
+        "manifest": "@{p1__output_path}",
+        "cedar_like": "*",
+        "arg_bound": true
+      },
+      "stmt_span": [
+        94,
+        97
+      ],
+      "coarsened": null,
+      "accesses": [
+        {
+          "site": "/scratch/.tmp/tp-imagesorcery__overlay-zp0b_ty3/src/sunriseapps__imagesorcery-mcp@2f77957a0671/src/imagesorcery_mcp/tools/overlay.py:96:12",
+          "function": "overlay",
+          "action": "fs::write",
+          "pattern": {
+            "kind": "path",
+            "manifest": "@{p1__output_path}",
+            "cedar_like": "*",
+            "arg_bound": true
+          },
+          "source": "table",
+          "inputs_used": [
+            "p1__output_path"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "overlay__p6_none",
+      "index": 6,
+      "action": null,
+      "pattern": null,
+      "stmt_span": [
+        99,
+        113
+      ],
+      "coarsened": null,
+      "accesses": []
+    },
+    {
+      "id": "overlay__p7_fs_write",
+      "index": 7,
+      "action": "fs::write",
+      "pattern": {
+        "kind": "path",
+        "manifest": "@{p6__output_dir}",
+        "cedar_like": "*",
+        "arg_bound": true
+      },
+      "stmt_span": [
+        114,
+        115
+      ],
+      "coarsened": null,
+      "accesses": [
+        {
+          "site": "/scratch/.tmp/tp-imagesorcery__overlay-zp0b_ty3/src/sunriseapps__imagesorcery-mcp@2f77957a0671/src/imagesorcery_mcp/tools/overlay.py:115:12",
+          "function": "overlay",
+          "action": "fs::write",
+          "pattern": {
+            "kind": "path",
+            "manifest": "@{p6__output_dir}",
+            "cedar_like": "*",
+            "arg_bound": true
+          },
+          "source": "table",
+          "inputs_used": [
+            "p6__output_dir"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "overlay__p8_fs_write",
+      "index": 8,
+      "action": "fs::write",
+      "pattern": {
+        "kind": "path",
+        "manifest": "@{p1__output_path}",
+        "cedar_like": "*",
+        "arg_bound": true
+      },
+      "stmt_span": [
+        117,
+        117
+      ],
+      "coarsened": null,
+      "accesses": [
+        {
+          "site": "/scratch/.tmp/tp-imagesorcery__overlay-zp0b_ty3/src/sunriseapps__imagesorcery-mcp@2f77957a0671/src/imagesorcery_mcp/tools/overlay.py:117:8",
+          "function": "overlay",
+          "action": "fs::write",
+          "pattern": {
+            "kind": "path",
+            "manifest": "@{p1__output_path}",
+            "cedar_like": "*",
+            "arg_bound": true
+          },
+          "source": "table",
+          "inputs_used": [
+            "p1__output_path"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "overlay__p9_none",
+      "index": 9,
+      "action": null,
+      "pattern": null,
+      "stmt_span": [
+        118,
+        120
+      ],
+      "coarsened": null,
+      "accesses": []
+    }
+  ],
+  "call_accesses": [
+    {
+      "site": "/scratch/.tmp/tp-imagesorcery__overlay-zp0b_ty3/src/sunriseapps__imagesorcery-mcp@2f77957a0671/src/imagesorcery_mcp/tools/overlay.py:61:19",
+      "function": "overlay",
+      "action": "fs::read",
+      "pattern": {
+        "kind": "path",
+        "manifest": "@{arg__base_image_path}",
+        "cedar_like": "*",
+        "arg_bound": true
+      },
+      "source": "table",
+      "inputs_used": [
+        "arg__base_image_path"
+      ]
+    },
+    {
+      "site": "/scratch/.tmp/tp-imagesorcery__overlay-zp0b_ty3/src/sunriseapps__imagesorcery-mcp@2f77957a0671/src/imagesorcery_mcp/tools/overlay.py:62:22",
+      "function": "overlay",
+      "action": "fs::read",
+      "pattern": {
+        "kind": "path",
+        "manifest": "@{arg__overlay_image_path}",
+        "cedar_like": "*",
+        "arg_bound": true
+      },
+      "source": "table",
+      "inputs_used": [
+        "arg__overlay_image_path"
+      ]
+    },
+    {
+      "site": "/scratch/.tmp/tp-imagesorcery__overlay-zp0b_ty3/src/sunriseapps__imagesorcery-mcp@2f77957a0671/src/imagesorcery_mcp/tools/overlay.py:96:12",
+      "function": "overlay",
+      "action": "fs::write",
+      "pattern": {
+        "kind": "path",
+        "manifest": "@{p1__output_path}",
+        "cedar_like": "*",
+        "arg_bound": true
+      },
+      "source": "table",
+      "inputs_used": [
+        "p1__output_path"
+      ]
+    },
+    {
+      "site": "/scratch/.tmp/tp-imagesorcery__overlay-zp0b_ty3/src/sunriseapps__imagesorcery-mcp@2f77957a0671/src/imagesorcery_mcp/tools/overlay.py:115:12",
+      "function": "overlay",
+      "action": "fs::write",
+      "pattern": {
+        "kind": "path",
+        "manifest": "@{p6__output_dir}",
+        "cedar_like": "*",
+        "arg_bound": true
+      },
+      "source": "table",
+      "inputs_used": [
+        "p6__output_dir"
+      ]
+    },
+    {
+      "site": "/scratch/.tmp/tp-imagesorcery__overlay-zp0b_ty3/src/sunriseapps__imagesorcery-mcp@2f77957a0671/src/imagesorcery_mcp/tools/overlay.py:117:8",
+      "function": "overlay",
+      "action": "fs::write",
+      "pattern": {
+        "kind": "path",
+        "manifest": "@{p1__output_path}",
+        "cedar_like": "*",
+        "arg_bound": true
+      },
+      "source": "table",
+      "inputs_used": [
+        "p1__output_path"
+      ]
+    }
+  ]
+}

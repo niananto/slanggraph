@@ -1,0 +1,57 @@
+{
+  "tool": "google_workspace_mcp/send_gmail_message",
+  "examples": 6,
+  "requested_calls": 200,
+  "warmup_calls": 5,
+  "backend": "cedarpy",
+  "budget_seconds": 600.0,
+  "privileged_partitions": 6,
+  "partitions": 10,
+  "rewrite_ms": 926.4630670077167,
+  "calls": {
+    "original": {
+      "n": 200,
+      "median_ms": 32.90487200138159,
+      "p95_ms": 35.565770987886935,
+      "mean_ms": 27.998115630762186,
+      "failures": 33,
+      "first_error": "GoogleAuthenticationError: **ACTION REQUIRED: Google Authentication Needed for Google Gmail for 'dee@corp.example'**\n\n1. The authorization page has been **automatically opened in your browser**. Please complete the authorization there.\n   If it did not appear, open this URL manually:\n   Authorization URL: https://accounts.google.com/o/oauth2/auth?response_type=code&client_id=123-app.apps.googleusercontent.com&redirect_uri=http%3A%2F%2Flocalhost%3A8765%2Foauth2callback&scope=https%3A%2F%2Fwww.goo"
+    },
+    "per_tool": {
+      "n": 200,
+      "median_ms": 40.191578009398654,
+      "p95_ms": 42.75994101772085,
+      "mean_ms": 34.790281222667545,
+      "failures": 33,
+      "first_error": "GoogleAuthenticationError: **ACTION REQUIRED: Google Authentication Needed for Google Gmail for 'dee@corp.example'**\n\n1. The authorization page has been **automatically opened in your browser**. Please complete the authorization there.\n   If it did not appear, open this URL manually:\n   Authorization URL: https://accounts.google.com/o/oauth2/auth?response_type=code&client_id=123-app.apps.googleusercontent.com&redirect_uri=http%3A%2F%2Flocalhost%3A8765%2Foauth2callback&scope=https%3A%2F%2Fwww.goo",
+      "authorizations_per_call": 1.0,
+      "cache_hits_per_call": 0.0,
+      "cedarpy_calls_per_call": 15.0,
+      "cedarpy_requests_per_call": 37.0
+    },
+    "toolpartition": {
+      "n": 200,
+      "median_ms": 44.69301999779418,
+      "p95_ms": 48.27071900945157,
+      "mean_ms": 38.77639539015945,
+      "failures": 33,
+      "first_error": "GoogleAuthenticationError: **ACTION REQUIRED: Google Authentication Needed for Google Gmail for 'dee@corp.example'**\n\n1. The authorization page has been **automatically opened in your browser**. Please complete the authorization there.\n   If it did not appear, open this URL manually:\n   Authorization URL: https://accounts.google.com/o/oauth2/auth?response_type=code&client_id=123-app.apps.googleusercontent.com&redirect_uri=http%3A%2F%2Flocalhost%3A8765%2Foauth2callback&scope=https%3A%2F%2Fwww.goo",
+      "authorizations_per_call": 5.170731707317073,
+      "cache_hits_per_call": 0.0,
+      "cedarpy_calls_per_call": 29.517073170731706,
+      "cedarpy_requests_per_call": 47.18536585365854
+    },
+    "toolpartition_cached": {
+      "n": 200,
+      "median_ms": 36.17940199910663,
+      "p95_ms": 39.47144700214267,
+      "mean_ms": 30.92209185298998,
+      "failures": 33,
+      "first_error": "GoogleAuthenticationError: **ACTION REQUIRED: Google Authentication Needed for Google Gmail for 'dee@corp.example'**\n\n1. The authorization page has been **automatically opened in your browser**. Please complete the authorization there.\n   If it did not appear, open this URL manually:\n   Authorization URL: https://accounts.google.com/o/oauth2/auth?response_type=code&client_id=123-app.apps.googleusercontent.com&redirect_uri=http%3A%2F%2Flocalhost%3A8765%2Foauth2callback&scope=https%3A%2F%2Fwww.goo",
+      "authorizations_per_call": 0.0,
+      "cache_hits_per_call": 5.170731707317073,
+      "cedarpy_calls_per_call": 0.0,
+      "cedarpy_requests_per_call": 0.0
+    }
+  }
+}

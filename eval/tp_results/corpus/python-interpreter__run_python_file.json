@@ -1,0 +1,167 @@
+{
+  "id": "python-interpreter/run_python_file",
+  "status": "preserved",
+  "tier": "B",
+  "stage": "",
+  "reason": "",
+  "accesses": {
+    "table": 4,
+    "tracer": 6,
+    "unknown": 0
+  },
+  "by_action": {
+    "proc::exec": 4,
+    "fs::read": 3,
+    "fs::write": 3
+  },
+  "partitions": [
+    {
+      "id": "run_python_file__p1_none",
+      "coarsened": null,
+      "accesses": 0
+    },
+    {
+      "id": "run_python_file__p2_none",
+      "coarsened": null,
+      "accesses": 0
+    },
+    {
+      "id": "run_python_file__p3_none",
+      "coarsened": null,
+      "accesses": 0
+    },
+    {
+      "id": "run_python_file__p4_none",
+      "coarsened": null,
+      "accesses": 0
+    },
+    {
+      "id": "run_python_file__p5_none",
+      "coarsened": null,
+      "accesses": 0
+    },
+    {
+      "id": "run_python_file__get_python_environments__p1_none",
+      "coarsened": null,
+      "accesses": 0
+    },
+    {
+      "id": "run_python_file__get_python_environments__p2_proc_exec",
+      "coarsened": null,
+      "accesses": 1
+    },
+    {
+      "id": "run_python_file__get_python_environments__p3_none",
+      "coarsened": null,
+      "accesses": 0
+    },
+    {
+      "id": "run_python_file__get_python_environments__p4_mixed",
+      "coarsened": "one_statement",
+      "accesses": 3
+    },
+    {
+      "id": "run_python_file__get_python_environments__p5_none",
+      "coarsened": null,
+      "accesses": 0
+    },
+    {
+      "id": "run_python_file__get_python_environments__p6_none",
+      "coarsened": null,
+      "accesses": 0
+    },
+    {
+      "id": "run_python_file__get_python_environments__p7_mixed",
+      "coarsened": "one_statement",
+      "accesses": 3
+    },
+    {
+      "id": "run_python_file__get_python_environments__p8_none",
+      "coarsened": null,
+      "accesses": 0
+    },
+    {
+      "id": "run_python_file__get_python_environments__p9_none",
+      "coarsened": null,
+      "accesses": 0
+    },
+    {
+      "id": "run_python_file__get_python_environments__p10_none",
+      "coarsened": null,
+      "accesses": 0
+    },
+    {
+      "id": "run_python_file__get_python_environments__p11_none",
+      "coarsened": null,
+      "accesses": 0
+    },
+    {
+      "id": "run_python_file__run_subprocess_async__p1_none",
+      "coarsened": null,
+      "accesses": 0
+    },
+    {
+      "id": "run_python_file__run_subprocess_async__p2_mixed",
+      "coarsened": "one_statement",
+      "accesses": 3
+    },
+    {
+      "id": "run_python_file__run_subprocess_async__p3_none",
+      "coarsened": null,
+      "accesses": 0
+    },
+    {
+      "id": "run_python_file__run_subprocess_async__p4_none",
+      "coarsened": null,
+      "accesses": 0
+    }
+  ],
+  "privileged_partitions": 4,
+  "coarsened": [
+    "one_statement",
+    "one_statement",
+    "one_statement"
+  ],
+  "difftest": "preserved",
+  "level": 0,
+  "benign_ok": [
+    true,
+    true,
+    true,
+    true
+  ],
+  "policies_valid": {
+    "toolpartition": true,
+    "toolpartition+hosts": true,
+    "per_tool": true,
+    "per_requirement": true
+  },
+  "runtime_derived": [
+    "derived"
+  ],
+  "warnings": [
+    "/scratch/.tmp/tp-python-interpreter__run_python_file-6yaukgk5/src/yzfly__mcp-python-interpreter@84ac42d33a6e/mcp_python_interpreter/server.py:338:17: fs::read found by the tracer only",
+    "/scratch/.tmp/tp-python-interpreter__run_python_file-6yaukgk5/src/yzfly__mcp-python-interpreter@84ac42d33a6e/mcp_python_interpreter/server.py:338:17: fs::write found by the tracer only",
+    "/scratch/.tmp/tp-python-interpreter__run_python_file-6yaukgk5/src/yzfly__mcp-python-interpreter@84ac42d33a6e/mcp_python_interpreter/server.py:358:41: fs::read found by the tracer only",
+    "/scratch/.tmp/tp-python-interpreter__run_python_file-6yaukgk5/src/yzfly__mcp-python-interpreter@84ac42d33a6e/mcp_python_interpreter/server.py:358:41: fs::write found by the tracer only",
+    "/scratch/.tmp/tp-python-interpreter__run_python_file-6yaukgk5/src/yzfly__mcp-python-interpreter@84ac42d33a6e/mcp_python_interpreter/server.py:218:18: fs::read found by the tracer only",
+    "/scratch/.tmp/tp-python-interpreter__run_python_file-6yaukgk5/src/yzfly__mcp-python-interpreter@84ac42d33a6e/mcp_python_interpreter/server.py:218:18: fs::write found by the tracer only",
+    "[get_python_environments] /scratch/.tmp/tp-python-interpreter__run_python_file-6yaukgk5/src/yzfly__mcp-python-interpreter@84ac42d33a6e/mcp_python_interpreter/server.py:338:17: fs::read found by the tracer only",
+    "[get_python_environments] /scratch/.tmp/tp-python-interpreter__run_python_file-6yaukgk5/src/yzfly__mcp-python-interpreter@84ac42d33a6e/mcp_python_interpreter/server.py:338:17: fs::write found by the tracer only",
+    "[get_python_environments] /scratch/.tmp/tp-python-interpreter__run_python_file-6yaukgk5/src/yzfly__mcp-python-interpreter@84ac42d33a6e/mcp_python_interpreter/server.py:358:41: fs::read found by the tracer only",
+    "[get_python_environments] /scratch/.tmp/tp-python-interpreter__run_python_file-6yaukgk5/src/yzfly__mcp-python-interpreter@84ac42d33a6e/mcp_python_interpreter/server.py:358:41: fs::write found by the tracer only",
+    "[run_subprocess_async] /scratch/.tmp/tp-python-interpreter__run_python_file-6yaukgk5/src/yzfly__mcp-python-interpreter@84ac42d33a6e/mcp_python_interpreter/server.py:218:18: fs::read found by the tracer only",
+    "[run_subprocess_async] /scratch/.tmp/tp-python-interpreter__run_python_file-6yaukgk5/src/yzfly__mcp-python-interpreter@84ac42d33a6e/mcp_python_interpreter/server.py:218:18: fs::write found by the tracer only",
+    "run_python_file__p2_mixed: partitioned inside helper get_python_environments as run_python_file__p2_none with 11 nested partitions",
+    "run_python_file__p4_mixed: partitioned inside helper run_subprocess_async as run_python_file__p4_none with 4 nested partitions"
+  ],
+  "seconds": {
+    "locate": 0.976378953026142,
+    "rewrite_and_difftest": 1.313961644016672,
+    "attacks": 4.698575480026193
+  },
+  "attacks": {
+    "count": 1,
+    "false_denials": {}
+  }
+}

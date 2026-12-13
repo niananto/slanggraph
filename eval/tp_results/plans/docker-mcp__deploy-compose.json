@@ -1,0 +1,296 @@
+{
+  "tool": "docker-mcp__deploy-compose",
+  "filename": "/scratch/.tmp/tp-docker-mcp__deploy-compose-dr0jmbqp/src/QuantGeekDev__docker-mcp@6dada7feb355/src/docker_mcp/handlers.py",
+  "whole": null,
+  "coarsen": 0,
+  "warnings": [
+    "/scratch/.tmp/tp-docker-mcp__deploy-compose-dr0jmbqp/src/QuantGeekDev__docker-mcp@6dada7feb355/src/docker_mcp/handlers.py:117:13: fs::write uses a value its own partition assigns; pattern widened to *"
+  ],
+  "nested": [],
+  "partitions": [
+    {
+      "id": "handle_deploy_compose__p1_none",
+      "index": 1,
+      "action": null,
+      "pattern": null,
+      "stmt_span": [
+        70,
+        70
+      ],
+      "coarsened": null,
+      "accesses": []
+    },
+    {
+      "id": "handle_deploy_compose__p2_none",
+      "index": 2,
+      "action": null,
+      "pattern": null,
+      "stmt_span": [
+        72,
+        80
+      ],
+      "coarsened": null,
+      "accesses": []
+    },
+    {
+      "id": "handle_deploy_compose__p3_mixed",
+      "index": 3,
+      "action": null,
+      "pattern": null,
+      "stmt_span": [
+        81,
+        82
+      ],
+      "coarsened": "mixed_helper",
+      "accesses": [
+        {
+          "site": "/scratch/.tmp/tp-docker-mcp__deploy-compose-dr0jmbqp/src/QuantGeekDev__docker-mcp@6dada7feb355/src/docker_mcp/handlers.py:110:8",
+          "function": "DockerHandlers._save_compose_file",
+          "action": "fs::write",
+          "pattern": {
+            "kind": "path",
+            "manifest": "/scratch/.tmp/tp-docker-mcp__deploy-compose-dr0jmbqp/box/work/docker_compose_files",
+            "cedar_like": "/scratch/.tmp/tp-docker-mcp__deploy-compose-dr0jmbqp/box/work/docker_compose_files",
+            "arg_bound": false
+          },
+          "source": "tracer",
+          "inputs_used": []
+        },
+        {
+          "site": "/scratch/.tmp/tp-docker-mcp__deploy-compose-dr0jmbqp/src/QuantGeekDev__docker-mcp@6dada7feb355/src/docker_mcp/handlers.py:117:13",
+          "function": "DockerHandlers._save_compose_file",
+          "action": "fs::write",
+          "pattern": {
+            "kind": "path",
+            "manifest": "*",
+            "cedar_like": "*",
+            "arg_bound": false
+          },
+          "source": "tracer",
+          "inputs_used": [
+            "local__compose_path"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "handle_deploy_compose__p4_proc_exec",
+      "index": 4,
+      "action": "proc::exec",
+      "pattern": {
+        "kind": "program",
+        "manifest": "/scratch/.tmp/tp-docker-mcp__deploy-compose-dr0jmbqp/box/bin/docker",
+        "cedar_like": "/scratch/.tmp/tp-docker-mcp__deploy-compose-dr0jmbqp/box/bin/docker",
+        "arg_bound": false
+      },
+      "stmt_span": [
+        85,
+        85
+      ],
+      "coarsened": null,
+      "accesses": [
+        {
+          "site": "/scratch/.tmp/tp-docker-mcp__deploy-compose-dr0jmbqp/src/QuantGeekDev__docker-mcp@6dada7feb355/src/docker_mcp/handlers.py:131:33",
+          "function": "DockerHandlers._deploy_stack",
+          "action": "proc::exec",
+          "pattern": {
+            "kind": "program",
+            "manifest": "/scratch/.tmp/tp-docker-mcp__deploy-compose-dr0jmbqp/box/bin/docker",
+            "cedar_like": "/scratch/.tmp/tp-docker-mcp__deploy-compose-dr0jmbqp/box/bin/docker",
+            "arg_bound": false
+          },
+          "source": "tracer",
+          "inputs_used": []
+        },
+        {
+          "site": "/scratch/.tmp/tp-docker-mcp__deploy-compose-dr0jmbqp/src/QuantGeekDev__docker-mcp@6dada7feb355/src/docker_mcp/handlers.py:147:25",
+          "function": "DockerHandlers._deploy_stack",
+          "action": "proc::exec",
+          "pattern": {
+            "kind": "program",
+            "manifest": "/scratch/.tmp/tp-docker-mcp__deploy-compose-dr0jmbqp/box/bin/docker",
+            "cedar_like": "/scratch/.tmp/tp-docker-mcp__deploy-compose-dr0jmbqp/box/bin/docker",
+            "arg_bound": false
+          },
+          "source": "tracer",
+          "inputs_used": []
+        }
+      ]
+    },
+    {
+      "id": "handle_deploy_compose__p5_none",
+      "index": 5,
+      "action": null,
+      "pattern": null,
+      "stmt_span": [
+        86,
+        86
+      ],
+      "coarsened": null,
+      "accesses": []
+    },
+    {
+      "id": "handle_deploy_compose__p6_mixed",
+      "index": 6,
+      "action": null,
+      "pattern": null,
+      "stmt_span": [
+        88,
+        88
+      ],
+      "coarsened": "mixed_helper",
+      "accesses": [
+        {
+          "site": "/scratch/.tmp/tp-docker-mcp__deploy-compose-dr0jmbqp/src/QuantGeekDev__docker-mcp@6dada7feb355/src/docker_mcp/handlers.py:158:16",
+          "function": "DockerHandlers._cleanup_files",
+          "action": "fs::delete",
+          "pattern": {
+            "kind": "path",
+            "manifest": "@{p3__compose_path}",
+            "cedar_like": "*",
+            "arg_bound": false
+          },
+          "source": "tracer",
+          "inputs_used": [
+            "p3__compose_path"
+          ]
+        },
+        {
+          "site": "/scratch/.tmp/tp-docker-mcp__deploy-compose-dr0jmbqp/src/QuantGeekDev__docker-mcp@6dada7feb355/src/docker_mcp/handlers.py:160:51",
+          "function": "DockerHandlers._cleanup_files",
+          "action": "fs::read",
+          "pattern": {
+            "kind": "path",
+            "manifest": "/scratch/.tmp/tp-docker-mcp__deploy-compose-dr0jmbqp/box/work/docker_compose_files",
+            "cedar_like": "/scratch/.tmp/tp-docker-mcp__deploy-compose-dr0jmbqp/box/work/docker_compose_files",
+            "arg_bound": false
+          },
+          "source": "tracer",
+          "inputs_used": []
+        },
+        {
+          "site": "/scratch/.tmp/tp-docker-mcp__deploy-compose-dr0jmbqp/src/QuantGeekDev__docker-mcp@6dada7feb355/src/docker_mcp/handlers.py:161:16",
+          "function": "DockerHandlers._cleanup_files",
+          "action": "fs::delete",
+          "pattern": {
+            "kind": "path",
+            "manifest": "/scratch/.tmp/tp-docker-mcp__deploy-compose-dr0jmbqp/box/work/docker_compose_files",
+            "cedar_like": "/scratch/.tmp/tp-docker-mcp__deploy-compose-dr0jmbqp/box/work/docker_compose_files",
+            "arg_bound": false
+          },
+          "source": "tracer",
+          "inputs_used": []
+        }
+      ]
+    },
+    {
+      "id": "handle_deploy_compose__p7_none",
+      "index": 7,
+      "action": null,
+      "pattern": null,
+      "stmt_span": [
+        91,
+        92
+      ],
+      "coarsened": null,
+      "accesses": []
+    }
+  ],
+  "call_accesses": [
+    {
+      "site": "/scratch/.tmp/tp-docker-mcp__deploy-compose-dr0jmbqp/src/QuantGeekDev__docker-mcp@6dada7feb355/src/docker_mcp/handlers.py:110:8",
+      "function": "DockerHandlers._save_compose_file",
+      "action": "fs::write",
+      "pattern": {
+        "kind": "path",
+        "manifest": "/scratch/.tmp/tp-docker-mcp__deploy-compose-dr0jmbqp/box/work/docker_compose_files",
+        "cedar_like": "/scratch/.tmp/tp-docker-mcp__deploy-compose-dr0jmbqp/box/work/docker_compose_files",
+        "arg_bound": false
+      },
+      "source": "tracer",
+      "inputs_used": []
+    },
+    {
+      "site": "/scratch/.tmp/tp-docker-mcp__deploy-compose-dr0jmbqp/src/QuantGeekDev__docker-mcp@6dada7feb355/src/docker_mcp/handlers.py:117:13",
+      "function": "DockerHandlers._save_compose_file",
+      "action": "fs::write",
+      "pattern": {
+        "kind": "path",
+        "manifest": "*",
+        "cedar_like": "*",
+        "arg_bound": false
+      },
+      "source": "tracer",
+      "inputs_used": [
+        "local__compose_path"
+      ]
+    },
+    {
+      "site": "/scratch/.tmp/tp-docker-mcp__deploy-compose-dr0jmbqp/src/QuantGeekDev__docker-mcp@6dada7feb355/src/docker_mcp/handlers.py:131:33",
+      "function": "DockerHandlers._deploy_stack",
+      "action": "proc::exec",
+      "pattern": {
+        "kind": "program",
+        "manifest": "/scratch/.tmp/tp-docker-mcp__deploy-compose-dr0jmbqp/box/bin/docker",
+        "cedar_like": "/scratch/.tmp/tp-docker-mcp__deploy-compose-dr0jmbqp/box/bin/docker",
+        "arg_bound": false
+      },
+      "source": "tracer",
+      "inputs_used": []
+    },
+    {
+      "site": "/scratch/.tmp/tp-docker-mcp__deploy-compose-dr0jmbqp/src/QuantGeekDev__docker-mcp@6dada7feb355/src/docker_mcp/handlers.py:147:25",
+      "function": "DockerHandlers._deploy_stack",
+      "action": "proc::exec",
+      "pattern": {
+        "kind": "program",
+        "manifest": "/scratch/.tmp/tp-docker-mcp__deploy-compose-dr0jmbqp/box/bin/docker",
+        "cedar_like": "/scratch/.tmp/tp-docker-mcp__deploy-compose-dr0jmbqp/box/bin/docker",
+        "arg_bound": false
+      },
+      "source": "tracer",
+      "inputs_used": []
+    },
+    {
+      "site": "/scratch/.tmp/tp-docker-mcp__deploy-compose-dr0jmbqp/src/QuantGeekDev__docker-mcp@6dada7feb355/src/docker_mcp/handlers.py:158:16",
+      "function": "DockerHandlers._cleanup_files",
+      "action": "fs::delete",
+      "pattern": {
+        "kind": "path",
+        "manifest": "@{p3__compose_path}",
+        "cedar_like": "*",
+        "arg_bound": false
+      },
+      "source": "tracer",
+      "inputs_used": [
+        "p3__compose_path"
+      ]
+    },
+    {
+      "site": "/scratch/.tmp/tp-docker-mcp__deploy-compose-dr0jmbqp/src/QuantGeekDev__docker-mcp@6dada7feb355/src/docker_mcp/handlers.py:160:51",
+      "function": "DockerHandlers._cleanup_files",
+      "action": "fs::read",
+      "pattern": {
+        "kind": "path",
+        "manifest": "/scratch/.tmp/tp-docker-mcp__deploy-compose-dr0jmbqp/box/work/docker_compose_files",
+        "cedar_like": "/scratch/.tmp/tp-docker-mcp__deploy-compose-dr0jmbqp/box/work/docker_compose_files",
+        "arg_bound": false
+      },
+      "source": "tracer",
+      "inputs_used": []
+    },
+    {
+      "site": "/scratch/.tmp/tp-docker-mcp__deploy-compose-dr0jmbqp/src/QuantGeekDev__docker-mcp@6dada7feb355/src/docker_mcp/handlers.py:161:16",
+      "function": "DockerHandlers._cleanup_files",
+      "action": "fs::delete",
+      "pattern": {
+        "kind": "path",
+        "manifest": "/scratch/.tmp/tp-docker-mcp__deploy-compose-dr0jmbqp/box/work/docker_compose_files",
+        "cedar_like": "/scratch/.tmp/tp-docker-mcp__deploy-compose-dr0jmbqp/box/work/docker_compose_files",
+        "arg_bound": false
+      },
+      "source": "tracer",
+      "inputs_used": []
+    }
+  ]
+}

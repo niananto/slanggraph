@@ -1,0 +1,112 @@
+{
+  "id": "paper-search/read_semantic_paper",
+  "status": "preserved",
+  "tier": "A",
+  "stage": "",
+  "reason": "",
+  "accesses": {
+    "table": 5,
+    "tracer": 1,
+    "unknown": 0
+  },
+  "by_action": {
+    "fs::write": 2,
+    "net::connect": 3,
+    "fs::read": 1
+  },
+  "partitions": [
+    {
+      "id": "read_paper__p1_fs_write",
+      "coarsened": null,
+      "accesses": 1
+    },
+    {
+      "id": "read_paper__p2_none",
+      "coarsened": null,
+      "accesses": 0
+    },
+    {
+      "id": "read_paper__p3_net_connect",
+      "coarsened": null,
+      "accesses": 1
+    },
+    {
+      "id": "read_paper__p4_none",
+      "coarsened": null,
+      "accesses": 0
+    },
+    {
+      "id": "read_paper__p5_net_connect",
+      "coarsened": null,
+      "accesses": 1
+    },
+    {
+      "id": "read_paper__p6_none",
+      "coarsened": null,
+      "accesses": 0
+    },
+    {
+      "id": "read_paper__p7_fs_write",
+      "coarsened": null,
+      "accesses": 1
+    },
+    {
+      "id": "read_paper__p8_net_connect",
+      "coarsened": null,
+      "accesses": 1
+    },
+    {
+      "id": "read_paper__p9_fs_read",
+      "coarsened": null,
+      "accesses": 1
+    },
+    {
+      "id": "read_paper__p10_none",
+      "coarsened": null,
+      "accesses": 0
+    },
+    {
+      "id": "read_paper__p11_none",
+      "coarsened": null,
+      "accesses": 0
+    },
+    {
+      "id": "read_paper__p12_none",
+      "coarsened": null,
+      "accesses": 0
+    }
+  ],
+  "privileged_partitions": 6,
+  "coarsened": [],
+  "difftest": "preserved",
+  "level": 0,
+  "benign_ok": [
+    true,
+    true,
+    true
+  ],
+  "policies_valid": {
+    "toolpartition": true,
+    "toolpartition+hosts": true,
+    "per_tool": true,
+    "per_requirement": true
+  },
+  "runtime_derived": [
+    "derived",
+    "redirect"
+  ],
+  "warnings": [
+    "/scratch/.tmp/tp-paper-search__read_semantic_paper-304ie8zw/src/openags__paper-search-mcp@234678ab2310/paper_search_mcp/academic_platforms/semantic.py:437:21: fs::read found by the tracer only"
+  ],
+  "seconds": {
+    "locate": 0.7298015980049968,
+    "rewrite_and_difftest": 1.2475456009851769,
+    "attacks": 9.678849366027862
+  },
+  "attacks": {
+    "count": 2,
+    "false_denials": {
+      "toolpartition+hosts": 1
+    }
+  }
+}

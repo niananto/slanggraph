@@ -1,0 +1,94 @@
+{
+  "id": "imagesorcery/resize",
+  "status": "preserved",
+  "tier": "B",
+  "stage": "",
+  "reason": "",
+  "accesses": {
+    "table": 3,
+    "tracer": 2,
+    "unknown": 0
+  },
+  "by_action": {
+    "fs::write": 3,
+    "fs::read": 2
+  },
+  "partitions": [
+    {
+      "id": "resize__p1_mixed",
+      "coarsened": "one_statement",
+      "accesses": 2
+    },
+    {
+      "id": "resize__p2_none",
+      "coarsened": null,
+      "accesses": 0
+    },
+    {
+      "id": "resize__p3_fs_read",
+      "coarsened": null,
+      "accesses": 1
+    },
+    {
+      "id": "resize__p4_none",
+      "coarsened": null,
+      "accesses": 0
+    },
+    {
+      "id": "resize__p5_fs_write",
+      "coarsened": null,
+      "accesses": 1
+    },
+    {
+      "id": "resize__p6_none",
+      "coarsened": null,
+      "accesses": 0
+    },
+    {
+      "id": "resize__p7_fs_write",
+      "coarsened": null,
+      "accesses": 1
+    },
+    {
+      "id": "resize__p8_none",
+      "coarsened": null,
+      "accesses": 0
+    }
+  ],
+  "privileged_partitions": 4,
+  "coarsened": [
+    "one_statement"
+  ],
+  "difftest": "preserved",
+  "level": 0,
+  "benign_ok": [
+    true,
+    true,
+    true,
+    false
+  ],
+  "policies_valid": {
+    "toolpartition": true,
+    "toolpartition+hosts": true,
+    "per_tool": true,
+    "per_requirement": true
+  },
+  "runtime_derived": [
+    "traversal",
+    "symlink"
+  ],
+  "warnings": [
+    "benign examples failed on the original: ['FileNotFoundError: Input file not found: /scratch/.tmp/tp-imagesorcery__resize-tnsf77ue/box/home/images/missing.png. Please provide a full path to the file.']",
+    "/scratch/.tmp/tp-imagesorcery__resize-tnsf77ue/src/sunriseapps__imagesorcery-mcp@2f77957a0671/src/imagesorcery_mcp/tools/resize.py:79:17: fs::write found by the tracer only",
+    "/scratch/.tmp/tp-imagesorcery__resize-tnsf77ue/src/sunriseapps__imagesorcery-mcp@2f77957a0671/src/imagesorcery_mcp/tools/resize.py:79:17: fs::read found by the tracer only"
+  ],
+  "seconds": {
+    "locate": 1.7556057919864543,
+    "rewrite_and_difftest": 0.6784022800275125,
+    "attacks": 4.277069181029219
+  },
+  "attacks": {
+    "count": 2,
+    "false_denials": {}
+  }
+}

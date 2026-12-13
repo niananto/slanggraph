@@ -1,0 +1,194 @@
+{
+  "tool": "paper-search__download_arxiv",
+  "filename": "/scratch/.tmp/tp-paper-search__download_arxiv-7jci809u/src/openags__paper-search-mcp@234678ab2310/paper_search_mcp/academic_platforms/arxiv.py",
+  "whole": null,
+  "coarsen": 0,
+  "warnings": [],
+  "nested": [],
+  "partitions": [
+    {
+      "id": "download_pdf__p1_none",
+      "index": 1,
+      "action": null,
+      "pattern": null,
+      "stmt_span": [
+        82,
+        82
+      ],
+      "coarsened": null,
+      "accesses": []
+    },
+    {
+      "id": "download_pdf__p2_net_connect",
+      "index": 2,
+      "action": "net::connect",
+      "pattern": {
+        "kind": "host",
+        "manifest": "https://arxiv.org/pdf/@{arg__paper_id}.pdf",
+        "cedar_like": "arxiv.org",
+        "arg_bound": true
+      },
+      "stmt_span": [
+        83,
+        83
+      ],
+      "coarsened": null,
+      "accesses": [
+        {
+          "site": "/scratch/.tmp/tp-paper-search__download_arxiv-7jci809u/src/openags__paper-search-mcp@234678ab2310/paper_search_mcp/academic_platforms/arxiv.py:83:19",
+          "function": "download_pdf",
+          "action": "net::connect",
+          "pattern": {
+            "kind": "host",
+            "manifest": "https://arxiv.org/pdf/@{arg__paper_id}.pdf",
+            "cedar_like": "arxiv.org",
+            "arg_bound": true
+          },
+          "source": "table",
+          "inputs_used": [
+            "arg__paper_id"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "download_pdf__p3_fs_write",
+      "index": 3,
+      "action": "fs::write",
+      "pattern": {
+        "kind": "path",
+        "manifest": "@{arg__save_path}",
+        "cedar_like": "*",
+        "arg_bound": true
+      },
+      "stmt_span": [
+        84,
+        84
+      ],
+      "coarsened": null,
+      "accesses": [
+        {
+          "site": "/scratch/.tmp/tp-paper-search__download_arxiv-7jci809u/src/openags__paper-search-mcp@234678ab2310/paper_search_mcp/academic_platforms/arxiv.py:84:8",
+          "function": "download_pdf",
+          "action": "fs::write",
+          "pattern": {
+            "kind": "path",
+            "manifest": "@{arg__save_path}",
+            "cedar_like": "*",
+            "arg_bound": true
+          },
+          "source": "table",
+          "inputs_used": [
+            "arg__save_path"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "download_pdf__p4_none",
+      "index": 4,
+      "action": null,
+      "pattern": null,
+      "stmt_span": [
+        85,
+        85
+      ],
+      "coarsened": null,
+      "accesses": []
+    },
+    {
+      "id": "download_pdf__p5_fs_write",
+      "index": 5,
+      "action": "fs::write",
+      "pattern": {
+        "kind": "path",
+        "manifest": "@{arg__save_path}/@{arg__paper_id}.pdf",
+        "cedar_like": "*/*.pdf",
+        "arg_bound": true
+      },
+      "stmt_span": [
+        86,
+        87
+      ],
+      "coarsened": null,
+      "accesses": [
+        {
+          "site": "/scratch/.tmp/tp-paper-search__download_arxiv-7jci809u/src/openags__paper-search-mcp@234678ab2310/paper_search_mcp/academic_platforms/arxiv.py:86:13",
+          "function": "download_pdf",
+          "action": "fs::write",
+          "pattern": {
+            "kind": "path",
+            "manifest": "@{arg__save_path}/@{arg__paper_id}.pdf",
+            "cedar_like": "*/*.pdf",
+            "arg_bound": true
+          },
+          "source": "table",
+          "inputs_used": [
+            "arg__paper_id",
+            "arg__save_path"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "download_pdf__p6_none",
+      "index": 6,
+      "action": null,
+      "pattern": null,
+      "stmt_span": [
+        88,
+        88
+      ],
+      "coarsened": null,
+      "accesses": []
+    }
+  ],
+  "call_accesses": [
+    {
+      "site": "/scratch/.tmp/tp-paper-search__download_arxiv-7jci809u/src/openags__paper-search-mcp@234678ab2310/paper_search_mcp/academic_platforms/arxiv.py:83:19",
+      "function": "download_pdf",
+      "action": "net::connect",
+      "pattern": {
+        "kind": "host",
+        "manifest": "https://arxiv.org/pdf/@{arg__paper_id}.pdf",
+        "cedar_like": "arxiv.org",
+        "arg_bound": true
+      },
+      "source": "table",
+      "inputs_used": [
+        "arg__paper_id"
+      ]
+    },
+    {
+      "site": "/scratch/.tmp/tp-paper-search__download_arxiv-7jci809u/src/openags__paper-search-mcp@234678ab2310/paper_search_mcp/academic_platforms/arxiv.py:84:8",
+      "function": "download_pdf",
+      "action": "fs::write",
+      "pattern": {
+        "kind": "path",
+        "manifest": "@{arg__save_path}",
+        "cedar_like": "*",
+        "arg_bound": true
+      },
+      "source": "table",
+      "inputs_used": [
+        "arg__save_path"
+      ]
+    },
+    {
+      "site": "/scratch/.tmp/tp-paper-search__download_arxiv-7jci809u/src/openags__paper-search-mcp@234678ab2310/paper_search_mcp/academic_platforms/arxiv.py:86:13",
+      "function": "download_pdf",
+      "action": "fs::write",
+      "pattern": {
+        "kind": "path",
+        "manifest": "@{arg__save_path}/@{arg__paper_id}.pdf",
+        "cedar_like": "*/*.pdf",
+        "arg_bound": true
+      },
+      "source": "table",
+      "inputs_used": [
+        "arg__paper_id",
+        "arg__save_path"
+      ]
+    }
+  ]
+}

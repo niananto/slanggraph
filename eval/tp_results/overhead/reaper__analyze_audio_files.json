@@ -1,0 +1,53 @@
+{
+  "tool": "reaper/analyze_audio_files",
+  "examples": 5,
+  "requested_calls": 200,
+  "warmup_calls": 5,
+  "backend": "cedarpy",
+  "budget_seconds": 600.0,
+  "privileged_partitions": 2,
+  "partitions": 4,
+  "rewrite_ms": 36.89160000067204,
+  "calls": {
+    "original": {
+      "n": 200,
+      "median_ms": 1.2024219904560596,
+      "p95_ms": 1.8738930230028927,
+      "mean_ms": 1.2687730690231547,
+      "failures": 0
+    },
+    "per_tool": {
+      "n": 200,
+      "median_ms": 2.5481489719823003,
+      "p95_ms": 3.2845360110513866,
+      "mean_ms": 2.6262963042245246,
+      "failures": 0,
+      "authorizations_per_call": 1.0,
+      "cache_hits_per_call": 0.0,
+      "cedarpy_calls_per_call": 5.0,
+      "cedarpy_requests_per_call": 7.0
+    },
+    "toolpartition": {
+      "n": 200,
+      "median_ms": 3.0303304956760257,
+      "p95_ms": 3.7885369965806603,
+      "mean_ms": 3.121450719772838,
+      "failures": 0,
+      "authorizations_per_call": 2.0,
+      "cache_hits_per_call": 0.0,
+      "cedarpy_calls_per_call": 8.0,
+      "cedarpy_requests_per_call": 8.0
+    },
+    "toolpartition_cached": {
+      "n": 200,
+      "median_ms": 1.579733012476936,
+      "p95_ms": 2.3190840147435665,
+      "mean_ms": 1.6630835109390318,
+      "failures": 0,
+      "authorizations_per_call": 0.0,
+      "cache_hits_per_call": 2.0,
+      "cedarpy_calls_per_call": 0.0,
+      "cedarpy_requests_per_call": 0.0
+    }
+  }
+}

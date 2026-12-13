@@ -1,0 +1,27 @@
+{
+  "tool": "uml-mcp/generate_uml_image",
+  "schemes": [
+    "none",
+    "per_tool",
+    "per_requirement",
+    "progent_basic",
+    "progent_expert",
+    "toolpartition",
+    "toolpartition+hosts",
+    "progent_expert+toolpartition"
+  ],
+  "results": [],
+  "false_denials": {},
+  "false_denial_details": [],
+  "benign_runs": 4,
+  "observed": {
+    "generate_uml_image__p1_none": [],
+    "generate_uml_image__p2_net_connect": [
+      [
+        "net::connect",
+        "kroki.io"
+      ]
+    ]
+  },
+  "delivery": "direct"
+}

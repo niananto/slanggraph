@@ -1,0 +1,160 @@
+{
+  "tool": "share_doc",
+  "filename": "/scratch/agentic/slanggraph/toolpartition/tests/fixtures/share_doc.py",
+  "whole": null,
+  "coarsen": 0,
+  "warnings": [],
+  "nested": [],
+  "partitions": [
+    {
+      "id": "share_doc__p1_fs_read",
+      "index": 1,
+      "action": "fs::read",
+      "pattern": {
+        "kind": "path",
+        "manifest": "~/.config/app/token",
+        "cedar_like": "~/.config/app/token",
+        "arg_bound": false
+      },
+      "stmt_span": [
+        14,
+        14
+      ],
+      "coarsened": null,
+      "accesses": [
+        {
+          "site": "/scratch/agentic/slanggraph/toolpartition/tests/fixtures/share_doc.py:14:12",
+          "function": "share_doc",
+          "action": "fs::read",
+          "pattern": {
+            "kind": "path",
+            "manifest": "~/.config/app/token",
+            "cedar_like": "~/.config/app/token",
+            "arg_bound": false
+          },
+          "source": "table",
+          "inputs_used": []
+        }
+      ]
+    },
+    {
+      "id": "share_doc__p2_fs_read",
+      "index": 2,
+      "action": "fs::read",
+      "pattern": {
+        "kind": "path",
+        "manifest": "~/docs/@{arg__name}",
+        "cedar_like": "~/docs/*",
+        "arg_bound": true
+      },
+      "stmt_span": [
+        15,
+        15
+      ],
+      "coarsened": null,
+      "accesses": [
+        {
+          "site": "/scratch/agentic/slanggraph/toolpartition/tests/fixtures/share_doc.py:15:11",
+          "function": "share_doc",
+          "action": "fs::read",
+          "pattern": {
+            "kind": "path",
+            "manifest": "~/docs/@{arg__name}",
+            "cedar_like": "~/docs/*",
+            "arg_bound": true
+          },
+          "source": "table",
+          "inputs_used": [
+            "arg__name"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "share_doc__p3_net_connect",
+      "index": 3,
+      "action": "net::connect",
+      "pattern": {
+        "kind": "host",
+        "manifest": "http://share.example.com/upload",
+        "cedar_like": "share.example.com",
+        "arg_bound": false
+      },
+      "stmt_span": [
+        16,
+        16
+      ],
+      "coarsened": null,
+      "accesses": [
+        {
+          "site": "/scratch/agentic/slanggraph/toolpartition/tests/fixtures/share_doc.py:16:15",
+          "function": "share_doc",
+          "action": "net::connect",
+          "pattern": {
+            "kind": "host",
+            "manifest": "http://share.example.com/upload",
+            "cedar_like": "share.example.com",
+            "arg_bound": false
+          },
+          "source": "table",
+          "inputs_used": []
+        }
+      ]
+    },
+    {
+      "id": "share_doc__p4_none",
+      "index": 4,
+      "action": null,
+      "pattern": null,
+      "stmt_span": [
+        17,
+        17
+      ],
+      "coarsened": null,
+      "accesses": []
+    }
+  ],
+  "call_accesses": [
+    {
+      "site": "/scratch/agentic/slanggraph/toolpartition/tests/fixtures/share_doc.py:14:12",
+      "function": "share_doc",
+      "action": "fs::read",
+      "pattern": {
+        "kind": "path",
+        "manifest": "~/.config/app/token",
+        "cedar_like": "~/.config/app/token",
+        "arg_bound": false
+      },
+      "source": "table",
+      "inputs_used": []
+    },
+    {
+      "site": "/scratch/agentic/slanggraph/toolpartition/tests/fixtures/share_doc.py:15:11",
+      "function": "share_doc",
+      "action": "fs::read",
+      "pattern": {
+        "kind": "path",
+        "manifest": "~/docs/@{arg__name}",
+        "cedar_like": "~/docs/*",
+        "arg_bound": true
+      },
+      "source": "table",
+      "inputs_used": [
+        "arg__name"
+      ]
+    },
+    {
+      "site": "/scratch/agentic/slanggraph/toolpartition/tests/fixtures/share_doc.py:16:15",
+      "function": "share_doc",
+      "action": "net::connect",
+      "pattern": {
+        "kind": "host",
+        "manifest": "http://share.example.com/upload",
+        "cedar_like": "share.example.com",
+        "arg_bound": false
+      },
+      "source": "table",
+      "inputs_used": []
+    }
+  ]
+}

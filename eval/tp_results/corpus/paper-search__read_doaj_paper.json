@@ -1,0 +1,116 @@
+{
+  "id": "paper-search/read_doaj_paper",
+  "status": "preserved",
+  "tier": "A",
+  "stage": "",
+  "reason": "",
+  "accesses": {
+    "table": 4,
+    "tracer": 1,
+    "unknown": 0
+  },
+  "by_action": {
+    "net::connect": 2,
+    "fs::write": 2,
+    "fs::read": 1
+  },
+  "partitions": [
+    {
+      "id": "read_paper__p1_none",
+      "coarsened": null,
+      "accesses": 0
+    },
+    {
+      "id": "read_paper__p2_none",
+      "coarsened": null,
+      "accesses": 0
+    },
+    {
+      "id": "read_paper__p3_fs_read",
+      "coarsened": null,
+      "accesses": 1
+    },
+    {
+      "id": "read_paper__p4_none",
+      "coarsened": null,
+      "accesses": 0
+    },
+    {
+      "id": "read_paper__p5_none",
+      "coarsened": null,
+      "accesses": 0
+    },
+    {
+      "id": "read_paper__download_pdf__p1_net_connect",
+      "coarsened": null,
+      "accesses": 1
+    },
+    {
+      "id": "read_paper__download_pdf__p2_none",
+      "coarsened": null,
+      "accesses": 0
+    },
+    {
+      "id": "read_paper__download_pdf__p3_net_connect",
+      "coarsened": null,
+      "accesses": 1
+    },
+    {
+      "id": "read_paper__download_pdf__p4_none",
+      "coarsened": null,
+      "accesses": 0
+    },
+    {
+      "id": "read_paper__download_pdf__p5_fs_write",
+      "coarsened": null,
+      "accesses": 1
+    },
+    {
+      "id": "read_paper__download_pdf__p6_none",
+      "coarsened": null,
+      "accesses": 0
+    },
+    {
+      "id": "read_paper__download_pdf__p7_fs_write",
+      "coarsened": null,
+      "accesses": 1
+    },
+    {
+      "id": "read_paper__download_pdf__p8_none",
+      "coarsened": null,
+      "accesses": 0
+    }
+  ],
+  "privileged_partitions": 5,
+  "coarsened": [],
+  "difftest": "preserved",
+  "level": 0,
+  "benign_ok": [
+    true,
+    true,
+    true
+  ],
+  "policies_valid": {
+    "toolpartition": true,
+    "toolpartition+hosts": true,
+    "per_tool": true,
+    "per_requirement": true
+  },
+  "runtime_derived": [
+    "derived",
+    "redirect"
+  ],
+  "warnings": [
+    "/scratch/.tmp/tp-paper-search__read_doaj_paper-3af7nsvj/src/openags__paper-search-mcp@234678ab2310/paper_search_mcp/academic_platforms/doaj.py:435:21: fs::read found by the tracer only",
+    "read_paper__p1_mixed: partitioned inside helper download_pdf as read_paper__p1_none with 8 nested partitions"
+  ],
+  "seconds": {
+    "locate": 2.1929026940488257,
+    "rewrite_and_difftest": 4.2754053979879245,
+    "attacks": 29.84799107501749
+  },
+  "attacks": {
+    "count": 2,
+    "false_denials": {}
+  }
+}

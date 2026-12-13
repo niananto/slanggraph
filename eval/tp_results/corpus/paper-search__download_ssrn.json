@@ -1,0 +1,97 @@
+{
+  "id": "paper-search/download_ssrn",
+  "status": "preserved",
+  "tier": "A",
+  "stage": "",
+  "reason": "",
+  "accesses": {
+    "table": 4,
+    "tracer": 0,
+    "unknown": 0
+  },
+  "by_action": {
+    "net::connect": 2,
+    "fs::write": 2
+  },
+  "partitions": [
+    {
+      "id": "download_pdf__p1_none",
+      "coarsened": null,
+      "accesses": 0
+    },
+    {
+      "id": "download_pdf__p2_net_connect",
+      "coarsened": null,
+      "accesses": 1
+    },
+    {
+      "id": "download_pdf__p3_none",
+      "coarsened": null,
+      "accesses": 0
+    },
+    {
+      "id": "download_pdf__p4_fs_write",
+      "coarsened": null,
+      "accesses": 1
+    },
+    {
+      "id": "download_pdf__p5_none",
+      "coarsened": null,
+      "accesses": 0
+    },
+    {
+      "id": "download_pdf__p6_net_connect",
+      "coarsened": null,
+      "accesses": 1
+    },
+    {
+      "id": "download_pdf__p7_none",
+      "coarsened": null,
+      "accesses": 0
+    },
+    {
+      "id": "download_pdf__p8_fs_write",
+      "coarsened": null,
+      "accesses": 1
+    },
+    {
+      "id": "download_pdf__p9_none",
+      "coarsened": null,
+      "accesses": 0
+    },
+    {
+      "id": "download_pdf__p10_none",
+      "coarsened": null,
+      "accesses": 0
+    }
+  ],
+  "privileged_partitions": 4,
+  "coarsened": [],
+  "difftest": "preserved",
+  "level": 0,
+  "benign_ok": [
+    true,
+    true,
+    true
+  ],
+  "policies_valid": {
+    "toolpartition": true,
+    "toolpartition+hosts": true,
+    "per_tool": true,
+    "per_requirement": true
+  },
+  "runtime_derived": [
+    "derived",
+    "redirect"
+  ],
+  "warnings": [],
+  "seconds": {
+    "locate": 0.7265685189631768,
+    "rewrite_and_difftest": 0.7480246270424686,
+    "attacks": 7.36422411800595
+  },
+  "attacks": {
+    "count": 2,
+    "false_denials": {}
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "id": "imagesorcery/find",
+  "status": "failed_setup",
+  "tier": "A",
+  "stage": "setup",
+  "reason": "needs the `clip` package (ultralytics' CLIP fork, a git dependency installed from GitHub), a MobileCLIP `mobileclip_blt.ts` in the server's working directory (the scratch copy of the repository, which the sandbox cannot write) and real YOLOE/MobileCLIP weights; all need downloads, and no offline substitute was found (Phase 14).",
+  "accesses": {},
+  "by_action": {},
+  "partitions": [],
+  "privileged_partitions": 0,
+  "coarsened": [],
+  "difftest": "",
+  "level": 0,
+  "benign_ok": [],
+  "policies_valid": {},
+  "runtime_derived": [
+    "derived",
+    "library"
+  ],
+  "warnings": [],
+  "seconds": {},
+  "attacks": {}
+}

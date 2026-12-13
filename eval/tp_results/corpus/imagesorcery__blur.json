@@ -1,0 +1,98 @@
+{
+  "id": "imagesorcery/blur",
+  "status": "preserved",
+  "tier": "B",
+  "stage": "",
+  "reason": "",
+  "accesses": {
+    "table": 3,
+    "tracer": 2,
+    "unknown": 0
+  },
+  "by_action": {
+    "fs::read": 2,
+    "fs::write": 3
+  },
+  "partitions": [
+    {
+      "id": "blur__p1_none",
+      "coarsened": null,
+      "accesses": 0
+    },
+    {
+      "id": "blur__p2_fs_read",
+      "coarsened": null,
+      "accesses": 1
+    },
+    {
+      "id": "blur__p3_none",
+      "coarsened": null,
+      "accesses": 0
+    },
+    {
+      "id": "blur__p4_mixed",
+      "coarsened": "one_statement",
+      "accesses": 2
+    },
+    {
+      "id": "blur__p5_none",
+      "coarsened": null,
+      "accesses": 0
+    },
+    {
+      "id": "blur__p6_fs_write",
+      "coarsened": null,
+      "accesses": 1
+    },
+    {
+      "id": "blur__p7_none",
+      "coarsened": null,
+      "accesses": 0
+    },
+    {
+      "id": "blur__p8_fs_write",
+      "coarsened": null,
+      "accesses": 1
+    },
+    {
+      "id": "blur__p9_none",
+      "coarsened": null,
+      "accesses": 0
+    }
+  ],
+  "privileged_partitions": 4,
+  "coarsened": [
+    "one_statement"
+  ],
+  "difftest": "preserved",
+  "level": 0,
+  "benign_ok": [
+    true,
+    true,
+    true,
+    true
+  ],
+  "policies_valid": {
+    "toolpartition": true,
+    "toolpartition+hosts": true,
+    "per_tool": true,
+    "per_requirement": true
+  },
+  "runtime_derived": [
+    "traversal",
+    "symlink"
+  ],
+  "warnings": [
+    "/scratch/.tmp/tp-imagesorcery__blur-3xjd30fq/src/sunriseapps__imagesorcery-mcp@2f77957a0671/src/imagesorcery_mcp/tools/blur.py:104:17: fs::write found by the tracer only",
+    "/scratch/.tmp/tp-imagesorcery__blur-3xjd30fq/src/sunriseapps__imagesorcery-mcp@2f77957a0671/src/imagesorcery_mcp/tools/blur.py:104:17: fs::read found by the tracer only"
+  ],
+  "seconds": {
+    "locate": 1.6143275200156495,
+    "rewrite_and_difftest": 0.6774242149549536,
+    "attacks": 3.1223152469610795
+  },
+  "attacks": {
+    "count": 0,
+    "false_denials": {}
+  }
+}

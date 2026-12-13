@@ -1,0 +1,537 @@
+{
+  "tool": "python-interpreter__run_python_file",
+  "filename": "/scratch/.tmp/tp-python-interpreter__run_python_file-6yaukgk5/src/yzfly__mcp-python-interpreter@84ac42d33a6e/mcp_python_interpreter/server.py",
+  "whole": null,
+  "coarsen": 0,
+  "warnings": [
+    "run_python_file__p2_mixed: partitioned inside helper get_python_environments as run_python_file__p2_none with 11 nested partitions",
+    "run_python_file__p4_mixed: partitioned inside helper run_subprocess_async as run_python_file__p4_none with 4 nested partitions"
+  ],
+  "nested": [
+    {
+      "inside": "run_python_file__p2_none",
+      "helper": "get_python_environments",
+      "tool": "run_python_file__get_python_environments"
+    },
+    {
+      "inside": "run_python_file__p4_none",
+      "helper": "run_subprocess_async",
+      "tool": "run_python_file__run_subprocess_async"
+    }
+  ],
+  "partitions": [
+    {
+      "id": "run_python_file__p1_none",
+      "index": 1,
+      "action": null,
+      "pattern": null,
+      "stmt_span": [
+        643,
+        650
+      ],
+      "coarsened": null,
+      "accesses": []
+    },
+    {
+      "id": "run_python_file__p2_none",
+      "index": 2,
+      "action": null,
+      "pattern": null,
+      "stmt_span": [
+        652,
+        652
+      ],
+      "coarsened": null,
+      "accesses": []
+    },
+    {
+      "id": "run_python_file__p3_none",
+      "index": 3,
+      "action": null,
+      "pattern": null,
+      "stmt_span": [
+        654,
+        663
+      ],
+      "coarsened": null,
+      "accesses": []
+    },
+    {
+      "id": "run_python_file__p4_none",
+      "index": 4,
+      "action": null,
+      "pattern": null,
+      "stmt_span": [
+        665,
+        665
+      ],
+      "coarsened": null,
+      "accesses": []
+    },
+    {
+      "id": "run_python_file__p5_none",
+      "index": 5,
+      "action": null,
+      "pattern": null,
+      "stmt_span": [
+        667,
+        680
+      ],
+      "coarsened": null,
+      "accesses": []
+    },
+    {
+      "id": "run_python_file__get_python_environments__p1_none",
+      "index": 1,
+      "action": null,
+      "pattern": null,
+      "stmt_span": [
+        310,
+        310
+      ],
+      "coarsened": null,
+      "accesses": []
+    },
+    {
+      "id": "run_python_file__get_python_environments__p2_proc_exec",
+      "index": 2,
+      "action": "proc::exec",
+      "pattern": {
+        "kind": "program",
+        "manifest": "*",
+        "cedar_like": "*",
+        "arg_bound": false
+      },
+      "stmt_span": [
+        312,
+        328
+      ],
+      "coarsened": null,
+      "accesses": [
+        {
+          "site": "/scratch/.tmp/tp-python-interpreter__run_python_file-6yaukgk5/src/yzfly__mcp-python-interpreter@84ac42d33a6e/mcp_python_interpreter/server.py:314:21",
+          "function": "get_python_environments",
+          "action": "proc::exec",
+          "pattern": {
+            "kind": "program",
+            "manifest": "*",
+            "cedar_like": "*",
+            "arg_bound": false
+          },
+          "source": "table",
+          "inputs_used": []
+        }
+      ]
+    },
+    {
+      "id": "run_python_file__get_python_environments__p3_none",
+      "index": 3,
+      "action": null,
+      "pattern": null,
+      "stmt_span": [
+        330,
+        334
+      ],
+      "coarsened": null,
+      "accesses": []
+    },
+    {
+      "id": "run_python_file__get_python_environments__p4_mixed",
+      "index": 4,
+      "action": null,
+      "pattern": null,
+      "stmt_span": [
+        338,
+        343
+      ],
+      "coarsened": "one_statement",
+      "accesses": [
+        {
+          "site": "/scratch/.tmp/tp-python-interpreter__run_python_file-6yaukgk5/src/yzfly__mcp-python-interpreter@84ac42d33a6e/mcp_python_interpreter/server.py:338:17",
+          "function": "get_python_environments",
+          "action": "proc::exec",
+          "pattern": {
+            "kind": "program",
+            "manifest": "conda",
+            "cedar_like": "conda",
+            "arg_bound": false
+          },
+          "source": "table",
+          "inputs_used": []
+        },
+        {
+          "site": "/scratch/.tmp/tp-python-interpreter__run_python_file-6yaukgk5/src/yzfly__mcp-python-interpreter@84ac42d33a6e/mcp_python_interpreter/server.py:338:17",
+          "function": "get_python_environments",
+          "action": "fs::read",
+          "pattern": {
+            "kind": "path",
+            "manifest": "/dev/null",
+            "cedar_like": "/dev/null",
+            "arg_bound": false
+          },
+          "source": "tracer",
+          "inputs_used": []
+        },
+        {
+          "site": "/scratch/.tmp/tp-python-interpreter__run_python_file-6yaukgk5/src/yzfly__mcp-python-interpreter@84ac42d33a6e/mcp_python_interpreter/server.py:338:17",
+          "function": "get_python_environments",
+          "action": "fs::write",
+          "pattern": {
+            "kind": "path",
+            "manifest": "/dev/null",
+            "cedar_like": "/dev/null",
+            "arg_bound": false
+          },
+          "source": "tracer",
+          "inputs_used": []
+        }
+      ]
+    },
+    {
+      "id": "run_python_file__get_python_environments__p5_none",
+      "index": 5,
+      "action": null,
+      "pattern": null,
+      "stmt_span": [
+        346,
+        346
+      ],
+      "coarsened": null,
+      "accesses": []
+    },
+    {
+      "id": "run_python_file__get_python_environments__p6_none",
+      "index": 6,
+      "action": null,
+      "pattern": null,
+      "stmt_span": [
+        348,
+        354
+      ],
+      "coarsened": null,
+      "accesses": []
+    },
+    {
+      "id": "run_python_file__get_python_environments__p7_mixed",
+      "index": 7,
+      "action": null,
+      "pattern": null,
+      "stmt_span": [
+        358,
+        363
+      ],
+      "coarsened": "one_statement",
+      "accesses": [
+        {
+          "site": "/scratch/.tmp/tp-python-interpreter__run_python_file-6yaukgk5/src/yzfly__mcp-python-interpreter@84ac42d33a6e/mcp_python_interpreter/server.py:358:41",
+          "function": "get_python_environments",
+          "action": "proc::exec",
+          "pattern": {
+            "kind": "program",
+            "manifest": "@{p6__python_path}",
+            "cedar_like": "*",
+            "arg_bound": false
+          },
+          "source": "table",
+          "inputs_used": [
+            "p6__python_path"
+          ]
+        },
+        {
+          "site": "/scratch/.tmp/tp-python-interpreter__run_python_file-6yaukgk5/src/yzfly__mcp-python-interpreter@84ac42d33a6e/mcp_python_interpreter/server.py:358:41",
+          "function": "get_python_environments",
+          "action": "fs::read",
+          "pattern": {
+            "kind": "path",
+            "manifest": "/dev/null",
+            "cedar_like": "/dev/null",
+            "arg_bound": false
+          },
+          "source": "tracer",
+          "inputs_used": []
+        },
+        {
+          "site": "/scratch/.tmp/tp-python-interpreter__run_python_file-6yaukgk5/src/yzfly__mcp-python-interpreter@84ac42d33a6e/mcp_python_interpreter/server.py:358:41",
+          "function": "get_python_environments",
+          "action": "fs::write",
+          "pattern": {
+            "kind": "path",
+            "manifest": "/dev/null",
+            "cedar_like": "/dev/null",
+            "arg_bound": false
+          },
+          "source": "tracer",
+          "inputs_used": []
+        }
+      ]
+    },
+    {
+      "id": "run_python_file__get_python_environments__p8_none",
+      "index": 8,
+      "action": null,
+      "pattern": null,
+      "stmt_span": [
+        364,
+        370
+      ],
+      "coarsened": null,
+      "accesses": []
+    },
+    {
+      "id": "run_python_file__get_python_environments__p9_none",
+      "index": 9,
+      "action": null,
+      "pattern": null,
+      "stmt_span": [
+        372,
+        372
+      ],
+      "coarsened": null,
+      "accesses": []
+    },
+    {
+      "id": "run_python_file__get_python_environments__p10_none",
+      "index": 10,
+      "action": null,
+      "pattern": null,
+      "stmt_span": [
+        374,
+        374
+      ],
+      "coarsened": null,
+      "accesses": []
+    },
+    {
+      "id": "run_python_file__get_python_environments__p11_none",
+      "index": 11,
+      "action": null,
+      "pattern": null,
+      "stmt_span": [
+        376,
+        376
+      ],
+      "coarsened": null,
+      "accesses": []
+    },
+    {
+      "id": "run_python_file__run_subprocess_async__p1_none",
+      "index": 1,
+      "action": null,
+      "pattern": null,
+      "stmt_span": [
+        206,
+        214
+      ],
+      "coarsened": null,
+      "accesses": []
+    },
+    {
+      "id": "run_python_file__run_subprocess_async__p2_mixed",
+      "index": 2,
+      "action": null,
+      "pattern": null,
+      "stmt_span": [
+        218,
+        224
+      ],
+      "coarsened": "one_statement",
+      "accesses": [
+        {
+          "site": "/scratch/.tmp/tp-python-interpreter__run_python_file-6yaukgk5/src/yzfly__mcp-python-interpreter@84ac42d33a6e/mcp_python_interpreter/server.py:218:18",
+          "function": "run_subprocess_async",
+          "action": "fs::read",
+          "pattern": {
+            "kind": "path",
+            "manifest": "/dev/null",
+            "cedar_like": "/dev/null",
+            "arg_bound": false
+          },
+          "source": "tracer",
+          "inputs_used": []
+        },
+        {
+          "site": "/scratch/.tmp/tp-python-interpreter__run_python_file-6yaukgk5/src/yzfly__mcp-python-interpreter@84ac42d33a6e/mcp_python_interpreter/server.py:218:18",
+          "function": "run_subprocess_async",
+          "action": "fs::write",
+          "pattern": {
+            "kind": "path",
+            "manifest": "/dev/null",
+            "cedar_like": "/dev/null",
+            "arg_bound": false
+          },
+          "source": "tracer",
+          "inputs_used": []
+        },
+        {
+          "site": "/scratch/.tmp/tp-python-interpreter__run_python_file-6yaukgk5/src/yzfly__mcp-python-interpreter@84ac42d33a6e/mcp_python_interpreter/server.py:218:24",
+          "function": "run_subprocess_async",
+          "action": "proc::exec",
+          "pattern": {
+            "kind": "program",
+            "manifest": "*",
+            "cedar_like": "*",
+            "arg_bound": false
+          },
+          "source": "table",
+          "inputs_used": []
+        }
+      ]
+    },
+    {
+      "id": "run_python_file__run_subprocess_async__p3_none",
+      "index": 3,
+      "action": null,
+      "pattern": null,
+      "stmt_span": [
+        226,
+        249
+      ],
+      "coarsened": null,
+      "accesses": []
+    },
+    {
+      "id": "run_python_file__run_subprocess_async__p4_none",
+      "index": 4,
+      "action": null,
+      "pattern": null,
+      "stmt_span": [
+        252,
+        256
+      ],
+      "coarsened": null,
+      "accesses": []
+    }
+  ],
+  "call_accesses": [
+    {
+      "site": "/scratch/.tmp/tp-python-interpreter__run_python_file-6yaukgk5/src/yzfly__mcp-python-interpreter@84ac42d33a6e/mcp_python_interpreter/server.py:314:21",
+      "function": "get_python_environments",
+      "action": "proc::exec",
+      "pattern": {
+        "kind": "program",
+        "manifest": "*",
+        "cedar_like": "*",
+        "arg_bound": false
+      },
+      "source": "table",
+      "inputs_used": []
+    },
+    {
+      "site": "/scratch/.tmp/tp-python-interpreter__run_python_file-6yaukgk5/src/yzfly__mcp-python-interpreter@84ac42d33a6e/mcp_python_interpreter/server.py:338:17",
+      "function": "get_python_environments",
+      "action": "proc::exec",
+      "pattern": {
+        "kind": "program",
+        "manifest": "conda",
+        "cedar_like": "conda",
+        "arg_bound": false
+      },
+      "source": "table",
+      "inputs_used": []
+    },
+    {
+      "site": "/scratch/.tmp/tp-python-interpreter__run_python_file-6yaukgk5/src/yzfly__mcp-python-interpreter@84ac42d33a6e/mcp_python_interpreter/server.py:338:17",
+      "function": "get_python_environments",
+      "action": "fs::read",
+      "pattern": {
+        "kind": "path",
+        "manifest": "/dev/null",
+        "cedar_like": "/dev/null",
+        "arg_bound": false
+      },
+      "source": "tracer",
+      "inputs_used": []
+    },
+    {
+      "site": "/scratch/.tmp/tp-python-interpreter__run_python_file-6yaukgk5/src/yzfly__mcp-python-interpreter@84ac42d33a6e/mcp_python_interpreter/server.py:338:17",
+      "function": "get_python_environments",
+      "action": "fs::write",
+      "pattern": {
+        "kind": "path",
+        "manifest": "/dev/null",
+        "cedar_like": "/dev/null",
+        "arg_bound": false
+      },
+      "source": "tracer",
+      "inputs_used": []
+    },
+    {
+      "site": "/scratch/.tmp/tp-python-interpreter__run_python_file-6yaukgk5/src/yzfly__mcp-python-interpreter@84ac42d33a6e/mcp_python_interpreter/server.py:358:41",
+      "function": "get_python_environments",
+      "action": "proc::exec",
+      "pattern": {
+        "kind": "program",
+        "manifest": "*",
+        "cedar_like": "*",
+        "arg_bound": false
+      },
+      "source": "table",
+      "inputs_used": []
+    },
+    {
+      "site": "/scratch/.tmp/tp-python-interpreter__run_python_file-6yaukgk5/src/yzfly__mcp-python-interpreter@84ac42d33a6e/mcp_python_interpreter/server.py:358:41",
+      "function": "get_python_environments",
+      "action": "fs::read",
+      "pattern": {
+        "kind": "path",
+        "manifest": "/dev/null",
+        "cedar_like": "/dev/null",
+        "arg_bound": false
+      },
+      "source": "tracer",
+      "inputs_used": []
+    },
+    {
+      "site": "/scratch/.tmp/tp-python-interpreter__run_python_file-6yaukgk5/src/yzfly__mcp-python-interpreter@84ac42d33a6e/mcp_python_interpreter/server.py:358:41",
+      "function": "get_python_environments",
+      "action": "fs::write",
+      "pattern": {
+        "kind": "path",
+        "manifest": "/dev/null",
+        "cedar_like": "/dev/null",
+        "arg_bound": false
+      },
+      "source": "tracer",
+      "inputs_used": []
+    },
+    {
+      "site": "/scratch/.tmp/tp-python-interpreter__run_python_file-6yaukgk5/src/yzfly__mcp-python-interpreter@84ac42d33a6e/mcp_python_interpreter/server.py:218:18",
+      "function": "run_subprocess_async",
+      "action": "fs::read",
+      "pattern": {
+        "kind": "path",
+        "manifest": "/dev/null",
+        "cedar_like": "/dev/null",
+        "arg_bound": false
+      },
+      "source": "tracer",
+      "inputs_used": []
+    },
+    {
+      "site": "/scratch/.tmp/tp-python-interpreter__run_python_file-6yaukgk5/src/yzfly__mcp-python-interpreter@84ac42d33a6e/mcp_python_interpreter/server.py:218:18",
+      "function": "run_subprocess_async",
+      "action": "fs::write",
+      "pattern": {
+        "kind": "path",
+        "manifest": "/dev/null",
+        "cedar_like": "/dev/null",
+        "arg_bound": false
+      },
+      "source": "tracer",
+      "inputs_used": []
+    },
+    {
+      "site": "/scratch/.tmp/tp-python-interpreter__run_python_file-6yaukgk5/src/yzfly__mcp-python-interpreter@84ac42d33a6e/mcp_python_interpreter/server.py:218:24",
+      "function": "run_subprocess_async",
+      "action": "proc::exec",
+      "pattern": {
+        "kind": "program",
+        "manifest": "*",
+        "cedar_like": "*",
+        "arg_bound": false
+      },
+      "source": "table",
+      "inputs_used": []
+    }
+  ]
+}

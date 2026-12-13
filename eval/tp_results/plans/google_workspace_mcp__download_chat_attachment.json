@@ -1,0 +1,361 @@
+{
+  "tool": "google_workspace_mcp__download_chat_attachment",
+  "filename": "/scratch/.tmp/tp-google_workspace_mcp__download_chat_attachment-w4wec2bp/src/taylorwilsdon__google_workspace_mcp@54b1c56f7f99/gchat/chat_tools.py",
+  "whole": null,
+  "coarsen": 0,
+  "warnings": [],
+  "nested": [],
+  "partitions": [
+    {
+      "id": "download_chat_attachment__p0_mixed",
+      "index": 0,
+      "action": null,
+      "pattern": null,
+      "stmt_span": [
+        0,
+        0
+      ],
+      "coarsened": "decorator",
+      "accesses": [
+        {
+          "site": "<decorator download_chat_attachment>:1:0",
+          "function": "<decorator>",
+          "action": "fs::read",
+          "pattern": {
+            "kind": "path",
+            "manifest": "~/.google_workspace_mcp/credentials/@{arg__user_google_email}.json",
+            "cedar_like": "~/.google_workspace_mcp/credentials/*.json",
+            "arg_bound": true
+          },
+          "source": "tracer",
+          "inputs_used": [
+            "arg__user_google_email"
+          ]
+        },
+        {
+          "site": "<decorator download_chat_attachment>:2:0",
+          "function": "<decorator>",
+          "action": "fs::read",
+          "pattern": {
+            "kind": "path",
+            "manifest": "/scratch/agentic/slanggraph/eval/tp_corpus/venvs/taylorwilsdon__google_workspace_mcp@54b1c56f7f99/lib/python3.12/site-packages/googleapiclient/discovery_cache/documents/chat.v1.json",
+            "cedar_like": "/scratch/agentic/slanggraph/eval/tp_corpus/venvs/taylorwilsdon__google_workspace_mcp@54b1c56f7f99/lib/python3.12/site-packages/googleapiclient/discovery_cache/documents/chat.v1.json",
+            "arg_bound": false
+          },
+          "source": "tracer",
+          "inputs_used": []
+        },
+        {
+          "site": "<decorator download_chat_attachment>:3:0",
+          "function": "<decorator>",
+          "action": "net::connect",
+          "pattern": {
+            "kind": "host",
+            "manifest": "oauth2.googleapis.com",
+            "cedar_like": "oauth2.googleapis.com",
+            "arg_bound": false
+          },
+          "source": "tracer",
+          "inputs_used": []
+        },
+        {
+          "site": "<decorator download_chat_attachment>:4:0",
+          "function": "<decorator>",
+          "action": "fs::write",
+          "pattern": {
+            "kind": "path",
+            "manifest": "~/.google_workspace_mcp/credentials/@{arg__user_google_email}.json",
+            "cedar_like": "~/.google_workspace_mcp/credentials/*.json",
+            "arg_bound": true
+          },
+          "source": "tracer",
+          "inputs_used": [
+            "arg__user_google_email"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "download_chat_attachment__p1_none",
+      "index": 1,
+      "action": null,
+      "pattern": null,
+      "stmt_span": [
+        682,
+        684
+      ],
+      "coarsened": null,
+      "accesses": []
+    },
+    {
+      "id": "download_chat_attachment__p2_net_connect",
+      "index": 2,
+      "action": "net::connect",
+      "pattern": {
+        "kind": "host",
+        "manifest": "chat.googleapis.com",
+        "cedar_like": "chat.googleapis.com",
+        "arg_bound": false
+      },
+      "stmt_span": [
+        687,
+        689
+      ],
+      "coarsened": null,
+      "accesses": [
+        {
+          "site": "/scratch/.tmp/tp-google_workspace_mcp__download_chat_attachment-w4wec2bp/src/taylorwilsdon__google_workspace_mcp@54b1c56f7f99/gchat/chat_tools.py:687:10",
+          "function": "download_chat_attachment",
+          "action": "net::connect",
+          "pattern": {
+            "kind": "host",
+            "manifest": "chat.googleapis.com",
+            "cedar_like": "chat.googleapis.com",
+            "arg_bound": false
+          },
+          "source": "tracer",
+          "inputs_used": []
+        }
+      ]
+    },
+    {
+      "id": "download_chat_attachment__p3_none",
+      "index": 3,
+      "action": null,
+      "pattern": null,
+      "stmt_span": [
+        691,
+        726
+      ],
+      "coarsened": null,
+      "accesses": []
+    },
+    {
+      "id": "download_chat_attachment__p4_net_connect",
+      "index": 4,
+      "action": "net::connect",
+      "pattern": {
+        "kind": "host",
+        "manifest": "chat.googleapis.com",
+        "cedar_like": "chat.googleapis.com",
+        "arg_bound": false
+      },
+      "stmt_span": [
+        728,
+        745
+      ],
+      "coarsened": null,
+      "accesses": [
+        {
+          "site": "/scratch/.tmp/tp-google_workspace_mcp__download_chat_attachment-w4wec2bp/src/taylorwilsdon__google_workspace_mcp@54b1c56f7f99/gchat/chat_tools.py:730:21",
+          "function": "download_chat_attachment",
+          "action": "net::connect",
+          "pattern": {
+            "kind": "host",
+            "manifest": "chat.googleapis.com",
+            "cedar_like": "chat.googleapis.com",
+            "arg_bound": false
+          },
+          "source": "tracer",
+          "inputs_used": []
+        }
+      ]
+    },
+    {
+      "id": "download_chat_attachment__p5_none",
+      "index": 5,
+      "action": null,
+      "pattern": null,
+      "stmt_span": [
+        747,
+        769
+      ],
+      "coarsened": null,
+      "accesses": []
+    },
+    {
+      "id": "download_chat_attachment__p6_fs_read",
+      "index": 6,
+      "action": "fs::read",
+      "pattern": {
+        "kind": "path",
+        "manifest": "~/.workspace-mcp/attachments",
+        "cedar_like": "~/.workspace-mcp/attachments",
+        "arg_bound": false
+      },
+      "stmt_span": [
+        771,
+        771
+      ],
+      "coarsened": null,
+      "accesses": [
+        {
+          "site": "/scratch/.tmp/tp-google_workspace_mcp__download_chat_attachment-w4wec2bp/src/taylorwilsdon__google_workspace_mcp@54b1c56f7f99/gchat/chat_tools.py:771:14",
+          "function": "download_chat_attachment",
+          "action": "fs::read",
+          "pattern": {
+            "kind": "path",
+            "manifest": "~/.workspace-mcp/attachments",
+            "cedar_like": "~/.workspace-mcp/attachments",
+            "arg_bound": false
+          },
+          "source": "tracer",
+          "inputs_used": []
+        }
+      ]
+    },
+    {
+      "id": "download_chat_attachment__p7_fs_write",
+      "index": 7,
+      "action": "fs::write",
+      "pattern": {
+        "kind": "path",
+        "manifest": "*",
+        "cedar_like": "*",
+        "arg_bound": false
+      },
+      "stmt_span": [
+        772,
+        774
+      ],
+      "coarsened": null,
+      "accesses": [
+        {
+          "site": "/scratch/.tmp/tp-google_workspace_mcp__download_chat_attachment-w4wec2bp/src/taylorwilsdon__google_workspace_mcp@54b1c56f7f99/gchat/chat_tools.py:772:13",
+          "function": "download_chat_attachment",
+          "action": "fs::write",
+          "pattern": {
+            "kind": "path",
+            "manifest": "*",
+            "cedar_like": "*",
+            "arg_bound": false
+          },
+          "source": "tracer",
+          "inputs_used": []
+        }
+      ]
+    },
+    {
+      "id": "download_chat_attachment__p8_none",
+      "index": 8,
+      "action": null,
+      "pattern": null,
+      "stmt_span": [
+        776,
+        795
+      ],
+      "coarsened": null,
+      "accesses": []
+    }
+  ],
+  "call_accesses": [
+    {
+      "site": "<decorator download_chat_attachment>:1:0",
+      "function": "<decorator>",
+      "action": "fs::read",
+      "pattern": {
+        "kind": "path",
+        "manifest": "~/.google_workspace_mcp/credentials/@{arg__user_google_email}.json",
+        "cedar_like": "~/.google_workspace_mcp/credentials/*.json",
+        "arg_bound": true
+      },
+      "source": "tracer",
+      "inputs_used": [
+        "arg__user_google_email"
+      ]
+    },
+    {
+      "site": "<decorator download_chat_attachment>:2:0",
+      "function": "<decorator>",
+      "action": "fs::read",
+      "pattern": {
+        "kind": "path",
+        "manifest": "/scratch/agentic/slanggraph/eval/tp_corpus/venvs/taylorwilsdon__google_workspace_mcp@54b1c56f7f99/lib/python3.12/site-packages/googleapiclient/discovery_cache/documents/chat.v1.json",
+        "cedar_like": "/scratch/agentic/slanggraph/eval/tp_corpus/venvs/taylorwilsdon__google_workspace_mcp@54b1c56f7f99/lib/python3.12/site-packages/googleapiclient/discovery_cache/documents/chat.v1.json",
+        "arg_bound": false
+      },
+      "source": "tracer",
+      "inputs_used": []
+    },
+    {
+      "site": "<decorator download_chat_attachment>:3:0",
+      "function": "<decorator>",
+      "action": "net::connect",
+      "pattern": {
+        "kind": "host",
+        "manifest": "oauth2.googleapis.com",
+        "cedar_like": "oauth2.googleapis.com",
+        "arg_bound": false
+      },
+      "source": "tracer",
+      "inputs_used": []
+    },
+    {
+      "site": "<decorator download_chat_attachment>:4:0",
+      "function": "<decorator>",
+      "action": "fs::write",
+      "pattern": {
+        "kind": "path",
+        "manifest": "~/.google_workspace_mcp/credentials/@{arg__user_google_email}.json",
+        "cedar_like": "~/.google_workspace_mcp/credentials/*.json",
+        "arg_bound": true
+      },
+      "source": "tracer",
+      "inputs_used": [
+        "arg__user_google_email"
+      ]
+    },
+    {
+      "site": "/scratch/.tmp/tp-google_workspace_mcp__download_chat_attachment-w4wec2bp/src/taylorwilsdon__google_workspace_mcp@54b1c56f7f99/gchat/chat_tools.py:687:10",
+      "function": "download_chat_attachment",
+      "action": "net::connect",
+      "pattern": {
+        "kind": "host",
+        "manifest": "chat.googleapis.com",
+        "cedar_like": "chat.googleapis.com",
+        "arg_bound": false
+      },
+      "source": "tracer",
+      "inputs_used": []
+    },
+    {
+      "site": "/scratch/.tmp/tp-google_workspace_mcp__download_chat_attachment-w4wec2bp/src/taylorwilsdon__google_workspace_mcp@54b1c56f7f99/gchat/chat_tools.py:730:21",
+      "function": "download_chat_attachment",
+      "action": "net::connect",
+      "pattern": {
+        "kind": "host",
+        "manifest": "chat.googleapis.com",
+        "cedar_like": "chat.googleapis.com",
+        "arg_bound": false
+      },
+      "source": "tracer",
+      "inputs_used": []
+    },
+    {
+      "site": "/scratch/.tmp/tp-google_workspace_mcp__download_chat_attachment-w4wec2bp/src/taylorwilsdon__google_workspace_mcp@54b1c56f7f99/gchat/chat_tools.py:771:14",
+      "function": "download_chat_attachment",
+      "action": "fs::read",
+      "pattern": {
+        "kind": "path",
+        "manifest": "~/.workspace-mcp/attachments",
+        "cedar_like": "~/.workspace-mcp/attachments",
+        "arg_bound": false
+      },
+      "source": "tracer",
+      "inputs_used": []
+    },
+    {
+      "site": "/scratch/.tmp/tp-google_workspace_mcp__download_chat_attachment-w4wec2bp/src/taylorwilsdon__google_workspace_mcp@54b1c56f7f99/gchat/chat_tools.py:772:13",
+      "function": "download_chat_attachment",
+      "action": "fs::write",
+      "pattern": {
+        "kind": "path",
+        "manifest": "*",
+        "cedar_like": "*",
+        "arg_bound": false
+      },
+      "source": "tracer",
+      "inputs_used": []
+    }
+  ]
+}

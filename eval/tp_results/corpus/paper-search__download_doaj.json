@@ -1,0 +1,87 @@
+{
+  "id": "paper-search/download_doaj",
+  "status": "preserved",
+  "tier": "A",
+  "stage": "",
+  "reason": "",
+  "accesses": {
+    "table": 4,
+    "tracer": 0,
+    "unknown": 0
+  },
+  "by_action": {
+    "net::connect": 2,
+    "fs::write": 2
+  },
+  "partitions": [
+    {
+      "id": "download_pdf__p1_net_connect",
+      "coarsened": null,
+      "accesses": 1
+    },
+    {
+      "id": "download_pdf__p2_none",
+      "coarsened": null,
+      "accesses": 0
+    },
+    {
+      "id": "download_pdf__p3_net_connect",
+      "coarsened": null,
+      "accesses": 1
+    },
+    {
+      "id": "download_pdf__p4_none",
+      "coarsened": null,
+      "accesses": 0
+    },
+    {
+      "id": "download_pdf__p5_fs_write",
+      "coarsened": null,
+      "accesses": 1
+    },
+    {
+      "id": "download_pdf__p6_none",
+      "coarsened": null,
+      "accesses": 0
+    },
+    {
+      "id": "download_pdf__p7_fs_write",
+      "coarsened": null,
+      "accesses": 1
+    },
+    {
+      "id": "download_pdf__p8_none",
+      "coarsened": null,
+      "accesses": 0
+    }
+  ],
+  "privileged_partitions": 4,
+  "coarsened": [],
+  "difftest": "preserved",
+  "level": 0,
+  "benign_ok": [
+    true,
+    true,
+    true
+  ],
+  "policies_valid": {
+    "toolpartition": true,
+    "toolpartition+hosts": true,
+    "per_tool": true,
+    "per_requirement": true
+  },
+  "runtime_derived": [
+    "derived",
+    "redirect"
+  ],
+  "warnings": [],
+  "seconds": {
+    "locate": 1.927704096015077,
+    "rewrite_and_difftest": 4.2345926240086555,
+    "attacks": 29.55264971300494
+  },
+  "attacks": {
+    "count": 2,
+    "false_denials": {}
+  }
+}

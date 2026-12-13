@@ -1,0 +1,148 @@
+{
+  "id": "paper-search/download_with_fallback",
+  "status": "preserved",
+  "tier": "A",
+  "stage": "",
+  "reason": "",
+  "accesses": {
+    "table": 8,
+    "tracer": 12,
+    "unknown": 0
+  },
+  "by_action": {
+    "net::connect": 11,
+    "fs::write": 9
+  },
+  "partitions": [
+    {
+      "id": "download_with_fallback__p1_none",
+      "coarsened": null,
+      "accesses": 0
+    },
+    {
+      "id": "download_with_fallback__p2_mixed",
+      "coarsened": "one_statement",
+      "accesses": 2
+    },
+    {
+      "id": "download_with_fallback__p3_none",
+      "coarsened": null,
+      "accesses": 0
+    },
+    {
+      "id": "download_with_fallback__p4_none",
+      "coarsened": null,
+      "accesses": 0
+    },
+    {
+      "id": "download_with_fallback__p5_none",
+      "coarsened": null,
+      "accesses": 0
+    },
+    {
+      "id": "download_with_fallback__p6_none",
+      "coarsened": null,
+      "accesses": 0
+    },
+    {
+      "id": "download_with_fallback__p7_mixed",
+      "coarsened": "mixed_helper",
+      "accesses": 8
+    },
+    {
+      "id": "download_with_fallback__p8_none",
+      "coarsened": null,
+      "accesses": 0
+    },
+    {
+      "id": "download_with_fallback__p9_net_connect",
+      "coarsened": null,
+      "accesses": 1
+    },
+    {
+      "id": "download_with_fallback__p10_mixed",
+      "coarsened": "mixed_helper",
+      "accesses": 5
+    },
+    {
+      "id": "download_with_fallback__p11_none",
+      "coarsened": null,
+      "accesses": 0
+    },
+    {
+      "id": "download_with_fallback__p12_none",
+      "coarsened": null,
+      "accesses": 0
+    },
+    {
+      "id": "download_with_fallback__p13_none",
+      "coarsened": null,
+      "accesses": 0
+    },
+    {
+      "id": "download_with_fallback__p14_none",
+      "coarsened": null,
+      "accesses": 0
+    },
+    {
+      "id": "download_with_fallback__p15_fs_write",
+      "coarsened": null,
+      "accesses": 1
+    },
+    {
+      "id": "download_with_fallback__p16_mixed",
+      "coarsened": "one_statement",
+      "accesses": 3
+    },
+    {
+      "id": "download_with_fallback__p17_none",
+      "coarsened": null,
+      "accesses": 0
+    }
+  ],
+  "privileged_partitions": 6,
+  "coarsened": [
+    "one_statement",
+    "mixed_helper",
+    "mixed_helper",
+    "one_statement"
+  ],
+  "difftest": "preserved",
+  "level": 0,
+  "benign_ok": [
+    true,
+    true,
+    true
+  ],
+  "policies_valid": {
+    "toolpartition": true,
+    "toolpartition+hosts": true,
+    "per_tool": true,
+    "per_requirement": true
+  },
+  "runtime_derived": [
+    "derived",
+    "redirect"
+  ],
+  "warnings": [
+    "/scratch/.tmp/tp-paper-search__download_with_fallback-h5hejugp/src/openags__paper-search-mcp@234678ab2310/paper_search_mcp/server.py:804:29: net::connect found by the tracer only",
+    "/scratch/.tmp/tp-paper-search__download_with_fallback-h5hejugp/src/openags__paper-search-mcp@234678ab2310/paper_search_mcp/server.py:804:29: fs::write found by the tracer only",
+    "/scratch/.tmp/tp-paper-search__download_with_fallback-h5hejugp/src/openags__paper-search-mcp@234678ab2310/paper_search_mcp/server.py:818:42: net::connect found by the tracer only",
+    "/scratch/.tmp/tp-paper-search__download_with_fallback-h5hejugp/src/openags__paper-search-mcp@234678ab2310/paper_search_mcp/server.py:826:24: net::connect found by the tracer only",
+    "/scratch/.tmp/tp-paper-search__download_with_fallback-h5hejugp/src/openags__paper-search-mcp@234678ab2310/paper_search_mcp/server.py:828:31: net::connect found by the tracer only",
+    "/scratch/.tmp/tp-paper-search__download_with_fallback-h5hejugp/src/openags__paper-search-mcp@234678ab2310/paper_search_mcp/server.py:841:14: fs::write found by the tracer only",
+    "/scratch/.tmp/tp-paper-search__download_with_fallback-h5hejugp/src/openags__paper-search-mcp@234678ab2310/paper_search_mcp/server.py:842:22: net::connect found by the tracer only",
+    "/scratch/.tmp/tp-paper-search__download_with_fallback-h5hejugp/src/openags__paper-search-mcp@234678ab2310/paper_search_mcp/server.py:842:22: fs::write found by the tracer only",
+    "download_with_fallback__p7_mixed: helper _try_repository_fallback kept whole (offloaded accesses: net::connect /scratch/.tmp/tp-paper-search__download_with_fallback-h5hejugp/src/openags__paper-search-mcp@234678ab2310/paper_search_mcp/server.py:818:42, net::connect /scratch/.tmp/tp-paper-search__download_with_fallback-h5hejugp/src/openags__paper-search-mcp@234678ab2310/paper_search_mcp/server.py:818:42, net::connect /scratch/.tmp/tp-paper-search__download_with_fallback-h5hejugp/src/openags__paper-search-mcp@234678ab2310/paper_search_mcp/server.py:818:42, net::connect /scratch/.tmp/tp-paper-search__download_with_fallback-h5hejugp/src/openags__paper-search-mcp@234678ab2310/paper_search_mcp/server.py:818:42)",
+    "download_with_fallback__p10_mixed: helper _download_from_url kept whole (offloaded accesses: net::connect /scratch/.tmp/tp-paper-search__download_with_fallback-h5hejugp/src/openags__paper-search-mcp@234678ab2310/paper_search_mcp/server.py:828:31)"
+  ],
+  "seconds": {
+    "locate": 1.6029951319796965,
+    "rewrite_and_difftest": 1.8315093590063043,
+    "attacks": 23.586145845009014
+  },
+  "attacks": {
+    "count": 5,
+    "false_denials": {}
+  }
+}

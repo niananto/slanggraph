@@ -1,0 +1,264 @@
+{
+  "tool": "paper-search__download_semantic",
+  "filename": "/scratch/.tmp/tp-paper-search__download_semantic-9_a7bjwe/src/openags__paper-search-mcp@234678ab2310/paper_search_mcp/academic_platforms/semantic.py",
+  "whole": null,
+  "coarsen": 0,
+  "warnings": [],
+  "nested": [],
+  "partitions": [
+    {
+      "id": "download_pdf__p1_net_connect",
+      "index": 1,
+      "action": "net::connect",
+      "pattern": {
+        "kind": "host",
+        "manifest": "https://api.semanticscholar.org/graph/v1/paper/@{arg__paper_id}",
+        "cedar_like": "api.semanticscholar.org",
+        "arg_bound": true
+      },
+      "stmt_span": [
+        379,
+        379
+      ],
+      "coarsened": null,
+      "accesses": [
+        {
+          "site": "/scratch/.tmp/tp-paper-search__download_semantic-9_a7bjwe/src/openags__paper-search-mcp@234678ab2310/paper_search_mcp/academic_platforms/semantic.py:174:27",
+          "function": "request_api",
+          "action": "net::connect",
+          "pattern": {
+            "kind": "host",
+            "manifest": "https://api.semanticscholar.org/graph/v1/paper/@{arg__paper_id}",
+            "cedar_like": "api.semanticscholar.org",
+            "arg_bound": true
+          },
+          "source": "table",
+          "inputs_used": [
+            "arg__paper_id"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "download_pdf__p2_none",
+      "index": 2,
+      "action": null,
+      "pattern": null,
+      "stmt_span": [
+        380,
+        382
+      ],
+      "coarsened": null,
+      "accesses": []
+    },
+    {
+      "id": "download_pdf__p3_net_connect",
+      "index": 3,
+      "action": "net::connect",
+      "pattern": {
+        "kind": "host",
+        "manifest": "@{p2__pdf_url}",
+        "cedar_like": "*",
+        "arg_bound": true
+      },
+      "stmt_span": [
+        383,
+        383
+      ],
+      "coarsened": null,
+      "accesses": [
+        {
+          "site": "/scratch/.tmp/tp-paper-search__download_semantic-9_a7bjwe/src/openags__paper-search-mcp@234678ab2310/paper_search_mcp/academic_platforms/semantic.py:383:27",
+          "function": "download_pdf",
+          "action": "net::connect",
+          "pattern": {
+            "kind": "host",
+            "manifest": "@{p2__pdf_url}",
+            "cedar_like": "*",
+            "arg_bound": true
+          },
+          "source": "table",
+          "inputs_used": [
+            "p2__pdf_url"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "download_pdf__p4_none",
+      "index": 4,
+      "action": null,
+      "pattern": null,
+      "stmt_span": [
+        384,
+        384
+      ],
+      "coarsened": null,
+      "accesses": []
+    },
+    {
+      "id": "download_pdf__p5_fs_write",
+      "index": 5,
+      "action": "fs::write",
+      "pattern": {
+        "kind": "path",
+        "manifest": "@{arg__save_path}",
+        "cedar_like": "*",
+        "arg_bound": true
+      },
+      "stmt_span": [
+        387,
+        387
+      ],
+      "coarsened": null,
+      "accesses": [
+        {
+          "site": "/scratch/.tmp/tp-paper-search__download_semantic-9_a7bjwe/src/openags__paper-search-mcp@234678ab2310/paper_search_mcp/academic_platforms/semantic.py:387:12",
+          "function": "download_pdf",
+          "action": "fs::write",
+          "pattern": {
+            "kind": "path",
+            "manifest": "@{arg__save_path}",
+            "cedar_like": "*",
+            "arg_bound": true
+          },
+          "source": "table",
+          "inputs_used": [
+            "arg__save_path"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "download_pdf__p6_none",
+      "index": 6,
+      "action": null,
+      "pattern": null,
+      "stmt_span": [
+        389,
+        390
+      ],
+      "coarsened": null,
+      "accesses": []
+    },
+    {
+      "id": "download_pdf__p7_fs_write",
+      "index": 7,
+      "action": "fs::write",
+      "pattern": {
+        "kind": "path",
+        "manifest": "@{p6__pdf_path}",
+        "cedar_like": "*",
+        "arg_bound": true
+      },
+      "stmt_span": [
+        392,
+        393
+      ],
+      "coarsened": null,
+      "accesses": [
+        {
+          "site": "/scratch/.tmp/tp-paper-search__download_semantic-9_a7bjwe/src/openags__paper-search-mcp@234678ab2310/paper_search_mcp/academic_platforms/semantic.py:392:17",
+          "function": "download_pdf",
+          "action": "fs::write",
+          "pattern": {
+            "kind": "path",
+            "manifest": "@{p6__pdf_path}",
+            "cedar_like": "*",
+            "arg_bound": true
+          },
+          "source": "table",
+          "inputs_used": [
+            "p6__pdf_path"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "download_pdf__p8_none",
+      "index": 8,
+      "action": null,
+      "pattern": null,
+      "stmt_span": [
+        394,
+        394
+      ],
+      "coarsened": null,
+      "accesses": []
+    },
+    {
+      "id": "download_pdf__p9_none",
+      "index": 9,
+      "action": null,
+      "pattern": null,
+      "stmt_span": [
+        396,
+        397
+      ],
+      "coarsened": null,
+      "accesses": []
+    }
+  ],
+  "call_accesses": [
+    {
+      "site": "/scratch/.tmp/tp-paper-search__download_semantic-9_a7bjwe/src/openags__paper-search-mcp@234678ab2310/paper_search_mcp/academic_platforms/semantic.py:174:27",
+      "function": "request_api",
+      "action": "net::connect",
+      "pattern": {
+        "kind": "host",
+        "manifest": "https://api.semanticscholar.org/graph/v1/paper/@{arg__paper_id}",
+        "cedar_like": "api.semanticscholar.org",
+        "arg_bound": true
+      },
+      "source": "table",
+      "inputs_used": [
+        "arg__paper_id"
+      ]
+    },
+    {
+      "site": "/scratch/.tmp/tp-paper-search__download_semantic-9_a7bjwe/src/openags__paper-search-mcp@234678ab2310/paper_search_mcp/academic_platforms/semantic.py:383:27",
+      "function": "download_pdf",
+      "action": "net::connect",
+      "pattern": {
+        "kind": "host",
+        "manifest": "@{p2__pdf_url}",
+        "cedar_like": "*",
+        "arg_bound": true
+      },
+      "source": "table",
+      "inputs_used": [
+        "p2__pdf_url"
+      ]
+    },
+    {
+      "site": "/scratch/.tmp/tp-paper-search__download_semantic-9_a7bjwe/src/openags__paper-search-mcp@234678ab2310/paper_search_mcp/academic_platforms/semantic.py:387:12",
+      "function": "download_pdf",
+      "action": "fs::write",
+      "pattern": {
+        "kind": "path",
+        "manifest": "@{arg__save_path}",
+        "cedar_like": "*",
+        "arg_bound": true
+      },
+      "source": "table",
+      "inputs_used": [
+        "arg__save_path"
+      ]
+    },
+    {
+      "site": "/scratch/.tmp/tp-paper-search__download_semantic-9_a7bjwe/src/openags__paper-search-mcp@234678ab2310/paper_search_mcp/academic_platforms/semantic.py:392:17",
+      "function": "download_pdf",
+      "action": "fs::write",
+      "pattern": {
+        "kind": "path",
+        "manifest": "@{p6__pdf_path}",
+        "cedar_like": "*",
+        "arg_bound": true
+      },
+      "source": "table",
+      "inputs_used": [
+        "p6__pdf_path"
+      ]
+    }
+  ]
+}

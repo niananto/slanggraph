@@ -1,0 +1,358 @@
+{
+  "tool": "lucidity-mcp__analyze_changes",
+  "filename": "/scratch/.tmp/tp-lucidity-mcp__analyze_changes-75jewiyq/src/hyperb1iss__lucidity-mcp@cdcb184bf1e0/lucidity/tools/code_analysis.py",
+  "whole": null,
+  "coarsen": 0,
+  "warnings": [
+    "analyze_changes__p2_mixed: partitioned inside helper get_git_diff as analyze_changes__p2_none with 11 nested partitions"
+  ],
+  "nested": [
+    {
+      "inside": "analyze_changes__p2_none",
+      "helper": "get_git_diff",
+      "tool": "analyze_changes__get_git_diff"
+    }
+  ],
+  "partitions": [
+    {
+      "id": "analyze_changes__p1_none",
+      "index": 1,
+      "action": null,
+      "pattern": null,
+      "stmt_span": [
+        305,
+        311
+      ],
+      "coarsened": null,
+      "accesses": []
+    },
+    {
+      "id": "analyze_changes__p2_none",
+      "index": 2,
+      "action": null,
+      "pattern": null,
+      "stmt_span": [
+        312,
+        312
+      ],
+      "coarsened": null,
+      "accesses": []
+    },
+    {
+      "id": "analyze_changes__p3_proc_exec",
+      "index": 3,
+      "action": "proc::exec",
+      "pattern": {
+        "kind": "program",
+        "manifest": "git",
+        "cedar_like": "git",
+        "arg_bound": false
+      },
+      "stmt_span": [
+        315,
+        315
+      ],
+      "coarsened": null,
+      "accesses": [
+        {
+          "site": "/scratch/.tmp/tp-lucidity-mcp__analyze_changes-75jewiyq/src/hyperb1iss__lucidity-mcp@cdcb184bf1e0/lucidity/tools/code_analysis.py:107:16",
+          "function": "get_changed_files",
+          "action": "proc::exec",
+          "pattern": {
+            "kind": "program",
+            "manifest": "git",
+            "cedar_like": "git",
+            "arg_bound": false
+          },
+          "source": "table",
+          "inputs_used": []
+        },
+        {
+          "site": "/scratch/.tmp/tp-lucidity-mcp__analyze_changes-75jewiyq/src/hyperb1iss__lucidity-mcp@cdcb184bf1e0/lucidity/tools/code_analysis.py:114:16",
+          "function": "get_changed_files",
+          "action": "proc::exec",
+          "pattern": {
+            "kind": "program",
+            "manifest": "git",
+            "cedar_like": "git",
+            "arg_bound": false
+          },
+          "source": "table",
+          "inputs_used": []
+        }
+      ]
+    },
+    {
+      "id": "analyze_changes__p4_none",
+      "index": 4,
+      "action": null,
+      "pattern": null,
+      "stmt_span": [
+        318,
+        424
+      ],
+      "coarsened": null,
+      "accesses": []
+    },
+    {
+      "id": "analyze_changes__get_git_diff__p1_none",
+      "index": 1,
+      "action": null,
+      "pattern": null,
+      "stmt_span": [
+        25,
+        25
+      ],
+      "coarsened": null,
+      "accesses": []
+    },
+    {
+      "id": "analyze_changes__get_git_diff__p2_none",
+      "index": 2,
+      "action": null,
+      "pattern": null,
+      "stmt_span": [
+        28,
+        38
+      ],
+      "coarsened": null,
+      "accesses": []
+    },
+    {
+      "id": "analyze_changes__get_git_diff__p3_proc_exec",
+      "index": 3,
+      "action": "proc::exec",
+      "pattern": {
+        "kind": "program",
+        "manifest": "git",
+        "cedar_like": "git",
+        "arg_bound": false
+      },
+      "stmt_span": [
+        42,
+        44
+      ],
+      "coarsened": null,
+      "accesses": [
+        {
+          "site": "/scratch/.tmp/tp-lucidity-mcp__analyze_changes-75jewiyq/src/hyperb1iss__lucidity-mcp@cdcb184bf1e0/lucidity/tools/code_analysis.py:42:23",
+          "function": "get_git_diff",
+          "action": "proc::exec",
+          "pattern": {
+            "kind": "program",
+            "manifest": "git",
+            "cedar_like": "git",
+            "arg_bound": false
+          },
+          "source": "table",
+          "inputs_used": []
+        }
+      ]
+    },
+    {
+      "id": "analyze_changes__get_git_diff__p4_none",
+      "index": 4,
+      "action": null,
+      "pattern": null,
+      "stmt_span": [
+        45,
+        54
+      ],
+      "coarsened": null,
+      "accesses": []
+    },
+    {
+      "id": "analyze_changes__get_git_diff__p5_proc_exec",
+      "index": 5,
+      "action": "proc::exec",
+      "pattern": {
+        "kind": "program",
+        "manifest": "*",
+        "cedar_like": "*",
+        "arg_bound": false
+      },
+      "stmt_span": [
+        55,
+        55
+      ],
+      "coarsened": null,
+      "accesses": [
+        {
+          "site": "/scratch/.tmp/tp-lucidity-mcp__analyze_changes-75jewiyq/src/hyperb1iss__lucidity-mcp@cdcb184bf1e0/lucidity/tools/code_analysis.py:55:19",
+          "function": "get_git_diff",
+          "action": "proc::exec",
+          "pattern": {
+            "kind": "program",
+            "manifest": "*",
+            "cedar_like": "*",
+            "arg_bound": false
+          },
+          "source": "table",
+          "inputs_used": [
+            "p4__diff_command"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "analyze_changes__get_git_diff__p6_none",
+      "index": 6,
+      "action": null,
+      "pattern": null,
+      "stmt_span": [
+        56,
+        63
+      ],
+      "coarsened": null,
+      "accesses": []
+    },
+    {
+      "id": "analyze_changes__get_git_diff__p7_proc_exec",
+      "index": 7,
+      "action": "proc::exec",
+      "pattern": {
+        "kind": "program",
+        "manifest": "*",
+        "cedar_like": "*",
+        "arg_bound": false
+      },
+      "stmt_span": [
+        64,
+        64
+      ],
+      "coarsened": null,
+      "accesses": [
+        {
+          "site": "/scratch/.tmp/tp-lucidity-mcp__analyze_changes-75jewiyq/src/hyperb1iss__lucidity-mcp@cdcb184bf1e0/lucidity/tools/code_analysis.py:64:21",
+          "function": "get_git_diff",
+          "action": "proc::exec",
+          "pattern": {
+            "kind": "program",
+            "manifest": "*",
+            "cedar_like": "*",
+            "arg_bound": false
+          },
+          "source": "table",
+          "inputs_used": [
+            "p6__staged_command"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "analyze_changes__get_git_diff__p8_none",
+      "index": 8,
+      "action": null,
+      "pattern": null,
+      "stmt_span": [
+        65,
+        67
+      ],
+      "coarsened": null,
+      "accesses": []
+    },
+    {
+      "id": "analyze_changes__get_git_diff__p9_none",
+      "index": 9,
+      "action": null,
+      "pattern": null,
+      "stmt_span": [
+        71,
+        72
+      ],
+      "coarsened": null,
+      "accesses": []
+    },
+    {
+      "id": "analyze_changes__get_git_diff__p10_none",
+      "index": 10,
+      "action": null,
+      "pattern": null,
+      "stmt_span": [
+        75,
+        76
+      ],
+      "coarsened": null,
+      "accesses": []
+    },
+    {
+      "id": "analyze_changes__get_git_diff__p11_none",
+      "index": 11,
+      "action": null,
+      "pattern": null,
+      "stmt_span": [
+        78,
+        79
+      ],
+      "coarsened": null,
+      "accesses": []
+    }
+  ],
+  "call_accesses": [
+    {
+      "site": "/scratch/.tmp/tp-lucidity-mcp__analyze_changes-75jewiyq/src/hyperb1iss__lucidity-mcp@cdcb184bf1e0/lucidity/tools/code_analysis.py:42:23",
+      "function": "get_git_diff",
+      "action": "proc::exec",
+      "pattern": {
+        "kind": "program",
+        "manifest": "git",
+        "cedar_like": "git",
+        "arg_bound": false
+      },
+      "source": "table",
+      "inputs_used": []
+    },
+    {
+      "site": "/scratch/.tmp/tp-lucidity-mcp__analyze_changes-75jewiyq/src/hyperb1iss__lucidity-mcp@cdcb184bf1e0/lucidity/tools/code_analysis.py:55:19",
+      "function": "get_git_diff",
+      "action": "proc::exec",
+      "pattern": {
+        "kind": "program",
+        "manifest": "*",
+        "cedar_like": "*",
+        "arg_bound": false
+      },
+      "source": "table",
+      "inputs_used": []
+    },
+    {
+      "site": "/scratch/.tmp/tp-lucidity-mcp__analyze_changes-75jewiyq/src/hyperb1iss__lucidity-mcp@cdcb184bf1e0/lucidity/tools/code_analysis.py:64:21",
+      "function": "get_git_diff",
+      "action": "proc::exec",
+      "pattern": {
+        "kind": "program",
+        "manifest": "*",
+        "cedar_like": "*",
+        "arg_bound": false
+      },
+      "source": "table",
+      "inputs_used": []
+    },
+    {
+      "site": "/scratch/.tmp/tp-lucidity-mcp__analyze_changes-75jewiyq/src/hyperb1iss__lucidity-mcp@cdcb184bf1e0/lucidity/tools/code_analysis.py:107:16",
+      "function": "get_changed_files",
+      "action": "proc::exec",
+      "pattern": {
+        "kind": "program",
+        "manifest": "git",
+        "cedar_like": "git",
+        "arg_bound": false
+      },
+      "source": "table",
+      "inputs_used": []
+    },
+    {
+      "site": "/scratch/.tmp/tp-lucidity-mcp__analyze_changes-75jewiyq/src/hyperb1iss__lucidity-mcp@cdcb184bf1e0/lucidity/tools/code_analysis.py:114:16",
+      "function": "get_changed_files",
+      "action": "proc::exec",
+      "pattern": {
+        "kind": "program",
+        "manifest": "git",
+        "cedar_like": "git",
+        "arg_bound": false
+      },
+      "source": "table",
+      "inputs_used": []
+    }
+  ]
+}

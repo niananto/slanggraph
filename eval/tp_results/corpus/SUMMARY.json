@@ -1,0 +1,31 @@
+{
+  "tools": 50,
+  "status": {
+    "failed_preservation": 2,
+    "failed_setup": 1,
+    "preserved": 47
+  },
+  "tier": {
+    "A": 35,
+    "B": 10,
+    "C": 5
+  },
+  "coarsened": {
+    "decorator": 8,
+    "mixed_helper": 9,
+    "one_statement": 31
+  },
+  "runtime_derived": {
+    "derived": 29,
+    "formatting": 7,
+    "library": 3,
+    "redirect": 22,
+    "symlink": 4,
+    "traversal": 10
+  },
+  "accesses": {
+    "table": 152,
+    "tracer": 130,
+    "unknown": 0
+  }
+}

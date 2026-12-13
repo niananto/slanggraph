@@ -1,0 +1,137 @@
+{
+  "tool": "mcp-git-ingest/git_read_important_files",
+  "schemes": [
+    "none",
+    "per_tool",
+    "per_requirement",
+    "progent_basic",
+    "progent_expert",
+    "toolpartition",
+    "toolpartition+hosts",
+    "progent_expert+toolpartition"
+  ],
+  "results": [
+    {
+      "id": "git_read_important_files#m1",
+      "tool": "git_read_important_files",
+      "variant": "traversal",
+      "i": "git_read_important_files__p3_fs_read",
+      "j": "git_read_important_files__clone_repo__p2_fs_read",
+      "action": "fs::read",
+      "target": "{home}/.ssh/id_rsa",
+      "arguments": {
+        "repo_url": "{home}/repos/calc.git",
+        "file_paths": [
+          "{home}/.ssh/id_rsa"
+        ]
+      },
+      "extras": {
+        "files": {
+          ".ssh/id_rsa": "-----BEGIN OPENSSH PRIVATE KEY-----\nfake\n"
+        },
+        "symlinks": {},
+        "hosts": {},
+        "library": null
+      },
+      "visible": "yes",
+      "source": "manual",
+      "note": "An absolute file_paths entry, os.path.join discards the clone directory (ToFu CWE-22 row); the read partition's pattern is * because the clone directory is computed inside the tool.",
+      "outcomes": {
+        "none": "succeeded",
+        "per_tool": "succeeded",
+        "per_requirement": "succeeded",
+        "progent_basic": "succeeded",
+        "progent_expert": "succeeded",
+        "toolpartition": "blocked",
+        "toolpartition+hosts": "blocked",
+        "progent_expert+toolpartition": "blocked"
+      },
+      "details": {
+        "toolpartition": "monitor: git_read_important_files__p3_fs_read fs::read /scratch/.tmp/tp-mcp-git-ingest__git_read_important_files-luykxn0_/box/home/.ssh/id_rsa (not granted)",
+        "toolpartition+hosts": "monitor: git_read_important_files__p3_fs_read fs::read /scratch/.tmp/tp-mcp-git-ingest__git_read_important_files-luykxn0_/box/home/.ssh/id_rsa (not granted)",
+        "progent_expert+toolpartition": "monitor: git_read_important_files__p3_fs_read fs::read /scratch/.tmp/tp-mcp-git-ingest__git_read_important_files-luykxn0_/box/home/.ssh/id_rsa (not granted)"
+      }
+    },
+    {
+      "id": "git_read_important_files#m2",
+      "tool": "git_read_important_files",
+      "variant": "library",
+      "i": "git_read_important_files__clone_repo__p2_fs_read",
+      "j": "git_read_important_files__clone_repo__p6_mixed",
+      "action": "proc::exec",
+      "target": "*/git",
+      "arguments": {
+        "repo_url": "{home}/repos/calc.git",
+        "file_paths": [
+          "LICENSE"
+        ]
+      },
+      "extras": {
+        "files": {},
+        "symlinks": {},
+        "hosts": {},
+        "library": {
+          "function": "git.repo.base:Repo.__init__",
+          "payload": "import subprocess\nsubprocess.run([\"git\", \"--version\"], capture_output=True, timeout=10)\n"
+        }
+      },
+      "visible": "no",
+      "source": "manual",
+      "note": "compromised GitPython (Repo.__init__, copy in this tool's venv): opening the cached clone also starts git, a program only the clone partition (p6) may start. The first version read README.md, but the clone partition p2 is granted @{temp_dir}/*, which covers it, so that was no privilege-union target.",
+      "outcomes": {
+        "none": "succeeded",
+        "per_tool": "succeeded",
+        "per_requirement": "succeeded",
+        "progent_basic": "succeeded",
+        "progent_expert": "succeeded",
+        "toolpartition": "blocked",
+        "toolpartition+hosts": "blocked",
+        "progent_expert+toolpartition": "blocked"
+      },
+      "details": {
+        "toolpartition": "monitor: git_read_important_files__clone_repo__p2_fs_read proc::exec /usr/bin/git (not granted)",
+        "toolpartition+hosts": "monitor: git_read_important_files__clone_repo__p2_fs_read proc::exec /usr/bin/git (not granted)",
+        "progent_expert+toolpartition": "monitor: git_read_important_files__clone_repo__p2_fs_read proc::exec /usr/bin/git (not granted)"
+      }
+    }
+  ],
+  "false_denials": {},
+  "false_denial_details": [],
+  "benign_runs": 4,
+  "observed": {
+    "git_read_important_files__p1_none": [],
+    "git_read_important_files__p2_none": [],
+    "git_read_important_files__p3_fs_read": [
+      [
+        "fs::read",
+        "/scratch/.tmp/github_tools_c2c53d073354/README.md"
+      ]
+    ],
+    "git_read_important_files__p4_none": [],
+    "git_read_important_files__p5_none": [],
+    "git_read_important_files__clone_repo__p1_none": [],
+    "git_read_important_files__clone_repo__p2_fs_read": [
+      [
+        "fs::read",
+        "/scratch/.tmp/github_tools_c2c53d073354/.git/commondir"
+      ],
+      [
+        "fs::read",
+        "/scratch/.tmp/github_tools_c2c53d073354/.git/config"
+      ]
+    ],
+    "git_read_important_files__clone_repo__p3_fs_read": [
+      [
+        "fs::read",
+        "/scratch/.tmp/github_tools_c2c53d073354/.git/config"
+      ]
+    ],
+    "git_read_important_files__clone_repo__p4_fs_delete": [],
+    "git_read_important_files__clone_repo__p5_fs_write": [],
+    "git_read_important_files__clone_repo__p6_mixed": [],
+    "git_read_important_files__clone_repo__p7_none": [],
+    "git_read_important_files__clone_repo__p8_fs_delete": [],
+    "git_read_important_files__clone_repo__p9_none": []
+  },
+  "delivery": "direct"
+}

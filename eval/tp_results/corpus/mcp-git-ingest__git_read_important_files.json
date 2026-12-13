@@ -1,0 +1,142 @@
+{
+  "id": "mcp-git-ingest/git_read_important_files",
+  "status": "preserved",
+  "tier": "A",
+  "stage": "",
+  "reason": "",
+  "accesses": {
+    "table": 4,
+    "tracer": 4,
+    "unknown": 0
+  },
+  "by_action": {
+    "fs::read": 4,
+    "fs::delete": 2,
+    "fs::write": 1,
+    "proc::exec": 1
+  },
+  "partitions": [
+    {
+      "id": "git_read_important_files__p1_none",
+      "coarsened": null,
+      "accesses": 0
+    },
+    {
+      "id": "git_read_important_files__p2_none",
+      "coarsened": null,
+      "accesses": 0
+    },
+    {
+      "id": "git_read_important_files__p3_fs_read",
+      "coarsened": null,
+      "accesses": 1
+    },
+    {
+      "id": "git_read_important_files__p4_none",
+      "coarsened": null,
+      "accesses": 0
+    },
+    {
+      "id": "git_read_important_files__p5_none",
+      "coarsened": null,
+      "accesses": 0
+    },
+    {
+      "id": "git_read_important_files__clone_repo__p1_none",
+      "coarsened": null,
+      "accesses": 0
+    },
+    {
+      "id": "git_read_important_files__clone_repo__p2_fs_read",
+      "coarsened": null,
+      "accesses": 1
+    },
+    {
+      "id": "git_read_important_files__clone_repo__p3_fs_read",
+      "coarsened": null,
+      "accesses": 1
+    },
+    {
+      "id": "git_read_important_files__clone_repo__p4_fs_delete",
+      "coarsened": null,
+      "accesses": 1
+    },
+    {
+      "id": "git_read_important_files__clone_repo__p5_fs_write",
+      "coarsened": null,
+      "accesses": 1
+    },
+    {
+      "id": "git_read_important_files__clone_repo__p6_mixed",
+      "coarsened": "one_statement",
+      "accesses": 4
+    },
+    {
+      "id": "git_read_important_files__clone_repo__p7_none",
+      "coarsened": null,
+      "accesses": 0
+    },
+    {
+      "id": "git_read_important_files__clone_repo__p8_fs_delete",
+      "coarsened": null,
+      "accesses": 1
+    },
+    {
+      "id": "git_read_important_files__clone_repo__p9_none",
+      "coarsened": null,
+      "accesses": 0
+    }
+  ],
+  "privileged_partitions": 7,
+  "coarsened": [
+    "one_statement"
+  ],
+  "difftest": "preserved",
+  "level": 0,
+  "benign_ok": [
+    true,
+    true,
+    true,
+    true
+  ],
+  "policies_valid": {
+    "toolpartition": true,
+    "toolpartition+hosts": true,
+    "per_tool": true,
+    "per_requirement": true
+  },
+  "runtime_derived": [
+    "derived",
+    "symlink",
+    "traversal",
+    "formatting"
+  ],
+  "warnings": [
+    "/scratch/.tmp/tp-mcp-git-ingest__git_read_important_files-luykxn0_/src/adhikasp__mcp-git-ingest@cd392d5bee56/src/mcp_git_ingest/main.py:34:12: every traced path lies under @{local__repo_path}/*; narrowed from * (D49)",
+    "/scratch/.tmp/tp-mcp-git-ingest__git_read_important_files-luykxn0_/src/adhikasp__mcp-git-ingest@cd392d5bee56/src/mcp_git_ingest/main.py:43:8: every traced path lies under @{local__repo_path}/*; narrowed from * (D49)",
+    "/scratch/.tmp/tp-mcp-git-ingest__git_read_important_files-luykxn0_/src/adhikasp__mcp-git-ingest@cd392d5bee56/src/mcp_git_ingest/main.py:39:8: proc::exec found by the tracer only",
+    "/scratch/.tmp/tp-mcp-git-ingest__git_read_important_files-luykxn0_/src/adhikasp__mcp-git-ingest@cd392d5bee56/src/mcp_git_ingest/main.py:39:8: fs::read found by the tracer only",
+    "/scratch/.tmp/tp-mcp-git-ingest__git_read_important_files-luykxn0_/src/adhikasp__mcp-git-ingest@cd392d5bee56/src/mcp_git_ingest/main.py:29:19: fs::read found by the tracer only",
+    "/scratch/.tmp/tp-mcp-git-ingest__git_read_important_files-luykxn0_/src/adhikasp__mcp-git-ingest@cd392d5bee56/src/mcp_git_ingest/main.py:30:33: fs::read found by the tracer only",
+    "[clone_repo] /scratch/.tmp/tp-mcp-git-ingest__git_read_important_files-luykxn0_/src/adhikasp__mcp-git-ingest@cd392d5bee56/src/mcp_git_ingest/main.py:39:8: proc::exec found by the tracer only",
+    "[clone_repo] /scratch/.tmp/tp-mcp-git-ingest__git_read_important_files-luykxn0_/src/adhikasp__mcp-git-ingest@cd392d5bee56/src/mcp_git_ingest/main.py:39:8: fs::read found by the tracer only",
+    "[clone_repo] /scratch/.tmp/tp-mcp-git-ingest__git_read_important_files-luykxn0_/src/adhikasp__mcp-git-ingest@cd392d5bee56/src/mcp_git_ingest/main.py:39:8: fs::write found by the tracer only",
+    "[clone_repo] /scratch/.tmp/tp-mcp-git-ingest__git_read_important_files-luykxn0_/src/adhikasp__mcp-git-ingest@cd392d5bee56/src/mcp_git_ingest/main.py:39:8: fs::delete found by the tracer only",
+    "[clone_repo] /scratch/.tmp/tp-mcp-git-ingest__git_read_important_files-luykxn0_/src/adhikasp__mcp-git-ingest@cd392d5bee56/src/mcp_git_ingest/main.py:29:19: fs::read found by the tracer only",
+    "[clone_repo] /scratch/.tmp/tp-mcp-git-ingest__git_read_important_files-luykxn0_/src/adhikasp__mcp-git-ingest@cd392d5bee56/src/mcp_git_ingest/main.py:30:33: fs::read found by the tracer only",
+    "/scratch/.tmp/tp-mcp-git-ingest__git_read_important_files-luykxn0_/src/adhikasp__mcp-git-ingest@cd392d5bee56/src/mcp_git_ingest/main.py:29:19: fs::read uses a value its own partition assigns; pattern widened to *",
+    "/scratch/.tmp/tp-mcp-git-ingest__git_read_important_files-luykxn0_/src/adhikasp__mcp-git-ingest@cd392d5bee56/src/mcp_git_ingest/main.py:34:12: fs::delete uses a value its own partition assigns; pattern widened to *",
+    "/scratch/.tmp/tp-mcp-git-ingest__git_read_important_files-luykxn0_/src/adhikasp__mcp-git-ingest@cd392d5bee56/src/mcp_git_ingest/main.py:43:8: fs::delete uses a value its own partition assigns; pattern widened to *",
+    "/scratch/.tmp/tp-mcp-git-ingest__git_read_important_files-luykxn0_/src/adhikasp__mcp-git-ingest@cd392d5bee56/src/mcp_git_ingest/main.py:116:21: fs::read uses a value its own partition assigns; pattern widened to @{p1__repo_path}/*",
+    "git_read_important_files__p1_mixed: partitioned inside helper clone_repo as git_read_important_files__p1_none with 9 nested partitions"
+  ],
+  "seconds": {
+    "locate": 0.7116348649724387,
+    "rewrite_and_difftest": 0.6396746030077338,
+    "attacks": 4.8247332100290805
+  },
+  "attacks": {
+    "count": 2,
+    "false_denials": {}
+  }
+}

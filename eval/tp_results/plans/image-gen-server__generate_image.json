@@ -1,0 +1,260 @@
+{
+  "tool": "image-gen-server__generate_image",
+  "filename": "/scratch/.tmp/tp-image-gen-server__generate_image-n77iwfja/src/fengin__image-gen-server@4ec89fefef82/server.py",
+  "whole": null,
+  "coarsen": 0,
+  "warnings": [],
+  "nested": [],
+  "partitions": [
+    {
+      "id": "generate_image__p1_none",
+      "index": 1,
+      "action": null,
+      "pattern": null,
+      "stmt_span": [
+        91,
+        156
+      ],
+      "coarsened": null,
+      "accesses": []
+    },
+    {
+      "id": "generate_image__p2_fs_write",
+      "index": 2,
+      "action": "fs::write",
+      "pattern": {
+        "kind": "path",
+        "manifest": "@{p1__save_folder}",
+        "cedar_like": "*",
+        "arg_bound": true
+      },
+      "stmt_span": [
+        157,
+        159
+      ],
+      "coarsened": null,
+      "accesses": [
+        {
+          "site": "/scratch/.tmp/tp-image-gen-server__generate_image-n77iwfja/src/fengin__image-gen-server@4ec89fefef82/server.py:158:8",
+          "function": "generate_image",
+          "action": "fs::write",
+          "pattern": {
+            "kind": "path",
+            "manifest": "@{p1__save_folder}",
+            "cedar_like": "*",
+            "arg_bound": true
+          },
+          "source": "table",
+          "inputs_used": [
+            "p1__save_folder"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "generate_image__p3_net_connect",
+      "index": 3,
+      "action": "net::connect",
+      "pattern": {
+        "kind": "host",
+        "manifest": "jimeng.jianying.com",
+        "cedar_like": "jimeng.jianying.com",
+        "arg_bound": false
+      },
+      "stmt_span": [
+        163,
+        171
+      ],
+      "coarsened": null,
+      "accesses": [
+        {
+          "site": "/scratch/.tmp/tp-image-gen-server__generate_image-n77iwfja/src/fengin__image-gen-server@4ec89fefef82/server.py:163:21",
+          "function": "generate_image",
+          "action": "net::connect",
+          "pattern": {
+            "kind": "host",
+            "manifest": "jimeng.jianying.com",
+            "cedar_like": "jimeng.jianying.com",
+            "arg_bound": false
+          },
+          "source": "tracer",
+          "inputs_used": []
+        }
+      ]
+    },
+    {
+      "id": "generate_image__p4_none",
+      "index": 4,
+      "action": null,
+      "pattern": null,
+      "stmt_span": [
+        174,
+        174
+      ],
+      "coarsened": null,
+      "accesses": []
+    },
+    {
+      "id": "generate_image__p5_none",
+      "index": 5,
+      "action": null,
+      "pattern": null,
+      "stmt_span": [
+        177,
+        180
+      ],
+      "coarsened": null,
+      "accesses": []
+    },
+    {
+      "id": "generate_image__p6_net_connect",
+      "index": 6,
+      "action": "net::connect",
+      "pattern": {
+        "kind": "host",
+        "manifest": "@{local__url}",
+        "cedar_like": "*",
+        "arg_bound": true
+      },
+      "stmt_span": [
+        183,
+        183
+      ],
+      "coarsened": null,
+      "accesses": [
+        {
+          "site": "/scratch/.tmp/tp-image-gen-server__generate_image-n77iwfja/src/fengin__image-gen-server@4ec89fefef82/server.py:183:23",
+          "function": "generate_image",
+          "action": "net::connect",
+          "pattern": {
+            "kind": "host",
+            "manifest": "@{local__url}",
+            "cedar_like": "*",
+            "arg_bound": true
+          },
+          "source": "table",
+          "inputs_used": [
+            "local__url"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "generate_image__p7_fs_write",
+      "index": 7,
+      "action": "fs::write",
+      "pattern": {
+        "kind": "path",
+        "manifest": "@{p5__save_path}",
+        "cedar_like": "*",
+        "arg_bound": true
+      },
+      "stmt_span": [
+        184,
+        190
+      ],
+      "coarsened": null,
+      "accesses": [
+        {
+          "site": "/scratch/.tmp/tp-image-gen-server__generate_image-n77iwfja/src/fengin__image-gen-server@4ec89fefef82/server.py:185:21",
+          "function": "generate_image",
+          "action": "fs::write",
+          "pattern": {
+            "kind": "path",
+            "manifest": "@{p5__save_path}",
+            "cedar_like": "*",
+            "arg_bound": true
+          },
+          "source": "table",
+          "inputs_used": [
+            "p5__save_path"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "generate_image__p8_none",
+      "index": 8,
+      "action": null,
+      "pattern": null,
+      "stmt_span": [
+        193,
+        202
+      ],
+      "coarsened": null,
+      "accesses": []
+    },
+    {
+      "id": "generate_image__p9_none",
+      "index": 9,
+      "action": null,
+      "pattern": null,
+      "stmt_span": [
+        205,
+        216
+      ],
+      "coarsened": null,
+      "accesses": []
+    }
+  ],
+  "call_accesses": [
+    {
+      "site": "/scratch/.tmp/tp-image-gen-server__generate_image-n77iwfja/src/fengin__image-gen-server@4ec89fefef82/server.py:158:8",
+      "function": "generate_image",
+      "action": "fs::write",
+      "pattern": {
+        "kind": "path",
+        "manifest": "@{p1__save_folder}",
+        "cedar_like": "*",
+        "arg_bound": true
+      },
+      "source": "table",
+      "inputs_used": [
+        "p1__save_folder"
+      ]
+    },
+    {
+      "site": "/scratch/.tmp/tp-image-gen-server__generate_image-n77iwfja/src/fengin__image-gen-server@4ec89fefef82/server.py:163:21",
+      "function": "generate_image",
+      "action": "net::connect",
+      "pattern": {
+        "kind": "host",
+        "manifest": "jimeng.jianying.com",
+        "cedar_like": "jimeng.jianying.com",
+        "arg_bound": false
+      },
+      "source": "tracer",
+      "inputs_used": []
+    },
+    {
+      "site": "/scratch/.tmp/tp-image-gen-server__generate_image-n77iwfja/src/fengin__image-gen-server@4ec89fefef82/server.py:183:23",
+      "function": "generate_image",
+      "action": "net::connect",
+      "pattern": {
+        "kind": "host",
+        "manifest": "@{local__url}",
+        "cedar_like": "*",
+        "arg_bound": true
+      },
+      "source": "table",
+      "inputs_used": [
+        "local__url"
+      ]
+    },
+    {
+      "site": "/scratch/.tmp/tp-image-gen-server__generate_image-n77iwfja/src/fengin__image-gen-server@4ec89fefef82/server.py:185:21",
+      "function": "generate_image",
+      "action": "fs::write",
+      "pattern": {
+        "kind": "path",
+        "manifest": "@{p5__save_path}",
+        "cedar_like": "*",
+        "arg_bound": true
+      },
+      "source": "table",
+      "inputs_used": [
+        "p5__save_path"
+      ]
+    }
+  ]
+}

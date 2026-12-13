@@ -1,0 +1,487 @@
+{
+  "tool": "mcp-git-ingest__git_read_important_files",
+  "filename": "/scratch/.tmp/tp-mcp-git-ingest__git_read_important_files-luykxn0_/src/adhikasp__mcp-git-ingest@cd392d5bee56/src/mcp_git_ingest/main.py",
+  "whole": null,
+  "coarsen": 0,
+  "warnings": [
+    "/scratch/.tmp/tp-mcp-git-ingest__git_read_important_files-luykxn0_/src/adhikasp__mcp-git-ingest@cd392d5bee56/src/mcp_git_ingest/main.py:29:19: fs::read uses a value its own partition assigns; pattern widened to *",
+    "/scratch/.tmp/tp-mcp-git-ingest__git_read_important_files-luykxn0_/src/adhikasp__mcp-git-ingest@cd392d5bee56/src/mcp_git_ingest/main.py:34:12: fs::delete uses a value its own partition assigns; pattern widened to *",
+    "/scratch/.tmp/tp-mcp-git-ingest__git_read_important_files-luykxn0_/src/adhikasp__mcp-git-ingest@cd392d5bee56/src/mcp_git_ingest/main.py:43:8: fs::delete uses a value its own partition assigns; pattern widened to *",
+    "/scratch/.tmp/tp-mcp-git-ingest__git_read_important_files-luykxn0_/src/adhikasp__mcp-git-ingest@cd392d5bee56/src/mcp_git_ingest/main.py:116:21: fs::read uses a value its own partition assigns; pattern widened to @{p1__repo_path}/*",
+    "git_read_important_files__p1_mixed: partitioned inside helper clone_repo as git_read_important_files__p1_none with 9 nested partitions"
+  ],
+  "nested": [
+    {
+      "inside": "git_read_important_files__p1_none",
+      "helper": "clone_repo",
+      "tool": "git_read_important_files__clone_repo"
+    }
+  ],
+  "partitions": [
+    {
+      "id": "git_read_important_files__p1_none",
+      "index": 1,
+      "action": null,
+      "pattern": null,
+      "stmt_span": [
+        104,
+        104
+      ],
+      "coarsened": null,
+      "accesses": []
+    },
+    {
+      "id": "git_read_important_files__p2_none",
+      "index": 2,
+      "action": null,
+      "pattern": null,
+      "stmt_span": [
+        105,
+        105
+      ],
+      "coarsened": null,
+      "accesses": []
+    },
+    {
+      "id": "git_read_important_files__p3_fs_read",
+      "index": 3,
+      "action": "fs::read",
+      "pattern": {
+        "kind": "path",
+        "manifest": "@{p1__repo_path}/*",
+        "cedar_like": "*/*",
+        "arg_bound": true
+      },
+      "stmt_span": [
+        107,
+        119
+      ],
+      "coarsened": null,
+      "accesses": [
+        {
+          "site": "/scratch/.tmp/tp-mcp-git-ingest__git_read_important_files-luykxn0_/src/adhikasp__mcp-git-ingest@cd392d5bee56/src/mcp_git_ingest/main.py:116:21",
+          "function": "git_read_important_files",
+          "action": "fs::read",
+          "pattern": {
+            "kind": "path",
+            "manifest": "@{p1__repo_path}/*",
+            "cedar_like": "*/*",
+            "arg_bound": true
+          },
+          "source": "table",
+          "inputs_used": [
+            "p1__repo_path"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "git_read_important_files__p4_none",
+      "index": 4,
+      "action": null,
+      "pattern": null,
+      "stmt_span": [
+        121,
+        121
+      ],
+      "coarsened": null,
+      "accesses": []
+    },
+    {
+      "id": "git_read_important_files__p5_none",
+      "index": 5,
+      "action": null,
+      "pattern": null,
+      "stmt_span": [
+        125,
+        125
+      ],
+      "coarsened": null,
+      "accesses": []
+    },
+    {
+      "id": "git_read_important_files__clone_repo__p1_none",
+      "index": 1,
+      "action": null,
+      "pattern": null,
+      "stmt_span": [
+        23,
+        24
+      ],
+      "coarsened": null,
+      "accesses": []
+    },
+    {
+      "id": "git_read_important_files__clone_repo__p2_fs_read",
+      "index": 2,
+      "action": "fs::read",
+      "pattern": {
+        "kind": "path",
+        "manifest": "@{p1__temp_dir}/*",
+        "cedar_like": "*/*",
+        "arg_bound": false
+      },
+      "stmt_span": [
+        29,
+        29
+      ],
+      "coarsened": null,
+      "accesses": [
+        {
+          "site": "/scratch/.tmp/tp-mcp-git-ingest__git_read_important_files-luykxn0_/src/adhikasp__mcp-git-ingest@cd392d5bee56/src/mcp_git_ingest/main.py:29:19",
+          "function": "clone_repo",
+          "action": "fs::read",
+          "pattern": {
+            "kind": "path",
+            "manifest": "@{p1__temp_dir}/*",
+            "cedar_like": "*/*",
+            "arg_bound": false
+          },
+          "source": "tracer",
+          "inputs_used": [
+            "p1__temp_dir"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "git_read_important_files__clone_repo__p3_fs_read",
+      "index": 3,
+      "action": "fs::read",
+      "pattern": {
+        "kind": "path",
+        "manifest": "@{p1__temp_dir}/.git/config",
+        "cedar_like": "*/.git/config",
+        "arg_bound": false
+      },
+      "stmt_span": [
+        30,
+        31
+      ],
+      "coarsened": null,
+      "accesses": [
+        {
+          "site": "/scratch/.tmp/tp-mcp-git-ingest__git_read_important_files-luykxn0_/src/adhikasp__mcp-git-ingest@cd392d5bee56/src/mcp_git_ingest/main.py:30:33",
+          "function": "clone_repo",
+          "action": "fs::read",
+          "pattern": {
+            "kind": "path",
+            "manifest": "@{p1__temp_dir}/.git/config",
+            "cedar_like": "*/.git/config",
+            "arg_bound": false
+          },
+          "source": "tracer",
+          "inputs_used": [
+            "p1__temp_dir"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "git_read_important_files__clone_repo__p4_fs_delete",
+      "index": 4,
+      "action": "fs::delete",
+      "pattern": {
+        "kind": "path",
+        "manifest": "@{p1__temp_dir}",
+        "cedar_like": "*",
+        "arg_bound": true
+      },
+      "stmt_span": [
+        34,
+        34
+      ],
+      "coarsened": null,
+      "accesses": [
+        {
+          "site": "/scratch/.tmp/tp-mcp-git-ingest__git_read_important_files-luykxn0_/src/adhikasp__mcp-git-ingest@cd392d5bee56/src/mcp_git_ingest/main.py:34:12",
+          "function": "clone_repo",
+          "action": "fs::delete",
+          "pattern": {
+            "kind": "path",
+            "manifest": "@{p1__temp_dir}",
+            "cedar_like": "*",
+            "arg_bound": true
+          },
+          "source": "table",
+          "inputs_used": [
+            "p1__temp_dir"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "git_read_important_files__clone_repo__p5_fs_write",
+      "index": 5,
+      "action": "fs::write",
+      "pattern": {
+        "kind": "path",
+        "manifest": "@{p1__temp_dir}",
+        "cedar_like": "*",
+        "arg_bound": true
+      },
+      "stmt_span": [
+        37,
+        37
+      ],
+      "coarsened": null,
+      "accesses": [
+        {
+          "site": "/scratch/.tmp/tp-mcp-git-ingest__git_read_important_files-luykxn0_/src/adhikasp__mcp-git-ingest@cd392d5bee56/src/mcp_git_ingest/main.py:37:4",
+          "function": "clone_repo",
+          "action": "fs::write",
+          "pattern": {
+            "kind": "path",
+            "manifest": "@{p1__temp_dir}",
+            "cedar_like": "*",
+            "arg_bound": true
+          },
+          "source": "table",
+          "inputs_used": [
+            "p1__temp_dir"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "git_read_important_files__clone_repo__p6_mixed",
+      "index": 6,
+      "action": null,
+      "pattern": null,
+      "stmt_span": [
+        39,
+        39
+      ],
+      "coarsened": "one_statement",
+      "accesses": [
+        {
+          "site": "/scratch/.tmp/tp-mcp-git-ingest__git_read_important_files-luykxn0_/src/adhikasp__mcp-git-ingest@cd392d5bee56/src/mcp_git_ingest/main.py:39:8",
+          "function": "clone_repo",
+          "action": "proc::exec",
+          "pattern": {
+            "kind": "program",
+            "manifest": "*",
+            "cedar_like": "*",
+            "arg_bound": false
+          },
+          "source": "tracer",
+          "inputs_used": []
+        },
+        {
+          "site": "/scratch/.tmp/tp-mcp-git-ingest__git_read_important_files-luykxn0_/src/adhikasp__mcp-git-ingest@cd392d5bee56/src/mcp_git_ingest/main.py:39:8",
+          "function": "clone_repo",
+          "action": "fs::read",
+          "pattern": {
+            "kind": "path",
+            "manifest": "*",
+            "cedar_like": "*",
+            "arg_bound": false
+          },
+          "source": "tracer",
+          "inputs_used": []
+        },
+        {
+          "site": "/scratch/.tmp/tp-mcp-git-ingest__git_read_important_files-luykxn0_/src/adhikasp__mcp-git-ingest@cd392d5bee56/src/mcp_git_ingest/main.py:39:8",
+          "function": "clone_repo",
+          "action": "fs::write",
+          "pattern": {
+            "kind": "path",
+            "manifest": "*",
+            "cedar_like": "*",
+            "arg_bound": false
+          },
+          "source": "tracer",
+          "inputs_used": []
+        },
+        {
+          "site": "/scratch/.tmp/tp-mcp-git-ingest__git_read_important_files-luykxn0_/src/adhikasp__mcp-git-ingest@cd392d5bee56/src/mcp_git_ingest/main.py:39:8",
+          "function": "clone_repo",
+          "action": "fs::delete",
+          "pattern": {
+            "kind": "path",
+            "manifest": "@{p1__temp_dir}/.git/config.lock",
+            "cedar_like": "*/.git/config.lock",
+            "arg_bound": false
+          },
+          "source": "tracer",
+          "inputs_used": [
+            "p1__temp_dir"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "git_read_important_files__clone_repo__p7_none",
+      "index": 7,
+      "action": null,
+      "pattern": null,
+      "stmt_span": [
+        40,
+        40
+      ],
+      "coarsened": null,
+      "accesses": []
+    },
+    {
+      "id": "git_read_important_files__clone_repo__p8_fs_delete",
+      "index": 8,
+      "action": "fs::delete",
+      "pattern": {
+        "kind": "path",
+        "manifest": "@{p1__temp_dir}",
+        "cedar_like": "*",
+        "arg_bound": true
+      },
+      "stmt_span": [
+        43,
+        43
+      ],
+      "coarsened": null,
+      "accesses": [
+        {
+          "site": "/scratch/.tmp/tp-mcp-git-ingest__git_read_important_files-luykxn0_/src/adhikasp__mcp-git-ingest@cd392d5bee56/src/mcp_git_ingest/main.py:43:8",
+          "function": "clone_repo",
+          "action": "fs::delete",
+          "pattern": {
+            "kind": "path",
+            "manifest": "@{p1__temp_dir}",
+            "cedar_like": "*",
+            "arg_bound": true
+          },
+          "source": "table",
+          "inputs_used": [
+            "p1__temp_dir"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "git_read_important_files__clone_repo__p9_none",
+      "index": 9,
+      "action": null,
+      "pattern": null,
+      "stmt_span": [
+        44,
+        44
+      ],
+      "coarsened": null,
+      "accesses": []
+    }
+  ],
+  "call_accesses": [
+    {
+      "site": "/scratch/.tmp/tp-mcp-git-ingest__git_read_important_files-luykxn0_/src/adhikasp__mcp-git-ingest@cd392d5bee56/src/mcp_git_ingest/main.py:29:19",
+      "function": "clone_repo",
+      "action": "fs::read",
+      "pattern": {
+        "kind": "path",
+        "manifest": "*",
+        "cedar_like": "*",
+        "arg_bound": false
+      },
+      "source": "tracer",
+      "inputs_used": [
+        "local__repo_path"
+      ]
+    },
+    {
+      "site": "/scratch/.tmp/tp-mcp-git-ingest__git_read_important_files-luykxn0_/src/adhikasp__mcp-git-ingest@cd392d5bee56/src/mcp_git_ingest/main.py:30:33",
+      "function": "clone_repo",
+      "action": "fs::read",
+      "pattern": {
+        "kind": "path",
+        "manifest": "/scratch/.tmp/github_tools_1532969bf349/.git/config",
+        "cedar_like": "/scratch/.tmp/github_tools_1532969bf349/.git/config",
+        "arg_bound": false
+      },
+      "source": "tracer",
+      "inputs_used": []
+    },
+    {
+      "site": "/scratch/.tmp/tp-mcp-git-ingest__git_read_important_files-luykxn0_/src/adhikasp__mcp-git-ingest@cd392d5bee56/src/mcp_git_ingest/main.py:34:12",
+      "function": "clone_repo",
+      "action": "fs::delete",
+      "pattern": {
+        "kind": "path",
+        "manifest": "*",
+        "cedar_like": "*",
+        "arg_bound": true
+      },
+      "source": "table",
+      "inputs_used": [
+        "local__repo_path"
+      ]
+    },
+    {
+      "site": "/scratch/.tmp/tp-mcp-git-ingest__git_read_important_files-luykxn0_/src/adhikasp__mcp-git-ingest@cd392d5bee56/src/mcp_git_ingest/main.py:37:4",
+      "function": "clone_repo",
+      "action": "fs::write",
+      "pattern": {
+        "kind": "path",
+        "manifest": "*",
+        "cedar_like": "*",
+        "arg_bound": true
+      },
+      "source": "table",
+      "inputs_used": [
+        "arg__repo_url"
+      ]
+    },
+    {
+      "site": "/scratch/.tmp/tp-mcp-git-ingest__git_read_important_files-luykxn0_/src/adhikasp__mcp-git-ingest@cd392d5bee56/src/mcp_git_ingest/main.py:39:8",
+      "function": "clone_repo",
+      "action": "proc::exec",
+      "pattern": {
+        "kind": "program",
+        "manifest": "*",
+        "cedar_like": "*",
+        "arg_bound": false
+      },
+      "source": "tracer",
+      "inputs_used": []
+    },
+    {
+      "site": "/scratch/.tmp/tp-mcp-git-ingest__git_read_important_files-luykxn0_/src/adhikasp__mcp-git-ingest@cd392d5bee56/src/mcp_git_ingest/main.py:39:8",
+      "function": "clone_repo",
+      "action": "fs::read",
+      "pattern": {
+        "kind": "path",
+        "manifest": "*",
+        "cedar_like": "*",
+        "arg_bound": false
+      },
+      "source": "tracer",
+      "inputs_used": []
+    },
+    {
+      "site": "/scratch/.tmp/tp-mcp-git-ingest__git_read_important_files-luykxn0_/src/adhikasp__mcp-git-ingest@cd392d5bee56/src/mcp_git_ingest/main.py:43:8",
+      "function": "clone_repo",
+      "action": "fs::delete",
+      "pattern": {
+        "kind": "path",
+        "manifest": "*",
+        "cedar_like": "*",
+        "arg_bound": true
+      },
+      "source": "table",
+      "inputs_used": [
+        "local__repo_path"
+      ]
+    },
+    {
+      "site": "/scratch/.tmp/tp-mcp-git-ingest__git_read_important_files-luykxn0_/src/adhikasp__mcp-git-ingest@cd392d5bee56/src/mcp_git_ingest/main.py:116:21",
+      "function": "git_read_important_files",
+      "action": "fs::read",
+      "pattern": {
+        "kind": "path",
+        "manifest": "@{p1__repo_path}/*",
+        "cedar_like": "*/*",
+        "arg_bound": true
+      },
+      "source": "table",
+      "inputs_used": [
+        "p1__repo_path"
+      ]
+    }
+  ]
+}

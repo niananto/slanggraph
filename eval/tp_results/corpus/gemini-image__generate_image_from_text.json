@@ -1,0 +1,180 @@
+{
+  "id": "gemini-image/generate_image_from_text",
+  "status": "preserved",
+  "tier": "A",
+  "stage": "",
+  "reason": "",
+  "accesses": {
+    "table": 2,
+    "tracer": 5,
+    "unknown": 0
+  },
+  "by_action": {
+    "net::connect": 2,
+    "env::read": 2,
+    "fs::read": 1,
+    "fs::write": 1,
+    "proc::exec": 1
+  },
+  "partitions": [
+    {
+      "id": "generate_image_from_text__p1_none",
+      "coarsened": null,
+      "accesses": 0
+    },
+    {
+      "id": "generate_image_from_text__p2_none",
+      "coarsened": null,
+      "accesses": 0
+    },
+    {
+      "id": "generate_image_from_text__p3_none",
+      "coarsened": null,
+      "accesses": 0
+    },
+    {
+      "id": "generate_image_from_text__p4_none",
+      "coarsened": null,
+      "accesses": 0
+    },
+    {
+      "id": "generate_image_from_text__p5_none",
+      "coarsened": null,
+      "accesses": 0
+    },
+    {
+      "id": "generate_image_from_text__translate_prompt__p1_none",
+      "coarsened": null,
+      "accesses": 0
+    },
+    {
+      "id": "generate_image_from_text__translate_prompt__p2_none",
+      "coarsened": null,
+      "accesses": 0
+    },
+    {
+      "id": "generate_image_from_text__translate_prompt__p3_none",
+      "coarsened": null,
+      "accesses": 0
+    },
+    {
+      "id": "generate_image_from_text__translate_prompt__p4_none",
+      "coarsened": null,
+      "accesses": 0
+    },
+    {
+      "id": "generate_image_from_text__call_gemini__p1_env_read",
+      "coarsened": null,
+      "accesses": 1
+    },
+    {
+      "id": "generate_image_from_text__call_gemini__p2_none",
+      "coarsened": null,
+      "accesses": 0
+    },
+    {
+      "id": "generate_image_from_text__call_gemini__p3_net_connect",
+      "coarsened": null,
+      "accesses": 1
+    },
+    {
+      "id": "generate_image_from_text__call_gemini__p4_none",
+      "coarsened": null,
+      "accesses": 0
+    },
+    {
+      "id": "generate_image_from_text__call_gemini__p5_none",
+      "coarsened": null,
+      "accesses": 0
+    },
+    {
+      "id": "generate_image_from_text__process_image_with_gemini__p1_none",
+      "coarsened": null,
+      "accesses": 0
+    },
+    {
+      "id": "generate_image_from_text__process_image_with_gemini__p2_none",
+      "coarsened": null,
+      "accesses": 0
+    },
+    {
+      "id": "generate_image_from_text__process_image_with_gemini__p3_mixed",
+      "coarsened": "one_statement",
+      "accesses": 3
+    },
+    {
+      "id": "generate_image_from_text__process_image_with_gemini__p4_none",
+      "coarsened": null,
+      "accesses": 0
+    },
+    {
+      "id": "generate_image_from_text__convert_prompt_to_filename__p1_none",
+      "coarsened": null,
+      "accesses": 0
+    },
+    {
+      "id": "generate_image_from_text__convert_prompt_to_filename__p2_none",
+      "coarsened": null,
+      "accesses": 0
+    },
+    {
+      "id": "generate_image_from_text__convert_prompt_to_filename__p3_none",
+      "coarsened": null,
+      "accesses": 0
+    },
+    {
+      "id": "generate_image_from_text__convert_prompt_to_filename__p4_none",
+      "coarsened": null,
+      "accesses": 0
+    }
+  ],
+  "privileged_partitions": 3,
+  "coarsened": [
+    "one_statement"
+  ],
+  "difftest": "preserved",
+  "level": 0,
+  "benign_ok": [
+    true,
+    true,
+    true
+  ],
+  "policies_valid": {
+    "toolpartition": true,
+    "toolpartition+hosts": true,
+    "per_tool": true,
+    "per_requirement": true
+  },
+  "runtime_derived": [
+    "derived",
+    "formatting"
+  ],
+  "warnings": [
+    "/scratch/.tmp/tp-gemini-image__generate_image_from_text-bjgunw5h/src/qhdrl12__mcp-server-gemini-image-generator@398037c39eae/src/mcp_server_gemini_image_generator/server.py:62:19: net::connect found by the tracer only",
+    "/scratch/.tmp/tp-gemini-image__generate_image_from_text-bjgunw5h/src/qhdrl12__mcp-server-gemini-image-generator@398037c39eae/src/mcp_server_gemini_image_generator/server.py:62:19: net::connect found by the tracer only",
+    "/scratch/.tmp/tp-gemini-image__generate_image_from_text-bjgunw5h/src/qhdrl12__mcp-server-gemini-image-generator@398037c39eae/src/mcp_server_gemini_image_generator/server.py:180:23: fs::read found by the tracer only",
+    "/scratch/.tmp/tp-gemini-image__generate_image_from_text-bjgunw5h/src/qhdrl12__mcp-server-gemini-image-generator@398037c39eae/src/mcp_server_gemini_image_generator/server.py:180:23: fs::write found by the tracer only",
+    "/scratch/.tmp/tp-gemini-image__generate_image_from_text-bjgunw5h/src/qhdrl12__mcp-server-gemini-image-generator@398037c39eae/src/mcp_server_gemini_image_generator/server.py:180:23: proc::exec found by the tracer only",
+    "[translate_prompt] /scratch/.tmp/tp-gemini-image__generate_image_from_text-bjgunw5h/src/qhdrl12__mcp-server-gemini-image-generator@398037c39eae/src/mcp_server_gemini_image_generator/server.py:62:19: net::connect found by the tracer only",
+    "[process_image_with_gemini] /scratch/.tmp/tp-gemini-image__generate_image_from_text-bjgunw5h/src/qhdrl12__mcp-server-gemini-image-generator@398037c39eae/src/mcp_server_gemini_image_generator/server.py:62:19: net::connect found by the tracer only",
+    "[process_image_with_gemini] /scratch/.tmp/tp-gemini-image__generate_image_from_text-bjgunw5h/src/qhdrl12__mcp-server-gemini-image-generator@398037c39eae/src/mcp_server_gemini_image_generator/server.py:62:19: net::connect found by the tracer only",
+    "[process_image_with_gemini] /scratch/.tmp/tp-gemini-image__generate_image_from_text-bjgunw5h/src/qhdrl12__mcp-server-gemini-image-generator@398037c39eae/src/mcp_server_gemini_image_generator/server.py:180:23: fs::read found by the tracer only",
+    "[process_image_with_gemini] /scratch/.tmp/tp-gemini-image__generate_image_from_text-bjgunw5h/src/qhdrl12__mcp-server-gemini-image-generator@398037c39eae/src/mcp_server_gemini_image_generator/server.py:180:23: fs::write found by the tracer only",
+    "[process_image_with_gemini] /scratch/.tmp/tp-gemini-image__generate_image_from_text-bjgunw5h/src/qhdrl12__mcp-server-gemini-image-generator@398037c39eae/src/mcp_server_gemini_image_generator/server.py:180:23: proc::exec found by the tracer only",
+    "generate_image_from_text__p1_mixed: partitioned inside helper translate_prompt as generate_image_from_text__p1_none with 9 nested partitions",
+    "generate_image_from_text__translate_prompt__p2_mixed: partitioned inside helper call_gemini as generate_image_from_text__translate_prompt__p2_none with 5 nested partitions",
+    "generate_image_from_text__p3_mixed: partitioned inside helper process_image_with_gemini as generate_image_from_text__p3_none with 13 nested partitions",
+    "generate_image_from_text__process_image_with_gemini__p1_mixed: partitioned inside helper call_gemini as generate_image_from_text__process_image_with_gemini__p1_none with 5 nested partitions",
+    "generate_image_from_text__process_image_with_gemini__p2_mixed: partitioned inside helper convert_prompt_to_filename as generate_image_from_text__process_image_with_gemini__p2_none with 9 nested partitions",
+    "generate_image_from_text__convert_prompt_to_filename__p2_mixed: partitioned inside helper call_gemini as generate_image_from_text__convert_prompt_to_filename__p2_none with 5 nested partitions"
+  ],
+  "seconds": {
+    "locate": 1.2349364639958367,
+    "rewrite_and_difftest": 1.330230574007146,
+    "attacks": 5.366600269044284
+  },
+  "attacks": {
+    "count": 1,
+    "false_denials": {}
+  }
+}

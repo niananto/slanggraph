@@ -1,0 +1,262 @@
+[
+ {
+  "tool": "gemini-image__transform_image_from_file",
+  "id": "transform_image_from_file__process_image_with_gemini__p3_mixed",
+  "span": [
+   180,
+   180
+  ],
+  "file": "src/mcp_server_gemini_image_generator/server.py",
+  "code": "saved_image_path = await save_image(gemini_response, filename)",
+  "accesses": [
+   [
+    "fs::read",
+    "tracer",
+    "process_image_with_gemini"
+   ],
+   [
+    "fs::write",
+    "tracer",
+    "process_image_with_gemini"
+   ],
+   [
+    "proc::exec",
+    "tracer",
+    "process_image_with_gemini"
+   ]
+  ]
+ },
+ {
+  "tool": "imagesorcery__blur",
+  "id": "blur__p4_mixed",
+  "span": [
+   104,
+   104
+  ],
+  "file": "src/imagesorcery_mcp/tools/blur.py",
+  "code": "config = get_config()",
+  "accesses": [
+   [
+    "fs::read",
+    "tracer",
+    "blur"
+   ],
+   [
+    "fs::write",
+    "tracer",
+    "blur"
+   ]
+  ]
+ },
+ {
+  "tool": "mcp-git-ingest__git_directory_structure",
+  "id": "git_directory_structure__clone_repo__p6_mixed",
+  "span": [
+   39,
+   39
+  ],
+  "file": "src/mcp_git_ingest/main.py",
+  "code": "git.Repo.clone_from(repo_url, temp_dir)",
+  "accesses": [
+   [
+    "fs::delete",
+    "tracer",
+    "clone_repo"
+   ],
+   [
+    "fs::read",
+    "tracer",
+    "clone_repo"
+   ],
+   [
+    "fs::write",
+    "tracer",
+    "clone_repo"
+   ],
+   [
+    "proc::exec",
+    "tracer",
+    "clone_repo"
+   ]
+  ]
+ },
+ {
+  "tool": "mcp-git-ingest__git_read_important_files",
+  "id": "git_read_important_files__clone_repo__p6_mixed",
+  "span": [
+   39,
+   39
+  ],
+  "file": "src/mcp_git_ingest/main.py",
+  "code": "git.Repo.clone_from(repo_url, temp_dir)",
+  "accesses": [
+   [
+    "fs::delete",
+    "tracer",
+    "clone_repo"
+   ],
+   [
+    "fs::read",
+    "tracer",
+    "clone_repo"
+   ],
+   [
+    "fs::write",
+    "tracer",
+    "clone_repo"
+   ],
+   [
+    "proc::exec",
+    "tracer",
+    "clone_repo"
+   ]
+  ]
+ },
+ {
+  "tool": "paper-search__download_hal",
+  "id": "download_pdf___resolve_pdf_url__p2_mixed",
+  "span": [
+   201,
+   201
+  ],
+  "file": "paper_search_mcp/academic_platforms/hal.py",
+  "code": "head = self.session.head(candidate, allow_redirects=True, timeout=10)",
+  "accesses": [
+   [
+    "net::connect",
+    "table",
+    "_resolve_pdf_url"
+   ],
+   [
+    "net::connect",
+    "tracer",
+    "_resolve_pdf_url"
+   ]
+  ]
+ },
+ {
+  "tool": "paper-search__read_hal_paper",
+  "id": "read_paper___resolve_pdf_url__p2_mixed",
+  "span": [
+   201,
+   201
+  ],
+  "file": "paper_search_mcp/academic_platforms/hal.py",
+  "code": "head = self.session.head(candidate, allow_redirects=True, timeout=10)",
+  "accesses": [
+   [
+    "net::connect",
+    "table",
+    "_resolve_pdf_url"
+   ],
+   [
+    "net::connect",
+    "tracer",
+    "_resolve_pdf_url"
+   ]
+  ]
+ },
+ {
+  "tool": "python-interpreter__list_installed_packages",
+  "id": "list_installed_packages__get_python_environments__p4_mixed",
+  "span": [
+   338,
+   343
+  ],
+  "file": "mcp_python_interpreter/server.py",
+  "code": "result = subprocess.run( \u23ce [\"conda\", \"info\", \"--envs\", \"--json\"], \u23ce capture_output=True, text=True, check=False, timeout=10, \u23ce stdin=subprocess.DEVNULL, \u23ce creationflags=subprocess.CREATE_NO_WINDOW if ",
+  "accesses": [
+   [
+    "fs::read",
+    "tracer",
+    "get_python_environments"
+   ],
+   [
+    "fs::write",
+    "tracer",
+    "get_python_environments"
+   ],
+   [
+    "proc::exec",
+    "table",
+    "get_python_environments"
+   ]
+  ]
+ },
+ {
+  "tool": "python-interpreter__list_installed_packages",
+  "id": "list_installed_packages__get_python_environments__p7_mixed",
+  "span": [
+   358,
+   363
+  ],
+  "file": "mcp_python_interpreter/server.py",
+  "code": "version_result = subprocess.run( \u23ce [python_path, \"-c\", \"import sys; print(f'{sys.version_info.major}.{sys.version_info.minor}.{sys.version_info.micro}')\"], \u23ce capture_output=True, text=True, check=True",
+  "accesses": [
+   [
+    "fs::read",
+    "tracer",
+    "get_python_environments"
+   ],
+   [
+    "fs::write",
+    "tracer",
+    "get_python_environments"
+   ],
+   [
+    "proc::exec",
+    "table",
+    "get_python_environments"
+   ]
+  ]
+ },
+ {
+  "tool": "python-interpreter__list_installed_packages",
+  "id": "list_installed_packages__get_installed_packages__p1_mixed",
+  "span": [
+   382,
+   387
+  ],
+  "file": "mcp_python_interpreter/server.py",
+  "code": "result = subprocess.run( \u23ce [python_path, \"-m\", \"pip\", \"list\", \"--format=json\"], \u23ce capture_output=True, text=True, check=True, timeout=30, \u23ce stdin=subprocess.DEVNULL, \u23ce creationflags=subprocess.CREATE_",
+  "accesses": [
+   [
+    "fs::read",
+    "tracer",
+    "get_installed_packages"
+   ],
+   [
+    "fs::write",
+    "tracer",
+    "get_installed_packages"
+   ],
+   [
+    "proc::exec",
+    "table",
+    "get_installed_packages"
+   ]
+  ]
+ },
+ {
+  "tool": "uml-mcp__generate_uml",
+  "id": "generate_uml__p2_mixed",
+  "span": [
+   275,
+   285
+  ],
+  "file": "mcp_core/tools/diagram_tools.py",
+  "code": "return generate_from_request( \u23ce DiagramRequest( \u23ce diagram_type=diagram_type, \u23ce code=code, \u23ce output_dir=output_dir, \u23ce output_format=output_format, \u23ce theme=theme, \u23ce scale=scale, \u23ce force_fetch=force_fetc",
+  "accesses": [
+   [
+    "fs::write",
+    "tracer",
+    "generate_uml"
+   ],
+   [
+    "net::connect",
+    "tracer",
+    "generate_uml"
+   ]
+  ]
+ }
+]

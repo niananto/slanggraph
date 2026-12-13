@@ -1,0 +1,58 @@
+{
+  "id": "strava-mcp-server/get_activities",
+  "status": "preserved",
+  "tier": "C",
+  "stage": "",
+  "reason": "",
+  "accesses": {
+    "table": 0,
+    "tracer": 2,
+    "unknown": 0
+  },
+  "by_action": {
+    "net::connect": 2
+  },
+  "partitions": [
+    {
+      "id": "get_activities__p1_none",
+      "coarsened": null,
+      "accesses": 0
+    },
+    {
+      "id": "get_activities__p2_net_connect",
+      "coarsened": null,
+      "accesses": 2
+    }
+  ],
+  "privileged_partitions": 1,
+  "coarsened": [],
+  "difftest": "preserved",
+  "level": 0,
+  "benign_ok": [
+    true,
+    true,
+    true,
+    true,
+    true
+  ],
+  "policies_valid": {
+    "toolpartition": true,
+    "toolpartition+hosts": true,
+    "per_tool": true,
+    "per_requirement": true
+  },
+  "runtime_derived": [],
+  "warnings": [
+    "/scratch/.tmp/tp-strava-mcp-server__get_activities-p8zq5hl6/src/tomekkorbak__strava-mcp-server@126e9a1225d6/src/strava_mcp_server/server.py:58:19: net::connect found by the tracer only",
+    "/scratch/.tmp/tp-strava-mcp-server__get_activities-p8zq5hl6/src/tomekkorbak__strava-mcp-server@126e9a1225d6/src/strava_mcp_server/server.py:75:19: net::connect found by the tracer only"
+  ],
+  "seconds": {
+    "locate": 0.7287045210250653,
+    "rewrite_and_difftest": 1.2210381029872224,
+    "attacks": 5.586779883946292
+  },
+  "attacks": {
+    "count": 0,
+    "false_denials": {}
+  }
+}

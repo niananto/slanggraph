@@ -1,0 +1,39 @@
+{
+  "backends": [
+    "cli (Cedar CLI 4.14.1)",
+    "cedarpy 4.12.2"
+  ],
+  "groups": {
+    "corpus": {
+      "requests": 1237,
+      "allow": 1237,
+      "deny": 0,
+      "differences": 0,
+      "tools": 14,
+      "schemes": [
+        "per_requirement",
+        "per_tool",
+        "toolpartition",
+        "toolpartition+hosts"
+      ],
+      "first_differences": []
+    },
+    "fixtures": {
+      "requests": 231,
+      "allow": 207,
+      "deny": 24,
+      "differences": 0,
+      "tools": 5,
+      "schemes": [
+        "coarse",
+        "coarse+toolpartition",
+        "per_requirement",
+        "per_tool",
+        "toolpartition",
+        "toolpartition+hosts"
+      ],
+      "first_differences": []
+    }
+  },
+  "equivalent": true
+}

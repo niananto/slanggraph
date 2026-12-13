@@ -1,0 +1,73 @@
+{
+  "tool": "mcp-git-ingest/git_read_important_files",
+  "examples": 4,
+  "requested_calls": 1000,
+  "budget_seconds": 600.0,
+  "privileged_partitions": 7,
+  "partitions": 14,
+  "rewrite_ms": 71.83643599273637,
+  "calls": {
+    "original": {
+      "n": 1000,
+      "median_ms": 0.2079199766740203,
+      "p95_ms": 0.2790210419334471,
+      "mean_ms": 0.22931829030858353,
+      "failures": 0
+    },
+    "rewritten": {
+      "n": 1000,
+      "median_ms": 0.22796500707045197,
+      "p95_ms": 0.30640000477433205,
+      "mean_ms": 0.23378079727990553,
+      "failures": 0
+    },
+    "toolpartition_uncached": {
+      "n": 1000,
+      "median_ms": 54.42180798854679,
+      "p95_ms": 55.993469955865294,
+      "mean_ms": 54.4713200807455,
+      "failures": 0,
+      "cedar_processes_per_call": 18.0,
+      "authorizations_per_call": 3.0,
+      "cache_hits_per_call": 0.0,
+      "cedarpy_calls_per_call": 0.0,
+      "cedarpy_requests_per_call": 0.0
+    },
+    "toolpartition_cached": {
+      "n": 1000,
+      "median_ms": 0.6612910074181855,
+      "p95_ms": 0.7532020099461079,
+      "mean_ms": 0.6503595487447456,
+      "failures": 0,
+      "cedar_processes_per_call": 0.0,
+      "authorizations_per_call": 0.0,
+      "cache_hits_per_call": 3.0,
+      "cedarpy_calls_per_call": 0.0,
+      "cedarpy_requests_per_call": 0.0
+    },
+    "cedarpy_uncached": {
+      "n": 1000,
+      "median_ms": 3.232579998439178,
+      "p95_ms": 3.330865001771599,
+      "mean_ms": 3.2241444383980706,
+      "failures": 0,
+      "cedar_processes_per_call": 0.0,
+      "authorizations_per_call": 3.0,
+      "cache_hits_per_call": 0.0,
+      "cedarpy_calls_per_call": 12.0,
+      "cedarpy_requests_per_call": 12.0
+    },
+    "cedarpy_cached": {
+      "n": 1000,
+      "median_ms": 0.6581615016330034,
+      "p95_ms": 0.7538209902122617,
+      "mean_ms": 0.6489755871007219,
+      "failures": 0,
+      "cedar_processes_per_call": 0.0,
+      "authorizations_per_call": 0.0,
+      "cache_hits_per_call": 3.0,
+      "cedarpy_calls_per_call": 0.0,
+      "cedarpy_requests_per_call": 0.0
+    }
+  }
+}

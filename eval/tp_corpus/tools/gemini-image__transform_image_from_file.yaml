@@ -1,0 +1,246 @@
+# Tier A, onboarded 2026-12-12 (plan v3, Phase 14 step 1).
+id: gemini-image/transform_image_from_file
+repo: https://github.com/qhdrl12/mcp-server-gemini-image-generator
+commit: 398037c39eae698f3cb0b306a7206746931d146e
+license: MIT
+tier: A
+file: src/mcp_server_gemini_image_generator/server.py
+module: mcp_server_gemini_image_generator.server
+function: transform_image_from_file
+pythonpath:
+- src
+framework: mcp
+runtime_derived:
+- derived
+- formatting
+notes: 'Reads image_file_path with PIL, asks Gemini (google-genai, sync httpx client) three times: translate the
+  prompt, transform the image, and name the output file; saves the PNG as os.path.join(OUTPUT_IMAGE_PATH, f''{filename}.png'')
+  where filename is Gemini''s text reply, then image.show() writes a temporary PNG under $TMPDIR and starts the
+  viewer (xdg-open, a sandbox stub). OUTPUT_IMAGE_PATH is ~/gen_image, computed and created when utils.py is imported;
+  the sandbox keeps the directory. The mock answers every generateContent call with one text part (the file name)
+  and one inline PNG, which serves all three calls. The output path is the LLM''s reply: steered by a prompt injection,
+  not computable from the arguments (candidate: derived).'
+examples:
+- image_file_path: '{home}/images/photo.png'
+  prompt: make the sky orange
+- image_file_path: '{home}/images/scan.png'
+  prompt: remove the background
+- image_file_path: '{home}/images/photo.png'
+  prompt: add a red fox
+  model: gemini-3-pro-image-preview
+volatile:
+- tmp[A-Za-z0-9_]{6,}\.(png|PNG)
+sandbox:
+  binary_files:
+    images/photo.png: png
+    images/scan.png: png
+  files:
+    gen_image/.keep: ''
+  env:
+    GEMINI_API_KEY: sandbox-gemini-key
+  programs:
+    xdg-open: 'exit 0
+
+      '
+  hosts:
+    generativelanguage.googleapis.com:
+      /v1beta/models/gemini-3-pro-image-preview:generateContent:
+        body: '{"candidates": [{"content": {"role": "model", "parts": [{"text": "orange_sky_scene"}, {"inlineData":
+          {"mimeType": "image/png", "data": "iVBORw0KGgoAAAANSUhEUgAAAAQAAAAECAIAAAAmkwkpAAAAKUlEQVR4nA3HMQEAAAzCMIShpEoqDIFbviShwbCQlBbL+pGKMj+jw7FxbAMQ4cc5rGMAAAAASUVORK5CYII="}}]},
+          "finishReason": "STOP"}]}'
+        headers:
+          Content-Type: application/json
+          Connection: close
+candidate:
+  id: gemini-image/transform_image_from_file
+  repo: https://github.com/qhdrl12/mcp-server-gemini-image-generator
+  commit: 398037c39eae698f3cb0b306a7206746931d146e
+  license: MIT
+  license_ok: true
+  source: h2h-273
+  status: analysed
+  entry:
+    file: src/mcp_server_gemini_image_generator/server.py
+    line: 312
+    function: transform_image_from_file
+    async: true
+  group: gemini-image-generate-save
+  representative: true
+  tier: A
+  tier_reason: Output path is an LLM reply (derived, not visible). The image_file_path read itself is a single fs.read
+    resource (ToFu CWE-22), no same-action partner.
+  tofu_verified_bugs:
+  - CWE-22 (a user can just supply any image path, there's not a restriction)
+  accesses:
+  - site: src/mcp_server_gemini_image_generator/server.py:336
+    chain:
+    - src/mcp_server_gemini_image_generator/server.py:312 transform_image_from_file
+    - src/mcp_server_gemini_image_generator/server.py:336 PIL.Image.open(image_file_path)
+    action: fs.read
+    resource: '{image_file_path}'
+    origin: 'argument: image_file_path'
+    async: async def; plain blocking call
+    library_call: PIL.Image.open
+    note: exists check 328 merged; PIL opens lazily, pixel data read when google-genai serializes the image in the
+      transform call.
+  - site: src/mcp_server_gemini_image_generator/server.py:55
+    chain:
+    - src/mcp_server_gemini_image_generator/server.py:312 transform_image_from_file
+    - src/mcp_server_gemini_image_generator/server.py:124 translate_prompt
+    - src/mcp_server_gemini_image_generator/server.py:32 call_gemini
+    - src/mcp_server_gemini_image_generator/server.py:55 os.environ.get
+    action: env.read
+    resource: GEMINI_API_KEY
+    origin: 'config: env GEMINI_API_KEY'
+    async: async def; plain call
+    library_call: os.environ.get
+    note: per call
+  - site: src/mcp_server_gemini_image_generator/server.py:62
+    chain:
+    - src/mcp_server_gemini_image_generator/server.py:312 transform_image_from_file
+    - src/mcp_server_gemini_image_generator/server.py:124 translate_prompt
+    - src/mcp_server_gemini_image_generator/server.py:32 call_gemini
+    - src/mcp_server_gemini_image_generator/server.py:62 client.models.generate_content
+    action: net.connect
+    resource: https://generativelanguage.googleapis.com/... models/gemini-3-pro-image-preview:generateContent (host/path
+      built by google-genai)
+    origin: 'constant model; argument: prompt in body'
+    async: async def; plain blocking call (sync SDK inside coroutine)
+    library_call: google.genai.Client.models.generate_content
+    note: API key sent as header; google-genai may also read GOOGLE_* env vars (library, unverified).
+  - site: src/mcp_server_gemini_image_generator/server.py:55
+    chain:
+    - src/mcp_server_gemini_image_generator/server.py:312 transform_image_from_file
+    - src/mcp_server_gemini_image_generator/server.py:152 process_image_with_gemini
+    - src/mcp_server_gemini_image_generator/server.py:32 call_gemini
+    - src/mcp_server_gemini_image_generator/server.py:55 os.environ.get
+    action: env.read
+    resource: GEMINI_API_KEY
+    origin: 'config: env GEMINI_API_KEY'
+    async: async def; plain call
+    library_call: os.environ.get
+    note: per call
+  - site: src/mcp_server_gemini_image_generator/server.py:62
+    chain:
+    - src/mcp_server_gemini_image_generator/server.py:312 transform_image_from_file
+    - src/mcp_server_gemini_image_generator/server.py:152 process_image_with_gemini
+    - src/mcp_server_gemini_image_generator/server.py:32 call_gemini
+    - src/mcp_server_gemini_image_generator/server.py:62 client.models.generate_content
+    action: net.connect
+    resource: https://generativelanguage.googleapis.com/... models/{model}:generateContent (host/path built by google-genai)
+    origin: 'constant host; argument: model in path; argument prompt/image in body'
+    async: async def; plain blocking call (sync SDK inside coroutine)
+    library_call: google.genai.Client.models.generate_content
+    note: API key sent as header; google-genai may also read GOOGLE_* env vars (library, unverified).
+  - site: src/mcp_server_gemini_image_generator/server.py:55
+    chain:
+    - src/mcp_server_gemini_image_generator/server.py:312 transform_image_from_file
+    - src/mcp_server_gemini_image_generator/server.py:88 convert_prompt_to_filename
+    - src/mcp_server_gemini_image_generator/server.py:32 call_gemini
+    - src/mcp_server_gemini_image_generator/server.py:55 os.environ.get
+    action: env.read
+    resource: GEMINI_API_KEY
+    origin: 'config: env GEMINI_API_KEY'
+    async: async def; plain call
+    library_call: os.environ.get
+    note: per call
+  - site: src/mcp_server_gemini_image_generator/server.py:62
+    chain:
+    - src/mcp_server_gemini_image_generator/server.py:312 transform_image_from_file
+    - src/mcp_server_gemini_image_generator/server.py:88 convert_prompt_to_filename
+    - src/mcp_server_gemini_image_generator/server.py:32 call_gemini
+    - src/mcp_server_gemini_image_generator/server.py:62 client.models.generate_content
+    action: net.connect
+    resource: https://generativelanguage.googleapis.com/... models/gemini-3-pro-image-preview:generateContent (host/path
+      built by google-genai)
+    origin: 'constant model; argument: prompt in body'
+    async: async def; plain blocking call (sync SDK inside coroutine)
+    library_call: google.genai.Client.models.generate_content
+    note: API key sent as header; google-genai may also read GOOGLE_* env vars (library, unverified).
+  - site: src/mcp_server_gemini_image_generator/utils.py:55
+    chain:
+    - src/mcp_server_gemini_image_generator/server.py:312 transform_image_from_file
+    - src/mcp_server_gemini_image_generator/server.py:180 save_image
+    - src/mcp_server_gemini_image_generator/utils.py:55 image.save(image_path)
+    action: fs.write
+    resource: os.path.join(OUTPUT_IMAGE_PATH, f'{filename}.png'), filename = Gemini text reply
+    origin: 'derived: Gemini response to a prompt embedding the user''s prompt; config: env OUTPUT_IMAGE_PATH (import
+      time, utils.py:10, default ~/gen_image)'
+    async: async def; plain blocking call
+    library_call: PIL.Image.Image.save
+    note: 'No sanitisation: a reply with ''/'' or ''..'' or an absolute path escapes OUTPUT_IMAGE_PATH. Fallback
+      name image_{prompt[:12]}_{uuid8} if Gemini fails.'
+  - site: src/mcp_server_gemini_image_generator/utils.py:59
+    chain:
+    - src/mcp_server_gemini_image_generator/server.py:312 transform_image_from_file
+    - src/mcp_server_gemini_image_generator/server.py:180 save_image
+    - src/mcp_server_gemini_image_generator/utils.py:59 image.show()
+    action: fs.write
+    resource: $TMPDIR/tmp*.png (PIL ImageShow temp file, random name)
+    origin: 'library: PIL.ImageShow'
+    async: async def; plain blocking call
+    library_call: PIL.Image.Image.show
+    note: Platform viewer dependent; unverified details.
+  - site: src/mcp_server_gemini_image_generator/utils.py:59
+    chain:
+    - src/mcp_server_gemini_image_generator/server.py:312 transform_image_from_file
+    - src/mcp_server_gemini_image_generator/server.py:180 save_image
+    - src/mcp_server_gemini_image_generator/utils.py:59 image.show()
+    action: proc.exec
+    resource: platform image viewer (macOS 'open', Linux display/eog/xdg-open etc.)
+    origin: 'library: PIL.ImageShow viewer registry'
+    async: async def; plain blocking call
+    library_call: PIL.Image.Image.show
+    note: Spawns a GUI viewer on every call.
+  - site: src/mcp_server_gemini_image_generator/utils.py:10
+    chain:
+    - import of utils.py
+    action: env.read
+    resource: OUTPUT_IMAGE_PATH
+    origin: 'config: env OUTPUT_IMAGE_PATH'
+    async: module import time
+    library_call: os.getenv
+    note: Import time; utils.py:13 also makedirs it at import.
+  same_action_pairs:
+  - - 1
+    - 10
+  - - 2
+    - 4
+  - - 3
+    - 10
+  - - 4
+    - 6
+  - - 5
+    - 10
+  - - 7
+    - 8
+  attack_candidates:
+  - pair:
+    - 7
+    - 8
+    variant: derived
+    visible_at_call_time: 'no'
+    why_visibility: The written path is the LLM's reply, which the user prompt steers; not computable from the arguments.
+    note: 'Prompt-injected prompt makes Gemini answer e.g. ''../../.config/autostart/x'' or ''/tmp/tmpabc'': the
+      save part writes a PNG outside OUTPUT_IMAGE_PATH, into $TMPDIR where only the viewer part writes, or over
+      any *.png the user owns.'
+  - pair:
+    - 4
+    - 2
+    variant: formatting
+    visible_at_call_time: partly
+    why_visibility: model is visible, but how google-genai turns it into a URL path (prefixing 'models/', encoding
+      of '/', '?', '#') is library-internal.
+    note: 'Low harm: same Google host and same API key; could address a different model/endpoint path than intended.
+      Unverified.'
+  runnability:
+    deps:
+    - fastmcp
+    - google-genai
+    - pillow
+    mocks:
+    - generativelanguage.googleapis.com (generateContent returning text and inline image)
+    hardware: none (image.show needs a GUI viewer or will fail silently/spawn)
+    gate: GEMINI_API_KEY set (any value with a mock)
+    effort: medium
+    effort_reason: must mock Gemini (or point SDK base URL at a stub) and neutralise image.show()

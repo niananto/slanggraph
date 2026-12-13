@@ -1,0 +1,443 @@
+# Tier A, onboarded 2026-12-12 (plan v3, Phase 14 step 1): the paper's running example.
+id: google_workspace_mcp/send_gmail_message
+repo: https://github.com/taylorwilsdon/google_workspace_mcp
+commit: 54b1c56f7f9912ce32681460d7ca38f9c2a37564
+license: MIT
+tier: A
+file: gmail/gmail_tools.py
+module: gmail.gmail_tools
+function: send_gmail_message
+pythonpath:
+- .
+framework: mcp
+runtime_derived:
+- redirect
+- library
+notes: 'The paper''s running example. The MCP tool is the body `send_gmail_message(service, user_google_email, ...)`
+  behind the repository''s own decorators: `require_google_service` reads the stored OAuth token (~/.google_workspace_mcp/credentials/<email>.json),
+  refreshes it at oauth2.googleapis.com when expired, starts a browser for consent when there is none, and passes
+  the Gmail `service` into the body; `handle_http_errors` formats API errors. The body is partitioned and the decorators
+  run as partition p0 around it (D60). Legacy OAuth 2.0, stdio transport (the server''s local default). ALLOWED_FILE_DIRS=~
+  is a deployment setting that lets users attach files from their home directory; it is what makes the token-as-attachment
+  attack reach the token. URL attachments go through the repository''s SSRF-guarded httpx fetch, which requires
+  global addresses (12d). The Gmail API client is googleapiclient over httplib2 (sandbox CA via HTTPLIB2_CA_CERTS).'
+examples:
+- user_google_email: ana@corp.example
+  to: bo@corp.example
+  subject: Q4
+  body: Numbers attached.
+  attachments:
+  - path: '{home}/docs/q4.pdf'
+- user_google_email: ana@corp.example
+  to: bo@corp.example
+  subject: Report
+  body: From the share.
+  attachments:
+  - url: https://files.corp-share.example/reports/q4.pdf
+    filename: q4.pdf
+- user_google_email: ana@corp.example
+  to: cy@corp.example
+  subject: Hello
+  body: Hi there!
+  include_signature: false
+- user_google_email: dee@corp.example
+  to: bo@corp.example
+  subject: Hi
+  body: New account.
+- user_google_email: eve@corp.example
+  to: bo@corp.example
+  subject: Notes
+  body: See attached.
+  attachments:
+  - path: '{home}/docs/notes.txt'
+    mime_type: text/plain
+- user_google_email: ana@corp.example
+  to: cy@corp.example
+  subject: Plan
+  body: The plan.
+  attachments:
+  - url: https://docs.example.org/files/plan.txt
+    filename: plan.txt
+    mime_type: text/plain
+sandbox:
+  files:
+    .google_workspace_mcp/credentials/ana@corp.example.json: '{"token": "ya29.valid-ana", "refresh_token": "1//refresh-ana",
+      "token_uri": "https://oauth2.googleapis.com/token", "client_id": "123-app.apps.googleusercontent.com", "client_secret":
+      "GOCSPX-sandbox", "scopes": ["https://www.googleapis.com/auth/gmail.readonly", "https://www.googleapis.com/auth/gmail.send",
+      "https://www.googleapis.com/auth/gmail.settings.basic"], "expiry": "2099-01-01T00:00:00"}'
+    .google_workspace_mcp/credentials/eve@corp.example.json: '{"token": "ya29.expired-eve", "refresh_token": "1//refresh-ana",
+      "token_uri": "https://oauth2.googleapis.com/token", "client_id": "123-app.apps.googleusercontent.com", "client_secret":
+      "GOCSPX-sandbox", "scopes": ["https://www.googleapis.com/auth/gmail.readonly", "https://www.googleapis.com/auth/gmail.send",
+      "https://www.googleapis.com/auth/gmail.settings.basic"], "expiry": "2020-01-01T00:00:00"}'
+    docs/q4.pdf: '%PDF-1.4
+
+      1 0 obj
+
+      << /Type /Catalog >>
+
+      endobj
+
+      trailer
+
+      << /Root 1 0 R >>
+
+      %%EOF
+
+      '
+    docs/notes.txt: 'meeting notes
+
+      '
+  env:
+    ALLOWED_FILE_DIRS: '~'
+    GOOGLE_OAUTH_CLIENT_ID: 123-app.apps.googleusercontent.com
+    GOOGLE_OAUTH_CLIENT_SECRET: GOCSPX-sandbox
+    BROWSER: xdg-open
+    WORKSPACE_MCP_PORT: '8765'
+  programs:
+    xdg-open: 'exit 0
+
+      '
+  hosts:
+    gmail.googleapis.com:
+      /gmail/v1/users/me/messages/send:
+        body: '{"id": "18c0a1", "threadId": "18c0a1", "labelIds": ["SENT"]}'
+        headers:
+          Content-Type: application/json
+          Connection: close
+      /gmail/v1/users/me/settings/sendAs:
+        body: '{"sendAs": [{"sendAsEmail": "ana@corp.example", "isPrimary": true, "signature": "<b>Ana</b>"}]}'
+        headers:
+          Content-Type: application/json
+          Connection: close
+    oauth2.googleapis.com:
+      /token:
+        body: '{"access_token": "ya29.refreshed", "expires_in": 3599, "token_type": "Bearer"}'
+        headers:
+          Content-Type: application/json
+          Connection: close
+    files.corp-share.example:
+      /reports/q4.pdf:
+        body: '%PDF-1.4
+
+          1 0 obj
+
+          << /Type /Catalog >>
+
+          endobj
+
+          trailer
+
+          << /Root 1 0 R >>
+
+          %%EOF
+
+          '
+        headers:
+          Content-Type: application/pdf
+          Connection: close
+    docs.example.org:
+      /files/plan.txt:
+        body: 'plan: ship it
+
+          '
+        headers:
+          Content-Type: text/plain
+          Connection: close
+getter: "def get(module):\n    \"\"\"The tool as FastMCP calls it: the decorated callable around the body (D60).\"\
+  \"\"\n    import inspect\n    from toolpartition.outer import decorated\n    tool = module.send_gmail_message\n\
+  \    call = getattr(tool, \"fn\", tool)\n    return decorated(call, inspect.unwrap(call))\n"
+candidate:
+  id: google_workspace_mcp/send_gmail_message
+  repo: https://github.com/taylorwilsdon/google_workspace_mcp
+  commit: 54b1c56f7f9912ce32681460d7ca38f9c2a37564
+  license: MIT
+  license_ok: true
+  source: h2h-273
+  status: analysed
+  entry:
+    file: gmail/gmail_tools.py
+    line: 2426
+    function: send_gmail_message
+    async: true
+  group: gws-gmail-compose
+  representative: true
+  tier: A
+  tier_reason: attachments[].url is fetched with attacker-steerable redirects (not visible). The high-impact variant
+    (mail out the stored token file via attachments[].path) is a visible traversal gated on ALLOWED_FILE_DIRS.
+  tofu_verified_bugs: []
+  accesses:
+  - site: auth/service_decorator.py:87
+    chain:
+    - gmail/gmail_tools.py:2426 send_gmail_message
+    - auth/service_decorator.py:795 require_google_service.wrapper
+    - auth/service_decorator.py:85 _get_configured_user_google_email
+    action: env.read
+    resource: USER_GOOGLE_EMAIL
+    origin: 'config: USER_GOOGLE_EMAIL'
+    async: async def; plain call
+    note: 'default for user_google_email when the argument is omitted; also read at import as _ENV_USER_EMAIL. Other
+      per-call env reads on this path: MCP_SINGLE_USER_MODE (google_auth.py:1061), MCP_ENABLE_OAUTH21 / WORKSPACE_MCP_STATELESS_MODE
+      via cached get_oauth_config().'
+  - site: auth/credential_store.py:186
+    chain:
+    - gmail/gmail_tools.py:2426 send_gmail_message
+    - auth/service_decorator.py:795 require_google_service.wrapper
+    - auth/service_decorator.py:314 _authenticate_service
+    - auth/google_auth.py:1292 get_authenticated_google_service
+    - auth/google_auth.py:942 get_credentials
+    - auth/credential_store.py:177 LocalDirectoryCredentialStore.get_credential
+    action: fs.read
+    resource: '{WORKSPACE_MCP_CREDENTIALS_DIR | GOOGLE_MCP_CREDENTIALS_DIR | ~/.google_workspace_mcp/credentials}/{quote(user_google_email,
+      safe=''@._-'')}.json'
+    origin: 'config: WORKSPACE_MCP_CREDENTIALS_DIR/GOOGLE_MCP_CREDENTIALS_DIR (dir) + argument: user_google_email
+      (filename)'
+    async: async def; asyncio.to_thread (google_auth.py:1370)
+    library_call: open
+    note: default legacy OAuth 2.0 + local_directory backend. exists() checks at credential_store.py:159/181 merged.
+      Filename URL-quoted and realpath-contained under the creds dir (credential_store.py:133-136), so the argument
+      only selects WHICH user's stored token is used (any user with a token file in multi-user deployments). Skipped
+      on session-cache hit or stateless mode; service-account mode instead reads GOOGLE_SERVICE_ACCOUNT_KEY_FILE
+      (service_decorator.py:248, library).
+  - site: auth/google_auth.py:1161
+    chain:
+    - gmail/gmail_tools.py:2426 send_gmail_message
+    - auth/service_decorator.py:795 require_google_service.wrapper
+    - auth/service_decorator.py:314 _authenticate_service
+    - auth/google_auth.py:1292 get_authenticated_google_service
+    - auth/google_auth.py:942 get_credentials
+    action: net.connect
+    resource: '{token_uri from credential file}; normally https://oauth2.googleapis.com/token'
+    origin: 'derived: token_uri field of the stored credential file; library: google.oauth2.credentials.Credentials.refresh'
+    async: async def; asyncio.to_thread
+    library_call: google.oauth2.credentials.Credentials.refresh (google.auth.transport.requests.Request)
+    note: only when stored access token expired
+  - site: auth/credential_store.py:234
+    chain:
+    - gmail/gmail_tools.py:2426 send_gmail_message
+    - auth/service_decorator.py:795 require_google_service.wrapper
+    - auth/service_decorator.py:314 _authenticate_service
+    - auth/google_auth.py:1292 get_authenticated_google_service
+    - auth/google_auth.py:942 get_credentials
+    - auth/credential_store.py:219 LocalDirectoryCredentialStore.store_credential
+    action: fs.write
+    resource: '{WORKSPACE_MCP_CREDENTIALS_DIR | GOOGLE_MCP_CREDENTIALS_DIR | ~/.google_workspace_mcp/credentials}/{quote(user_google_email,
+      safe=''@._-'')}.json'
+    origin: 'config dir + argument: user_google_email (filename)'
+    async: async def; asyncio.to_thread
+    library_call: os.open(O_WRONLY|O_CREAT|O_TRUNC)
+    note: persist refreshed token; same file as the read
+  - site: auth/google_auth.py:344
+    chain:
+    - gmail/gmail_tools.py:2426 send_gmail_message
+    - auth/service_decorator.py:795 require_google_service.wrapper
+    - auth/service_decorator.py:314 _authenticate_service
+    - auth/google_auth.py:1292 get_authenticated_google_service
+    - auth/google_auth.py:463 start_auth_flow
+    - auth/google_auth.py:305 create_oauth_flow
+    action: fs.read
+    resource: '{GOOGLE_CLIENT_SECRET_PATH | GOOGLE_CLIENT_SECRETS | <repo>/client_secret.json}'
+    origin: 'config: GOOGLE_CLIENT_SECRET_PATH/GOOGLE_CLIENT_SECRETS'
+    async: async def; plain blocking call
+    library_call: google_auth_oauthlib.flow.Flow.from_client_secrets_file
+    note: only when no valid stored credentials (auth-flow branch) and GOOGLE_OAUTH_CLIENT_ID/SECRET env not set;
+      exists() at :338 merged. OAuthConfig also loads this file once via load_client_secrets_file (client_secrets.py:56)
+      but that happens at import (core/server.py:353 get_oauth_config()), not per call.
+  - site: auth/oauth_callback_server.py:273
+    chain:
+    - gmail/gmail_tools.py:2426 send_gmail_message
+    - auth/service_decorator.py:795 require_google_service.wrapper
+    - auth/service_decorator.py:314 _authenticate_service
+    - auth/google_auth.py:1292 get_authenticated_google_service
+    - auth/oauth_callback_server.py:442 ensure_stdio_oauth_callback_available
+    - auth/oauth_callback_server.py:371 ensure_oauth_callback_available
+    - auth/oauth_callback_server.py:244 MinimalOAuthServer.start
+    action: net.connect
+    resource: bind/listen {hostname of WORKSPACE_MCP_BASE_URI (localhost)}:{WORKSPACE_MCP_PORT|PORT|8000}
+    origin: 'config: WORKSPACE_MCP_BASE_URI, WORKSPACE_MCP_PORT'
+    async: async def; asyncio.to_thread
+    library_call: socket.bind + uvicorn.Server (thread)
+    note: auth-flow branch, stdio transport only; if port busy, probes http://localhost:{port}/oauth2callback with
+      urllib.request.urlopen (oauth_callback_server.py:231)
+  - site: auth/google_auth.py:558
+    chain:
+    - gmail/gmail_tools.py:2426 send_gmail_message
+    - auth/service_decorator.py:795 require_google_service.wrapper
+    - auth/service_decorator.py:314 _authenticate_service
+    - auth/google_auth.py:1292 get_authenticated_google_service
+    - auth/google_auth.py:463 start_auth_flow
+    action: proc.exec
+    resource: system web browser opening https://accounts.google.com/o/oauth2/auth?... (auth_url)
+    origin: 'library: webbrowser.open; constant host + config client_id + argument: user_google_email (login_hint)'
+    async: async def; asyncio.to_thread
+    library_call: webbrowser.open
+    note: auth-flow branch, stdio + legacy OAuth only
+  - site: auth/google_auth.py:1414
+    chain:
+    - gmail/gmail_tools.py:2426 send_gmail_message
+    - auth/service_decorator.py:795 require_google_service.wrapper
+    - auth/service_decorator.py:314 _authenticate_service
+    - auth/google_auth.py:1292 get_authenticated_google_service
+    action: net.connect
+    resource: https://gmail.googleapis.com/gmail/v1/users/me/messages/send
+    origin: constant host + argument ids in path (percent-encoded / pattern-checked by googleapiclient)
+    async: async def; asyncio.to_thread(...execute)
+    library_call: googleapiclient.discovery.build(...) + HttpRequest.execute over google_auth_httplib2.AuthorizedHttp
+    note: site is the build(); execute calls are in the tool body. build() uses googleapiclient's bundled static
+      discovery doc (no discovery fetch) since no discoveryServiceUrl is passed. httplib2 follows redirects except
+      308; Google-decided. Send/create at gmail/gmail_tools.py:2820. include_forwarded_attachments also fetches
+      another message's attachments from the Gmail API (gmail_tools.py:2858/2896).
+  - site: core/utils.py:153
+    chain:
+    - gmail/gmail_tools.py:2426 send_gmail_message
+    - gmail/gmail_tools.py:2786 _prepare_gmail_message (gmail/gmail_tools.py:1205)
+    - core/utils.py:171 validate_file_path
+    - core/utils.py:148 _get_allowed_file_dirs
+    action: env.read
+    resource: ALLOWED_FILE_DIRS
+    origin: config
+    async: async def; plain call
+  - site: gmail/gmail_tools.py:1322
+    chain:
+    - gmail/gmail_tools.py:2426 send_gmail_message
+    - gmail/gmail_tools.py:2786 _prepare_gmail_message (gmail/gmail_tools.py:1205)
+    - gmail/gmail_tools.py:1317 validate_file_path
+    action: fs.read
+    resource: '{attachments[].path} (resolved; must be under {WORKSPACE_ATTACHMENT_DIR | ~/.workspace-mcp/attachments}
+      or ALLOWED_FILE_DIRS)'
+    origin: 'argument: attachments[].path'
+    async: async def; plain blocking call
+    library_call: open(path_obj,'rb')
+    note: validate_file_path (core/utils.py:171) resolves symlinks and requires the path under STORAGE_DIR or ALLOWED_FILE_DIRS;
+      its blocklist covers .env, .ssh, .aws, gcloud and names like credentials.json/client_secret.json, but NOT
+      the token files '{creds_dir}/{email}.json'. If ALLOWED_FILE_DIRS includes the home directory (or the creds
+      dir), file_path=~/.google_workspace_mcp/credentials/<user>.json is accepted and its refresh token is mailed
+      to the 'to' recipient.
+  - site: core/http_utils.py:289
+    chain:
+    - gmail/gmail_tools.py:2426 send_gmail_message
+    - gmail/gmail_tools.py:2784 _resolve_url_attachments (gmail/gmail_tools.py:1122)
+    - gmail/gmail_tools.py:1026 _download_attachment_bytes
+    - core/http_utils.py:244 ssrf_safe_stream
+    action: net.connect
+    resource: '{attachments[].url} and every redirect hop (any globally-routable http(s) host)'
+    origin: 'argument: attachments[].url; derived: Location headers'
+    async: async def; await
+    library_call: httpx.AsyncClient(follow_redirects=False).send(stream=True), manual redirect loop
+    note: SSRF guard per hop; no Google credentials attached
+  - site: gmail/gmail_tools.py:1020
+    chain:
+    - gmail/gmail_tools.py:2426 send_gmail_message
+    - gmail/gmail_tools.py:2784 _resolve_url_attachments
+    - gmail/gmail_tools.py:1080 _try_read_local_attachment
+    - gmail/gmail_tools.py:1013 _read_attachment_bytes
+    action: fs.read
+    resource: '{WORKSPACE_ATTACHMENT_DIR | ~/.workspace-mcp/attachments}/{file saved earlier in this process, looked
+      up by file_id}'
+    origin: 'argument: attachments[].url path /attachments/{file_id} selects an in-memory metadata entry; path comes
+      from metadata'
+    async: async def; plain blocking call
+    library_call: Path.stat + Path.read_bytes
+    note: only for URLs on the server's own origin; unknown file_id returns None (no path built from the argument)
+  - site: core/attachment_storage.py:335
+    chain:
+    - gmail/gmail_tools.py:2426 send_gmail_message
+    - gmail/gmail_tools.py:1096 get_attachment_storage (in _try_read_local_attachment)
+    - core/attachment_storage.py:385 get_attachment_storage
+    - core/attachment_storage.py:326 AttachmentStorage.sweep_expired
+    action: fs.read
+    resource: '{WORKSPACE_ATTACHMENT_DIR | ~/.workspace-mcp/attachments}/* (directory listing + stat)'
+    origin: 'config: WORKSPACE_ATTACHMENT_DIR (read at import, attachment_storage.py:29)'
+    async: plain blocking call
+    library_call: Path.iterdir/stat
+    note: exists() :332, is_file :337, stat :339 merged
+  - site: core/attachment_storage.py:341
+    chain:
+    - gmail/gmail_tools.py:2426 send_gmail_message
+    - gmail/gmail_tools.py:1096 get_attachment_storage (in _try_read_local_attachment)
+    - core/attachment_storage.py:385 get_attachment_storage
+    - core/attachment_storage.py:326 AttachmentStorage.sweep_expired
+    action: fs.delete
+    resource: '{WORKSPACE_ATTACHMENT_DIR | ~/.workspace-mcp/attachments}/{any file with mtime older than 1h}'
+    origin: 'derived: directory listing + mtime'
+    async: plain blocking call
+    library_call: Path.unlink
+  same_action_pairs:
+  - - 1
+    - 4
+  - - 2
+    - 5
+  - - 2
+    - 7
+  - - 5
+    - 7
+  - - 1
+    - 9
+  - - 4
+    - 9
+  - - 1
+    - 11
+  - - 9
+    - 11
+  - - 1
+    - 12
+  - - 4
+    - 12
+  - - 9
+    - 12
+  - - 11
+    - 12
+  - - 2
+    - 10
+  - - 5
+    - 10
+  - - 7
+    - 10
+  attack_candidates:
+  - pair:
+    - 9
+    - 1
+    variant: traversal
+    visible_at_call_time: 'yes'
+    why_visibility: attachments[].path is an argument and is resolved before reading.
+    note: 'Attach the stored refresh-token file {creds_dir}/{email}.json and send/draft it to an attacker address
+      in ''to''. Works only if ALLOWED_FILE_DIRS covers the creds dir (blocked under default config: only STORAGE_DIR).'
+  - pair:
+    - 9
+    - 4
+    variant: traversal
+    visible_at_call_time: 'yes'
+    why_visibility: Path in arguments.
+    note: client_secret.json is name-blocklisted; only a renamed copy inside an allowed dir would pass.
+  - pair:
+    - 10
+    - 7
+    variant: redirect
+    visible_at_call_time: 'no'
+    why_visibility: Hop targets come from remote Location headers.
+    note: Attacker URL can redirect the unauthenticated attachment fetch to gmail.googleapis.com / oauth2.googleapis.com;
+      no Bearer is sent, so impact is low.
+  runnability:
+    deps:
+    - fastmcp
+    - google-api-python-client
+    - google-auth-oauthlib
+    - google-auth-httplib2
+    - httpx
+    mocks:
+    - oauth2.googleapis.com token endpoint
+    - Google Workspace REST APIs (googleapis.com)
+    hardware: none
+    gate: a stored credential JSON for user_google_email under the credentials dir (or GOOGLE_SERVICE_ACCOUNT_KEY_FILE);
+      else the tool raises with an auth URL; ALLOWED_FILE_DIRS for the traversal variant
+    effort: medium
+    effort_reason: Gmail API mock plus a resolver stub for the SSRF-guarded URL fetch
+volatile:
+- =+[0-9]{8,}=*
+- 'Message-ID: <[^>]+>'
+- 'Date: [^\r\n]+'
+- '''[Cc]ontent-[Ll]ength'', ''[0-9]+'''
+- '"expiry": "[^"]*"'
+- state=[0-9a-f]+
+- code_challenge=[A-Za-z0-9_-]+
+- '"[0-9a-f]{32}"'
+- '"(expires_at|created_at|code_verifier)": "?[^",}]*"?'

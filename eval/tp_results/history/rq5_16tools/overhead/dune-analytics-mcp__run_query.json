@@ -1,0 +1,73 @@
+{
+  "tool": "dune-analytics-mcp/run_query",
+  "examples": 3,
+  "requested_calls": 1000,
+  "budget_seconds": 600.0,
+  "privileged_partitions": 3,
+  "partitions": 10,
+  "rewrite_ms": 36.58681351225823,
+  "calls": {
+    "original": {
+      "n": 1000,
+      "median_ms": 84.20672500506043,
+      "p95_ms": 126.72511505661532,
+      "mean_ms": 84.53556349867722,
+      "failures": 0
+    },
+    "rewritten": {
+      "n": 1000,
+      "median_ms": 84.26687546307221,
+      "p95_ms": 127.24640499800444,
+      "mean_ms": 84.62828749133041,
+      "failures": 0
+    },
+    "toolpartition_uncached": {
+      "n": 1000,
+      "median_ms": 119.20914752408862,
+      "p95_ms": 179.49934001080692,
+      "mean_ms": 119.41712146176724,
+      "failures": 0,
+      "cedar_processes_per_call": 12.011940298507463,
+      "authorizations_per_call": 2.0019900497512437,
+      "cache_hits_per_call": 0.0,
+      "cedarpy_calls_per_call": 0.0,
+      "cedarpy_requests_per_call": 0.0
+    },
+    "toolpartition_cached": {
+      "n": 1000,
+      "median_ms": 85.35501698497683,
+      "p95_ms": 127.97370599582791,
+      "mean_ms": 85.3483897545375,
+      "failures": 0,
+      "cedar_processes_per_call": 0.0,
+      "authorizations_per_call": 0.0,
+      "cache_hits_per_call": 2.0019900497512437,
+      "cedarpy_calls_per_call": 0.0,
+      "cedarpy_requests_per_call": 0.0
+    },
+    "cedarpy_uncached": {
+      "n": 1000,
+      "median_ms": 87.35201650415547,
+      "p95_ms": 131.198552029673,
+      "mean_ms": 87.4146567453281,
+      "failures": 0,
+      "cedar_processes_per_call": 0.0,
+      "authorizations_per_call": 2.0019900497512437,
+      "cache_hits_per_call": 0.0,
+      "cedarpy_calls_per_call": 8.007960199004975,
+      "cedarpy_requests_per_call": 8.007960199004975
+    },
+    "cedarpy_cached": {
+      "n": 1000,
+      "median_ms": 85.33716798410751,
+      "p95_ms": 127.93044600402936,
+      "mean_ms": 85.34298189141555,
+      "failures": 0,
+      "cedar_processes_per_call": 0.0,
+      "authorizations_per_call": 0.0,
+      "cache_hits_per_call": 2.0019900497512437,
+      "cedarpy_calls_per_call": 0.0,
+      "cedarpy_requests_per_call": 0.0
+    }
+  }
+}

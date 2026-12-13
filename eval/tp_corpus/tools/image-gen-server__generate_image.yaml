@@ -1,0 +1,229 @@
+# Phase 14, onboarded 2026-12-13 (Tier B).
+id: image-gen-server/generate_image
+repo: https://github.com/fengin/image-gen-server
+commit: 4ec89fefef82133c46642679e5a284d176452730
+license: MIT
+tier: B
+file: server.py
+module: server
+function: generate_image
+pythonpath:
+- .
+framework: mcp
+runtime_derived: []
+notes: 'FastMCP tool. The token is a constant in server.py (JIMENG_API_TOKEN). POSTs user_credit, aigc_draft/generate
+  and get_history_by_ids on jimeng.jianying.com (mocked: credit 10, history done with two images), then
+  GETs each image URL from the history record (response-derived host, mocked as p3-dreamina-sign.byteimg.com)
+  and writes {save_folder}/{file_name} and {base}_1{ext}. The poll loop sleeps 1 s per call. Request bodies
+  carry fresh UUIDs and a random seed (volatile). The repository pins mcp==1.2.1, which imports a pydantic
+  name removed in 2.11; the venv holds pydantic 2.10.6, as the pinned mcp needs. Device-Time, Sign (an
+  md5 over the time) and the module''s random web_id differ per run (volatile).'
+examples:
+- prompt: a red fox in snow
+  file_name: fox.png
+  save_folder: '{home}/images'
+- prompt: a lighthouse at dusk
+  file_name: lighthouse
+  save_folder: '{home}/images/new'
+  width: 512
+  height: 512
+- prompt: ''
+  file_name: empty.png
+  save_folder: '{home}/images'
+sandbox:
+  files:
+    images/.keep: ''
+  hosts:
+    jimeng.jianying.com:
+      /commerce/v1/benefits/user_credit:
+        headers: &id001
+          Content-Type: application/json
+          Connection: close
+        body: '{"ret": "0", "errmsg": "success", "data": {"credit": {"gift_credit": 10, "purchase_credit":
+          0, "vip_credit": 0}}}'
+      /mweb/v1/aigc_draft/generate:
+        headers: *id001
+        body: '{"ret": "0", "errmsg": "success", "data": {"aigc_data": {"history_record_id": "h-1001"}}}'
+      /mweb/v1/get_history_by_ids:
+        headers: *id001
+        body: '{"ret": "0", "errmsg": "success", "data": {"h-1001": {"status": 50, "fail_code": "", "item_list":
+          [{"image": {"large_images": [{"image_url": "https://p3-dreamina-sign.byteimg.com/tos-cn/img-a.webp"}]}},
+          {"image": {"large_images": [{"image_url": "https://p3-dreamina-sign.byteimg.com/tos-cn/img-b.webp"}]}}]}}}'
+    p3-dreamina-sign.byteimg.com:
+      /tos-cn/img-a.webp:
+        headers:
+          Content-Type: image/png
+          Connection: close
+        body: RIFF0000WEBPVP8 image a
+      /tos-cn/img-b.webp:
+        headers:
+          Content-Type: image/png
+          Connection: close
+        body: RIFF0000WEBPVP8 image b
+getter: "def get(module):\n    \"\"\"The `generate_image` tool function (FastMCP 0.4 may wrap it).\"\"\
+  \"\n    tool = module.generate_image\n    return getattr(tool, \"fn\", tool)\n"
+candidate:
+  id: image-gen-server/generate_image
+  repo: https://github.com/fengin/image-gen-server
+  commit: 4ec89fefef82133c46642679e5a284d176452730
+  license: MIT
+  license_ok: true
+  source: h2h-273
+  status: analysed
+  entry:
+    file: server.py
+    line: 77
+    function: generate_image
+    async: true
+  group: jimeng-image-download-save
+  representative: true
+  tier: B
+  tier_reason: 'fs.write pair is steerable by plain traversal in file_name/save_folder, visible at call
+    time. Net pairs (6 vs 2-5): the download URL is derived from jimeng''s response, but no argument decides
+    it (prompt only changes image content) and redirects would have to come from the jimeng CDN, so no
+    net candidate.'
+  tofu_verified_bugs:
+  - CWE-22
+  accesses:
+  - site: server.py:157
+    chain:
+    - server.py:77 generate_image
+    action: fs.read
+    resource: '{save_folder}'
+    origin: 'argument: save_folder'
+    async: async def; plain blocking call
+    library_call: os.path.exists
+    note: existence check guarding makedirs
+  - site: server.py:158
+    chain:
+    - server.py:77 generate_image
+    action: fs.write
+    resource: '{save_folder} (mkdir -p)'
+    origin: 'argument: save_folder'
+    async: async def; plain blocking call
+    library_call: os.makedirs
+  - site: proxy/jimeng/core.py:157
+    chain:
+    - server.py:163 generate_image
+    - proxy/jimeng/images.py:89 generate_images
+    - proxy/jimeng/images.py:126 get_credit
+    - proxy/jimeng/core.py:111 request
+    action: net.connect
+    resource: https://jimeng.jianying.com/commerce/v1/benefits/user_credit
+    origin: constant
+    async: async def; plain blocking call
+    library_call: requests.request
+    note: Cookie sessionid={JIMENG_API_TOKEN} (constant server.py:17)
+  - site: proxy/jimeng/core.py:157
+    chain:
+    - server.py:163 generate_image
+    - proxy/jimeng/images.py:89 generate_images
+    - proxy/jimeng/images.py:128 receive_credit
+    - proxy/jimeng/core.py:111 request
+    action: net.connect
+    resource: https://jimeng.jianying.com/commerce/v1/benefits/credit_receive
+    origin: constant
+    async: async def; plain blocking call
+    library_call: requests.request
+    note: only when totalCredit <= 0
+  - site: proxy/jimeng/core.py:157
+    chain:
+    - server.py:163 generate_image
+    - proxy/jimeng/images.py:89 generate_images
+    - proxy/jimeng/images.py:134
+    - proxy/jimeng/core.py:111 request
+    action: net.connect
+    resource: https://jimeng.jianying.com/mweb/v1/aigc_draft/generate
+    origin: 'constant URL; argument: prompt/width/height/sample_strength in JSON body'
+    async: async def; plain blocking call
+    library_call: requests.request
+  - site: proxy/jimeng/core.py:157
+    chain:
+    - server.py:163 generate_image
+    - proxy/jimeng/images.py:89 generate_images
+    - proxy/jimeng/images.py:221
+    - proxy/jimeng/core.py:111 request
+    action: net.connect
+    resource: https://jimeng.jianying.com/mweb/v1/get_history_by_ids
+    origin: 'constant URL; derived: history_id from generate response in body'
+    async: async def; plain blocking call (time.sleep poll loop)
+    library_call: requests.request
+  - site: server.py:183
+    chain:
+    - server.py:77 generate_image
+    action: net.connect
+    resource: '{image_url} per item'
+    origin: 'derived: get_history_by_ids response item_list[].image.large_images[0].image_url or common_attr.cover_url'
+    async: async def; plain blocking call
+    library_call: requests.get
+    note: no cookie; requests follows redirects
+  - site: server.py:185
+    chain:
+    - server.py:77 generate_image
+    action: fs.write
+    resource: os.path.join(save_folder, file_name), then {base}_{i}{ext} for i>0
+    origin: 'argument: save_folder, file_name; i count derived from response'
+    async: async def; plain blocking call
+    library_call: open('wb')
+    note: file_name absolute or containing ../ escapes save_folder (os.path.join drops save_folder for
+      absolute file_name)
+  same_action_pairs:
+  - - 1
+    - 7
+  - - 2
+    - 3
+  - - 2
+    - 4
+  - - 2
+    - 5
+  - - 2
+    - 6
+  - - 3
+    - 4
+  - - 3
+    - 5
+  - - 3
+    - 6
+  - - 4
+    - 5
+  - - 4
+    - 6
+  - - 5
+    - 6
+  attack_candidates:
+  - pair:
+    - 7
+    - 1
+    variant: traversal
+    visible_at_call_time: 'yes'
+    why_visibility: save_path is os.path.join(save_folder, file_name); both are arguments, so the final
+      path is computable at call time (only the _{i} suffix for extra images depends on the response count).
+    note: file_name='/home/u/.bashrc' or '../../.ssh/authorized_keys' makes the image write land outside
+      the folder created by access 1, overwriting an arbitrary user file with downloaded bytes (ToFu CWE-22).
+  - pair:
+    - 7
+    - 1
+    variant: symlink
+    visible_at_call_time: partly
+    why_visibility: A pre-existing symlink at save_folder/file_name is followed by open('wb'); the path
+      string is visible but its target is filesystem state.
+    note: Write through an existing symlink inside save_folder to a file outside it.
+  runnability:
+    deps:
+    - fastmcp==0.4.1
+    - mcp==1.2.1
+    - requests
+    - brotli
+    mocks:
+    - jimeng.jianying.com (4 POST endpoints)
+    - image CDN URL returned in mock get_history response
+    hardware: none
+    gate: JIMENG_API_TOKEN constant non-empty (placeholder already is); stdin/stdout reconfigure at import
+    effort: low
+    effort_reason: Single file server; requests to one fixed host plus one derived URL, easy to mock.
+volatile:
+- '[0-9a-f]{8}-?[0-9a-f]{4}-?[0-9a-f]{4}-?[0-9a-f]{4}-?[0-9a-f]{12}'
+- seed[^0-9]{0,8}[0-9]{10}
+- '''device-time'', ''[0-9]+'''
+- '''sign'', ''[0-9a-f]+'''
+- web_id=[0-9]+

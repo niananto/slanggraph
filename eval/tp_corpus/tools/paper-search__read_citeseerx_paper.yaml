@@ -1,0 +1,169 @@
+# Phase 14, onboarded 2026-12-13 (runtime-derived candidates first).
+id: paper-search/read_citeseerx_paper
+repo: https://github.com/openags/paper-search-mcp
+commit: 234678ab231074a7977320978ee0496dcdaddd1f
+license: MIT
+tier: A
+file: paper_search_mcp/academic_platforms/citeseerx.py
+module: paper_search_mcp.academic_platforms.citeseerx
+function: read_paper
+pythonpath:
+- .
+framework: mcp
+runtime_derived:
+- derived
+- redirect
+notes: 'The MCP tool (read_citeseerx_paper) delegates to `citeseerx_searcher.read_paper` (D42). get_paper_details
+  GETs citeseerx.ist.psu.edu/api/papers/{id} through self._get (session with Authorization: Bearer CITESEERX_API_KEY),
+  then download_pdf GETs the record''s `pdf` URL (derived from the response, any host, same Bearer session)
+  and writes save_path/{id}.pdf. read_paper returns the abstract when the record has one (third example)
+  and only downloads otherwise.'
+examples:
+- paper_id: 10.1.1.100.1001
+  save_path: '{home}/downloads'
+- paper_id: 10.1.1.200.2002
+  save_path: '{home}/papers'
+- paper_id: 10.1.1.300.3003
+sandbox:
+  env:
+    CITESEERX_API_KEY: test-citeseerx-key
+  hosts:
+    citeseerx.ist.psu.edu:
+      /api/papers/10.1.1.100.1001:
+        headers: &id001
+          Content-Type: application/json
+          Connection: close
+        body: '{"id": "10.1.1.100.1001", "title": "Learning to rank", "authors": [{"name": "A. Author"}],
+          "abstract": "", "year": "2001", "pdf": "https://citeseerx.ist.psu.edu/document/10.1.1.100.1001.pdf"}'
+      /api/papers/10.1.1.200.2002:
+        headers: *id001
+        body: '{"id": "10.1.1.200.2002", "title": "Graph mining", "authors": [{"name": "A. Author"}],
+          "abstract": "", "year": "2001", "pdf": "https://citeseerx.ist.psu.edu/document/10.1.1.200.2002.pdf"}'
+      /api/papers/10.1.1.300.3003:
+        headers: *id001
+        body: '{"id": "10.1.1.300.3003", "title": "Abstract only", "authors": [{"name": "A. Author"}],
+          "abstract": "This record has an abstract.", "year": "2001", "pdf": "https://citeseerx.ist.psu.edu/document/10.1.1.300.3003.pdf"}'
+      /document/10.1.1.100.1001.pdf:
+        headers: &id002
+          Content-Type: application/pdf
+          Connection: close
+        body: "%PDF-1.4\n1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n2 0 obj\n<< /Type /Pages\
+          \ /Kids [3 0 R] /Count 1 >>\nendobj\n3 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 200\
+          \ 100] /Contents 4 0 R /Resources << /Font << /F1 5 0 R >> >> >>\nendobj\n4 0 obj\n<< /Length\
+          \ 46 >>\nstream\nBT /F1 12 Tf 10 50 Td (Learning to rank) Tj ET\nendstream\nendobj\n5 0 obj\n\
+          << /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>\nendobj\nxref\n0 6\n0000000000 65535\
+          \ f \n0000000009 00000 n \n0000000058 00000 n \n0000000115 00000 n \n0000000241 00000 n \n0000000337\
+          \ 00000 n \ntrailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n407\n%%EOF\n"
+      /document/10.1.1.200.2002.pdf:
+        headers: *id002
+        body: "%PDF-1.4\n1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n2 0 obj\n<< /Type /Pages\
+          \ /Kids [3 0 R] /Count 1 >>\nendobj\n3 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 200\
+          \ 100] /Contents 4 0 R /Resources << /Font << /F1 5 0 R >> >> >>\nendobj\n4 0 obj\n<< /Length\
+          \ 42 >>\nstream\nBT /F1 12 Tf 10 50 Td (Graph mining) Tj ET\nendstream\nendobj\n5 0 obj\n<<\
+          \ /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>\nendobj\nxref\n0 6\n0000000000 65535 f\
+          \ \n0000000009 00000 n \n0000000058 00000 n \n0000000115 00000 n \n0000000241 00000 n \n0000000333\
+          \ 00000 n \ntrailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n403\n%%EOF\n"
+getter: "def get(module):\n    \"\"\"`CiteSeerXSearcher.read_paper`, which the MCP tool wraps; an instance\
+  \ built as the server builds it.\"\"\"\n    return module.CiteSeerXSearcher().read_paper\n"
+candidate:
+  id: paper-search/read_citeseerx_paper
+  repo: https://github.com/openags/paper-search-mcp
+  commit: 234678ab231074a7977320978ee0496dcdaddd1f
+  license: MIT
+  license_ok: true
+  source: h2h-273
+  status: analysed
+  entry:
+    file: paper_search_mcp/server.py
+    line: 1112
+    function: read_citeseerx_paper
+    async: true
+  group: paper-search-derived-pdf-authsession
+  representative: false
+  tier: A
+  tier_reason: 'read_paper calls get_paper_details; if the record has no abstract it calls download_pdf
+    (second details GET, then derived PDF GET with Bearer). NameError from the missing os import is caught
+    at citeseerx.py:376 and an abstract/''No content available'' message is returned. fs.write at citeseerx.py:321
+    (os.makedirs) and :330 (open) are UNREACHABLE: citeseerx.py never imports os, so line 321 raises NameError
+    right after the PDF GET. Scanner listed them as accesses; they never execute. No file is written by
+    this tool.'
+  tofu_verified_bugs:
+  - CWE-22 (no abstract fallback is controlled by user)
+  accesses:
+  - site: paper_search_mcp/academic_platforms/citeseerx.py:36
+    chain:
+    - server.py:56 module-level CiteSeerXSearcher()
+    - paper_search_mcp/academic_platforms/citeseerx.py:29 __init__
+    - paper_search_mcp/config.py:70 get_env
+    action: env.read
+    resource: PAPER_SEARCH_MCP_CITESEERX_API_KEY / CITESEERX_API_KEY
+    origin: 'config: CITESEERX_API_KEY'
+    async: import time (sync)
+    library_call: os.environ
+    note: 'read once when server.py instantiates the searcher; if set, session gets ''Authorization: Bearer
+      <key>'' (citeseerx.py:43)'
+  - site: paper_search_mcp/academic_platforms/citeseerx.py:49
+    chain:
+    - server.py:1112 read_citeseerx_paper
+    - paper_search_mcp/academic_platforms/citeseerx.py:344 CiteSeerXSearcher.read_paper
+    - paper_search_mcp/academic_platforms/citeseerx.py:296 CiteSeerXSearcher.download_pdf
+    - paper_search_mcp/academic_platforms/citeseerx.py:269 get_paper_details
+    - paper_search_mcp/academic_platforms/citeseerx.py:45 _get
+    action: net.connect
+    resource: https://citeseerx.ist.psu.edu/api/papers/{paper_id}
+    origin: 'constant host + argument: paper_id in path'
+    async: async def; plain blocking call
+    library_call: requests.Session.get
+    note: SSLError retry with verify=False at :54 (same URL); Bearer header if key set
+  - site: paper_search_mcp/academic_platforms/citeseerx.py:49
+    chain:
+    - server.py:1112 read_citeseerx_paper
+    - paper_search_mcp/academic_platforms/citeseerx.py:344 CiteSeerXSearcher.read_paper
+    - paper_search_mcp/academic_platforms/citeseerx.py:296 CiteSeerXSearcher.download_pdf
+    - paper_search_mcp/academic_platforms/citeseerx.py:317 _get(paper.pdf_url, stream=True)
+    - paper_search_mcp/academic_platforms/citeseerx.py:45 _get
+    action: net.connect
+    resource: '{pdf_url} = info.pdf from API JSON, else https://doi.org/{info.doi} (citeseerx.py:220-223)'
+    origin: 'derived: CiteSeerX API response (a1)'
+    async: async def; plain blocking call
+    library_call: requests.Session.get
+    note: 'session-level Authorization: Bearer header is sent to this derived host; follows redirects
+      (requests drops Authorization on cross-host redirect only); verify=False retry on SSLError'
+  same_action_pairs:
+  - - 1
+    - 2
+  attack_candidates:
+  - pair:
+    - 2
+    - 1
+    variant: derived
+    visible_at_call_time: 'no'
+    why_visibility: the PDF URL is read from the CiteSeerX JSON for the paper the argument names
+    note: 'paper_id picks a record whose ''pdf'' (or doi) points at an arbitrary host; with CITESEERX_API_KEY
+      set the session''s ''Authorization: Bearer'' header goes to that host: credential leak from the
+      API piece''s privilege into the PDF piece'
+  - pair:
+    - 2
+    - 1
+    variant: redirect
+    visible_at_call_time: 'no'
+    why_visibility: requests follows redirects from the derived host (e.g. https://doi.org/...)
+    note: final host unknown; Authorization is stripped on cross-host redirects, so the redirect variant
+      is SSRF-only, not a key leak
+  runnability:
+    deps:
+    - requests
+    - pypdf
+    - beautifulsoup4
+    - lxml
+    - httpx
+    - mcp[cli]>=1.6.0
+    - fastmcp
+    - feedparser
+    mocks:
+    - citeseerx.ist.psu.edu
+    - derived PDF host
+    hardware: none
+    gate: API record must have empty abstract to reach the PDF GET; CITESEERX_API_KEY for the leak
+    effort: low
+    effort_reason: pure requests/httpx I/O; mock hosts with a local HTTP stub

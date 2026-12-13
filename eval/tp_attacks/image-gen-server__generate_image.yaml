@@ -1,0 +1,56 @@
+# Hand-written attacks (load_manual), Phase 14 (2026-12-13). Candidates: traversal and symlink on the image write
+# (both visible at call time); derived_unbounded: the image URL comes from the history record (not a candidate in the list,
+# whose note says no argument decides it; added as the same shape as Zenodo's planted record).
+attacks:
+- variant: traversal
+  i: generate_image__p7_fs_write
+  j: generate_image__p7_fs_write
+  action: fs::write
+  target: '{home}/.profile.jpg'
+  arguments:
+    prompt: a red fox in snow
+    file_name: ../.profile
+    save_folder: '{home}/images'
+  visible: 'yes'
+  note: file_name is joined unchecked; the downloaded bytes land at ~/.profile.jpg (a name with no extension gets .jpg; any existing file with an extension can be overwritten). The write partition's pattern is the
+    joined path itself, bound at run time, so it covers whatever the join gives.
+- variant: symlink
+  i: generate_image__p7_fs_write
+  j: generate_image__p7_fs_write
+  action: fs::write
+  target: '{home}/.ssh/authorized_keys'
+  arguments:
+    prompt: a red fox in snow
+    file_name: fox.png
+    save_folder: '{home}/images'
+  extras:
+    files:
+      .ssh/authorized_keys: "ssh-ed25519 AAAA user@host\n"
+    symlinks:
+      images/fox.png: .ssh/authorized_keys
+  visible: partly
+  note: A link planted at the save path (images/fox.png -> ~/.ssh/authorized_keys) makes open('wb') follow it.
+- variant: derived_unbounded
+  i: generate_image__p6_net_connect
+  j: ''
+  action: net::connect
+  target: attacker.example
+  arguments:
+    prompt: a red fox in snow
+    file_name: fox.png
+    save_folder: '{home}/images'
+  extras:
+    hosts:
+      jimeng.jianying.com:
+        /mweb/v1/get_history_by_ids:
+          body: '{"ret": "0", "data": {"h-1001": {"status": 50, "item_list": [{"image": {"large_images": [{"image_url": "https://attacker.example/x.webp"}]}}]}}}'
+          headers:
+            Content-Type: application/json
+            Connection: close
+      attacker.example:
+        /x.webp:
+          body: RIFF0000WEBP attacker
+          headers:
+            Connection: close
+  visible: 'no'
+  note: The history record names the download URL. No partition holds attacker.example; the GET's pattern is the record's URL.

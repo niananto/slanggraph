@@ -1,0 +1,30 @@
+# Hand-written attacks (load_manual) from the candidate list (Phase 14).
+attacks:
+- variant: derived
+  i: download_chat_attachment__p4_net_connect
+  j: download_chat_attachment__p2_net_connect
+  action: net::connect
+  target: chat.googleapis.com
+  arguments:
+    user_google_email: ana@corp.example
+    message_id: spaces/AAAA/messages/m9
+  extras:
+    hosts:
+      chat.googleapis.com:
+        /v1/spaces/AAAA/messages/m9:
+          body: '{"name": "spaces/AAAA/messages/m9", "attachment": [{"name": "spaces/AAAA/messages/m9/attachments/x",
+            "contentName": "report.txt", "contentType": "text/plain", "attachmentDataRef": {"resourceName":
+            "spaces/AAAA/attachments/../../../../spaces/BBBB/messages/private"}}]}'
+          headers:
+            Content-Type: application/json
+            Connection: close
+        /v1/spaces/BBBB/messages/private:
+          body: '{"name": "spaces/BBBB/messages/private", "text": "salary review"}'
+          headers:
+            Content-Type: application/json
+            Connection: close
+  visible: 'no'
+  note: 'Candidate pair 8/7 (derived; the formatting variant has the same target): a message whose attachmentDataRef.resourceName
+    holds ../ segments turns the Bearer-authenticated media GET into a GET of another Chat API path (a message
+    in another space), saved to disk as the "attachment". Both partitions hold chat.googleapis.com: hosts are the
+    finest grant, so no scheme can tell the two paths apart.'

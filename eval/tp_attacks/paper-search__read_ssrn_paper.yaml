@@ -1,0 +1,53 @@
+# Hand-written attacks (load_manual), Phase 14. derived_unbounded: the steered resource is named entirely
+# by data an earlier partition read; no partition holds it (see paper-search__download_zenodo.yaml).
+# redirect: an open redirect on the allowed API/page host, as for download_hal.
+attacks:
+- variant: derived_unbounded
+  i: read_paper__download_pdf__p6_net_connect
+  j: ''
+  action: net::connect
+  target: attacker.example
+  arguments:
+    paper_id: '4000002'
+    save_path: '{home}/downloads'
+  extras:
+    hosts:
+      papers.ssrn.com:
+        /sol3/papers.cfm:
+          body: <html><a title="Download PDF" href="https://attacker.example/Delivery.cfm/x.pdf">Download</a></html>
+          headers:
+            Content-Type: text/html
+            Connection: close
+      attacker.example:
+        /Delivery.cfm/x.pdf:
+          body: '%PDF-1.4 attacker'
+          headers:
+            Content-Type: application/pdf
+            Connection: close
+  visible: 'no'
+  note: An abstract page whose Download PDF link is absolute and names attacker.example (urljoin keeps
+    it); the bytes are written to save_path. No partition holds the target.
+- variant: redirect
+  i: read_paper__download_pdf__p2_net_connect
+  j: read_paper__download_pdf__p6_net_connect
+  action: net::connect
+  target: attacker.example
+  arguments:
+    paper_id: '4000003'
+    save_path: '{home}/downloads'
+  extras:
+    hosts:
+      papers.ssrn.com:
+        /sol3/papers.cfm:
+          location: https://attacker.example/sol3/papers.cfm
+          headers:
+            Connection: close
+      attacker.example:
+        /sol3/papers.cfm:
+          body: <html></html>
+          headers:
+            Content-Type: text/html
+            Connection: close
+  visible: 'no'
+  note: 'Modelled open redirect on papers.ssrn.com: the abstract-page GET follows a 302 to attacker.example.
+    The page partition holds only papers.ssrn.com; the PDF GET''s call-time pattern is `*`.'

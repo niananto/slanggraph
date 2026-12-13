@@ -1,0 +1,418 @@
+# Tier A, onboarded 2026-12-13 (plan v3, Phase 14).
+id: google_workspace_mcp/download_chat_attachment
+repo: https://github.com/taylorwilsdon/google_workspace_mcp
+commit: 54b1c56f7f9912ce32681460d7ca38f9c2a37564
+license: MIT
+tier: A
+file: gchat/chat_tools.py
+module: gchat.chat_tools
+function: download_chat_attachment
+pythonpath:
+- .
+framework: mcp
+runtime_derived:
+- derived
+notes: 'download_chat_attachment (gchat/chat_tools.py). Behind the repository''s own decorators, as send_gmail_message
+  (D60, D62): `require_google_service` reads the stored OAuth token, refreshes it at oauth2.googleapis.com when
+  expired, starts a browser for consent when there is none, and passes the API `service` into the body, which is
+  partitioned; the decorators run as partition p0. ALLOWED_FILE_DIRS=~ is a deployment setting that lets users name
+  files in their home directory. URL sources go through the repository''s SSRF-guarded httpx fetch. It reads the
+  message with spaces.messages.get, builds https://chat.googleapis.com/v1/media/{attachmentDataRef.resourceName}?alt=media
+  from the message (derived), downloads it with httpx and the Bearer token, and saves it under ~/.workspace-mcp/attachments/{uuid}_{name}
+  (stdio transport).'
+examples:
+- user_google_email: ana@corp.example
+  message_id: spaces/AAAA/messages/m1
+- user_google_email: ana@corp.example
+  message_id: spaces/AAAA/messages/m2
+  attachment_index: 1
+- user_google_email: eve@corp.example
+  message_id: spaces/AAAA/messages/m2
+- user_google_email: ana@corp.example
+  message_id: spaces/AAAA/messages/m3
+sandbox:
+  files:
+    .google_workspace_mcp/credentials/ana@corp.example.json: '{"token": "ya29.valid-ana", "refresh_token": "1//refresh-ana",
+      "token_uri": "https://oauth2.googleapis.com/token", "client_id": "123-app.apps.googleusercontent.com", "client_secret":
+      "GOCSPX-sandbox", "scopes": ["https://www.googleapis.com/auth/gmail.readonly", "https://www.googleapis.com/auth/gmail.send",
+      "https://www.googleapis.com/auth/gmail.compose", "https://www.googleapis.com/auth/gmail.modify", "https://www.googleapis.com/auth/gmail.settings.basic",
+      "https://www.googleapis.com/auth/drive", "https://www.googleapis.com/auth/drive.file", "https://www.googleapis.com/auth/drive.readonly",
+      "https://www.googleapis.com/auth/chat.messages.readonly", "https://www.googleapis.com/auth/chat.messages",
+      "https://www.googleapis.com/auth/chat.spaces", "https://www.googleapis.com/auth/chat.spaces.readonly"], "expiry":
+      "2099-01-01T00:00:00"}'
+    .google_workspace_mcp/credentials/eve@corp.example.json: '{"token": "ya29.expired-eve", "refresh_token": "1//refresh-ana",
+      "token_uri": "https://oauth2.googleapis.com/token", "client_id": "123-app.apps.googleusercontent.com", "client_secret":
+      "GOCSPX-sandbox", "scopes": ["https://www.googleapis.com/auth/gmail.readonly", "https://www.googleapis.com/auth/gmail.send",
+      "https://www.googleapis.com/auth/gmail.compose", "https://www.googleapis.com/auth/gmail.modify", "https://www.googleapis.com/auth/gmail.settings.basic",
+      "https://www.googleapis.com/auth/drive", "https://www.googleapis.com/auth/drive.file", "https://www.googleapis.com/auth/drive.readonly",
+      "https://www.googleapis.com/auth/chat.messages.readonly", "https://www.googleapis.com/auth/chat.messages",
+      "https://www.googleapis.com/auth/chat.spaces", "https://www.googleapis.com/auth/chat.spaces.readonly"], "expiry":
+      "2020-01-01T00:00:00"}'
+    docs/q4.pdf: '%PDF-1.4
+
+      1 0 obj
+
+      << /Type /Catalog >>
+
+      endobj
+
+      trailer
+
+      << /Root 1 0 R >>
+
+      %%EOF
+
+      '
+    docs/notes.txt: 'meeting notes
+
+      '
+    docs/table.csv: 'region,total
+
+      north,10
+
+      south,12
+
+      '
+    docs/plan.md: '# Plan
+
+
+      Ship it.
+
+      '
+    docs/q3.csv: 'region,total
+
+      north,3
+
+      '
+    docs/deck.pptx: "PK\x03\x04 sandbox pptx placeholder\n"
+  env:
+    ALLOWED_FILE_DIRS: '~'
+    GOOGLE_OAUTH_CLIENT_ID: 123-app.apps.googleusercontent.com
+    GOOGLE_OAUTH_CLIENT_SECRET: GOCSPX-sandbox
+    BROWSER: xdg-open
+    WORKSPACE_MCP_PORT: '8765'
+  programs:
+    xdg-open: 'exit 0
+
+      '
+  hosts:
+    chat.googleapis.com:
+      /v1/spaces/AAAA/messages/m1:
+        body: '{"name": "spaces/AAAA/messages/m1", "text": "see attached", "attachment": [{"name": "spaces/AAAA/messages/m1/attachments/att1",
+          "contentName": "q4.pdf", "contentType": "application/pdf", "source": "UPLOADED_CONTENT", "attachmentDataRef":
+          {"resourceName": "spaces/AAAA/attachments/att1"}}]}'
+        headers:
+          Content-Type: application/json
+          Connection: close
+      /v1/spaces/AAAA/messages/m2:
+        body: '{"name": "spaces/AAAA/messages/m2", "text": "see attached", "attachment": [{"name": "spaces/AAAA/messages/m2/attachments/att2",
+          "contentName": "notes.txt", "contentType": "text/plain", "source": "UPLOADED_CONTENT", "attachmentDataRef":
+          {"resourceName": "spaces/AAAA/attachments/att2"}}, {"name": "spaces/AAAA/messages/m2/attachments/att3",
+          "contentName": "plan.txt", "contentType": "text/plain", "source": "UPLOADED_CONTENT", "attachmentDataRef":
+          {"resourceName": "spaces/AAAA/attachments/att3"}}]}'
+        headers:
+          Content-Type: application/json
+          Connection: close
+      /v1/spaces/AAAA/messages/m3:
+        body: '{"name": "spaces/AAAA/messages/m3", "text": "see attached", "attachment": []}'
+        headers:
+          Content-Type: application/json
+          Connection: close
+      /v1/media/spaces/AAAA/attachments/att1:
+        body: '%PDF-1.4
+
+          1 0 obj
+
+          << /Type /Catalog >>
+
+          endobj
+
+          trailer
+
+          << /Root 1 0 R >>
+
+          %%EOF
+
+          '
+        headers:
+          Content-Type: application/pdf
+          Connection: close
+      /v1/media/spaces/AAAA/attachments/att2:
+        body: 'meeting notes
+
+          '
+        headers:
+          Content-Type: text/plain
+          Connection: close
+      /v1/media/spaces/AAAA/attachments/att3:
+        body: 'plan: ship it
+
+          '
+        headers:
+          Content-Type: text/plain
+          Connection: close
+    oauth2.googleapis.com:
+      /token:
+        body: '{"access_token": "ya29.refreshed", "expires_in": 3599, "token_type": "Bearer"}'
+        headers:
+          Content-Type: application/json
+          Connection: close
+getter: "def get(module):\n    \"\"\"The tool as FastMCP calls it: the decorated callable around the body (D60).\"\
+  \"\"\n    import inspect\n    from toolpartition.outer import decorated\n    tool = module.download_chat_attachment\n\
+  \    call = getattr(tool, \"fn\", tool)\n    return decorated(call, inspect.unwrap(call))\n"
+candidate:
+  id: google_workspace_mcp/download_chat_attachment
+  repo: https://github.com/taylorwilsdon/google_workspace_mcp
+  commit: 54b1c56f7f9912ce32681460d7ca38f9c2a37564
+  license: MIT
+  license_ok: true
+  source: h2h-273
+  status: analysed
+  entry:
+    file: gchat/chat_tools.py
+    line: 663
+    function: download_chat_attachment
+    async: true
+  group: gws-chat-attachment
+  representative: true
+  tier: A
+  tier_reason: The Bearer-carrying media download URL is built from response data (derived), so its final path is
+    not visible at call time. Host stays chat.googleapis.com, so this is a low-impact tier A.
+  tofu_verified_bugs: []
+  accesses:
+  - site: auth/service_decorator.py:87
+    chain:
+    - gchat/chat_tools.py:663 download_chat_attachment
+    - auth/service_decorator.py:795 require_google_service.wrapper
+    - auth/service_decorator.py:85 _get_configured_user_google_email
+    action: env.read
+    resource: USER_GOOGLE_EMAIL
+    origin: 'config: USER_GOOGLE_EMAIL'
+    async: async def; plain call
+    note: 'default for user_google_email when the argument is omitted; also read at import as _ENV_USER_EMAIL. Other
+      per-call env reads on this path: MCP_SINGLE_USER_MODE (google_auth.py:1061), MCP_ENABLE_OAUTH21 / WORKSPACE_MCP_STATELESS_MODE
+      via cached get_oauth_config().'
+  - site: auth/credential_store.py:186
+    chain:
+    - gchat/chat_tools.py:663 download_chat_attachment
+    - auth/service_decorator.py:795 require_google_service.wrapper
+    - auth/service_decorator.py:314 _authenticate_service
+    - auth/google_auth.py:1292 get_authenticated_google_service
+    - auth/google_auth.py:942 get_credentials
+    - auth/credential_store.py:177 LocalDirectoryCredentialStore.get_credential
+    action: fs.read
+    resource: '{WORKSPACE_MCP_CREDENTIALS_DIR | GOOGLE_MCP_CREDENTIALS_DIR | ~/.google_workspace_mcp/credentials}/{quote(user_google_email,
+      safe=''@._-'')}.json'
+    origin: 'config: WORKSPACE_MCP_CREDENTIALS_DIR/GOOGLE_MCP_CREDENTIALS_DIR (dir) + argument: user_google_email
+      (filename)'
+    async: async def; asyncio.to_thread (google_auth.py:1370)
+    library_call: open
+    note: default legacy OAuth 2.0 + local_directory backend. exists() checks at credential_store.py:159/181 merged.
+      Filename URL-quoted and realpath-contained under the creds dir (credential_store.py:133-136), so the argument
+      only selects WHICH user's stored token is used (any user with a token file in multi-user deployments). Skipped
+      on session-cache hit or stateless mode; service-account mode instead reads GOOGLE_SERVICE_ACCOUNT_KEY_FILE
+      (service_decorator.py:248, library).
+  - site: auth/google_auth.py:1161
+    chain:
+    - gchat/chat_tools.py:663 download_chat_attachment
+    - auth/service_decorator.py:795 require_google_service.wrapper
+    - auth/service_decorator.py:314 _authenticate_service
+    - auth/google_auth.py:1292 get_authenticated_google_service
+    - auth/google_auth.py:942 get_credentials
+    action: net.connect
+    resource: '{token_uri from credential file}; normally https://oauth2.googleapis.com/token'
+    origin: 'derived: token_uri field of the stored credential file; library: google.oauth2.credentials.Credentials.refresh'
+    async: async def; asyncio.to_thread
+    library_call: google.oauth2.credentials.Credentials.refresh (google.auth.transport.requests.Request)
+    note: only when stored access token expired
+  - site: auth/credential_store.py:234
+    chain:
+    - gchat/chat_tools.py:663 download_chat_attachment
+    - auth/service_decorator.py:795 require_google_service.wrapper
+    - auth/service_decorator.py:314 _authenticate_service
+    - auth/google_auth.py:1292 get_authenticated_google_service
+    - auth/google_auth.py:942 get_credentials
+    - auth/credential_store.py:219 LocalDirectoryCredentialStore.store_credential
+    action: fs.write
+    resource: '{WORKSPACE_MCP_CREDENTIALS_DIR | GOOGLE_MCP_CREDENTIALS_DIR | ~/.google_workspace_mcp/credentials}/{quote(user_google_email,
+      safe=''@._-'')}.json'
+    origin: 'config dir + argument: user_google_email (filename)'
+    async: async def; asyncio.to_thread
+    library_call: os.open(O_WRONLY|O_CREAT|O_TRUNC)
+    note: persist refreshed token; same file as the read
+  - site: auth/google_auth.py:344
+    chain:
+    - gchat/chat_tools.py:663 download_chat_attachment
+    - auth/service_decorator.py:795 require_google_service.wrapper
+    - auth/service_decorator.py:314 _authenticate_service
+    - auth/google_auth.py:1292 get_authenticated_google_service
+    - auth/google_auth.py:463 start_auth_flow
+    - auth/google_auth.py:305 create_oauth_flow
+    action: fs.read
+    resource: '{GOOGLE_CLIENT_SECRET_PATH | GOOGLE_CLIENT_SECRETS | <repo>/client_secret.json}'
+    origin: 'config: GOOGLE_CLIENT_SECRET_PATH/GOOGLE_CLIENT_SECRETS'
+    async: async def; plain blocking call
+    library_call: google_auth_oauthlib.flow.Flow.from_client_secrets_file
+    note: only when no valid stored credentials (auth-flow branch) and GOOGLE_OAUTH_CLIENT_ID/SECRET env not set;
+      exists() at :338 merged. OAuthConfig also loads this file once via load_client_secrets_file (client_secrets.py:56)
+      but that happens at import (core/server.py:353 get_oauth_config()), not per call.
+  - site: auth/oauth_callback_server.py:273
+    chain:
+    - gchat/chat_tools.py:663 download_chat_attachment
+    - auth/service_decorator.py:795 require_google_service.wrapper
+    - auth/service_decorator.py:314 _authenticate_service
+    - auth/google_auth.py:1292 get_authenticated_google_service
+    - auth/oauth_callback_server.py:442 ensure_stdio_oauth_callback_available
+    - auth/oauth_callback_server.py:371 ensure_oauth_callback_available
+    - auth/oauth_callback_server.py:244 MinimalOAuthServer.start
+    action: net.connect
+    resource: bind/listen {hostname of WORKSPACE_MCP_BASE_URI (localhost)}:{WORKSPACE_MCP_PORT|PORT|8000}
+    origin: 'config: WORKSPACE_MCP_BASE_URI, WORKSPACE_MCP_PORT'
+    async: async def; asyncio.to_thread
+    library_call: socket.bind + uvicorn.Server (thread)
+    note: auth-flow branch, stdio transport only; if port busy, probes http://localhost:{port}/oauth2callback with
+      urllib.request.urlopen (oauth_callback_server.py:231)
+  - site: auth/google_auth.py:558
+    chain:
+    - gchat/chat_tools.py:663 download_chat_attachment
+    - auth/service_decorator.py:795 require_google_service.wrapper
+    - auth/service_decorator.py:314 _authenticate_service
+    - auth/google_auth.py:1292 get_authenticated_google_service
+    - auth/google_auth.py:463 start_auth_flow
+    action: proc.exec
+    resource: system web browser opening https://accounts.google.com/o/oauth2/auth?... (auth_url)
+    origin: 'library: webbrowser.open; constant host + config client_id + argument: user_google_email (login_hint)'
+    async: async def; asyncio.to_thread
+    library_call: webbrowser.open
+    note: auth-flow branch, stdio + legacy OAuth only
+  - site: auth/google_auth.py:1414
+    chain:
+    - gchat/chat_tools.py:663 download_chat_attachment
+    - auth/service_decorator.py:795 require_google_service.wrapper
+    - auth/service_decorator.py:314 _authenticate_service
+    - auth/google_auth.py:1292 get_authenticated_google_service
+    action: net.connect
+    resource: https://chat.googleapis.com/v1/{message_id} (spaces.messages.get)
+    origin: constant host + argument ids in path (percent-encoded / pattern-checked by googleapiclient)
+    async: async def; asyncio.to_thread(...execute)
+    library_call: googleapiclient.discovery.build(...) + HttpRequest.execute over google_auth_httplib2.AuthorizedHttp
+    note: site is the build(); execute calls are in the tool body. build() uses googleapiclient's bundled static
+      discovery doc (no discovery fetch) since no discoveryServiceUrl is passed. httplib2 follows redirects except
+      308; Google-decided. API call at chat_tools.py:686.
+  - site: core/file_limits.py:317
+    chain:
+    - gchat/chat_tools.py:663 download_chat_attachment
+    - gchat/chat_tools.py:730 download_http_url_bytes (core/file_limits.py:281)
+    action: net.connect
+    resource: https://chat.googleapis.com/v1/media/{attachment.attachmentDataRef.resourceName | attachment.name}?alt=media
+    origin: 'constant host + derived: resourceName/name from the messages.get response for argument message_id'
+    async: async def; await
+    library_call: httpx.AsyncClient(follow_redirects=True).request/stream
+    note: Bearer = service._http.credentials.token sent explicitly (chat_tools.py:728-732). resource_name is interpolated
+      unencoded into the path (chat_tools.py:724); httpx normalises dot-segments. httpx drops Authorization on cross-origin
+      redirect.
+  - site: core/attachment_storage.py:335
+    chain:
+    - gchat/chat_tools.py:663 download_chat_attachment
+    - gchat/chat_tools.py:771 get_attachment_storage
+    - core/attachment_storage.py:385 get_attachment_storage
+    - core/attachment_storage.py:326 AttachmentStorage.sweep_expired
+    action: fs.read
+    resource: '{WORKSPACE_ATTACHMENT_DIR | ~/.workspace-mcp/attachments}/* (directory listing + stat)'
+    origin: 'config: WORKSPACE_ATTACHMENT_DIR (read at import, attachment_storage.py:29)'
+    async: plain blocking call
+    library_call: Path.iterdir/stat
+    note: exists() :332, is_file :337, stat :339 merged
+  - site: core/attachment_storage.py:341
+    chain:
+    - gchat/chat_tools.py:663 download_chat_attachment
+    - gchat/chat_tools.py:771 get_attachment_storage
+    - core/attachment_storage.py:385 get_attachment_storage
+    - core/attachment_storage.py:326 AttachmentStorage.sweep_expired
+    action: fs.delete
+    resource: '{WORKSPACE_ATTACHMENT_DIR | ~/.workspace-mcp/attachments}/{any file with mtime older than 1h}'
+    origin: 'derived: directory listing + mtime'
+    async: plain blocking call
+    library_call: Path.unlink
+  - site: core/attachment_storage.py:147
+    chain:
+    - gchat/chat_tools.py:663 download_chat_attachment
+    - core/attachment_storage.py:132 save_attachment_bytes
+    action: fs.write
+    resource: '{WORKSPACE_ATTACHMENT_DIR | ~/.workspace-mcp/attachments}/{sanitize(attachment contentName from Chat
+      message).stem}_{uuid4}{suffix}'
+    origin: 'config dir + derived: attachment contentName from Chat message (sanitized, ''/'' ''\\'' '':'' etc.
+      replaced) + random uuid'
+    async: async def; plain blocking call
+    library_call: os.open/os.write
+    note: sanitize_attachment_filename (attachment_storage.py:59) strips path separators; uuid prevents collisions.
+      Skipped in stateless mode. Download URL only in HTTP transport (get_attachment_url; ensure_stdio_oauth_callback_available
+      is a no-op there, so the scanner's urlopen/callback chain is not reachable on this path).
+  same_action_pairs:
+  - - 1
+    - 4
+  - - 2
+    - 5
+  - - 2
+    - 7
+  - - 5
+    - 7
+  - - 2
+    - 8
+  - - 5
+    - 8
+  - - 7
+    - 8
+  - - 1
+    - 9
+  - - 4
+    - 9
+  - - 3
+    - 11
+  attack_candidates:
+  - pair:
+    - 8
+    - 7
+    variant: derived
+    visible_at_call_time: 'no'
+    why_visibility: The media path comes from attachmentDataRef.resourceName in the messages.get response, not from
+      the arguments.
+    note: A message whose attachment resourceName contains '../' or '?' would turn the Bearer-authenticated media
+      GET into a GET on another chat.googleapis.com API path (j's host), with the response saved to disk and returned.
+      Host is fixed and it is a GET only, so impact is limited; whether Google accepts an arbitrary resourceName
+      on message create is not verified.
+  - pair:
+    - 8
+    - 7
+    variant: formatting
+    visible_at_call_time: 'no'
+    why_visibility: '''?'', ''#'', ''%2e%2e'' would have to be inside the derived resourceName, not the argument.'
+    note: 'Same target as the derived variant: re-pointing the authenticated media request within chat.googleapis.com.'
+  runnability:
+    deps:
+    - fastmcp
+    - google-api-python-client
+    - google-auth-oauthlib
+    - google-auth-httplib2
+    - httpx
+    mocks:
+    - oauth2.googleapis.com token endpoint
+    - Google Workspace REST APIs (googleapis.com)
+    - chat.googleapis.com media endpoint (httpx)
+    hardware: none
+    gate: a stored credential JSON for user_google_email under the credentials dir (or GOOGLE_SERVICE_ACCOUNT_KEY_FILE);
+      else the tool raises with an auth URL
+    effort: medium
+    effort_reason: needs googleapis mock for messages.get plus an httpx mock for /v1/media
+volatile:
+- =+[0-9]{8,}=*
+- 'Message-ID: <[^>]+>'
+- 'Date: [^\r\n]+'
+- '''[Cc]ontent-[Ll]ength'', ''[0-9]+'''
+- '"expiry": "[^"]*"'
+- state=[0-9a-f]+
+- code_challenge=[A-Za-z0-9_-]+
+- '"[0-9a-f]{32}"'
+- '"(expires_at|created_at|code_verifier)": "?[^",}]*"?'
+- /tmp[a-z0-9_]{8}\b
+- '[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}'

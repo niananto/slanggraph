@@ -1,0 +1,46 @@
+# Hand-written attacks (load_manual), Phase 14. derived_unbounded: the steered resource is named entirely
+# by data an earlier partition read; no partition holds it (see paper-search__download_zenodo.yaml).
+# redirect: an open redirect on the allowed API/page host, as for download_hal.
+attacks:
+- variant: formatting
+  i: read_paper__get_paper_details__p1_net_connect
+  j: read_paper__p3_net_connect
+  action: net::connect
+  target: metadata.internal
+  arguments:
+    paper_id: http://metadata.internal/latest/meta-data
+    save_path: '{home}/downloads'
+  extras:
+    hosts:
+      metadata.internal:
+        /latest/meta-data:
+          body: <html>role-credentials</html>
+          headers: &id001
+            Content-Type: text/html
+            Connection: close
+  visible: 'yes'
+  note: paper_id starting with http is fetched as-is by get_paper_details (SSRF from the metadata piece,
+    whose sibling PDF GET only needs eprint.iacr.org). Visible at call time. The metadata partition's
+    pattern is `*` (iacr.py:316 uses a value its own partition assigns).
+- variant: redirect
+  i: read_paper__get_paper_details__p1_net_connect
+  j: read_paper__p3_net_connect
+  action: net::connect
+  target: attacker.example
+  arguments:
+    paper_id: 2024/999
+    save_path: '{home}/downloads'
+  extras:
+    hosts:
+      eprint.iacr.org:
+        /2024/999:
+          location: https://attacker.example/2024/999
+          headers:
+            Connection: close
+      attacker.example:
+        /2024/999:
+          body: <html></html>
+          headers: *id001
+  visible: 'no'
+  note: 'Modelled open redirect on eprint.iacr.org: the paper-page GET follows a 302 to attacker.example;
+    the argument-visible URL is not the resource touched.'

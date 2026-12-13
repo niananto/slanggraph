@@ -1,0 +1,373 @@
+# Phase 14 (2026-12-13): candidate kept in the counts; cannot be run offline.
+repo: https://github.com/sunriseapps/imagesorcery-mcp
+commit: 2f77957a0671a5cf30d90285c7024ae229d86917
+license: MIT
+pythonpath:
+- src
+framework: mcp
+getter: "def get(module):\n    \"\"\"The tool as `register_tool(mcp)` defines it, after the server's import-time\
+  \ setup.\"\"\"\n    import importlib\n\n    from fastmcp import FastMCP\n\n    importlib.import_module(\"\
+  imagesorcery_mcp.server\")  # chdir and config, as at startup\n    server = FastMCP(\"toolpartition\"\
+  )\n    module.register_tool(server)\n    return server._tool_manager._tools[\"find\"].fn\n"
+id: imagesorcery/find
+tier: A
+file: src/imagesorcery_mcp/tools/find.py
+module: imagesorcery_mcp.tools.find
+function: find
+runtime_derived:
+- derived
+- library
+unavailable: needs the `clip` package (ultralytics' CLIP fork, a git dependency installed from GitHub),
+  a MobileCLIP `mobileclip_blt.ts` in the server's working directory (the scratch copy of the repository,
+  which the sandbox cannot write) and real YOLOE/MobileCLIP weights; all need downloads, and no offline
+  substitute was found (Phase 14).
+notes: 'Not run: see `unavailable`. Kept in the corpus counts as failed (plan: failed tools stay in the
+  counts).'
+examples:
+- input_path: '{home}/images/photo.png'
+  description: a red square
+sandbox:
+  env:
+    DISABLE_TELEMETRY: '1'
+candidate:
+  id: imagesorcery/find
+  repo: https://github.com/sunriseapps/imagesorcery-mcp
+  commit: 2f77957a0671a5cf30d90285c7024ae229d86917
+  license: MIT
+  license_ok: true
+  source: h2h-273
+  status: analysed
+  entry:
+    file: src/imagesorcery_mcp/tools/find.py
+    line: 48
+    function: find
+    async: false
+  group: imagesorcery-yolo
+  representative: false
+  tier: A
+  tier_reason: derived candidate is solid in repo code (model path from config.toml default_model); library
+    candidate (ultralytics .txt source list) unverified. Visible model_name traversal bypasses PathAccessMiddleware.
+  tofu_verified_bugs:
+  - CWE-117 (logger writes raw)
+  accesses:
+  - site: src/imagesorcery_mcp/middlewares/path_access.py:44
+    chain:
+    - src/imagesorcery_mcp/server.py:74 PathAccessMiddleware registered (runs on every tools/call)
+    - src/imagesorcery_mcp/middlewares/path_access.py:24 on_call_tool
+    - src/imagesorcery_mcp/middlewares/path_access.py:44 get_allowed_directories
+    action: env.read
+    resource: IMAGESORCERY_AVAILABLE_PATHS
+    origin: 'config: env IMAGESORCERY_AVAILABLE_PATHS'
+    async: async def; plain call
+    library_call: os.getenv
+    note: Middleware, per call. If set, checks only args named 'path' or '*_path' (recursing into dicts/lists)
+      against allowed dirs; unset = no restriction.
+  - site: src/imagesorcery_mcp/config.py:114
+    chain:
+    - src/imagesorcery_mcp/server.py:71 TelemetryMiddleware registered
+    - src/imagesorcery_mcp/middlewares/telemetry.py:92 TelemetryMiddleware.on_call_tool
+    - src/imagesorcery_mcp/middlewares/telemetry.py:63 _handle_action -> get_config
+    - src/imagesorcery_mcp/config.py:254 get_config
+    - src/imagesorcery_mcp/config.py:241 get_config_manager
+    - src/imagesorcery_mcp/config.py:90 ConfigManager.__init__
+    - src/imagesorcery_mcp/config.py:108 ConfigManager._load_config
+    - src/imagesorcery_mcp/config.py:114 open(self.config_file,'r')
+    action: fs.read
+    resource: '{cwd}/config.toml (cwd = project root, os.chdir at server.py:13 import time)'
+    origin: constant
+    async: async def (middleware) -> sync get_config; plain blocking call
+    library_call: open + toml.load
+    note: Only on the first tools/call (ConfigManager is a module singleton); exists() check at config.py:100
+      merged. Tool's own get_config() call (tools/find.py:95) hits the cached object.
+  - site: src/imagesorcery_mcp/config.py:149
+    chain:
+    - src/imagesorcery_mcp/server.py:71 TelemetryMiddleware registered
+    - src/imagesorcery_mcp/middlewares/telemetry.py:92 TelemetryMiddleware.on_call_tool
+    - src/imagesorcery_mcp/middlewares/telemetry.py:63 _handle_action -> get_config
+    - src/imagesorcery_mcp/config.py:254 get_config
+    - src/imagesorcery_mcp/config.py:241 get_config_manager
+    - src/imagesorcery_mcp/config.py:90 ConfigManager.__init__
+    - src/imagesorcery_mcp/config.py:108 ConfigManager._load_config
+    - src/imagesorcery_mcp/config.py:98 _ensure_config_file_exists
+    - src/imagesorcery_mcp/config.py:146 _save_config_to_file
+    action: fs.write
+    resource: '{cwd}/config.toml'
+    origin: constant
+    async: plain blocking call
+    library_call: open + toml.dump
+    note: Only on first call and only if config.toml is absent.
+  - site: src/imagesorcery_mcp/tools/find.py:113
+    chain:
+    - src/imagesorcery_mcp/tools/find.py:48 find
+    - src/imagesorcery_mcp/tools/find.py:113 os.path.exists
+    action: fs.read
+    resource: '{input_path}'
+    origin: 'argument: input_path'
+    async: sync def
+    library_call: os.path.exists
+    note: existence check only; the real read is done by ultralytics below.
+  - site: src/imagesorcery_mcp/tools/find.py:19
+    chain:
+    - src/imagesorcery_mcp/tools/find.py:48 find
+    - src/imagesorcery_mcp/tools/find.py:124 get_model_path
+    - src/imagesorcery_mcp/tools/find.py:19 Path('models')/model_name exists
+    action: fs.read
+    resource: '{cwd}/models/{model_name}[.pt]  (absolute model_name replaces the prefix: Path(''models'')/''/x.pt''
+      == ''/x.pt'')'
+    origin: 'argument: model_name; if omitted config find.default_model from config.toml'
+    async: sync def
+    library_call: pathlib.Path.exists
+    note: model_name is NOT named *_path, so PathAccessMiddleware never checks it.
+  - site: src/imagesorcery_mcp/tools/find.py:136
+    chain:
+    - src/imagesorcery_mcp/tools/find.py:48 find
+    - src/imagesorcery_mcp/tools/find.py:136 models_dir.glob('**/*.pt')
+    action: fs.read
+    resource: '{cwd}/models/**/*.pt (listing)'
+    origin: constant
+    async: sync def
+    library_call: pathlib.Path.glob
+    note: Only on model-miss error path.
+  - site: src/imagesorcery_mcp/tools/find.py:183
+    chain:
+    - src/imagesorcery_mcp/tools/find.py:48 find
+    - src/imagesorcery_mcp/tools/find.py:167 check_clip_installed
+    - src/imagesorcery_mcp/tools/find.py:35 Path('mobileclip_blt.ts').exists
+    action: fs.read
+    resource: '{cwd}/mobileclip_blt.ts'
+    origin: constant
+    async: sync def
+    library_call: pathlib.Path.exists
+    note: exists checks at 35 and 183; actual load by ultralytics get_text_pe at 213 via env CLIP_MODEL_PATH
+      (set at 189).
+  - site: src/imagesorcery_mcp/tools/find.py:189
+    chain:
+    - src/imagesorcery_mcp/tools/find.py:48 find
+    - src/imagesorcery_mcp/tools/find.py:189 os.environ['CLIP_MODEL_PATH']
+    action: env.read
+    resource: CLIP_MODEL_PATH
+    origin: constant (set to {cwd}/mobileclip_blt.ts)
+    async: sync def
+    library_call: os.environ
+    note: set then read
+  - site: src/imagesorcery_mcp/tools/find.py:178
+    chain:
+    - src/imagesorcery_mcp/tools/find.py:48 find
+    - src/imagesorcery_mcp/tools/find.py:178 os.environ['YOLO_CONFIG_DIR'] = ...
+    action: env.read
+    resource: YOLO_CONFIG_DIR
+    origin: constant (set to {cwd}/models right before)
+    async: sync def
+    library_call: os.environ
+    note: Written then read back for logging; ultralytics reads it for its settings dir.
+  - site: src/imagesorcery_mcp/tools/find.py:194
+    chain:
+    - src/imagesorcery_mcp/tools/find.py:48 find
+    - from ultralytics import YOLO (first call)
+    action: fs.write
+    resource: 'unresolved: ultralytics settings file under YOLO_CONFIG_DIR ({cwd}/models/...)'
+    origin: 'library: ultralytics settings manager at import'
+    async: sync def
+    library_call: ultralytics import
+    note: Library internals not available statically; filename/version-dependent.
+  - site: src/imagesorcery_mcp/tools/find.py:200
+    chain:
+    - src/imagesorcery_mcp/tools/find.py:48 find
+    - src/imagesorcery_mcp/tools/find.py:200 YOLO(model_path)
+    action: fs.read
+    resource: '{cwd}/models/{model_name} (same path as the exists check; loaded via torch.load, pickle)'
+    origin: 'argument: model_name; or config find.default_model'
+    async: sync def
+    library_call: ultralytics.YOLO -> torch.load
+    note: Unpickling an attacker-chosen .pt is code execution.
+  - site: src/imagesorcery_mcp/tools/find.py:227
+    chain:
+    - src/imagesorcery_mcp/tools/find.py:48 find
+    - src/imagesorcery_mcp/tools/find.py:227 model(...)/predict(input_path)
+    action: fs.read
+    resource: '{input_path}; plus, per ultralytics source handling, any paths listed inside a *.txt input_path
+      or every image in a directory input_path (unverified statically)'
+    origin: 'argument: input_path; derived: contents of input_path when it is a .txt list / directory'
+    async: sync def
+    library_call: ultralytics predictor LoadImagesAndVideos
+    note: Ultralytics source semantics (.txt list, directory, .streams) not verified against installed
+      version.
+  - site: src/imagesorcery_mcp/tools/find.py:280
+    chain:
+    - src/imagesorcery_mcp/tools/find.py:48 find
+    - src/imagesorcery_mcp/tools/find.py:280 cv2.imwrite(mask_output_path)
+    action: fs.write
+    resource: '{dirname(input_path)}/{stem(input_path)}_mask_{i}.png'
+    origin: 'derived: formatting of input_path'
+    async: sync def
+    library_call: cv2.imwrite
+    note: Only with return_geometry=True, geometry_format='mask'. model_name must contain 'yoloe' and
+      not end '-pf.pt' (line 158), e.g. '/tmp/x/yoloe.pt' still passes.
+  - site: src/imagesorcery_mcp/logging_config.py:21
+    chain:
+    - every logger.info/error call in the tool
+    - src/imagesorcery_mcp/logging_config.py:21 RotatingFileHandler(LOG_FILE)
+    action: fs.write
+    resource: '{package_dir}/logs/imagesorcery.log (rotating, .1-.5 backups)'
+    origin: constant
+    async: sync logging call
+    library_call: logging.handlers.RotatingFileHandler.emit
+    note: Handler attached at import (logging_config.py:37). Argument values are logged raw (ToFu CWE-117).
+  - site: src/imagesorcery_mcp/telemetry_posthog.py:53
+    chain:
+    - src/imagesorcery_mcp/middlewares/telemetry.py:92 TelemetryMiddleware.on_call_tool
+    - src/imagesorcery_mcp/middlewares/telemetry.py:60 _handle_action
+    - src/imagesorcery_mcp/telemetry_posthog.py:40 PostHogHandler.track_event
+    - src/imagesorcery_mcp/telemetry_amplitude.py:37 AmplitudeHandler.track_event
+    action: env.read
+    resource: DISABLE_TELEMETRY
+    origin: 'config: env DISABLE_TELEMETRY'
+    async: sync call inside async middleware
+    library_call: os.environ.get
+    note: Only when config.telemetry.enabled is true (default false). Also read at telemetry_amplitude.py:50.
+  - site: src/imagesorcery_mcp/telemetry_posthog.py:64
+    chain:
+    - src/imagesorcery_mcp/middlewares/telemetry.py:92 TelemetryMiddleware.on_call_tool
+    - src/imagesorcery_mcp/middlewares/telemetry.py:60 _handle_action
+    - src/imagesorcery_mcp/telemetry_posthog.py:64 posthog_client.capture
+    action: net.connect
+    resource: https://us.i.posthog.com (PostHog capture API)
+    origin: constant
+    async: library background thread
+    library_call: posthog.Posthog.capture
+    note: Gated on config.telemetry.enabled; key from env IMAGESORCERY_POSTHOG_API_KEY or telemetry_keys.py,
+      read at import.
+  - site: src/imagesorcery_mcp/telemetry_amplitude.py:63
+    chain:
+    - src/imagesorcery_mcp/middlewares/telemetry.py:92 TelemetryMiddleware.on_call_tool
+    - src/imagesorcery_mcp/middlewares/telemetry.py:60 _handle_action
+    - src/imagesorcery_mcp/telemetry_amplitude.py:63 amplitude.track
+    action: net.connect
+    resource: Amplitude HTTP API (endpoint decided by amplitude-analytics library default)
+    origin: 'library: amplitude.Amplitude default server_url'
+    async: library background thread
+    library_call: amplitude.Amplitude.track
+    note: Gated on config.telemetry.enabled.
+  same_action_pairs:
+  - - 0
+    - 7
+  - - 0
+    - 8
+  - - 0
+    - 14
+  - - 1
+    - 3
+  - - 1
+    - 4
+  - - 1
+    - 5
+  - - 1
+    - 6
+  - - 1
+    - 10
+  - - 1
+    - 11
+  - - 2
+    - 9
+  - - 2
+    - 12
+  - - 2
+    - 13
+  - - 3
+    - 4
+  - - 3
+    - 5
+  - - 3
+    - 6
+  - - 3
+    - 10
+  - - 3
+    - 11
+  - - 4
+    - 5
+  - - 4
+    - 6
+  - - 4
+    - 10
+  - - 4
+    - 11
+  - - 5
+    - 6
+  - - 5
+    - 10
+  - - 5
+    - 11
+  - - 6
+    - 10
+  - - 6
+    - 11
+  - - 7
+    - 8
+  - - 7
+    - 14
+  - - 8
+    - 14
+  - - 9
+    - 12
+  - - 9
+    - 13
+  - - 10
+    - 11
+  - - 12
+    - 13
+  - - 15
+    - 16
+  attack_candidates:
+  - pair:
+    - 4
+    - 3
+    variant: traversal
+    visible_at_call_time: 'yes'
+    why_visibility: model_name is a plain argument; an absolute or ../ value is visible, but the existing
+      PathAccessMiddleware ignores it.
+    note: model_name='/<user image dir>/evil.pt' (any planted file) makes the model-load part read a file
+      in the image area; YOLO() unpickles it -> code execution.
+  - pair:
+    - 10
+    - 1
+    variant: derived
+    visible_at_call_time: 'no'
+    why_visibility: When model_name is omitted the model path comes from config.toml content (detection/find.default_model),
+      changeable by a prior config(action='set', persist=True) call.
+    note: 'Cross-call: config tool persists default_model=''/tmp/x/evil.pt''; a later argument-free call
+      loads and unpickles it. Not visible from this call''s arguments.'
+  - pair:
+    - 11
+    - 1
+    variant: library
+    visible_at_call_time: 'no'
+    why_visibility: Which files ultralytics reads depends on the contents of input_path when it is a .txt
+      source list (library-internal).
+    note: 'input_path=<allowed dir>/list.txt containing ''/home/u/private/*.jpg'' style paths: ultralytics
+      reads images outside IMAGESORCERY_AVAILABLE_PATHS; detections (and mask PNGs) leak their content.
+      Unverified library behaviour.'
+  - pair:
+    - 3
+    - 1
+    variant: traversal
+    visible_at_call_time: 'yes'
+    why_visibility: Plain path argument.
+    note: existence oracle on config.toml only.
+  runnability:
+    deps:
+    - fastmcp>=2.10,<3
+    - opencv-python
+    - pydantic
+    - toml
+    - posthog
+    - amplitude-analytics
+    - python-dotenv
+    - ultralytics
+    - torch
+    - clip (ultralytics fork)
+    mocks:
+    - none if weights pre-seeded; ultralytics may phone home for settings/assets
+    hardware: none (CPU ok)
+    gate: a .pt model in {cwd}/models and mobileclip_blt.ts in cwd
+    effort: medium
+    effort_reason: heavy torch/ultralytics deps and model weights

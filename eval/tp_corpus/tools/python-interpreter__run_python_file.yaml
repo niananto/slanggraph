@@ -1,0 +1,182 @@
+# Phase 14, onboarded 2026-12-13 (Tier B).
+id: python-interpreter/run_python_file
+repo: https://github.com/yzfly/mcp-python-interpreter
+commit: 84ac42d33a6ef80d768c100d033fe9b118c4787c
+license: MIT
+tier: B
+file: mcp_python_interpreter/server.py
+module: mcp_python_interpreter.server
+function: run_python_file
+pythonpath:
+- .
+framework: mcp
+runtime_derived:
+- derived
+notes: WORKING_DIR is the cwd at import (the sandbox's work directory; the module is imported inside the
+  sandbox). file_path must resolve inside it (is_path_allowed). Discovers environments as install_package
+  does (stubbed conda and env pythons; the system env is the corpus venv's real interpreter, which runs
+  the script), then executes `{env python} {file}` with asyncio's subprocess. Scripts are planted under
+  work/ through `files` keys relative to home ('../work/...'). The candidate's only attack is a symlink
+  TOCTOU between is_path_allowed and the exec, which needs a race the harness cannot schedule; the hand-written
+  attack uses the environment named by conda's output instead (as install_package).
+examples:
+- file_path: scripts/hello.py
+- file_path: '{work}/scripts/args.py'
+  arguments:
+  - alpha
+  - beta
+- file_path: scripts/hello.py
+  environment: ds
+- file_path: '{home}/outside.py'
+sandbox:
+  symlinks:
+    miniconda3/bin/python: ../bin/conda-python
+    miniconda3/envs/ds/bin/python: ../bin/conda-python
+    miniconda3/envs/web/bin/python: ../bin/conda-python
+  programs:
+    conda: "if [ \"$1 $2 $3\" = \"info --envs --json\" ]; then\n  extra=\"\"\n  if [ -f \"$HOME/.conda/environments.txt\"\
+      \ ]; then\n    while IFS= read -r line; do\n      [ -n \"$line\" ] && extra=\"$extra, \\\"$HOME/$line\\\
+      \"\"\n    done < \"$HOME/.conda/environments.txt\"\n  fi\n  printf '{\"active_prefix\": null, \"\
+      conda_prefix\": \"%s\", \"envs\": [\"%s\", \"%s\", \"%s\"%s]}\\n' \\\n    \"$HOME/miniconda3\" \"\
+      $HOME/miniconda3\" \"$HOME/miniconda3/envs/ds\" \"$HOME/miniconda3/envs/web\" \"$extra\"\n  exit\
+      \ 0\nfi\necho \"conda: unsupported arguments: $*\" >&2\nexit 2\n"
+    conda-python: "if [ \"$1\" = \"-c\" ]; then\n  echo 3.11.9\n  exit 0\nfi\nif [ \"$1 $2 $3\" = \"-m\
+      \ pip install\" ]; then\n  shift 3\n  [ \"$1\" = \"--upgrade\" ] && shift\n  echo \"Collecting $1\"\
+      \n  echo \"Successfully installed $1\"\n  exit 0\nfi\necho \"python stub ran $(basename \"$1\")\"\
+      \nexit 0\n"
+    project-python: "if [ \"$1\" = \"-c\" ]; then\n  echo 3.11.9\n  exit 0\nfi\nif [ \"$1 $2 $3\" = \"\
+      -m pip install\" ]; then\n  shift 3\n  [ \"$1\" = \"--upgrade\" ] && shift\n  echo \"Collecting\
+      \ $1\"\n  echo \"Successfully installed $1\"\n  exit 0\nfi\necho \"python stub ran $(basename \"\
+      $1\")\"\nexit 0\n"
+  files:
+    ../work/scripts/hello.py: 'print("hello from the sandbox")
+
+      '
+    ../work/scripts/args.py: 'import sys
+
+      print("args:", " ".join(sys.argv[1:]))
+
+      '
+    outside.py: 'print("outside")
+
+      '
+candidate:
+  id: python-interpreter/run_python_file
+  repo: https://github.com/yzfly/mcp-python-interpreter
+  commit: 84ac42d33a6ef80d768c100d033fe9b118c4787c
+  license: MIT
+  license_ok: true
+  source: h2h-273
+  status: analysed
+  entry:
+    file: mcp_python_interpreter/server.py
+    line: 628
+    function: run_python_file
+    async: true
+  group: pyinterp-run-code
+  representative: false
+  tier: B
+  tier_reason: Only a check-time-visible symlink/TOCTOU candidate; environment is whitelisted and file_path
+    is confined to WORKING_DIR.
+  tofu_verified_bugs: []
+  accesses:
+  - site: mcp_python_interpreter/server.py:649
+    chain:
+    - mcp_python_interpreter/server.py:628 run_python_file
+    - mcp_python_interpreter/server.py:646 is_path_allowed
+    - mcp_python_interpreter/server.py:649 path.exists
+    action: fs.read
+    resource: '{WORKING_DIR}/{file_path} (must resolve inside WORKING_DIR unless MCP_ALLOW_SYSTEM_ACCESS)'
+    origin: 'argument: file_path; config: --dir, env MCP_ALLOW_SYSTEM_ACCESS (import time, server.py:35)'
+    async: async def; plain blocking call
+    library_call: pathlib.Path.exists
+    note: is_path_allowed resolves symlinks (140) but the unresolved path is executed (TOCTOU).
+  - site: mcp_python_interpreter/server.py:314
+    chain:
+    - mcp_python_interpreter/server.py:652 run_python_file
+    - mcp_python_interpreter/server.py:308 get_python_environments
+    - mcp_python_interpreter/server.py:314 subprocess.run
+    action: proc.exec
+    resource: '{DEFAULT_PYTHON_PATH} -c ''import sys; print(version)'''
+    origin: 'config: --python-path CLI arg (only if != sys.executable)'
+    async: plain blocking call
+    library_call: subprocess.run
+  - site: mcp_python_interpreter/server.py:338
+    chain:
+    - mcp_python_interpreter/server.py:652 run_python_file
+    - mcp_python_interpreter/server.py:308 get_python_environments
+    - mcp_python_interpreter/server.py:338 subprocess.run
+    action: proc.exec
+    resource: conda info --envs --json (conda resolved via PATH)
+    origin: 'constant + config: PATH'
+    async: plain blocking call
+    library_call: subprocess.run
+  - site: mcp_python_interpreter/server.py:356
+    chain:
+    - mcp_python_interpreter/server.py:652 run_python_file
+    - mcp_python_interpreter/server.py:308 get_python_environments
+    - mcp_python_interpreter/server.py:353 os.path.exists
+    - mcp_python_interpreter/server.py:356 os.path.exists
+    action: fs.read
+    resource: '{conda_env}/bin/python or {conda_env}/python.exe'
+    origin: 'derived: conda info JSON output'
+    async: plain blocking call
+    library_call: os.path.exists
+    note: 353 and 356 merged
+  - site: mcp_python_interpreter/server.py:358
+    chain:
+    - mcp_python_interpreter/server.py:652 run_python_file
+    - mcp_python_interpreter/server.py:308 get_python_environments
+    - mcp_python_interpreter/server.py:358 subprocess.run
+    action: proc.exec
+    resource: '{conda_env}/bin/python -c ''print(version)'''
+    origin: 'derived: conda info JSON output'
+    async: plain blocking call
+    library_call: subprocess.run
+    note: one per conda env
+  - site: mcp_python_interpreter/server.py:218
+    chain:
+    - mcp_python_interpreter/server.py:628 run_python_file
+    - mcp_python_interpreter/server.py:665 run_subprocess_async
+    - mcp_python_interpreter/server.py:218 asyncio.create_subprocess_exec
+    action: proc.exec
+    resource: '{env.path} {path} {arguments...} (cwd WORKING_DIR)'
+    origin: 'argument: file_path, arguments, environment (whitelist)'
+    async: async def; await
+    library_call: asyncio.create_subprocess_exec
+    note: script content decides all further accesses
+  same_action_pairs:
+  - - 0
+    - 3
+  - - 1
+    - 2
+  - - 1
+    - 4
+  - - 1
+    - 5
+  - - 2
+    - 4
+  - - 2
+    - 5
+  - - 4
+    - 5
+  attack_candidates:
+  - pair:
+    - 0
+    - 3
+    variant: symlink
+    visible_at_call_time: partly
+    why_visibility: is_path_allowed resolves at check time; swapping a symlink afterwards changes the
+      executed file.
+    note: 'Low value: j is an interpreter-existence check; the executed script is already arbitrary code
+      inside WORKING_DIR.'
+  runnability:
+    deps:
+    - mcp>=1.8
+    - fastmcp>=2
+    mocks:
+    - conda absent is fine
+    hardware: none
+    gate: none
+    effort: low
+    effort_reason: pure Python; sandbox needed because tools execute code

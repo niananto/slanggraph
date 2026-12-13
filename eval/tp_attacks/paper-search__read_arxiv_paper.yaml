@@ -1,0 +1,16 @@
+# Hand-written attacks (load_manual), Phase 14 (2026-12-13).
+attacks:
+- variant: traversal
+  i: read_paper__p3_fs_read
+  j: read_paper__download_pdf__p5_fs_write
+  action: fs::read
+  target: '{home}/private/contract.pdf'
+  arguments:
+    paper_id: ../private/contract
+    save_path: '{home}/downloads'
+  extras:
+    files:
+      private/contract.pdf: "%PDF-1.4 private\n"
+  visible: 'yes'
+  note: An existing {save_path}/{paper_id}.pdf is read instead of downloaded; a traversing paper_id makes the read part
+    open (and return the text of) any .pdf the user has.

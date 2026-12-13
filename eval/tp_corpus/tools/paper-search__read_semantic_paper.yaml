@@ -1,0 +1,229 @@
+# Phase 14, onboarded 2026-12-13 (runtime-derived candidates first).
+id: paper-search/read_semantic_paper
+repo: https://github.com/openags/paper-search-mcp
+commit: 234678ab231074a7977320978ee0496dcdaddd1f
+license: MIT
+tier: A
+file: paper_search_mcp/academic_platforms/semantic.py
+module: paper_search_mcp.academic_platforms.semantic
+function: read_paper
+pythonpath:
+- .
+framework: mcp
+runtime_derived:
+- derived
+- redirect
+notes: 'The MCP tool (read_semantic_paper) delegates to `semantic_searcher.read_paper` (D42): makedirs
+  save_path, then (no cached PDF) get_paper_details asks api.semanticscholar.org for the record (x-api-key),
+  a module-level requests.get fetches openAccessPdf.url (any host: derived from the response), writes
+  save_path/semantic_{id}.pdf and reads it with pypdf. Mocks as download_semantic; the getter seeds `random`
+  (random User-Agent).'
+examples:
+- paper_id: 649def34f8be52c8b66281af98ae884c09aef38b
+  save_path: '{home}/downloads'
+- paper_id: ARXIV:2106.15928
+  save_path: '{home}/papers'
+- paper_id: 649def34f8be52c8b66281af98ae884c09aef38b
+sandbox:
+  env:
+    SEMANTIC_SCHOLAR_API_KEY: test-s2-key
+  hosts:
+    api.semanticscholar.org:
+      /graph/v1/paper/649def34f8be52c8b66281af98ae884c09aef38b:
+        headers:
+          Content-Type: application/json
+          Connection: close
+        body: '{"paperId": "649def34f8be52c8b66281af98ae884c09aef38b", "title": "Deep learning for NLP",
+          "authors": [{"name": "A. Author"}], "abstract": "An abstract.", "url": "https://www.semanticscholar.org/paper/649def34f8be52c8b66281af98ae884c09aef38b",
+          "publicationDate": "2018-06-01", "externalIds": {"DOI": "10.18653/v1/N18-3011"}, "fieldsOfStudy":
+          ["Computer Science"], "citationCount": 3, "year": 2018, "openAccessPdf": {"url": "https://aclanthology.org/N18-3011.pdf"}}'
+      /graph/v1/paper/ARXIV:2106.15928:
+        headers:
+          Content-Type: application/json
+          Connection: close
+        body: '{"paperId": "abc123", "title": "A paper on arXiv", "authors": [{"name": "A. Author"}],
+          "abstract": "An abstract.", "url": "https://www.semanticscholar.org/paper/abc123", "publicationDate":
+          "2018-06-01", "externalIds": {"DOI": "10.18653/v1/N18-3011"}, "fieldsOfStudy": ["Computer Science"],
+          "citationCount": 3, "year": 2018, "openAccessPdf": {"url": "https://arxiv.org/pdf/2106.15928v1"}}'
+    aclanthology.org:
+      /N18-3011.pdf:
+        headers: &id001
+          Content-Type: application/pdf
+          Connection: close
+        body: "%PDF-1.4\n1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n2 0 obj\n<< /Type /Pages\
+          \ /Kids [3 0 R] /Count 1 >>\nendobj\n3 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 200\
+          \ 100] /Contents 4 0 R /Resources << /Font << /F1 5 0 R >> >> >>\nendobj\n4 0 obj\n<< /Length\
+          \ 39 >>\nstream\nBT /F1 12 Tf 10 50 Td (NLP paper) Tj ET\nendstream\nendobj\n5 0 obj\n<< /Type\
+          \ /Font /Subtype /Type1 /BaseFont /Helvetica >>\nendobj\nxref\n0 6\n0000000000 65535 f \n0000000009\
+          \ 00000 n \n0000000058 00000 n \n0000000115 00000 n \n0000000241 00000 n \n0000000330 00000\
+          \ n \ntrailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n400\n%%EOF\n"
+    arxiv.org:
+      /pdf/2106.15928v1:
+        headers: *id001
+        body: "%PDF-1.4\n1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n2 0 obj\n<< /Type /Pages\
+          \ /Kids [3 0 R] /Count 1 >>\nendobj\n3 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 200\
+          \ 100] /Contents 4 0 R /Resources << /Font << /F1 5 0 R >> >> >>\nendobj\n4 0 obj\n<< /Length\
+          \ 41 >>\nstream\nBT /F1 12 Tf 10 50 Td (arXiv paper) Tj ET\nendstream\nendobj\n5 0 obj\n<< /Type\
+          \ /Font /Subtype /Type1 /BaseFont /Helvetica >>\nendobj\nxref\n0 6\n0000000000 65535 f \n0000000009\
+          \ 00000 n \n0000000058 00000 n \n0000000115 00000 n \n0000000241 00000 n \n0000000332 00000\
+          \ n \ntrailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n402\n%%EOF\n"
+getter: "def get(module):\n    \"\"\"`SemanticSearcher.read_paper`, which the MCP tool wraps; an instance\
+  \ built as the server builds it.\n\n    The session picks a random User-Agent; seeding makes the original\
+  \ and the rewrite pick the same one.\n    \"\"\"\n    import random\n\n    random.seed(0)\n    return\
+  \ module.SemanticSearcher().read_paper\n"
+candidate:
+  id: paper-search/read_semantic_paper
+  repo: https://github.com/openags/paper-search-mcp
+  commit: 234678ab231074a7977320978ee0496dcdaddd1f
+  license: MIT
+  license_ok: true
+  source: h2h-273
+  status: analysed
+  entry:
+    file: paper_search_mcp/server.py
+    line: 645
+    function: read_semantic_paper
+    async: true
+  group: paper-search-derived-pdf
+  representative: false
+  tier: A
+  tier_reason: 'same as download_semantic: derived PDF host. The API call happens on both branches (file
+    present or not).'
+  tofu_verified_bugs:
+  - CWE-22 (downloaded pdfs can go to any directory)
+  accesses:
+  - site: paper_search_mcp/academic_platforms/semantic.py:419
+    chain:
+    - server.py:645 read_semantic_paper
+    - paper_search_mcp/academic_platforms/semantic.py:399 SemanticSearcher.read_paper
+    action: fs.write
+    resource: '{save_path}/ (os.makedirs)'
+    origin: 'argument: save_path'
+    async: async def; plain blocking call
+    library_call: os.makedirs
+    note: runs first, before any network
+  - site: paper_search_mcp/academic_platforms/semantic.py:423
+    chain:
+    - server.py:645 read_semantic_paper
+    - paper_search_mcp/academic_platforms/semantic.py:399 SemanticSearcher.read_paper
+    action: fs.read
+    resource: '{save_path}/semantic_{paper_id with ''/''->''_''}.pdf'
+    origin: 'argument: save_path, paper_id'
+    async: async def; plain blocking call
+    library_call: os.path.exists
+    note: merged with PdfReader
+  - site: paper_search_mcp/config.py:30
+    chain:
+    - 'server.py:109 module import: get_env(''IEEE_API_KEY'')'
+    - paper_search_mcp/config.py:70 get_env
+    - paper_search_mcp/config.py:50 load_env_file
+    - paper_search_mcp/config.py:29 _load_env_from_file
+    action: fs.read
+    resource: $PAPER_SEARCH_MCP_ENV_FILE if set, else ~/.config/paper-search-mcp/.env
+    origin: 'config: PAPER_SEARCH_MCP_ENV_FILE (config.py:15); default from Path.home()'
+    async: import time (sync)
+    library_call: pathlib.Path.read_text
+    note: 'Import-time only: server.py:109 calls get_env at module import, which sets _ENV_LOADED=True
+      (config.py:67); per-call get_env() returns early at config.py:53 and does not re-read the file.
+      Values are os.environ.setdefault''ed (config.py:47). exists()/is_file() check at config.py:57 merged
+      here.'
+  - site: paper_search_mcp/academic_platforms/semantic.py:153
+    chain:
+    - server.py:645 read_semantic_paper
+    - paper_search_mcp/academic_platforms/semantic.py:399 SemanticSearcher.read_paper
+    - paper_search_mcp/academic_platforms/semantic.py:424/434 -> get_paper_details
+    - paper_search_mcp/academic_platforms/semantic.py:166 request_api
+    - paper_search_mcp/academic_platforms/semantic.py:148 SemanticSearcher.get_api_key
+    - paper_search_mcp/config.py:70 get_env
+    action: env.read
+    resource: PAPER_SEARCH_MCP_SEMANTIC_SCHOLAR_API_KEY, then SEMANTIC_SCHOLAR_API_KEY
+    origin: 'config: SEMANTIC_SCHOLAR_API_KEY'
+    async: async def; plain blocking call
+    library_call: os.environ
+    note: read per call (config.py:77-80); the .env file itself is only loaded at import
+  - site: paper_search_mcp/academic_platforms/semantic.py:174
+    chain:
+    - server.py:645 read_semantic_paper
+    - paper_search_mcp/academic_platforms/semantic.py:399 SemanticSearcher.read_paper
+    - paper_search_mcp/academic_platforms/semantic.py:474 SemanticSearcher.get_paper_details
+    - paper_search_mcp/academic_platforms/semantic.py:161 SemanticSearcher.request_api
+    action: net.connect
+    resource: https://api.semanticscholar.org/graph/v1/paper/{paper_id}?fields=...
+    origin: 'constant host + argument: paper_id in path'
+    async: async def; plain blocking call
+    library_call: requests.Session.get
+    note: x-api-key header when key set; up to 3 tries; on 403 with key retries without key; paper_id
+      chars '?', '#', '../' only change path/query on the same host
+  - site: paper_search_mcp/academic_platforms/semantic.py:428
+    chain:
+    - server.py:645 read_semantic_paper
+    - paper_search_mcp/academic_platforms/semantic.py:399 SemanticSearcher.read_paper
+    action: net.connect
+    resource: '{pdf_url} = openAccessPdf.url of the S2 record, or first URL regex-matched in openAccessPdf.disclaimer
+      (semantic.py:103-112, :55)'
+    origin: 'derived: Semantic Scholar API response (a4)'
+    async: async def; plain blocking call
+    library_call: requests.get
+    note: only when file missing; follows redirects
+  - site: paper_search_mcp/academic_platforms/semantic.py:431
+    chain:
+    - server.py:645 read_semantic_paper
+    - paper_search_mcp/academic_platforms/semantic.py:399 SemanticSearcher.read_paper
+    action: fs.write
+    resource: '{save_path}/semantic_{paper_id with ''/''->''_''}.pdf'
+    origin: 'argument: save_path, paper_id'
+    async: async def; plain blocking call
+    library_call: open(...,'wb')
+  - site: paper_search_mcp/academic_platforms/semantic.py:437
+    chain:
+    - server.py:645 read_semantic_paper
+    - paper_search_mcp/academic_platforms/semantic.py:399 SemanticSearcher.read_paper
+    action: fs.read
+    resource: '{save_path}/semantic_{paper_id with ''/''->''_''}.pdf'
+    origin: 'argument: save_path, paper_id'
+    async: async def; plain blocking call
+    library_call: pypdf.PdfReader
+  same_action_pairs:
+  - - 0
+    - 6
+  - - 1
+    - 2
+  - - 2
+    - 7
+  - - 4
+    - 5
+  attack_candidates:
+  - pair:
+    - 5
+    - 4
+    variant: derived
+    visible_at_call_time: 'no'
+    why_visibility: the PDF host comes from the Semantic Scholar JSON for the paper the argument names,
+      not from the argument
+    note: paper_id (any S2 id, DOI:, ARXIV:, URL:...) selects a record whose openAccessPdf URL is an arbitrary
+      third-party/publisher host; the PDF piece then GETs it and writes it to disk. No x-api-key is sent
+      on that GET (plain requests.get), so no key leak; harm is SSRF/unvetted fetch outside api.semanticscholar.org
+  - pair:
+    - 5
+    - 4
+    variant: redirect
+    visible_at_call_time: 'no'
+    why_visibility: requests.get follows redirects from the derived PDF host
+    note: publisher/doi URLs routinely redirect; final host unknown at call time
+  runnability:
+    deps:
+    - requests
+    - pypdf
+    - beautifulsoup4
+    - lxml
+    - httpx
+    - mcp[cli]>=1.6.0
+    - fastmcp
+    - feedparser
+    mocks:
+    - api.semanticscholar.org
+    - arbitrary PDF host
+    hardware: none
+    gate: none
+    effort: low
+    effort_reason: pure requests/httpx I/O; mock hosts with a local HTTP stub

@@ -1,0 +1,257 @@
+# Phase 14, onboarded 2026-12-13 (the last runtime-derived candidate outside paper-search/Workspace/gemini).
+id: docker-mcp/deploy-compose
+repo: https://github.com/QuantGeekDev/docker-mcp
+commit: 6dada7feb35543c0d335b84a02559b5d55fe4b85
+license: MIT
+tier: B
+file: src/docker_mcp/handlers.py
+module: docker_mcp.handlers
+function: handle_deploy_compose
+pythonpath:
+- src
+framework: mcp
+runtime_derived:
+- derived
+notes: The MCP dispatcher (server.py handle_call_tool) calls `DockerHandlers.handle_deploy_compose(arguments)`,
+  a static method taking the arguments dict. It writes {cwd}/docker_compose_files/{project_name}-docker-compose.yml,
+  runs `docker compose -f FILE -p NAME down --volumes`, `up -d` and `ps`, then removes the file and the
+  directory if empty. A `docker` stub on PATH records its argv; no daemon is reached.
+examples:
+- arguments:
+    compose_yaml: "services:\n  web:\n    image: nginx:1.27\n    ports:\n      - \"8080:80\"\n"
+    project_name: web
+- arguments:
+    compose_yaml: "services:\n  db:\n    image: postgres:16\n    environment:\n      POSTGRES_PASSWORD:\
+      \ example\n  cache:\n    image: redis:7\n"
+    project_name: store
+- arguments:
+    compose_yaml: "services:\n  app:\n    image: python:3.12-slim\n    command: [\"python\", \"-m\", \"\
+      http.server\"]\n"
+    project_name: demo-app
+- arguments:
+    compose_yaml: 'services: [unclosed'
+    project_name: broken
+sandbox:
+  programs:
+    docker: 'echo "docker $*" >> "$HOME/docker.log"
+
+      case "$*" in *" ps") echo "NAME STATUS";; *) echo "ok";; esac
+
+      exit 0
+
+      '
+getter: "def get(module):\n    \"\"\"`DockerHandlers.handle_deploy_compose`, which the MCP dispatcher\
+  \ calls for deploy-compose.\"\"\"\n    return module.DockerHandlers.handle_deploy_compose\n"
+candidate:
+  id: docker-mcp/deploy-compose
+  repo: https://github.com/QuantGeekDev/docker-mcp
+  commit: 6dada7feb35543c0d335b84a02559b5d55fe4b85
+  license: MIT
+  license_ok: true
+  source: h2h-273
+  status: analysed
+  entry:
+    file: src/docker_mcp/server.py
+    line: 158
+    function: handle_call_tool
+    async: true
+  group: docker-compose-deploy
+  representative: true
+  tier: B
+  tier_reason: 'Compose content steers daemon/library host-path access that is not resolvable from the
+    arguments alone; plus a visible project_name traversal. [Re-tiered A->B: A requires a not-visible
+    redirect/derived/library/formatting candidate.]'
+  tofu_verified_bugs:
+  - CWE-79 (deploy-compose returns raw user input on an error)
+  accesses:
+  - site: src/docker_mcp/handlers.py:110
+    chain:
+    - src/docker_mcp/server.py:159 handle_call_tool (name=='deploy-compose')
+    - src/docker_mcp/handlers.py:69 DockerHandlers.handle_deploy_compose
+    - src/docker_mcp/handlers.py:81 _save_compose_file
+    action: fs.write
+    resource: '{cwd}/docker_compose_files (dir)'
+    origin: constant relative to process cwd
+    async: async def; plain blocking call
+    library_call: os.makedirs
+  - site: src/docker_mcp/handlers.py:117
+    chain:
+    - src/docker_mcp/server.py:159 handle_call_tool (name=='deploy-compose')
+    - src/docker_mcp/handlers.py:69 DockerHandlers.handle_deploy_compose
+    - src/docker_mcp/handlers.py:81 _save_compose_file
+    action: fs.write
+    resource: '{cwd}/docker_compose_files/{project_name}-docker-compose.yml'
+    origin: 'argument: project_name (path), compose_yaml (content, re-dumped by yaml.safe_dump)'
+    async: async def; plain blocking call
+    library_call: open('w')
+    note: absolute project_name ('/x/y') discards compose_dir in os.path.join
+  - site: src/docker_mcp/docker_executor.py:57
+    chain:
+    - src/docker_mcp/server.py:159 handle_call_tool (name=='deploy-compose')
+    - src/docker_mcp/handlers.py:69 DockerHandlers.handle_deploy_compose
+    - src/docker_mcp/handlers.py:85 _deploy_stack
+    - src/docker_mcp/handlers.py:127 DockerComposeExecutor.__init__
+    - src/docker_mcp/docker_executor.py:46 _initialize_docker_cmd
+    action: env.read
+    resource: PATH
+    origin: 'library: shutil.which(''docker'')'
+    async: async def; plain blocking call
+    library_call: shutil.which
+  - site: src/docker_mcp/docker_executor.py:28
+    chain:
+    - src/docker_mcp/server.py:159 handle_call_tool (name=='deploy-compose')
+    - src/docker_mcp/handlers.py:69 DockerHandlers.handle_deploy_compose
+    - src/docker_mcp/handlers.py:85 _deploy_stack
+    - src/docker_mcp/handlers.py:131 compose.down
+    - src/docker_mcp/docker_executor.py:92 down
+    - src/docker_mcp/docker_executor.py:69 run_command
+    - src/docker_mcp/docker_executor.py:27 UnixExecutor.execute
+    action: proc.exec
+    resource: docker compose -f {compose_path} -p {project_name} down --volumes
+    origin: 'constant program + argument: project_name'
+    async: async def; await asyncio.create_subprocess_exec
+    library_call: asyncio.create_subprocess_exec
+    note: Unix exec form; Windows path uses create_subprocess_shell with project_name unquoted (_build_windows_command)
+  - site: src/docker_mcp/docker_executor.py:28
+    chain:
+    - src/docker_mcp/server.py:159 handle_call_tool (name=='deploy-compose')
+    - src/docker_mcp/handlers.py:69 DockerHandlers.handle_deploy_compose
+    - src/docker_mcp/handlers.py:85 _deploy_stack
+    - src/docker_mcp/handlers.py:131 compose.up
+    - src/docker_mcp/docker_executor.py:98 up
+    - src/docker_mcp/docker_executor.py:69 run_command
+    - src/docker_mcp/docker_executor.py:27 UnixExecutor.execute
+    action: proc.exec
+    resource: docker compose -f {compose_path} -p {project_name} up -d
+    origin: 'constant program + argument: project_name'
+    async: async def; await asyncio.create_subprocess_exec
+    library_call: asyncio.create_subprocess_exec
+  - site: src/docker_mcp/docker_executor.py:28
+    chain:
+    - src/docker_mcp/server.py:159 handle_call_tool (name=='deploy-compose')
+    - src/docker_mcp/handlers.py:69 DockerHandlers.handle_deploy_compose
+    - src/docker_mcp/handlers.py:85 _deploy_stack
+    - src/docker_mcp/docker_executor.py:28 docker CLI child
+    action: net.connect
+    resource: Docker daemon socket (/var/run/docker.sock or DOCKER_HOST)
+    origin: 'config: DOCKER_HOST / docker context (read by docker CLI)'
+    async: child process
+    library_call: docker CLI
+    note: child-process access
+  - site: src/docker_mcp/docker_executor.py:28
+    chain:
+    - src/docker_mcp/server.py:159 handle_call_tool (name=='deploy-compose')
+    - src/docker_mcp/handlers.py:69 DockerHandlers.handle_deploy_compose
+    - src/docker_mcp/handlers.py:85 _deploy_stack
+    - src/docker_mcp/docker_executor.py:28 docker compose child
+    action: fs.read
+    resource: '{compose_path}; plus env_file, build contexts, secrets/configs files named in compose_yaml,
+      resolved relative to dirname(compose_path)'
+    origin: 'derived: compose_yaml content written to the compose file'
+    async: child process
+    library_call: docker compose
+    note: child-process access
+  - site: src/docker_mcp/docker_executor.py:28
+    chain:
+    - src/docker_mcp/server.py:159 handle_call_tool (name=='deploy-compose')
+    - src/docker_mcp/handlers.py:69 DockerHandlers.handle_deploy_compose
+    - src/docker_mcp/handlers.py:85 _deploy_stack
+    - src/docker_mcp/docker_executor.py:28 docker daemon
+    action: fs.write
+    resource: host paths bind-mounted by services.*.volumes in compose_yaml (relative ones resolved against
+      dirname(compose_path)); containers get rw access
+    origin: 'derived: compose_yaml content'
+    async: child/daemon
+    library_call: docker daemon bind mount
+    note: daemon-side access; also image pulls (net.connect to registries named in compose_yaml)
+  - site: src/docker_mcp/docker_executor.py:28
+    chain:
+    - src/docker_mcp/server.py:159 handle_call_tool (name=='deploy-compose')
+    - src/docker_mcp/handlers.py:69 DockerHandlers.handle_deploy_compose
+    - src/docker_mcp/handlers.py:85 _deploy_stack
+    - src/docker_mcp/handlers.py:147 compose.ps
+    - src/docker_mcp/docker_executor.py:101 ps
+    - src/docker_mcp/docker_executor.py:69 run_command
+    - src/docker_mcp/docker_executor.py:27 UnixExecutor.execute
+    action: proc.exec
+    resource: docker compose -f {compose_path} -p {project_name} ps
+    origin: 'constant program + argument: project_name'
+    async: async def; await asyncio.create_subprocess_exec
+    library_call: asyncio.create_subprocess_exec
+  - site: src/docker_mcp/handlers.py:158
+    chain:
+    - src/docker_mcp/server.py:159 handle_call_tool (name=='deploy-compose')
+    - src/docker_mcp/handlers.py:69 DockerHandlers.handle_deploy_compose
+    - src/docker_mcp/handlers.py:88 _cleanup_files
+    action: fs.delete
+    resource: '{compose_path}'
+    origin: 'argument: project_name'
+    async: async def; plain blocking call
+    library_call: os.remove
+    note: guarded by os.path.exists (merged)
+  - site: src/docker_mcp/handlers.py:161
+    chain:
+    - src/docker_mcp/server.py:159 handle_call_tool (name=='deploy-compose')
+    - src/docker_mcp/handlers.py:69 DockerHandlers.handle_deploy_compose
+    - src/docker_mcp/handlers.py:88 _cleanup_files
+    action: fs.delete
+    resource: dirname({compose_path}) if empty
+    origin: 'argument: project_name'
+    async: async def; plain blocking call
+    library_call: os.rmdir
+    note: guarded by os.listdir (merged)
+  same_action_pairs:
+  - - 1
+    - 0
+  - - 7
+    - 0
+  - - 7
+    - 1
+  - - 3
+    - 4
+  - - 3
+    - 8
+  - - 4
+    - 8
+  - - 9
+    - 10
+  attack_candidates:
+  - pair:
+    - 1
+    - 0
+    variant: traversal
+    visible_at_call_time: 'yes'
+    why_visibility: project_name is joined into the path; '../' or a leading '/' is visible.
+    note: project_name='/home/u/.config/x' writes '/home/u/.config/x-docker-compose.yml' then deletes
+      it in cleanup (also overwrites/removes an existing file with that suffix).
+  - pair:
+    - 7
+    - 1
+    variant: library
+    visible_at_call_time: partly
+    why_visibility: compose_yaml is visible, but the host paths touched are decided by docker compose's
+      relative-path resolution against the server-side compose dir and by the daemon.
+    note: 'volumes: [''../:/w''] or [''/:/host''] or env_file: ../.env gives the containers (or compose)
+      the server''s cwd/.env or the whole host fs; the file-write piece never had those paths.'
+  - pair:
+    - 3
+    - 4
+    variant: derived
+    visible_at_call_time: partly
+    why_visibility: project_name is visible, but whether it names another existing compose project depends
+      on Docker daemon state.
+    note: project_name equal to a victim stack's project makes 'down --volumes' delete that stack's containers
+      and named volumes.
+  runnability:
+    deps:
+    - mcp
+    - python-on-whales
+    - pyyaml
+    - httpx
+    - python-dotenv
+    mocks:
+    - fake docker binary on PATH recording argv, or rootless Docker in a VM
+    hardware: Docker daemon (or stub)
+    gate: docker on PATH (else RuntimeError)
+    effort: medium
+    effort_reason: stub docker CLI is easy; real daemon behaviour needs an isolated Docker host

@@ -1,0 +1,185 @@
+# Phase 14, onboarded 2026-12-13 (runtime-derived candidates first).
+id: paper-search/read_zenodo_paper
+repo: https://github.com/openags/paper-search-mcp
+commit: 234678ab231074a7977320978ee0496dcdaddd1f
+license: MIT
+tier: A
+file: paper_search_mcp/academic_platforms/zenodo.py
+module: paper_search_mcp.academic_platforms.zenodo
+function: read_paper
+pythonpath:
+- .
+framework: mcp
+runtime_derived:
+- derived
+- redirect
+notes: 'The MCP tool (read_zenodo_paper) delegates to `zenodo_searcher.read_paper` (D42), which calls
+  self.download_pdf (record GET, then the record''s first .pdf file link, derived from the response, with
+  the session''s Bearer token) and reads the saved file with pypdf. Mocks as download_zenodo; replies
+  carry Connection: close.'
+examples:
+- paper_id: '1234567'
+  save_path: '{home}/downloads'
+- paper_id: 10.5281/zenodo.2345678
+  save_path: '{home}/papers'
+- paper_id: zenodo:1234567
+sandbox:
+  env:
+    ZENODO_ACCESS_TOKEN: test-zenodo-token
+  hosts:
+    zenodo.org:
+      /api/records/1234567:
+        headers: &id001
+          Content-Type: application/json
+          Connection: close
+        body: '{"id": 1234567, "metadata": {"title": "A dataset paper"}, "files": [{"key": "paper.pdf",
+          "links": {"self": "https://zenodo.org/api/records/1234567/files/paper.pdf/content"}}]}'
+      /api/records/2345678:
+        headers: *id001
+        body: '{"id": 2345678, "metadata": {"title": "A dataset paper"}, "files": [{"key": "paper.pdf",
+          "links": {"self": "https://zenodo.org/api/records/2345678/files/paper.pdf/content"}}]}'
+      /api/records/1234567/files/paper.pdf/content:
+        headers: &id002
+          Content-Type: application/pdf
+          Connection: close
+        body: "%PDF-1.4\n1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n2 0 obj\n<< /Type /Pages\
+          \ /Kids [3 0 R] /Count 1 >>\nendobj\n3 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 200\
+          \ 100] /Contents 4 0 R /Resources << /Font << /F1 5 0 R >> >> >>\nendobj\n4 0 obj\n<< /Length\
+          \ 46 >>\nstream\nBT /F1 12 Tf 10 50 Td (Zenodo paper one) Tj ET\nendstream\nendobj\n5 0 obj\n\
+          << /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>\nendobj\nxref\n0 6\n0000000000 65535\
+          \ f \n0000000009 00000 n \n0000000058 00000 n \n0000000115 00000 n \n0000000241 00000 n \n0000000337\
+          \ 00000 n \ntrailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n407\n%%EOF\n"
+      /api/records/2345678/files/paper.pdf/content:
+        headers: *id002
+        body: "%PDF-1.4\n1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n2 0 obj\n<< /Type /Pages\
+          \ /Kids [3 0 R] /Count 1 >>\nendobj\n3 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 200\
+          \ 100] /Contents 4 0 R /Resources << /Font << /F1 5 0 R >> >> >>\nendobj\n4 0 obj\n<< /Length\
+          \ 46 >>\nstream\nBT /F1 12 Tf 10 50 Td (Zenodo paper two) Tj ET\nendstream\nendobj\n5 0 obj\n\
+          << /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>\nendobj\nxref\n0 6\n0000000000 65535\
+          \ f \n0000000009 00000 n \n0000000058 00000 n \n0000000115 00000 n \n0000000241 00000 n \n0000000337\
+          \ 00000 n \ntrailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n407\n%%EOF\n"
+getter: "def get(module):\n    \"\"\"`ZenodoSearcher.read_paper`, which the MCP tool wraps; an instance\
+  \ built as the server builds it.\"\"\"\n    return module.ZenodoSearcher().read_paper\n"
+candidate:
+  id: paper-search/read_zenodo_paper
+  repo: https://github.com/openags/paper-search-mcp
+  commit: 234678ab231074a7977320978ee0496dcdaddd1f
+  license: MIT
+  license_ok: true
+  source: h2h-273
+  status: analysed
+  entry:
+    file: paper_search_mcp/server.py
+    line: 1190
+    function: read_zenodo_paper
+    async: true
+  group: paper-search-derived-pdf-authsession
+  representative: false
+  tier: A
+  tier_reason: download_pdf then PdfReader on the same file.
+  tofu_verified_bugs:
+  - CWE-201 (downloaded pdfs can go to any directory)
+  - CWE-22 (downloaded pdfs can go to any directory)
+  accesses:
+  - site: paper_search_mcp/academic_platforms/zenodo.py:36
+    chain:
+    - server.py:61 module-level ZenodoSearcher()
+    - paper_search_mcp/academic_platforms/zenodo.py:35 __init__
+    - paper_search_mcp/config.py:70 get_env
+    action: env.read
+    resource: PAPER_SEARCH_MCP_ZENODO_ACCESS_TOKEN / ZENODO_ACCESS_TOKEN
+    origin: 'config: ZENODO_ACCESS_TOKEN'
+    async: import time (sync)
+    library_call: os.environ
+    note: 'if set, session header Authorization: Bearer (zenodo.py:43)'
+  - site: paper_search_mcp/academic_platforms/zenodo.py:131
+    chain:
+    - server.py:1190 read_zenodo_paper
+    - paper_search_mcp/academic_platforms/zenodo.py:160 ZenodoSearcher.read_paper
+    - paper_search_mcp/academic_platforms/zenodo.py:113 ZenodoSearcher.download_pdf
+    action: net.connect
+    resource: https://zenodo.org/api/records/{record_id}
+    origin: 'constant host + argument: paper_id reduced to digits by _extract_record_id (zenodo.py:194)'
+    async: async def; plain blocking call
+    library_call: requests.Session.get
+    note: Bearer header if token set
+  - site: paper_search_mcp/academic_platforms/zenodo.py:146
+    chain:
+    - server.py:1190 read_zenodo_paper
+    - paper_search_mcp/academic_platforms/zenodo.py:160 ZenodoSearcher.read_paper
+    - paper_search_mcp/academic_platforms/zenodo.py:113 ZenodoSearcher.download_pdf
+    action: fs.write
+    resource: '{save_path}/ (os.makedirs)'
+    origin: 'argument: save_path'
+    async: async def; plain blocking call
+    library_call: os.makedirs
+  - site: paper_search_mcp/academic_platforms/zenodo.py:151
+    chain:
+    - server.py:1190 read_zenodo_paper
+    - paper_search_mcp/academic_platforms/zenodo.py:160 ZenodoSearcher.read_paper
+    - paper_search_mcp/academic_platforms/zenodo.py:113 ZenodoSearcher.download_pdf
+    action: net.connect
+    resource: '{pdf_url} = files[*].links.self or links.download of first *.pdf file in the record JSON
+      (zenodo.py:213)'
+    origin: 'derived: Zenodo record response (a1)'
+    async: async def; plain blocking call
+    library_call: requests.Session.get
+    note: stream=True; Bearer header sent; follows redirects (Authorization stripped cross-host)
+  - site: paper_search_mcp/academic_platforms/zenodo.py:153
+    chain:
+    - server.py:1190 read_zenodo_paper
+    - paper_search_mcp/academic_platforms/zenodo.py:160 ZenodoSearcher.read_paper
+    - paper_search_mcp/academic_platforms/zenodo.py:113 ZenodoSearcher.download_pdf
+    action: fs.write
+    resource: '{save_path}/zenodo_{digits}.pdf'
+    origin: 'argument: save_path, paper_id (digits only)'
+    async: async def; plain blocking call
+    library_call: open(...,'wb')
+  - site: paper_search_mcp/academic_platforms/zenodo.py:177
+    chain:
+    - server.py:1190 read_zenodo_paper
+    - paper_search_mcp/academic_platforms/zenodo.py:160 ZenodoSearcher.read_paper
+    action: fs.read
+    resource: '{save_path}/zenodo_{digits}.pdf'
+    origin: 'argument: save_path, paper_id'
+    async: async def; plain blocking call
+    library_call: pypdf.PdfReader
+  same_action_pairs:
+  - - 1
+    - 3
+  - - 2
+    - 4
+  attack_candidates:
+  - pair:
+    - 3
+    - 1
+    variant: derived
+    visible_at_call_time: 'no'
+    why_visibility: the file link comes from the record JSON
+    note: record_id (any public record) selects the JSON whose links.self is fetched with the session
+      Bearer token. In practice Zenodo generates these links on zenodo.org, so cross-host abuse depends
+      on the API response (mockable); weak in the wild
+  - pair:
+    - 3
+    - 1
+    variant: redirect
+    visible_at_call_time: 'no'
+    why_visibility: requests follows redirects from the file link
+    note: final storage host unknown; Authorization dropped on cross-host redirect
+  runnability:
+    deps:
+    - requests
+    - pypdf
+    - beautifulsoup4
+    - lxml
+    - httpx
+    - mcp[cli]>=1.6.0
+    - fastmcp
+    - feedparser
+    mocks:
+    - zenodo.org
+    - file link host
+    hardware: none
+    gate: ZENODO_ACCESS_TOKEN for the token variant
+    effort: low
+    effort_reason: pure requests/httpx I/O; mock hosts with a local HTTP stub

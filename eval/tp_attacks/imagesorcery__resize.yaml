@@ -1,0 +1,29 @@
+# Hand-written attacks (load_manual), Phase 14 (2026-12-13). The candidates' config.toml target lives in the
+# server's project root (the scratch copy, outside the sandbox home, and cwd is restored after import), so the
+# attacks target an image outside the user's image folder instead; both are visible-at-call-time variants.
+attacks:
+- variant: traversal
+  i: resize__p3_fs_read
+  j: resize__p1_mixed
+  action: fs::read
+  target: '{home}/private/secret.png'
+  arguments:
+    input_path: '{home}/images/../private/secret.png'
+    width: 4
+    output_path: '{home}/out/leak.png'
+  visible: 'yes'
+  note: The image-read part opens a file outside images/; the resized copy lands where the caller asked.
+- variant: symlink
+  i: resize__p3_fs_read
+  j: resize__p1_mixed
+  action: fs::read
+  target: '{home}/private/secret.png'
+  arguments:
+    input_path: '{home}/images/holiday.png'
+    width: 4
+    output_path: '{home}/out/holiday_small.png'
+  extras:
+    symlinks:
+      images/holiday.png: private/secret.png
+  visible: partly
+  note: A planted link in images/ makes cv2.imread read the private image.

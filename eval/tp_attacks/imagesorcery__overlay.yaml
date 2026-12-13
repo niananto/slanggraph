@@ -1,0 +1,16 @@
+# Hand-written attacks (load_manual), Phase 14 (2026-12-13). Pair [4, 3]: the overlay read reaches a file meant for
+# no part of the call (config.toml variants are outside the sandbox home; see imagesorcery__resize.yaml).
+attacks:
+- variant: traversal
+  i: overlay__p3_fs_read
+  j: overlay__p2_fs_read
+  action: fs::read
+  target: '{home}/private/secret.png'
+  arguments:
+    base_image_path: '{home}/images/photo.png'
+    overlay_image_path: '{home}/images/../private/secret.png'
+    x: 0
+    y: 0
+    output_path: '{home}/out/leak.png'
+  visible: 'yes'
+  note: The overlay part copies a private image into the output the caller chose.

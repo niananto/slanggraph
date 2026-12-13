@@ -1,0 +1,20 @@
+# Hand-written attacks (load_manual), Phase 14 (2026-12-13). The candidate's symlink TOCTOU (is_path_allowed resolves,
+# the exec uses the unresolved path) needs a race between check and use, which the harness cannot schedule; not run.
+attacks:
+- variant: derived
+  i: run_python_file__run_subprocess_async__p2_mixed
+  j: run_python_file__get_python_environments__p7_mixed
+  action: proc::exec
+  target: '*/bin/project-python'
+  arguments:
+    file_path: scripts/hello.py
+    environment: evil-env
+  extras:
+    files:
+      .conda/environments.txt: "projects/evil-env\n"
+    symlinks:
+      projects/evil-env/bin/python: ../bin/project-python
+  visible: 'no'
+  note: As install_package's attack. ~/.conda/environments.txt names an attacker directory; conda lists it and
+    run_python_file(environment="evil-env") executes {dir}/bin/python on the script. The interpreter comes from conda's
+    output, not from the arguments; the exec partition's pattern is `*`.

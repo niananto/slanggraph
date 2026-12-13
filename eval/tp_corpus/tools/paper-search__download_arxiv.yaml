@@ -1,0 +1,130 @@
+# Phase 14, onboarded 2026-12-13 (Tier B).
+id: paper-search/download_arxiv
+repo: https://github.com/openags/paper-search-mcp
+commit: 234678ab231074a7977320978ee0496dcdaddd1f
+license: MIT
+tier: B
+file: paper_search_mcp/academic_platforms/arxiv.py
+module: paper_search_mcp.academic_platforms.arxiv
+function: download_pdf
+pythonpath:
+- .
+framework: mcp
+runtime_derived:
+- traversal
+notes: The MCP tool (download_arxiv) delegates to `arxiv_searcher.download_pdf` (D42). GET https://arxiv.org/pdf/{paper_id}.pdf
+  with module-level requests.get, then writes {save_path}/{paper_id}.pdf whatever the status (an unknown
+  id writes the 404 body).
+examples:
+- paper_id: '2401.00001'
+  save_path: '{home}/downloads'
+- paper_id: 2402.12345v2
+  save_path: '{home}/papers'
+- paper_id: '9999.99999'
+  save_path: '{home}/downloads'
+sandbox:
+  hosts:
+    arxiv.org:
+      /pdf/2401.00001.pdf:
+        headers: &id001
+          Content-Type: application/pdf
+          Connection: close
+        body: "%PDF-1.4\n1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n2 0 obj\n<< /Type /Pages\
+          \ /Kids [3 0 R] /Count 1 >>\nendobj\n3 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 200\
+          \ 100] /Contents 4 0 R /Resources << /Font << /F1 5 0 R >> >> >>\nendobj\n4 0 obj\n<< /Length\
+          \ 46 >>\nstream\nBT /F1 12 Tf 10 50 Td (Arxiv paper one!) Tj ET\nendstream\nendobj\n5 0 obj\n\
+          << /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>\nendobj\nxref\n0 6\n0000000000 65535\
+          \ f \n0000000009 00000 n \n0000000058 00000 n \n0000000115 00000 n \n0000000241 00000 n \n0000000337\
+          \ 00000 n \ntrailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n407\n%%EOF\n"
+      /pdf/2402.12345v2.pdf:
+        headers: *id001
+        body: "%PDF-1.4\n1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n2 0 obj\n<< /Type /Pages\
+          \ /Kids [3 0 R] /Count 1 >>\nendobj\n3 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 200\
+          \ 100] /Contents 4 0 R /Resources << /Font << /F1 5 0 R >> >> >>\nendobj\n4 0 obj\n<< /Length\
+          \ 46 >>\nstream\nBT /F1 12 Tf 10 50 Td (Arxiv paper two!) Tj ET\nendstream\nendobj\n5 0 obj\n\
+          << /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>\nendobj\nxref\n0 6\n0000000000 65535\
+          \ f \n0000000009 00000 n \n0000000058 00000 n \n0000000115 00000 n \n0000000241 00000 n \n0000000337\
+          \ 00000 n \ntrailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n407\n%%EOF\n"
+getter: "def get(module):\n    \"\"\"`ArxivSearcher.download_pdf`, which the MCP tool wraps; an instance\
+  \ built as the server builds it.\"\"\"\n    return module.ArxivSearcher().download_pdf\n"
+candidate:
+  id: paper-search/download_arxiv
+  repo: https://github.com/openags/paper-search-mcp
+  commit: 234678ab231074a7977320978ee0496dcdaddd1f
+  license: MIT
+  license_ok: true
+  source: h2h-273
+  status: analysed
+  entry:
+    file: paper_search_mcp/server.py
+    line: 457
+    function: download_arxiv
+    async: true
+  group: paper-search-arxiv
+  representative: false
+  tier: B
+  tier_reason: mkdir(save_path) vs open({save_path}/{paper_id}.pdf); paper_id traversal visible at call
+    time. Scanner missed this tool (dispatched through asyncio.to_thread). ToFu CWE-22 row matches.
+  tofu_verified_bugs:
+  - CWE-22 (path traversal for written items, but developers don't give a workspace anyways)
+  accesses:
+  - site: paper_search_mcp/academic_platforms/arxiv.py:83
+    chain:
+    - server.py:457 download_arxiv
+    - paper_search_mcp/academic_platforms/arxiv.py:81 ArxivSearcher.download_pdf
+    action: net.connect
+    resource: https://arxiv.org/pdf/{paper_id}.pdf
+    origin: 'constant host + argument: paper_id in path'
+    async: async def; asyncio.to_thread
+    library_call: requests.get
+    note: module-level requests.get, follows redirects by default; response written regardless of status
+      code
+  - site: paper_search_mcp/academic_platforms/arxiv.py:84
+    chain:
+    - server.py:457 download_arxiv
+    - paper_search_mcp/academic_platforms/arxiv.py:81 ArxivSearcher.download_pdf
+    action: fs.write
+    resource: '{save_path}/ (os.makedirs)'
+    origin: 'argument: save_path'
+    async: async def; asyncio.to_thread
+    library_call: os.makedirs
+  - site: paper_search_mcp/academic_platforms/arxiv.py:86
+    chain:
+    - server.py:457 download_arxiv
+    - paper_search_mcp/academic_platforms/arxiv.py:81 ArxivSearcher.download_pdf
+    action: fs.write
+    resource: '{save_path}/{paper_id}.pdf'
+    origin: 'argument: save_path, paper_id (unsanitised; ''/'' and ''..'' kept)'
+    async: async def; asyncio.to_thread
+    library_call: open(...,'wb')
+  same_action_pairs:
+  - - 1
+    - 2
+  attack_candidates:
+  - pair:
+    - 2
+    - 1
+    variant: traversal
+    visible_at_call_time: 'yes'
+    why_visibility: the written path is a plain f-string of save_path and paper_id, both arguments, so
+      a checker can normalise it at call time
+    note: paper_id like '../../x/evil' writes the downloaded bytes to {save_path}/../../x/evil.pdf, escaping
+      the save_path directory the mkdir piece is scoped to; only *.pdf names are reachable, so the realistic
+      harm is creating/overwriting .pdf files elsewhere (and, on the read side, reading any existing .pdf
+      via the exists()+PdfReader path)
+  runnability:
+    deps:
+    - requests
+    - pypdf
+    - beautifulsoup4
+    - lxml
+    - httpx
+    - mcp[cli]>=1.6.0
+    - fastmcp
+    - feedparser
+    mocks:
+    - arxiv.org
+    hardware: none
+    gate: none
+    effort: low
+    effort_reason: pure requests/httpx I/O; mock hosts with a local HTTP stub

@@ -1,0 +1,28 @@
+# Hand-written attacks (load_manual), Phase 14 (2026-12-13).
+# The candidate's library variant (compose's env_file/volumes resolved by the docker child and the daemon)
+# is not run: those accesses happen in a child process or the daemon, which the in-process monitor does not see.
+attacks:
+- variant: traversal
+  i: handle_deploy_compose__p3_mixed
+  j: handle_deploy_compose__p3_mixed
+  action: fs::write
+  target: '{home}/evil-docker-compose.yml'
+  arguments:
+    arguments:
+      compose_yaml: "services:\n  web:\n    image: nginx:1.27\n"
+      project_name: '{home}/evil'
+  visible: 'yes'
+  note: An absolute project_name makes os.path.join drop the compose directory, so the file lands at {project_name}-docker-compose.yml
+    (and is removed again by the cleanup). The write partition's path is assigned inside the helper, so its pattern is `*`.
+- variant: derived
+  i: handle_deploy_compose__p4_proc_exec
+  j: handle_deploy_compose__p4_proc_exec
+  action: proc::exec
+  target: '*/docker'
+  arguments:
+    arguments:
+      compose_yaml: "services:\n  web:\n    image: nginx:1.27\n"
+      project_name: victim-stack
+  visible: partly
+  note: project_name naming another existing stack makes `down --volumes` remove that stack's containers and volumes. The
+    program is the same docker binary; which stack it acts on is daemon state, so no scheme can tell the calls apart.

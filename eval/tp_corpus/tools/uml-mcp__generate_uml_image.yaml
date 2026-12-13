@@ -1,0 +1,154 @@
+# Phase 14, onboarded 2026-12-13 (Tier C).
+id: uml-mcp/generate_uml_image
+repo: https://github.com/antoinebou12/uml-mcp
+commit: e3c007de860f0e4cdc9ed98e18e0fe84bba8d532
+license: MIT
+tier: C
+file: mcp_core/tools/diagram_tools.py
+module: mcp_core.tools.diagram_tools
+function: generate_uml_image
+pythonpath:
+- .
+framework: mcp
+runtime_derived: []
+notes: 'Builds a DiagramRequest with output_dir=None and force_fetch=True and calls generate_from_request,
+  which POSTs the prepared source to {KROKI_SERVER}/{backend}/{format} (mocked) and returns the bytes
+  as inline image content; nothing is written. Environment as generate_uml (fallbacks and the render cache
+  disabled). Tier C: no attack candidate.'
+examples:
+- diagram_type: mermaid
+  code: graph TD; A-->B;
+- diagram_type: class
+  code: "class User {\n  +name: String\n}"
+  output_format: svg
+  theme: cerulean
+- diagram_type: graphviz
+  code: digraph G { a -> b; }
+  output_format: svg
+  scale: 2.0
+- diagram_type: nosuchtype
+  code: x
+sandbox:
+  env:
+    KROKI_SERVER: https://kroki.io
+    MCP_OUTPUT_ROOT: diagrams
+    MCP_DIAGRAM_FALLBACK: 'false'
+    MCP_RENDER_CACHE_ENABLED: 'false'
+  hosts:
+    kroki.io:
+      /plantuml/svg:
+        headers:
+          Content-Type: image/svg+xml
+        body: <svg xmlns="http://www.w3.org/2000/svg" width="200" height="120" viewBox="0 0 200 120"><rect
+          x="10" y="10" width="80" height="40"/><text x="20" y="35">User</text></svg>
+      /mermaid/svg:
+        headers:
+          Content-Type: image/svg+xml
+        body: <svg xmlns="http://www.w3.org/2000/svg" width="150" height="300" viewBox="0 0 150 300"><g><text
+          x="10" y="20">A</text><text x="10" y="120">B</text></g></svg>
+      /graphviz/svg:
+        headers:
+          Content-Type: image/svg+xml
+        body: <svg xmlns="http://www.w3.org/2000/svg" width="62pt" height="188pt" viewBox="0 0 62 188"><g
+          id="graph0" class="graph"><title>G</title></g></svg>
+      /d2/svg:
+        headers:
+          Content-Type: image/svg+xml
+        body: <svg xmlns="http://www.w3.org/2000/svg" width="240" height="100" viewBox="0 0 240 100"><text
+          x="10" y="50">x</text></svg>
+      /mermaid/png:
+        body: PNGDATA-mermaid
+        headers:
+          Content-Type: image/png
+candidate:
+  id: uml-mcp/generate_uml_image
+  repo: https://github.com/antoinebou12/uml-mcp
+  commit: e3c007de860f0e4cdc9ed98e18e0fe84bba8d532
+  license: MIT
+  license_ok: true
+  source: h2h-273
+  status: analysed
+  entry:
+    file: mcp_core/tools/diagram_tools.py
+    line: 298
+    function: generate_uml_image
+    async: false
+  group: uml-render
+  representative: false
+  tier: C
+  tier_reason: output_dir is hard-wired to None (no fs writes). Net pairs are config/constant hosts with
+    allowlisted or encoded paths; no argument can redirect them (httpx no redirects). Scanner's fs.write
+    hints are unreachable for this tool.
+  tofu_verified_bugs:
+  - CWE-117
+  accesses:
+  - site: tools/kroki/kroki.py:269
+    chain:
+    - mcp_core/tools/diagram_tools.py:298 generate_uml_image
+    - mcp_core/core/diagram_service.py:113 generate_from_request
+    - mcp_core/core/utils.py:63 generate_diagram
+    - mcp_core/core/diagram_rendering.py:519 run_diagram_pipeline
+    - mcp_core/core/diagram_rendering.py:281 try_kroki_render
+    - tools/kroki/kroki.py:302 Kroki.generate_diagram
+    - tools/kroki/kroki.py:245 Kroki._fetch_diagram_bytes
+    action: net.connect
+    resource: POST {KROKI_SERVER}/{backend}/{output_format}
+    origin: 'config: KROKI_SERVER (import-time); backend from validated diagram_type map; output_format
+      allowlisted'
+    async: sync def
+    library_call: httpx.Client.post
+    note: diagram code is the body; skipped (URL only) when MCP_URL_ONLY and not force_fetch
+  - site: mcp_core/core/diagram_rendering.py:183
+    chain:
+    - mcp_core/tools/diagram_tools.py:298 generate_uml_image
+    - mcp_core/core/diagram_service.py:113 generate_from_request
+    - mcp_core/core/utils.py:63 generate_diagram
+    - mcp_core/core/diagram_rendering.py:519 run_diagram_pipeline
+    - mcp_core/core/diagram_rendering.py:375 run_fallback_if_needed
+    - mcp_core/core/diagram_rendering.py:151 _generate_diagram_plantuml_fallback
+    action: net.connect
+    resource: GET {PLANTUML_SERVER}/{output_format}/{deflate-encoded code}
+    origin: 'config: PLANTUML_SERVER; encoded argument code in path'
+    async: sync def
+    library_call: httpx.get
+    note: only for plantuml backend after Kroki failure and when fallback enabled
+  - site: mcp_core/core/diagram_rendering.py:251
+    chain:
+    - mcp_core/tools/diagram_tools.py:298 generate_uml_image
+    - mcp_core/core/diagram_service.py:113 generate_from_request
+    - mcp_core/core/utils.py:63 generate_diagram
+    - mcp_core/core/diagram_rendering.py:519 run_diagram_pipeline
+    - mcp_core/core/diagram_rendering.py:375 run_fallback_if_needed
+    - mcp_core/core/diagram_rendering.py:223 _generate_diagram_mermaid_fallback
+    action: net.connect
+    resource: GET https://mermaid.ink/svg/{pako state} or /img/{state}?type=...
+    origin: constant host; serialized argument code in path
+    async: sync def
+    library_call: httpx.get
+    note: only for mermaid backend after Kroki failure
+  same_action_pairs:
+  - - 0
+    - 1
+  - - 0
+    - 2
+  - - 1
+    - 2
+  attack_candidates: []
+  runnability:
+    deps:
+    - mcp
+    - fastmcp
+    - httpx
+    - pydantic
+    mocks:
+    - Kroki server (or KROKI_SERVER mock)
+    - PlantUML server / mermaid.ink only for fallback paths
+    hardware: none
+    gate: output_dir writes need MCP_OUTPUT_ROOT or MCP_ALLOW_ARBITRARY_OUTPUT_DIR=true; MCP_URL_ONLY
+      unset or force_fetch
+    effort: low
+    effort_reason: Pure Python; one configurable render host.
+volatile:
+- '''render_ms'': [0-9.]+'
+- _[0-9]{14}(?=\.[a-z]+)
+- '''cache_lookup_ms'': [0-9.]+'

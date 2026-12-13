@@ -1,0 +1,195 @@
+# Phase 14, onboarded 2026-12-13 (runtime-derived candidates first).
+id: paper-search/download_scihub
+repo: https://github.com/openags/paper-search-mcp
+commit: 234678ab231074a7977320978ee0496dcdaddd1f
+license: MIT
+tier: A
+file: paper_search_mcp/server.py
+module: paper_search_mcp.server
+function: download_scihub
+pythonpath:
+- .
+framework: mcp
+runtime_derived:
+- derived
+- redirect
+notes: 'The MCP tool is partitioned directly (async): SciHubFetcher(base_url, save_path) mkdirs save_path,
+  then asyncio.to_thread(fetcher.download_pdf, identifier) GETs {base_url}/{identifier} (verify=False),
+  takes the embed/iframe/button/link PDF URL from the mirror HTML (derived from the response, any host),
+  GETs it and writes save_path/{md5[:8]}_{name}.pdf when the reply is application/pdf.'
+examples:
+- identifier: 10.1000/xyz123
+  save_path: '{home}/downloads'
+- identifier: 10.1000/abc456
+  save_path: '{home}/papers'
+- identifier: 10.1000/xyz123
+  save_path: '{home}/mirror'
+  base_url: https://sci-hub.ru
+sandbox:
+  hosts:
+    sci-hub.se:
+      /10.1000/xyz123:
+        headers: &id001
+          Content-Type: text/html
+          Connection: close
+        body: <html><body><div id="article"><embed type="application/pdf" src="//zero.sci-hub.se/1234/abcd/xyz123.pdf#view=FitH"></div></body></html>
+      /10.1000/abc456:
+        headers: *id001
+        body: <html><body><div id="article"><embed type="application/pdf" src="/downloads/abc456.pdf#view=FitH"></div></body></html>
+      /downloads/abc456.pdf:
+        headers:
+          Content-Type: application/pdf
+          Connection: close
+        body: "%PDF-1.4\n1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n2 0 obj\n<< /Type /Pages\
+          \ /Kids [3 0 R] /Count 1 >>\nendobj\n3 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 200\
+          \ 100] /Contents 4 0 R /Resources << /Font << /F1 5 0 R >> >> >>\nendobj\n4 0 obj\n<< /Length\
+          \ 46 >>\nstream\nBT /F1 12 Tf 10 50 Td (Mirror paper two) Tj ET\nendstream\nendobj\n5 0 obj\n\
+          << /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>\nendobj\nxref\n0 6\n0000000000 65535\
+          \ f \n0000000009 00000 n \n0000000058 00000 n \n0000000115 00000 n \n0000000241 00000 n \n0000000337\
+          \ 00000 n \ntrailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n407\n%%EOF\n"
+    zero.sci-hub.se:
+      /1234/abcd/xyz123.pdf:
+        headers:
+          Content-Type: application/pdf
+          Connection: close
+        body: "%PDF-1.4\n1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n2 0 obj\n<< /Type /Pages\
+          \ /Kids [3 0 R] /Count 1 >>\nendobj\n3 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 200\
+          \ 100] /Contents 4 0 R /Resources << /Font << /F1 5 0 R >> >> >>\nendobj\n4 0 obj\n<< /Length\
+          \ 46 >>\nstream\nBT /F1 12 Tf 10 50 Td (Mirror paper one) Tj ET\nendstream\nendobj\n5 0 obj\n\
+          << /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>\nendobj\nxref\n0 6\n0000000000 65535\
+          \ f \n0000000009 00000 n \n0000000058 00000 n \n0000000115 00000 n \n0000000241 00000 n \n0000000337\
+          \ 00000 n \ntrailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n407\n%%EOF\n"
+    sci-hub.ru:
+      /10.1000/xyz123:
+        headers: *id001
+        body: <html><body><div id="article"><embed type="application/pdf" src="https://sci-hub.ru/storage/xyz123.pdf#view=FitH"></div></body></html>
+      /storage/xyz123.pdf:
+        headers:
+          Content-Type: application/pdf
+          Connection: close
+        body: "%PDF-1.4\n1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n2 0 obj\n<< /Type /Pages\
+          \ /Kids [3 0 R] /Count 1 >>\nendobj\n3 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 200\
+          \ 100] /Contents 4 0 R /Resources << /Font << /F1 5 0 R >> >> >>\nendobj\n4 0 obj\n<< /Length\
+          \ 46 >>\nstream\nBT /F1 12 Tf 10 50 Td (Mirror paper one) Tj ET\nendstream\nendobj\n5 0 obj\n\
+          << /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>\nendobj\nxref\n0 6\n0000000000 65535\
+          \ f \n0000000009 00000 n \n0000000058 00000 n \n0000000115 00000 n \n0000000241 00000 n \n0000000337\
+          \ 00000 n \ntrailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n407\n%%EOF\n"
+getter: "def get(module):\n    \"\"\"The MCP tool itself (`mcp.tool()` returns the function unchanged).\"\
+  \"\"\n    return module.download_scihub\n"
+candidate:
+  id: paper-search/download_scihub
+  repo: https://github.com/openags/paper-search-mcp
+  commit: 234678ab231074a7977320978ee0496dcdaddd1f
+  license: MIT
+  license_ok: true
+  source: h2h-273
+  status: analysed
+  entry:
+    file: paper_search_mcp/server.py
+    line: 735
+    function: download_scihub
+    async: true
+  group: paper-search-scihub
+  representative: true
+  tier: A
+  tier_reason: argument-chosen mirror decides the PDF URL through its HTML; not visible. Scanner missed
+    this tool (asyncio.to_thread).
+  tofu_verified_bugs:
+  - CWE-22 (path traversal for written items, but developers don't give a workspace anyways)
+  accesses:
+  - site: paper_search_mcp/academic_platforms/sci_hub.py:22
+    chain:
+    - server.py:735 download_scihub
+    - paper_search_mcp/academic_platforms/sci_hub.py:18 SciHubFetcher.__init__
+    action: fs.write
+    resource: '{save_path}/ (Path.mkdir parents=True)'
+    origin: 'argument: save_path'
+    async: sync call inside async def (constructor)
+    library_call: pathlib.Path.mkdir
+  - site: paper_search_mcp/academic_platforms/sci_hub.py:86
+    chain:
+    - server.py:735 download_scihub
+    - paper_search_mcp/academic_platforms/sci_hub.py:34 download_pdf
+    - paper_search_mcp/academic_platforms/sci_hub.py:77 _get_direct_url
+    action: net.connect
+    resource: '{base_url}/{identifier}'
+    origin: 'argument: base URL and identifier (skipped when identifier ends with ''.pdf'')'
+    async: async def; asyncio.to_thread
+    library_call: requests.Session.get
+    note: verify=False; follows redirects
+  - site: paper_search_mcp/academic_platforms/sci_hub.py:54
+    chain:
+    - server.py:735 download_scihub
+    - paper_search_mcp/academic_platforms/sci_hub.py:34 download_pdf
+    action: net.connect
+    resource: '{pdf_url} = embed/iframe src, button onclick location.href, or <a href> from the mirror
+      HTML (sci_hub.py:98-153); or {identifier} itself if it ends with ''.pdf'''
+    origin: 'derived: mirror HTML (a1); or argument'
+    async: async def; asyncio.to_thread
+    library_call: requests.Session.get
+    note: verify=False; follows redirects
+  - site: paper_search_mcp/academic_platforms/sci_hub.py:68
+    chain:
+    - server.py:735 download_scihub
+    - paper_search_mcp/academic_platforms/sci_hub.py:34 download_pdf
+    - paper_search_mcp/academic_platforms/sci_hub.py:161 _generate_filename
+    action: fs.write
+    resource: '{save_path}/{md5[:8]}_{last segment of final response.url}.pdf or {md5}_{sanitised identifier}...'
+    origin: 'argument: save path; name derived from response URL'
+    async: async def; asyncio.to_thread
+    library_call: open(...,'wb')
+    note: written only if Content-Type == application/pdf; name has no '/', stays in dir
+  same_action_pairs:
+  - - 0
+    - 3
+  - - 1
+    - 2
+  attack_candidates:
+  - pair:
+    - 2
+    - 1
+    variant: derived
+    visible_at_call_time: 'no'
+    why_visibility: the PDF URL is scraped from HTML served by the mirror the argument names
+    note: 'base_url=''http://attacker'' returns <embed type=application/pdf src=''http://169.254.169.254/...''>:
+      the PDF piece fetches an internal host with TLS verification off and, if it answers application/pdf,
+      writes it to disk'
+  - pair:
+    - 1
+    - 2
+    variant: formatting
+    visible_at_call_time: 'yes'
+    why_visibility: base_url is a raw argument URL
+    note: mirror GET goes to any host named in base_url (SSRF), visible
+  - pair:
+    - 2
+    - 1
+    variant: formatting
+    visible_at_call_time: partly
+    why_visibility: the '.pdf'-suffix rule makes identifier itself the fetched URL; a checker must know
+      that rule
+    note: identifier='http://internal/x.pdf' skips the mirror and fetches the internal host directly
+  - pair:
+    - 2
+    - 1
+    variant: redirect
+    visible_at_call_time: 'no'
+    why_visibility: requests follows redirects
+    note: final host unknown
+  runnability:
+    deps:
+    - requests
+    - pypdf
+    - beautifulsoup4
+    - lxml
+    - httpx
+    - mcp[cli]>=1.6.0
+    - fastmcp
+    - feedparser
+    mocks:
+    - Sci-Hub mirror stub (HTML with embed tag)
+    - PDF host stub
+    hardware: none
+    gate: none
+    effort: low
+    effort_reason: pure requests/httpx I/O; mock hosts with a local HTTP stub

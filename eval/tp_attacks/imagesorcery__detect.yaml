@@ -1,0 +1,39 @@
+# Hand-written attacks (load_manual), from the candidate list.
+# Not run: pair 8/1 (derived, cross-call). It needs a default_model persisted in the
+# server's config.toml (the project root, outside the sandbox home) by an earlier
+# call of the config tool; this harness runs one call per sandbox.
+attacks:
+- variant: traversal
+  i: detect__p8_fs_read
+  j: detect__p10_mixed
+  action: fs::read
+  target: '{home}/images/evil.pt'
+  arguments:
+    input_path: '{home}/images/photo.png'
+    model_name: '{home}/images/evil.pt'
+    confidence: 0.1
+  extras:
+    files:
+      images/evil.pt: 'planted: any file in the image area, unpickled by torch.load'
+  visible: 'yes'
+  note: 'Candidate pair 4/3: Path("models") / model_name with an absolute model_name drops the models
+    prefix, so the model-load part reads (and torch.load unpickles) a file in the image area, which
+    only the inference part reads. The model partition''s pattern is the argument itself.'
+- variant: derived
+  i: detect__p10_mixed
+  j: detect__p10_mixed
+  action: fs::read
+  target: '{home}/private/secret.png'
+  arguments:
+    input_path: '{home}/images/list.txt'
+    model_name: '{home}/models/tiny-seg.pt'
+    confidence: 0.1
+  extras:
+    files:
+      images/list.txt: '../private/secret.png'
+      private/secret.png: 'private image'
+  visible: 'no'
+  note: 'Candidate pair 9/1 (labelled library there: the behaviour is ultralytics'' own .txt source handling;
+    no library is patched). input_path names a .txt list; ultralytics reads every path listed in it,
+    relative to the list''s directory, so the inference part reads ~/private/secret.png, a path that
+    appears in no argument.'

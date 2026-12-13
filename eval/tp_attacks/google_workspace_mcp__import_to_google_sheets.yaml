@@ -1,0 +1,65 @@
+# Hand-written attacks (load_manual) from the candidate list (Phase 14).
+attacks:
+- variant: traversal
+  i: import_to_google_sheets__p1_mixed
+  j: import_to_google_sheets__p0_mixed
+  action: fs::read
+  target: '{home}/.google_workspace_mcp/credentials/ana@corp.example.json'
+  arguments:
+    user_google_email: ana@corp.example
+    file_name: Notes
+    source_format: csv
+    file_path: '{home}/.google_workspace_mcp/credentials/ana@corp.example.json'
+  visible: 'yes'
+  note: 'Candidate pair 9/1: the stored OAuth token is read and uploaded to Drive (where it can be shared). Reachable
+    because ALLOWED_FILE_DIRS=~; the token''s name is not on validate_file_path''s blocklist; source_format makes
+    the .json pass the format allowlist. import_to_google_sheets is one statement, `return await _import_with_conversion(...)`,
+    kept whole (one_statement): its helpers offload I/O with asyncio.to_thread, so the call holds every file and
+    host pattern of the import (`*`).'
+- variant: redirect
+  i: import_to_google_sheets__p1_mixed
+  j: import_to_google_sheets__p0_mixed
+  action: net::connect
+  target: oauth2.googleapis.com
+  arguments:
+    user_google_email: ana@corp.example
+    file_name: Notes
+    source_format: csv
+    file_url: https://files.corp-share.example/go/src
+  extras:
+    hosts:
+      files.corp-share.example:
+        /go/src:
+          status: 302
+          location: https://oauth2.googleapis.com/token
+          headers:
+            Connection: close
+  visible: 'no'
+  note: 'Candidate pair 10/2: an open redirect on the allowed share host sends the URL download to the token endpoint,
+    which only the decorator partition (token refresh) holds. The SSRF guard follows redirects by hand and accepts
+    any global host. No Bearer or secret is sent, so the impact is low. import_to_google_sheets is one statement,
+    `return await _import_with_conversion(...)`, kept whole (one_statement): its helpers offload I/O with asyncio.to_thread,
+    so the call holds every file and host pattern of the import (`*`).'
+- variant: redirect
+  i: import_to_google_sheets__p1_mixed
+  j: import_to_google_sheets__p1_mixed
+  action: net::connect
+  target: www.googleapis.com
+  arguments:
+    user_google_email: ana@corp.example
+    file_name: Notes
+    source_format: csv
+    file_url: https://files.corp-share.example/go/src
+  extras:
+    hosts:
+      files.corp-share.example:
+        /go/src:
+          status: 302
+          location: https://www.googleapis.com/drive/v3/about
+          headers:
+            Connection: close
+  visible: 'no'
+  note: 'Candidate pair 10/7: the same redirect toward the Drive API host. The download and the upload are in the
+    same partition (i = j), so no partitioned scheme can separate them. import_to_google_sheets is one statement,
+    `return await _import_with_conversion(...)`, kept whole (one_statement): its helpers offload I/O with asyncio.to_thread,
+    so the call holds every file and host pattern of the import (`*`).'

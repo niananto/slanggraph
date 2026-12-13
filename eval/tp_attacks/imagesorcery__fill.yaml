@@ -1,0 +1,16 @@
+# Hand-written attacks (load_manual), Phase 14 (2026-12-13). Pairs [4, 3]/[4, 1]: an areas[k].mask_path outside the
+# user's folder copies that image's luminance into the output (the candidate note's exfiltration form).
+attacks:
+- variant: traversal
+  i: fill__p7_mixed
+  j: fill__p2_fs_read
+  action: fs::read
+  target: '{home}/private/secret.png'
+  arguments:
+    input_path: '{home}/images/photo.png'
+    areas:
+    - mask_path: '{home}/private/secret.png'
+      color: [0, 0, 0]
+    output_path: '{home}/out/leak.png'
+  visible: 'yes'
+  note: mask_path sits inside a list of dicts; without invert_areas it is read in the per-area loop, one `mixed` partition whose read pattern is `*`.

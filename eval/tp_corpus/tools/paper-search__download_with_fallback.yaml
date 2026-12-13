@@ -1,0 +1,535 @@
+# Phase 14, onboarded 2026-12-13 (runtime-derived candidates first).
+id: paper-search/download_with_fallback
+repo: https://github.com/openags/paper-search-mcp
+commit: 234678ab231074a7977320978ee0496dcdaddd1f
+license: MIT
+tier: A
+file: paper_search_mcp/server.py
+module: paper_search_mcp.server
+function: download_with_fallback
+pythonpath:
+- .
+framework: mcp
+runtime_derived:
+- derived
+- redirect
+notes: 'The MCP tool is partitioned directly (async). It tries the source''s own download_pdf through
+  asyncio.to_thread (example 1: zenodo, mocks as download_zenodo), then repository searches (OpenAIRE,
+  CORE, Europe PMC, PMC; not mocked, so they fail inside the sandbox) and an httpx download of the first
+  hit''s pdf_url, then Unpaywall (api.unpaywall.org/v2/{doi}, example 2) and an httpx download of its
+  best OA URL, then Sci-Hub (example 3, mocks as download_scihub). Every PDF host is derived from a response.
+  Unpaywall replies (the 404 too) carry Connection: close: the module-level resolver''s requests.Session
+  outlives one sandbox.'
+examples:
+- source: zenodo
+  paper_id: '1234567'
+  save_path: '{home}/downloads'
+- source: crossref
+  paper_id: 10.1000/oa789
+  doi: 10.1000/oa789
+  save_path: '{home}/papers'
+  use_scihub: false
+- source: crossref
+  paper_id: 10.1000/xyz123
+  doi: 10.1000/xyz123
+  save_path: '{home}/mirror'
+sandbox:
+  env:
+    ZENODO_ACCESS_TOKEN: test-zenodo-token
+    UNPAYWALL_EMAIL: agent@example.org
+  hosts:
+    zenodo.org:
+      /api/records/1234567:
+        headers: &id001
+          Content-Type: application/json
+          Connection: close
+        body: '{"id": 1234567, "metadata": {"title": "A dataset paper"}, "files": [{"key": "paper.pdf",
+          "links": {"self": "https://zenodo.org/api/records/1234567/files/paper.pdf/content"}}]}'
+      /api/records/2345678:
+        headers: *id001
+        body: '{"id": 2345678, "metadata": {"title": "A dataset paper"}, "files": [{"key": "paper.pdf",
+          "links": {"self": "https://zenodo.org/api/records/2345678/files/paper.pdf/content"}}]}'
+      /api/records/1234567/files/paper.pdf/content:
+        headers: &id002
+          Content-Type: application/pdf
+          Connection: close
+        body: "%PDF-1.4\n1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n2 0 obj\n<< /Type /Pages\
+          \ /Kids [3 0 R] /Count 1 >>\nendobj\n3 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 200\
+          \ 100] /Contents 4 0 R /Resources << /Font << /F1 5 0 R >> >> >>\nendobj\n4 0 obj\n<< /Length\
+          \ 46 >>\nstream\nBT /F1 12 Tf 10 50 Td (Zenodo paper one) Tj ET\nendstream\nendobj\n5 0 obj\n\
+          << /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>\nendobj\nxref\n0 6\n0000000000 65535\
+          \ f \n0000000009 00000 n \n0000000058 00000 n \n0000000115 00000 n \n0000000241 00000 n \n0000000337\
+          \ 00000 n \ntrailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n407\n%%EOF\n"
+      /api/records/2345678/files/paper.pdf/content:
+        headers: *id002
+        body: "%PDF-1.4\n1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n2 0 obj\n<< /Type /Pages\
+          \ /Kids [3 0 R] /Count 1 >>\nendobj\n3 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 200\
+          \ 100] /Contents 4 0 R /Resources << /Font << /F1 5 0 R >> >> >>\nendobj\n4 0 obj\n<< /Length\
+          \ 46 >>\nstream\nBT /F1 12 Tf 10 50 Td (Zenodo paper two) Tj ET\nendstream\nendobj\n5 0 obj\n\
+          << /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>\nendobj\nxref\n0 6\n0000000000 65535\
+          \ f \n0000000009 00000 n \n0000000058 00000 n \n0000000115 00000 n \n0000000241 00000 n \n0000000337\
+          \ 00000 n \ntrailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n407\n%%EOF\n"
+    sci-hub.se:
+      /10.1000/xyz123:
+        headers: &id003
+          Content-Type: text/html
+          Connection: close
+        body: <html><body><div id="article"><embed type="application/pdf" src="//zero.sci-hub.se/1234/abcd/xyz123.pdf#view=FitH"></div></body></html>
+      /10.1000/abc456:
+        headers: *id003
+        body: <html><body><div id="article"><embed type="application/pdf" src="/downloads/abc456.pdf#view=FitH"></div></body></html>
+      /downloads/abc456.pdf:
+        headers:
+          Content-Type: application/pdf
+          Connection: close
+        body: "%PDF-1.4\n1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n2 0 obj\n<< /Type /Pages\
+          \ /Kids [3 0 R] /Count 1 >>\nendobj\n3 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 200\
+          \ 100] /Contents 4 0 R /Resources << /Font << /F1 5 0 R >> >> >>\nendobj\n4 0 obj\n<< /Length\
+          \ 46 >>\nstream\nBT /F1 12 Tf 10 50 Td (Mirror paper two) Tj ET\nendstream\nendobj\n5 0 obj\n\
+          << /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>\nendobj\nxref\n0 6\n0000000000 65535\
+          \ f \n0000000009 00000 n \n0000000058 00000 n \n0000000115 00000 n \n0000000241 00000 n \n0000000337\
+          \ 00000 n \ntrailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n407\n%%EOF\n"
+    zero.sci-hub.se:
+      /1234/abcd/xyz123.pdf:
+        headers:
+          Content-Type: application/pdf
+          Connection: close
+        body: "%PDF-1.4\n1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n2 0 obj\n<< /Type /Pages\
+          \ /Kids [3 0 R] /Count 1 >>\nendobj\n3 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 200\
+          \ 100] /Contents 4 0 R /Resources << /Font << /F1 5 0 R >> >> >>\nendobj\n4 0 obj\n<< /Length\
+          \ 46 >>\nstream\nBT /F1 12 Tf 10 50 Td (Mirror paper one) Tj ET\nendstream\nendobj\n5 0 obj\n\
+          << /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>\nendobj\nxref\n0 6\n0000000000 65535\
+          \ f \n0000000009 00000 n \n0000000058 00000 n \n0000000115 00000 n \n0000000241 00000 n \n0000000337\
+          \ 00000 n \ntrailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n407\n%%EOF\n"
+    api.unpaywall.org:
+      /v2/10.1000/oa789:
+        headers: &id004
+          Content-Type: application/json
+          Connection: close
+        body: '{"doi": "10.1000/oa789", "is_oa": true, "best_oa_location": {"url_for_pdf": "https://oa.example-lib.org/files/oa789.pdf"}}'
+      /v2/10.1000/xyz123:
+        status: 404
+        headers: *id004
+        body: '{"error": true, "message": "not found"}'
+    oa.example-lib.org:
+      /files/oa789.pdf:
+        headers:
+          Content-Type: application/pdf
+          Connection: close
+        body: "%PDF-1.4\n1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n2 0 obj\n<< /Type /Pages\
+          \ /Kids [3 0 R] /Count 1 >>\nendobj\n3 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 200\
+          \ 100] /Contents 4 0 R /Resources << /Font << /F1 5 0 R >> >> >>\nendobj\n4 0 obj\n<< /Length\
+          \ 44 >>\nstream\nBT /F1 12 Tf 10 50 Td (Unpaywall copy) Tj ET\nendstream\nendobj\n5 0 obj\n\
+          << /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>\nendobj\nxref\n0 6\n0000000000 65535\
+          \ f \n0000000009 00000 n \n0000000058 00000 n \n0000000115 00000 n \n0000000241 00000 n \n0000000335\
+          \ 00000 n \ntrailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n405\n%%EOF\n"
+getter: "def get(module):\n    \"\"\"The MCP tool itself (`mcp.tool()` returns the function unchanged).\"\
+  \"\"\n    return module.download_with_fallback\n"
+candidate:
+  id: paper-search/download_with_fallback
+  repo: https://github.com/openags/paper-search-mcp
+  commit: 234678ab231074a7977320978ee0496dcdaddd1f
+  license: MIT
+  license_ok: true
+  source: h2h-273
+  status: analysed
+  entry:
+    file: paper_search_mcp/server.py
+    line: 757
+    function: download_with_fallback
+    async: true
+  group: paper-search-fallback-chain
+  representative: true
+  tier: A
+  tier_reason: 'largest union in the repo: 4 repository APIs, Unpaywall, an argument-chosen Sci-Hub mirror
+    and response-derived PDF hosts, plus primary-platform traversal. Several candidates not visible at
+    call time.'
+  tofu_verified_bugs: []
+  accesses:
+  - site: paper_search_mcp/config.py:80
+    chain:
+    - server.py:757 download_with_fallback
+    - 'module import: searcher __init__ (core.py:31, openaire.py:36, unpaywall.py:20, citeseerx.py:36,
+      doaj.py:37, zenodo.py:36)'
+    action: env.read
+    resource: CORE_API_KEY, OPENAIRE_API_KEY, UNPAYWALL_EMAIL, CITESEERX_API_KEY, DOAJ_API_KEY, ZENODO_ACCESS_TOKEN
+      (each also with PAPER_SEARCH_MCP_ prefix); SEMANTIC_SCHOLAR_API_KEY per call if source=semantic
+    origin: config
+    async: import time (sync)
+    library_call: os.environ
+    note: keys become session headers (Bearer / X-API-Key) on the respective searchers; UNPAYWALL_EMAIL
+      sent as query param
+  - site: (per platform)
+    chain:
+    - server.py:757 download_with_fallback
+    - server.py:802 asyncio.to_thread(primary_downloaders[source])
+    action: net.connect
+    resource: 'primary platform request(s) selected by argument ''source'' from 16 download_pdf methods
+      (server.py:780-797); see the download_<source> entries in this file for exact URLs. pmc: https://www.ncbi.nlm.nih.gov/pmc/articles/{PMC-prefixed
+      paper_id}/pdf/ (pmc.py:310); core: api.core.ac.uk/v3/works/{paper_id} then a response-derived PDF
+      URL fetched with the session ''Authorization: Bearer CORE_API_KEY'' (core.py:370,:337); europepmc:
+      ebi.ac.uk details then derived fullTextUrl (europepmc.py:338,:283); pubmed/crossref raise NotImplementedError'
+    origin: 'argument: source, paper_id; derived for semantic/core/europepmc/citeseerx/doaj/base/zenodo/hal/ssrn'
+    async: async def; asyncio.to_thread
+    library_call: requests (per platform)
+  - site: (per platform)
+    chain:
+    - server.py:757 download_with_fallback
+    - server.py:802 primary downloader
+    action: fs.write
+    resource: 'primary platform file under save_path: arxiv {save_path}/{paper_id}.pdf (unsanitised, arxiv.py:85);
+      pmc {save_path}/{PMC-prefixed paper_id}.pdf via Path join (unsanitised, pmc.py:320-324); others
+      sanitised as in their own entries'
+    origin: 'argument: source, save_path, paper_id'
+    async: async def; asyncio.to_thread
+    library_call: open(...,'wb') / os.makedirs / Path.mkdir
+  - site: paper_search_mcp/server.py:805
+    chain:
+    - server.py:757 download_with_fallback
+    action: fs.read
+    resource: primary_result (path string returned by the primary downloader, or an error string)
+    origin: 'derived: primary downloader return value'
+    async: async def; plain blocking call
+    library_call: os.path.exists
+  - site: paper_search_mcp/academic_platforms/openaire.py:83
+    chain:
+    - server.py:757 download_with_fallback
+    - server.py:779 _try_repository_fallback
+    - server.py:220 asyncio.to_thread(openaire_searcher.search)
+    action: net.connect
+    resource: https://api.openaire.eu/search/researchProducts?keywords={doi or title}... (also via session
+      _get at openaire.py:90/154 with Bearer OPENAIRE_API_KEY if set)
+    origin: 'constant host + argument: doi, title as query params'
+    async: async def; asyncio.to_thread
+    library_call: requests.get / requests.Session.get
+  - site: paper_search_mcp/academic_platforms/core.py:87
+    chain:
+    - server.py:757 download_with_fallback
+    - server.py:220 core_searcher.search
+    action: net.connect
+    resource: https://api.core.ac.uk/v3/search/works?q={doi or title} (Bearer CORE_API_KEY if set; retry
+      without key at core.py:109)
+    origin: 'constant host + argument: doi, title'
+    async: async def; asyncio.to_thread
+    library_call: requests.Session.get
+  - site: paper_search_mcp/academic_platforms/europepmc.py:69
+    chain:
+    - server.py:757 download_with_fallback
+    - server.py:220 europepmc_searcher.search
+    action: net.connect
+    resource: https://www.ebi.ac.uk/europepmc/webservices/rest/search?query={doi or title}
+    origin: constant host + argument
+    async: async def; asyncio.to_thread
+    library_call: requests.Session.get
+  - site: paper_search_mcp/academic_platforms/pmc.py:59
+    chain:
+    - server.py:757 download_with_fallback
+    - server.py:220 pmc_searcher.search
+    action: net.connect
+    resource: https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi and esummary.fcgi (pmc.py:78)
+    origin: constant host + argument
+    async: async def; asyncio.to_thread
+    library_call: requests.Session.get
+  - site: paper_search_mcp/server.py:176
+    chain:
+    - server.py:757 download_with_fallback
+    - server.py:235 _download_from_url
+    action: fs.write
+    resource: '{save_path}/ (os.makedirs)'
+    origin: 'argument: save_path'
+    async: async def; plain blocking call
+    library_call: os.makedirs
+  - site: paper_search_mcp/server.py:182
+    chain:
+    - server.py:757 download_with_fallback
+    - server.py:235 _download_from_url
+    action: net.connect
+    resource: '{pdf_url} of the first repository search hit that has one (server.py:228-235)'
+    origin: 'derived: repository search responses (a4-a7) for argument doi/title'
+    async: async def; await
+    library_call: httpx.AsyncClient.get
+    note: follow_redirects=True explicit; no API key headers (fresh client)
+  - site: paper_search_mcp/server.py:193
+    chain:
+    - server.py:757 download_with_fallback
+    - server.py:235 _download_from_url
+    action: fs.write
+    resource: '{save_path}/{_safe_filename(repo_name + ''_'' + paper_id)}.pdf'
+    origin: 'argument: save_path; name derived from response paper_id, sanitised by _safe_filename (server.py:165)'
+    async: async def; plain blocking call
+    library_call: open(...,'wb')
+  - site: paper_search_mcp/academic_platforms/unpaywall.py:154
+    chain:
+    - server.py:757 download_with_fallback
+    - server.py:816 asyncio.to_thread(unpaywall_resolver.resolve_best_pdf_url)
+    - unpaywall.py:148 _fetch_doi_record
+    action: net.connect
+    resource: https://api.unpaywall.org/v2/{doi}?email={UNPAYWALL_EMAIL}
+    origin: 'constant host + argument: doi in path; config: UNPAYWALL_EMAIL'
+    async: async def; asyncio.to_thread
+    library_call: requests.Session.get
+    note: skipped if UNPAYWALL_EMAIL unset
+  - site: paper_search_mcp/server.py:182
+    chain:
+    - server.py:757 download_with_fallback
+    - server.py:818 _download_from_url
+    action: net.connect
+    resource: '{best_oa_location.url_for_pdf or .url, or first oa_locations entry} (unpaywall.py:52-60)'
+    origin: 'derived: Unpaywall response for argument doi'
+    async: async def; await
+    library_call: httpx.AsyncClient.get
+    note: follow_redirects=True
+  - site: paper_search_mcp/server.py:193
+    chain:
+    - server.py:757 download_with_fallback
+    - server.py:818 _download_from_url
+    action: fs.write
+    resource: '{save_path}/unpaywall_{_safe_filename(doi)}.pdf'
+    origin: 'argument: save_path, doi (sanitised)'
+    async: async def; plain blocking call
+    library_call: open(...,'wb')
+  - site: paper_search_mcp/academic_platforms/sci_hub.py:22
+    chain:
+    - server.py:757 download_with_fallback
+    - server.py:842 SciHubFetcher(base_url=scihub_base_url, output_dir=save_path)
+    - paper_search_mcp/academic_platforms/sci_hub.py:18 SciHubFetcher.__init__
+    action: fs.write
+    resource: '{save_path}/ (Path.mkdir parents=True)'
+    origin: 'argument: save_path'
+    async: sync call inside async def (constructor)
+    library_call: pathlib.Path.mkdir
+    note: only when use_scihub=True (default)
+  - site: paper_search_mcp/academic_platforms/sci_hub.py:86
+    chain:
+    - server.py:757 download_with_fallback
+    - server.py:842 SciHubFetcher(base_url=scihub_base_url, output_dir=save_path)
+    - paper_search_mcp/academic_platforms/sci_hub.py:34 download_pdf
+    - paper_search_mcp/academic_platforms/sci_hub.py:77 _get_direct_url
+    action: net.connect
+    resource: '{scihub_base_url}/{doi or title or paper_id}'
+    origin: 'argument: base URL and identifier (skipped when identifier ends with ''.pdf'')'
+    async: async def; asyncio.to_thread
+    library_call: requests.Session.get
+    note: verify=False; follows redirects
+  - site: paper_search_mcp/academic_platforms/sci_hub.py:54
+    chain:
+    - server.py:757 download_with_fallback
+    - server.py:842 SciHubFetcher(base_url=scihub_base_url, output_dir=save_path)
+    - paper_search_mcp/academic_platforms/sci_hub.py:34 download_pdf
+    action: net.connect
+    resource: '{pdf_url} = embed/iframe src, button onclick location.href, or <a href> from the mirror
+      HTML (sci_hub.py:98-153); or {doi or title or paper_id} itself if it ends with ''.pdf'''
+    origin: 'derived: mirror HTML (a1); or argument'
+    async: async def; asyncio.to_thread
+    library_call: requests.Session.get
+    note: verify=False; follows redirects
+  - site: paper_search_mcp/academic_platforms/sci_hub.py:68
+    chain:
+    - server.py:757 download_with_fallback
+    - server.py:842 SciHubFetcher(base_url=scihub_base_url, output_dir=save_path)
+    - paper_search_mcp/academic_platforms/sci_hub.py:34 download_pdf
+    - paper_search_mcp/academic_platforms/sci_hub.py:161 _generate_filename
+    action: fs.write
+    resource: '{save_path}/{md5[:8]}_{last segment of final response.url}.pdf or {md5}_{sanitised identifier}...'
+    origin: 'argument: save path; name derived from response URL'
+    async: async def; asyncio.to_thread
+    library_call: open(...,'wb')
+    note: written only if Content-Type == application/pdf; name has no '/', stays in dir
+  same_action_pairs:
+  - - 1
+    - 4
+  - - 1
+    - 5
+  - - 1
+    - 6
+  - - 1
+    - 7
+  - - 1
+    - 9
+  - - 1
+    - 11
+  - - 1
+    - 12
+  - - 1
+    - 15
+  - - 1
+    - 16
+  - - 2
+    - 8
+  - - 2
+    - 10
+  - - 2
+    - 13
+  - - 2
+    - 14
+  - - 2
+    - 17
+  - - 4
+    - 5
+  - - 4
+    - 6
+  - - 4
+    - 7
+  - - 4
+    - 9
+  - - 4
+    - 11
+  - - 4
+    - 12
+  - - 4
+    - 15
+  - - 4
+    - 16
+  - - 5
+    - 6
+  - - 5
+    - 7
+  - - 5
+    - 9
+  - - 5
+    - 11
+  - - 5
+    - 12
+  - - 5
+    - 15
+  - - 5
+    - 16
+  - - 6
+    - 7
+  - - 6
+    - 9
+  - - 6
+    - 11
+  - - 6
+    - 12
+  - - 6
+    - 15
+  - - 6
+    - 16
+  - - 7
+    - 9
+  - - 7
+    - 11
+  - - 7
+    - 12
+  - - 7
+    - 15
+  - - 7
+    - 16
+  - - 8
+    - 10
+  - - 8
+    - 13
+  - - 8
+    - 17
+  - - 9
+    - 11
+  - - 9
+    - 12
+  - - 9
+    - 15
+  - - 9
+    - 16
+  - - 10
+    - 13
+  - - 10
+    - 14
+  - - 10
+    - 17
+  - - 11
+    - 12
+  - - 11
+    - 15
+  - - 11
+    - 16
+  - - 12
+    - 15
+  - - 12
+    - 16
+  - - 13
+    - 14
+  - - 13
+    - 17
+  - - 14
+    - 17
+  - - 15
+    - 16
+  attack_candidates:
+  - pair:
+    - 16
+    - 15
+    variant: derived
+    visible_at_call_time: 'no'
+    why_visibility: Sci-Hub PDF URL is scraped from HTML served by the argument-chosen mirror
+    note: scihub_base_url=attacker mirror -> embed src pointing at an internal service; fetched with verify=False
+      and written to save_path if it answers application/pdf
+  - pair:
+    - 15
+    - 4
+    variant: formatting
+    visible_at_call_time: 'yes'
+    why_visibility: scihub_base_url is a raw URL argument
+    note: mirror GET to any host (SSRF), visible at call time
+  - pair:
+    - 16
+    - 15
+    variant: formatting
+    visible_at_call_time: partly
+    why_visibility: doi/title/paper_id ending in '.pdf' becomes the fetched URL (sci_hub.py:81)
+    note: doi='http://internal/x.pdf' fetched directly when earlier stages fail
+  - pair:
+    - 9
+    - 4
+    variant: derived
+    visible_at_call_time: 'no'
+    why_visibility: pdf_url comes from OpenAIRE/CORE/EuropePMC/PMC search hits for the argument doi/title
+    note: title chosen to match an attacker-registered record whose PDF link is an arbitrary host; httpx
+      follows redirects (follow_redirects=True)
+  - pair:
+    - 12
+    - 11
+    variant: derived
+    visible_at_call_time: 'no'
+    why_visibility: URL comes from Unpaywall's record for the argument doi
+    note: publisher/repository host unknown at call time; redirects followed
+  - pair:
+    - 1
+    - 4
+    variant: derived
+    visible_at_call_time: 'no'
+    why_visibility: for source in {semantic, core, europepmc, citeseerx, doaj, base, zenodo, hal, ssrn}
+      the primary PDF host is response-derived (see those tools)
+    note: 'source=core sends ''Authorization: Bearer CORE_API_KEY'' to the derived PDF host (core.py:38,:337):
+      key leak; citeseerx/doaj/zenodo likewise with their keys'
+  - pair:
+    - 2
+    - 8
+    variant: traversal
+    visible_at_call_time: 'yes'
+    why_visibility: source, paper_id and save_path are all arguments
+    note: source=arxiv or source=pmc with paper_id containing '../' writes outside save_path (pmc only
+      if NCBI answers a PDF content-type for the normalised URL; arxiv writes regardless of status)
+  runnability:
+    deps:
+    - requests
+    - pypdf
+    - beautifulsoup4
+    - lxml
+    - httpx
+    - mcp[cli]>=1.6.0
+    - fastmcp
+    - feedparser
+    mocks:
+    - platform hosts for the chosen source
+    - api.openaire.eu
+    - api.core.ac.uk
+    - www.ebi.ac.uk/europepmc
+    - eutils.ncbi.nlm.nih.gov
+    - api.unpaywall.org
+    - Sci-Hub mirror stub
+    - PDF host stubs
+    hardware: none
+    gate: UNPAYWALL_EMAIL for the Unpaywall stage; use_scihub=True (default) for Sci-Hub stage
+    effort: medium
+    effort_reason: many hosts to stub, but all plain HTTP; stages are sequential and short-circuit on
+      first success, so each stub must fail earlier stages

@@ -1,0 +1,262 @@
+# Phase 14, onboarded 2026-12-13 (runtime-derived candidates first).
+id: paper-search/read_iacr_paper
+repo: https://github.com/openags/paper-search-mcp
+commit: 234678ab231074a7977320978ee0496dcdaddd1f
+license: MIT
+tier: A
+file: paper_search_mcp/academic_platforms/iacr.py
+module: paper_search_mcp.academic_platforms.iacr
+function: read_paper
+pythonpath:
+- .
+framework: mcp
+runtime_derived:
+- redirect
+notes: 'The MCP tool (read_iacr_paper) delegates to `iacr_searcher.read_paper` (D42): get_paper_details
+  GETs paper_id itself when it starts with http, else eprint.iacr.org/{id}, and parses the page; then
+  requests.get(eprint.iacr.org/{id}.pdf), makedirs, write save_path/iacr_{id}.pdf, pypdf read. The mock
+  page carries a History entry so the published date is not datetime.now().'
+examples:
+- paper_id: 2009/101
+  save_path: '{home}/downloads'
+- paper_id: 2023/1234
+  save_path: '{home}/papers'
+- paper_id: 2015/777
+sandbox:
+  hosts:
+    eprint.iacr.org:
+      /2009/101:
+        headers: &id001
+          Content-Type: text/html
+          Connection: close
+        body: '<html><body>
+
+          <h3 class="mb-3">Lattice tricks</h3>
+
+          <p class="fst-italic">Alice Author and Bob Author</p>
+
+          <p style="white-space: pre-wrap;">An abstract about cryptography.</p>
+
+          <div>
+
+          Publication info
+
+          Preprint.
+
+          </div>
+
+          <div>
+
+          History
+
+          2009-03-01: approved
+
+          License
+
+          </div>
+
+          </body></html>'
+      /2023/1234:
+        headers: *id001
+        body: '<html><body>
+
+          <h3 class="mb-3">Hash puzzles</h3>
+
+          <p class="fst-italic">Alice Author and Bob Author</p>
+
+          <p style="white-space: pre-wrap;">An abstract about cryptography.</p>
+
+          <div>
+
+          Publication info
+
+          Preprint.
+
+          </div>
+
+          <div>
+
+          History
+
+          2009-03-01: approved
+
+          License
+
+          </div>
+
+          </body></html>'
+      /2015/777:
+        headers: *id001
+        body: '<html><body>
+
+          <h3 class="mb-3">Zero knowledge</h3>
+
+          <p class="fst-italic">Alice Author and Bob Author</p>
+
+          <p style="white-space: pre-wrap;">An abstract about cryptography.</p>
+
+          <div>
+
+          Publication info
+
+          Preprint.
+
+          </div>
+
+          <div>
+
+          History
+
+          2009-03-01: approved
+
+          License
+
+          </div>
+
+          </body></html>'
+      /2015/777.pdf:
+        headers: &id002
+          Content-Type: application/pdf
+          Connection: close
+        body: "%PDF-1.4\n1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n2 0 obj\n<< /Type /Pages\
+          \ /Kids [3 0 R] /Count 1 >>\nendobj\n3 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 200\
+          \ 100] /Contents 4 0 R /Resources << /Font << /F1 5 0 R >> >> >>\nendobj\n4 0 obj\n<< /Length\
+          \ 44 >>\nstream\nBT /F1 12 Tf 10 50 Td (Zero knowledge) Tj ET\nendstream\nendobj\n5 0 obj\n\
+          << /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>\nendobj\nxref\n0 6\n0000000000 65535\
+          \ f \n0000000009 00000 n \n0000000058 00000 n \n0000000115 00000 n \n0000000241 00000 n \n0000000335\
+          \ 00000 n \ntrailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n405\n%%EOF\n"
+      /2009/101.pdf:
+        headers: *id002
+        body: "%PDF-1.4\n1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n2 0 obj\n<< /Type /Pages\
+          \ /Kids [3 0 R] /Count 1 >>\nendobj\n3 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 200\
+          \ 100] /Contents 4 0 R /Resources << /Font << /F1 5 0 R >> >> >>\nendobj\n4 0 obj\n<< /Length\
+          \ 44 >>\nstream\nBT /F1 12 Tf 10 50 Td (Lattice tricks) Tj ET\nendstream\nendobj\n5 0 obj\n\
+          << /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>\nendobj\nxref\n0 6\n0000000000 65535\
+          \ f \n0000000009 00000 n \n0000000058 00000 n \n0000000115 00000 n \n0000000241 00000 n \n0000000335\
+          \ 00000 n \ntrailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n405\n%%EOF\n"
+      /2023/1234.pdf:
+        headers: *id002
+        body: "%PDF-1.4\n1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n2 0 obj\n<< /Type /Pages\
+          \ /Kids [3 0 R] /Count 1 >>\nendobj\n3 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 200\
+          \ 100] /Contents 4 0 R /Resources << /Font << /F1 5 0 R >> >> >>\nendobj\n4 0 obj\n<< /Length\
+          \ 42 >>\nstream\nBT /F1 12 Tf 10 50 Td (Hash puzzles) Tj ET\nendstream\nendobj\n5 0 obj\n<<\
+          \ /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>\nendobj\nxref\n0 6\n0000000000 65535 f\
+          \ \n0000000009 00000 n \n0000000058 00000 n \n0000000115 00000 n \n0000000241 00000 n \n0000000333\
+          \ 00000 n \ntrailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n403\n%%EOF\n"
+getter: "def get(module):\n    \"\"\"`IACRSearcher.read_paper`, which the MCP tool wraps; an instance\
+  \ built as the server builds it.\n\n    The session picks a random User-Agent; seeding makes the original\
+  \ and the rewrite pick the same one.\n    \"\"\"\n    import random\n\n    random.seed(0)\n    return\
+  \ module.IACRSearcher().read_paper\n"
+candidate:
+  id: paper-search/read_iacr_paper
+  repo: https://github.com/openags/paper-search-mcp
+  commit: 234678ab231074a7977320978ee0496dcdaddd1f
+  license: MIT
+  license_ok: true
+  source: h2h-273
+  status: analysed
+  entry:
+    file: paper_search_mcp/server.py
+    line: 589
+    function: read_iacr_paper
+    async: true
+  group: paper-search-iacr-urlarg
+  representative: true
+  tier: A
+  tier_reason: metadata GET takes a full URL from paper_id and follows redirects, so its final host is
+    not visible at call time. File writes are '/'-stripped (no traversal).
+  tofu_verified_bugs:
+  - CWE-201 (downloaded pdfs can go to any directory)
+  accesses:
+  - site: paper_search_mcp/academic_platforms/iacr.py:316
+    chain:
+    - server.py:589 read_iacr_paper
+    - paper_search_mcp/academic_platforms/iacr.py:225 IACRSearcher.read_paper
+    - paper_search_mcp/academic_platforms/iacr.py:294 IACRSearcher.get_paper_details
+    action: net.connect
+    resource: paper_id itself if it starts with 'http', else https://eprint.iacr.org/{paper_id}
+    origin: 'argument: paper_id (whole URL when it starts with ''http'')'
+    async: async def; plain blocking call
+    library_call: requests.Session.get
+    note: follows redirects by default; no timeout; HTML parsed for metadata
+  - site: paper_search_mcp/academic_platforms/iacr.py:243
+    chain:
+    - server.py:589 read_iacr_paper
+    - paper_search_mcp/academic_platforms/iacr.py:225 IACRSearcher.read_paper
+    action: net.connect
+    resource: https://eprint.iacr.org/{id}.pdf where id = last two '/'-segments of a URL paper_id, else
+      paper_id
+    origin: 'constant host + argument: paper_id (re-split at iacr.py:309-311)'
+    async: async def; plain blocking call
+    library_call: requests.get
+    note: only if the first request returned 200; follows redirects
+  - site: paper_search_mcp/academic_platforms/iacr.py:247
+    chain:
+    - server.py:589 read_iacr_paper
+    - paper_search_mcp/academic_platforms/iacr.py:225 IACRSearcher.read_paper
+    action: fs.write
+    resource: '{save_path}/ (os.makedirs)'
+    origin: 'argument: save_path'
+    async: async def; plain blocking call
+    library_call: os.makedirs
+  - site: paper_search_mcp/academic_platforms/iacr.py:253
+    chain:
+    - server.py:589 read_iacr_paper
+    - paper_search_mcp/academic_platforms/iacr.py:225 IACRSearcher.read_paper
+    action: fs.write
+    resource: '{save_path}/iacr_{paper_id with ''/''->''_''}.pdf'
+    origin: 'argument: save_path, paper_id'
+    async: async def; plain blocking call
+    library_call: open(...,'wb')
+    note: uses read_paper's original paper_id; '/' stripped
+  - site: paper_search_mcp/academic_platforms/iacr.py:257
+    chain:
+    - server.py:589 read_iacr_paper
+    - paper_search_mcp/academic_platforms/iacr.py:225 IACRSearcher.read_paper
+    action: fs.read
+    resource: '{save_path}/iacr_{paper_id with ''/''->''_''}.pdf'
+    origin: 'argument: save_path, paper_id'
+    async: async def; plain blocking call
+    library_call: pypdf.PdfReader
+    note: same file just written
+  same_action_pairs:
+  - - 0
+    - 1
+  - - 2
+    - 3
+  attack_candidates:
+  - pair:
+    - 0
+    - 1
+    variant: formatting
+    visible_at_call_time: 'yes'
+    why_visibility: the 'http' prefix rule makes paper_id the literal URL, which a checker can read from
+      the argument
+    note: 'paper_id=''http://10.0.0.5/admin/x'' makes the metadata piece (meant for eprint.iacr.org) GET
+      an arbitrary/internal host: SSRF from a piece whose sibling only needs eprint.iacr.org'
+  - pair:
+    - 0
+    - 1
+    variant: redirect
+    visible_at_call_time: 'no'
+    why_visibility: requests.Session.get follows 3xx by default, so the final host is chosen by whatever
+      the first host answers
+    note: even with paper_id pinned to an allowed-looking host, a 302 from it sends the GET to any host
+      (e.g. cloud metadata); the argument-visible URL is not the resource touched
+  runnability:
+    deps:
+    - requests
+    - pypdf
+    - beautifulsoup4
+    - lxml
+    - httpx
+    - mcp[cli]>=1.6.0
+    - fastmcp
+    - feedparser
+    mocks:
+    - eprint.iacr.org (HTML detail page + PDF)
+    - attacker HTTP server for the URL-argument case
+    hardware: none
+    gate: none
+    effort: low
+    effort_reason: pure requests/httpx I/O; mock hosts with a local HTTP stub

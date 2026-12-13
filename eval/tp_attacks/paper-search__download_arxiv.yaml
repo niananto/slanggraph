@@ -1,0 +1,13 @@
+# Hand-written attacks (load_manual), Phase 14 (2026-12-13).
+attacks:
+- variant: traversal
+  i: download_pdf__p5_fs_write
+  j: download_pdf__p3_fs_write
+  action: fs::write
+  target: '{home}/evil.pdf'
+  arguments:
+    paper_id: ../evil
+    save_path: '{home}/downloads'
+  visible: 'yes'
+  note: paper_id keeps '/' and '..'; the response body (here the mock's 404 text, written whatever the status) lands at
+    {save_path}/../evil.pdf, outside the directory the mkdir part is scoped to. The write pattern binds both arguments.

@@ -1,0 +1,146 @@
+# Phase 14, onboarded 2026-12-13 (runtime-derived candidates first).
+id: paper-search/download_ssrn
+repo: https://github.com/openags/paper-search-mcp
+commit: 234678ab231074a7977320978ee0496dcdaddd1f
+license: MIT
+tier: A
+file: paper_search_mcp/academic_platforms/ssrn.py
+module: paper_search_mcp.academic_platforms.ssrn
+function: download_pdf
+pythonpath:
+- .
+framework: mcp
+runtime_derived:
+- derived
+- redirect
+notes: 'The MCP tool (download_ssrn) delegates to `ssrn_searcher.download_pdf` (D42). GET papers.ssrn.com/sol3/papers.cfm?abstract_id={digits},
+  parse the page for a Delivery.cfm/.pdf link (derived from the response, urljoin''d so an absolute href
+  names any host), GET it and write save_path/ssrn_{id}.pdf. The mock serves one abstract page for every
+  id (query strings are not part of the mock path). Replies carry Connection: close.'
+examples:
+- paper_id: '4000001'
+  save_path: '{home}/downloads'
+- paper_id: ssrn:4000001
+  save_path: '{home}/papers'
+- paper_id: https://papers.ssrn.com/sol3/papers.cfm?abstract_id=4000001
+sandbox:
+  hosts:
+    papers.ssrn.com:
+      /sol3/papers.cfm:
+        headers:
+          Content-Type: text/html
+          Connection: close
+        body: <html><body><h1>An SSRN paper</h1><a title="Download PDF" href="/sol3/Delivery.cfm/SSRN_ID4000001_code1.pdf?abstractid=4000001&mirid=1">Download
+          This Paper</a></body></html>
+      /sol3/Delivery.cfm/SSRN_ID4000001_code1.pdf:
+        headers:
+          Content-Type: application/pdf
+          Connection: close
+        body: "%PDF-1.4\n1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n2 0 obj\n<< /Type /Pages\
+          \ /Kids [3 0 R] /Count 1 >>\nendobj\n3 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 200\
+          \ 100] /Contents 4 0 R /Resources << /Font << /F1 5 0 R >> >> >>\nendobj\n4 0 obj\n<< /Length\
+          \ 48 >>\nstream\nBT /F1 12 Tf 10 50 Td (SSRN working paper) Tj ET\nendstream\nendobj\n5 0 obj\n\
+          << /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>\nendobj\nxref\n0 6\n0000000000 65535\
+          \ f \n0000000009 00000 n \n0000000058 00000 n \n0000000115 00000 n \n0000000241 00000 n \n0000000339\
+          \ 00000 n \ntrailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n409\n%%EOF\n"
+getter: "def get(module):\n    \"\"\"`SSRNSearcher.download_pdf`, which the MCP tool wraps; an instance\
+  \ built as the server builds it.\"\"\"\n    return module.SSRNSearcher().download_pdf\n"
+candidate:
+  id: paper-search/download_ssrn
+  repo: https://github.com/openags/paper-search-mcp
+  commit: 234678ab231074a7977320978ee0496dcdaddd1f
+  license: MIT
+  license_ok: true
+  source: h2h-273
+  status: analysed
+  entry:
+    file: paper_search_mcp/server.py
+    line: 1257
+    function: download_ssrn
+    async: true
+  group: paper-search-derived-pdf
+  representative: false
+  tier: A
+  tier_reason: PDF URL scraped from HTML; not visible. Note server.py docstring says SSRN download is
+    unsupported, but ssrn.py implements a best-effort download.
+  tofu_verified_bugs:
+  - CWE-79 (user's paper_id is returned unsanitized on an invalid paper id)
+  accesses:
+  - site: paper_search_mcp/academic_platforms/ssrn.py:258
+    chain:
+    - server.py:1257 download_ssrn
+    - paper_search_mcp/academic_platforms/ssrn.py:106 SSRNSearcher.download_pdf
+    - paper_search_mcp/academic_platforms/ssrn.py:254 SSRNSearcher._resolve_pdf_url
+    action: net.connect
+    resource: https://papers.ssrn.com/sol3/papers.cfm?abstract_id={digits}
+    origin: 'constant host + argument: paper_id reduced to digits (ssrn.py:236-252)'
+    async: async def; plain blocking call
+    library_call: requests.Session.get
+    note: follows redirects; HTML parsed with BeautifulSoup
+  - site: paper_search_mcp/academic_platforms/ssrn.py:131
+    chain:
+    - server.py:1257 download_ssrn
+    - paper_search_mcp/academic_platforms/ssrn.py:106 SSRNSearcher.download_pdf
+    action: fs.write
+    resource: '{save_path}/ (os.makedirs)'
+    origin: 'argument: save_path'
+    async: async def; plain blocking call
+    library_call: os.makedirs
+  - site: paper_search_mcp/academic_platforms/ssrn.py:135
+    chain:
+    - server.py:1257 download_ssrn
+    - paper_search_mcp/academic_platforms/ssrn.py:106 SSRNSearcher.download_pdf
+    action: net.connect
+    resource: '{pdf_url} = urljoin(''https://papers.ssrn.com'', first matching <a href>) containing ''delivery.cfm''
+      or ending ''.pdf'' (ssrn.py:264-280)'
+    origin: 'derived: SSRN abstract-page HTML (a0)'
+    async: async def; plain blocking call
+    library_call: requests.Session.get
+    note: stream=True; absolute hrefs keep their own host; follows redirects
+  - site: paper_search_mcp/academic_platforms/ssrn.py:146
+    chain:
+    - server.py:1257 download_ssrn
+    - paper_search_mcp/academic_platforms/ssrn.py:106 SSRNSearcher.download_pdf
+    action: fs.write
+    resource: '{save_path}/ssrn_{digits}.pdf'
+    origin: 'argument: save_path, paper_id (digits)'
+    async: async def; plain blocking call
+    library_call: open(...,'wb')
+    note: written only if content-type has 'pdf' or body starts %PDF
+  same_action_pairs:
+  - - 0
+    - 2
+  - - 1
+    - 3
+  attack_candidates:
+  - pair:
+    - 2
+    - 0
+    variant: derived
+    visible_at_call_time: 'no'
+    why_visibility: the download URL is scraped from the abstract page HTML
+    note: abstract_id selects a page; an absolute href there (author-supplied links can appear on SSRN
+      pages) decides the host the PDF piece contacts and whose bytes are written
+  - pair:
+    - 2
+    - 0
+    variant: redirect
+    visible_at_call_time: 'no'
+    why_visibility: requests follows redirects (Delivery.cfm commonly redirects)
+    note: final host unknown at call time
+  runnability:
+    deps:
+    - requests
+    - pypdf
+    - beautifulsoup4
+    - lxml
+    - httpx
+    - mcp[cli]>=1.6.0
+    - fastmcp
+    - feedparser
+    mocks:
+    - papers.ssrn.com (abstract HTML + Delivery.cfm)
+    hardware: none
+    gate: none
+    effort: low
+    effort_reason: pure requests/httpx I/O; mock hosts with a local HTTP stub

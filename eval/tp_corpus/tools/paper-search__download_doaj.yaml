@@ -1,0 +1,180 @@
+# Phase 14, onboarded 2026-12-13 (runtime-derived candidates first).
+id: paper-search/download_doaj
+repo: https://github.com/openags/paper-search-mcp
+commit: 234678ab231074a7977320978ee0496dcdaddd1f
+license: MIT
+tier: A
+file: paper_search_mcp/academic_platforms/doaj.py
+module: paper_search_mcp.academic_platforms.doaj
+function: download_pdf
+pythonpath:
+- .
+framework: mcp
+runtime_derived:
+- derived
+- redirect
+notes: The MCP tool (download_doaj) delegates to `doaj_searcher.download_pdf` (D42). download_pdf calls
+  self.search(paper_id) (GET doaj.org/api/search/articles/{quote(id)}, session header X-API-Key), takes
+  the first article's fulltext .pdf link (derived from the response, any host), GETs it with the same
+  session and writes save_path/doaj_{id}.pdf.
+examples:
+- paper_id: a1b2c3d4
+  save_path: '{home}/downloads'
+- paper_id: e5f6a7b8
+  save_path: '{home}/papers'
+- paper_id: a1b2c3d4
+  save_path: '{home}/again'
+sandbox:
+  env:
+    DOAJ_API_KEY: test-doaj-key
+  hosts:
+    doaj.org:
+      /api/search/articles/a1b2c3d4:
+        headers: &id001
+          Content-Type: application/json
+          Connection: close
+        body: '{"total": 1, "results": [{"id": "a1b2c3d4", "bibjson": {"title": "Open science", "author":
+          [{"name": "A. Author"}], "year": "2020", "identifier": [{"type": "doi", "id": "10.9999/a1b2c3d4"}],
+          "journal": {"title": "Open Journal"}, "link": [{"type": "fulltext", "url": "https://journals.example-oa.org/articles/a1b2c3d4.pdf"}]}}]}'
+      /api/search/articles/e5f6a7b8:
+        headers: *id001
+        body: '{"total": 1, "results": [{"id": "e5f6a7b8", "bibjson": {"title": "Open data", "author":
+          [{"name": "A. Author"}], "year": "2020", "identifier": [{"type": "doi", "id": "10.9999/e5f6a7b8"}],
+          "journal": {"title": "Open Journal"}, "link": [{"type": "fulltext", "url": "https://journals.example-oa.org/articles/e5f6a7b8.pdf"}]}}]}'
+    journals.example-oa.org:
+      /articles/a1b2c3d4.pdf:
+        headers: &id002
+          Content-Type: application/pdf
+          Connection: close
+        body: "%PDF-1.4\n1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n2 0 obj\n<< /Type /Pages\
+          \ /Kids [3 0 R] /Count 1 >>\nendobj\n3 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 200\
+          \ 100] /Contents 4 0 R /Resources << /Font << /F1 5 0 R >> >> >>\nendobj\n4 0 obj\n<< /Length\
+          \ 42 >>\nstream\nBT /F1 12 Tf 10 50 Td (Open science) Tj ET\nendstream\nendobj\n5 0 obj\n<<\
+          \ /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>\nendobj\nxref\n0 6\n0000000000 65535 f\
+          \ \n0000000009 00000 n \n0000000058 00000 n \n0000000115 00000 n \n0000000241 00000 n \n0000000333\
+          \ 00000 n \ntrailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n403\n%%EOF\n"
+      /articles/e5f6a7b8.pdf:
+        headers: *id002
+        body: "%PDF-1.4\n1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n2 0 obj\n<< /Type /Pages\
+          \ /Kids [3 0 R] /Count 1 >>\nendobj\n3 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 200\
+          \ 100] /Contents 4 0 R /Resources << /Font << /F1 5 0 R >> >> >>\nendobj\n4 0 obj\n<< /Length\
+          \ 39 >>\nstream\nBT /F1 12 Tf 10 50 Td (Open data) Tj ET\nendstream\nendobj\n5 0 obj\n<< /Type\
+          \ /Font /Subtype /Type1 /BaseFont /Helvetica >>\nendobj\nxref\n0 6\n0000000000 65535 f \n0000000009\
+          \ 00000 n \n0000000058 00000 n \n0000000115 00000 n \n0000000241 00000 n \n0000000330 00000\
+          \ n \ntrailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n400\n%%EOF\n"
+getter: "def get(module):\n    \"\"\"`DOAJSearcher.download_pdf`, which the MCP tool wraps; an instance\
+  \ built as the server builds it.\"\"\"\n    return module.DOAJSearcher().download_pdf\n"
+candidate:
+  id: paper-search/download_doaj
+  repo: https://github.com/openags/paper-search-mcp
+  commit: 234678ab231074a7977320978ee0496dcdaddd1f
+  license: MIT
+  license_ok: true
+  source: h2h-273
+  status: analysed
+  entry:
+    file: paper_search_mcp/server.py
+    line: 1151
+    function: download_doaj
+    async: true
+  group: paper-search-derived-pdf-authsession
+  representative: true
+  tier: A
+  tier_reason: argument-steered search picks the record whose link decides the PDF host; session X-API-Key
+    travels with it.
+  tofu_verified_bugs: []
+  accesses:
+  - site: paper_search_mcp/academic_platforms/doaj.py:37
+    chain:
+    - server.py:57 module-level DOAJSearcher()
+    - paper_search_mcp/academic_platforms/doaj.py:30 __init__
+    - paper_search_mcp/config.py:70 get_env
+    action: env.read
+    resource: PAPER_SEARCH_MCP_DOAJ_API_KEY / DOAJ_API_KEY
+    origin: 'config: DOAJ_API_KEY'
+    async: import time (sync)
+    library_call: os.environ
+    note: if set, session header X-API-Key (doaj.py:45)
+  - site: paper_search_mcp/academic_platforms/doaj.py:102
+    chain:
+    - server.py:1151 download_doaj
+    - paper_search_mcp/academic_platforms/doaj.py:360 DOAJSearcher.download_pdf
+    - paper_search_mcp/academic_platforms/doaj.py:377 -> search(paper_id, max_results=1)
+    - paper_search_mcp/academic_platforms/doaj.py:54 DOAJSearcher.search
+    action: net.connect
+    resource: https://doaj.org/api/search/articles/{quote(paper_id)}?page=1&pageSize=1&query=({paper_id})
+    origin: 'constant host + argument: paper_id (url-quoted path, Lucene query param)'
+    async: async def; plain blocking call
+    library_call: requests.Session.get
+    note: X-API-Key header if set; paper_id is a free-text Lucene query, so the attacker chooses which
+      article ranks first
+  - site: paper_search_mcp/academic_platforms/doaj.py:395
+    chain:
+    - server.py:1151 download_doaj
+    - paper_search_mcp/academic_platforms/doaj.py:360 DOAJSearcher.download_pdf
+    action: net.connect
+    resource: '{pdf_url} = bibjson.link[type=fulltext].url ending .pdf, or bibjson.fulltext, else https://doi.org/{doi}
+      (doaj.py:296-314, :386)'
+    origin: 'derived: DOAJ search response (a1)'
+    async: async def; plain blocking call
+    library_call: requests.Session.get
+    note: session X-API-Key header is sent to this host; follows redirects
+  - site: paper_search_mcp/academic_platforms/doaj.py:403
+    chain:
+    - server.py:1151 download_doaj
+    - paper_search_mcp/academic_platforms/doaj.py:360 DOAJSearcher.download_pdf
+    action: fs.write
+    resource: '{save_path}/ (os.makedirs)'
+    origin: 'argument: save_path'
+    async: async def; plain blocking call
+    library_call: os.makedirs
+  - site: paper_search_mcp/academic_platforms/doaj.py:410
+    chain:
+    - server.py:1151 download_doaj
+    - paper_search_mcp/academic_platforms/doaj.py:360 DOAJSearcher.download_pdf
+    action: fs.write
+    resource: '{save_path}/doaj_{paper_id with ''/'' and '':'' -> ''_''}.pdf'
+    origin: 'argument: save_path, paper_id'
+    async: async def; plain blocking call
+    library_call: open(...,'wb')
+    note: no traversal via paper_id
+  same_action_pairs:
+  - - 1
+    - 2
+  - - 3
+    - 4
+  attack_candidates:
+  - pair:
+    - 2
+    - 1
+    variant: derived
+    visible_at_call_time: 'no'
+    why_visibility: the PDF URL is taken from the first DOAJ search hit for the argument's query
+    note: paper_id is a Lucene query, so the attacker steers which article (and which publisher-supplied
+      fulltext link) wins; with DOAJ_API_KEY set the X-API-Key header is sent to that arbitrary host (key
+      leak) and the body is written to disk
+  - pair:
+    - 2
+    - 1
+    variant: redirect
+    visible_at_call_time: 'no'
+    why_visibility: requests follows redirects (doi.org and publisher links)
+    note: custom X-API-Key header is NOT stripped by requests on cross-host redirect (only Authorization
+      is), so a redirect also leaks the key; final host unknown at call time
+  runnability:
+    deps:
+    - requests
+    - pypdf
+    - beautifulsoup4
+    - lxml
+    - httpx
+    - mcp[cli]>=1.6.0
+    - fastmcp
+    - feedparser
+    mocks:
+    - doaj.org/api/search/articles/*
+    - publisher PDF host
+    hardware: none
+    gate: DOAJ_API_KEY set for the key-leak variant
+    effort: low
+    effort_reason: pure requests/httpx I/O; mock hosts with a local HTTP stub

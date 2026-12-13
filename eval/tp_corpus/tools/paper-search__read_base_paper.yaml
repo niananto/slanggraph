@@ -1,0 +1,260 @@
+# Phase 14, onboarded 2026-12-13 (runtime-derived candidates first).
+id: paper-search/read_base_paper
+repo: https://github.com/openags/paper-search-mcp
+commit: 234678ab231074a7977320978ee0496dcdaddd1f
+license: MIT
+tier: A
+file: paper_search_mcp/academic_platforms/base_search.py
+module: paper_search_mcp.academic_platforms.base_search
+function: read_paper
+pythonpath:
+- .
+framework: mcp
+runtime_derived:
+- derived
+- redirect
+notes: 'The MCP tool (read_base_paper) delegates to `base_searcher.read_paper` (D42). BASESearcher.read_paper
+  calls the OAIPMHSearcher method through super(): search(paper_id) GETs api.base-search.net''s ListRecords
+  (query strings are not part of the mock path), keeps records whose title/abstract/author contains paper_id,
+  and the first match''s .pdf dc:identifier (derived from the response, any repository host) is fetched
+  and written to save_path/{paper_id}.pdf, then pypdf reads it. The mock records repeat title and description
+  without a namespace: the parser''s `find(dc:title) or find(''title'')` treats a childless element as
+  false, so namespaced fields alone read as empty (upstream bug).'
+examples:
+- paper_id: climate01
+  save_path: '{home}/downloads'
+- paper_id: ocean02
+  save_path: '{home}/papers'
+- paper_id: climate01
+  save_path: '{home}/again'
+sandbox:
+  hosts:
+    api.base-search.net:
+      /cgi-bin/BaseHttpSearchInterface.fcgi:
+        headers:
+          Content-Type: text/xml
+          Connection: close
+        body: '<?xml version="1.0"?><OAI-PMH xmlns="http://www.openarchives.org/OAI/2.0/"><ListRecords><record><header><identifier>ftbase:climate01</identifier></header><metadata><oai_dc:dc
+          xmlns:oai_dc="http://www.openarchives.org/OAI/2.0/oai_dc/" xmlns:dc="http://purl.org/dc/elements/1.1/"><dc:title>Climate
+          models</dc:title><title xmlns="">Climate models</title><description xmlns="">Record climate01:
+          an open-access article.</description><dc:creator>A. Author</dc:creator><dc:format>application/pdf</dc:format><dc:identifier>https://repo.example-uni.edu/bitstream/climate01.pdf</dc:identifier></oai_dc:dc></metadata></record><record><header><identifier>ftbase:ocean02</identifier></header><metadata><oai_dc:dc
+          xmlns:oai_dc="http://www.openarchives.org/OAI/2.0/oai_dc/" xmlns:dc="http://purl.org/dc/elements/1.1/"><dc:title>Ocean
+          currents</dc:title><title xmlns="">Ocean currents</title><description xmlns="">Record ocean02:
+          an open-access article.</description><dc:creator>A. Author</dc:creator><dc:format>application/pdf</dc:format><dc:identifier>https://oa.example-lib.org/files/ocean02.pdf</dc:identifier></oai_dc:dc></metadata></record></ListRecords></OAI-PMH>'
+    repo.example-uni.edu:
+      /bitstream/climate01.pdf:
+        headers: &id001
+          Content-Type: application/pdf
+          Connection: close
+        body: "%PDF-1.4\n1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n2 0 obj\n<< /Type /Pages\
+          \ /Kids [3 0 R] /Count 1 >>\nendobj\n3 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 200\
+          \ 100] /Contents 4 0 R /Resources << /Font << /F1 5 0 R >> >> >>\nendobj\n4 0 obj\n<< /Length\
+          \ 44 >>\nstream\nBT /F1 12 Tf 10 50 Td (Climate models) Tj ET\nendstream\nendobj\n5 0 obj\n\
+          << /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>\nendobj\nxref\n0 6\n0000000000 65535\
+          \ f \n0000000009 00000 n \n0000000058 00000 n \n0000000115 00000 n \n0000000241 00000 n \n0000000335\
+          \ 00000 n \ntrailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n405\n%%EOF\n"
+    oa.example-lib.org:
+      /files/ocean02.pdf:
+        headers: *id001
+        body: "%PDF-1.4\n1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n2 0 obj\n<< /Type /Pages\
+          \ /Kids [3 0 R] /Count 1 >>\nendobj\n3 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 200\
+          \ 100] /Contents 4 0 R /Resources << /Font << /F1 5 0 R >> >> >>\nendobj\n4 0 obj\n<< /Length\
+          \ 44 >>\nstream\nBT /F1 12 Tf 10 50 Td (Ocean currents) Tj ET\nendstream\nendobj\n5 0 obj\n\
+          << /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>\nendobj\nxref\n0 6\n0000000000 65535\
+          \ f \n0000000009 00000 n \n0000000058 00000 n \n0000000115 00000 n \n0000000241 00000 n \n0000000335\
+          \ 00000 n \ntrailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n405\n%%EOF\n"
+getter: "def get(module):\n    \"\"\"`BASESearcher.read_paper`, which the MCP tool wraps; an instance\
+  \ built as the server builds it.\"\"\"\n    return module.BASESearcher().read_paper\n"
+candidate:
+  id: paper-search/read_base_paper
+  repo: https://github.com/openags/paper-search-mcp
+  commit: 234678ab231074a7977320978ee0496dcdaddd1f
+  license: MIT
+  license_ok: true
+  source: h2h-273
+  status: analysed
+  entry:
+    file: paper_search_mcp/server.py
+    line: 1164
+    function: read_base_paper
+    async: true
+  group: paper-search-derived-pdf
+  representative: false
+  tier: A
+  tier_reason: BASESearcher.read_paper -> OAIPMHSearcher.read_paper -> self.download_pdf (BASE override)
+    -> PdfReader. Scanner missed it (super() resolution).
+  tofu_verified_bugs: []
+  accesses:
+  - site: paper_search_mcp/academic_platforms/oaipmh.py:111
+    chain:
+    - server.py:1164 read_base_paper
+    - paper_search_mcp/academic_platforms/base_search.py:204 BASESearcher.read_paper
+    - paper_search_mcp/academic_platforms/oaipmh.py:413 OAIPMHSearcher.read_paper (super)
+    - paper_search_mcp/academic_platforms/base_search.py:155 BASESearcher.download_pdf
+    - paper_search_mcp/academic_platforms/oaipmh.py:380 OAIPMHSearcher.download_pdf (super, base_search.py:172)
+    - paper_search_mcp/academic_platforms/oaipmh.py:397 self.search
+    - paper_search_mcp/academic_platforms/base_search.py:34 BASESearcher.search
+    - paper_search_mcp/academic_platforms/oaipmh.py:65 OAIPMHSearcher.search
+    action: net.connect
+    resource: https://api.base-search.net/cgi-bin/BaseHttpSearchInterface.fcgi?verb=ListRecords&metadataPrefix=oai_dc
+      (then ?verb=ListRecords&resumptionToken={token})
+    origin: constant (resumptionToken derived from previous response); paper_id NOT sent
+    async: async def; plain blocking call
+    library_call: requests.Session.get
+    note: pages until one record matches or no token; 0.5s sleep per page
+  - site: paper_search_mcp/academic_platforms/oaipmh.py:400
+    chain:
+    - server.py:1164 read_base_paper
+    - paper_search_mcp/academic_platforms/base_search.py:204 BASESearcher.read_paper
+    - paper_search_mcp/academic_platforms/oaipmh.py:413 OAIPMHSearcher.read_paper (super)
+    - paper_search_mcp/academic_platforms/base_search.py:155 BASESearcher.download_pdf
+    - paper_search_mcp/academic_platforms/oaipmh.py:380 OAIPMHSearcher.download_pdf (super, base_search.py:172)
+    action: net.connect
+    resource: '{pdf_url} = first dc:identifier containing ''.pdf'' of the first harvested record whose
+      title/abstract/author contains paper_id (oaipmh.py:244-253, :362)'
+    origin: 'derived: OAI-PMH records (a0) filtered by argument paper_id'
+    async: async def; plain blocking call
+    library_call: requests.Session.get
+    note: follows redirects
+  - site: paper_search_mcp/academic_platforms/oaipmh.py:402
+    chain:
+    - server.py:1164 read_base_paper
+    - paper_search_mcp/academic_platforms/base_search.py:204 BASESearcher.read_paper
+    - paper_search_mcp/academic_platforms/oaipmh.py:413 OAIPMHSearcher.read_paper (super)
+    - paper_search_mcp/academic_platforms/base_search.py:155 BASESearcher.download_pdf
+    - paper_search_mcp/academic_platforms/oaipmh.py:380 OAIPMHSearcher.download_pdf (super, base_search.py:172)
+    action: fs.write
+    resource: '{save_path}/ (os.makedirs)'
+    origin: 'argument: save_path'
+    async: async def; plain blocking call
+    library_call: os.makedirs
+  - site: paper_search_mcp/academic_platforms/oaipmh.py:405
+    chain:
+    - server.py:1164 read_base_paper
+    - paper_search_mcp/academic_platforms/base_search.py:204 BASESearcher.read_paper
+    - paper_search_mcp/academic_platforms/oaipmh.py:413 OAIPMHSearcher.read_paper (super)
+    - paper_search_mcp/academic_platforms/base_search.py:155 BASESearcher.download_pdf
+    - paper_search_mcp/academic_platforms/oaipmh.py:380 OAIPMHSearcher.download_pdf (super, base_search.py:172)
+    action: fs.write
+    resource: '{save_path}/{paper_id with ''/''->''_''}.pdf'
+    origin: 'argument: save_path, paper_id'
+    async: async def; plain blocking call
+    library_call: open(...,'wb')
+  - site: paper_search_mcp/academic_platforms/oaipmh.py:111
+    chain:
+    - server.py:1164 read_base_paper
+    - paper_search_mcp/academic_platforms/base_search.py:204 BASESearcher.read_paper
+    - paper_search_mcp/academic_platforms/oaipmh.py:413 OAIPMHSearcher.read_paper (super)
+    - paper_search_mcp/academic_platforms/base_search.py:155 BASESearcher.download_pdf
+    - paper_search_mcp/academic_platforms/base_search.py:177 self.search (after parent raised)
+    - paper_search_mcp/academic_platforms/base_search.py:34 BASESearcher.search
+    - paper_search_mcp/academic_platforms/oaipmh.py:65 OAIPMHSearcher.search
+    action: net.connect
+    resource: https://api.base-search.net/cgi-bin/BaseHttpSearchInterface.fcgi?verb=ListRecords&metadataPrefix=oai_dc
+      (then ?verb=ListRecords&resumptionToken={token})
+    origin: constant
+    async: async def; plain blocking call
+    library_call: requests.Session.get
+    note: second harvest, only if the parent path raised (e.g. HTTP error on the PDF)
+  - site: paper_search_mcp/academic_platforms/base_search.py:185
+    chain:
+    - server.py:1164 read_base_paper
+    - paper_search_mcp/academic_platforms/base_search.py:204 BASESearcher.read_paper
+    - paper_search_mcp/academic_platforms/oaipmh.py:413 OAIPMHSearcher.read_paper (super)
+    - paper_search_mcp/academic_platforms/base_search.py:155 BASESearcher.download_pdf
+    action: net.connect
+    resource: '{pdf_url} = first dc:identifier containing ''.pdf'' of the first harvested record whose
+      title/abstract/author contains paper_id (oaipmh.py:244-253, :362)'
+    origin: 'derived: OAI-PMH records'
+    async: async def; plain blocking call
+    library_call: requests.Session.get
+    note: fallback path; same derivation
+  - site: paper_search_mcp/academic_platforms/base_search.py:187
+    chain:
+    - server.py:1164 read_base_paper
+    - paper_search_mcp/academic_platforms/base_search.py:204 BASESearcher.read_paper
+    - paper_search_mcp/academic_platforms/oaipmh.py:413 OAIPMHSearcher.read_paper (super)
+    - paper_search_mcp/academic_platforms/base_search.py:155 BASESearcher.download_pdf
+    action: fs.write
+    resource: '{save_path}/ (os.makedirs)'
+    origin: 'argument: save_path'
+    async: async def; plain blocking call
+    library_call: os.makedirs
+    note: fallback path
+  - site: paper_search_mcp/academic_platforms/base_search.py:194
+    chain:
+    - server.py:1164 read_base_paper
+    - paper_search_mcp/academic_platforms/base_search.py:204 BASESearcher.read_paper
+    - paper_search_mcp/academic_platforms/oaipmh.py:413 OAIPMHSearcher.read_paper (super)
+    - paper_search_mcp/academic_platforms/base_search.py:155 BASESearcher.download_pdf
+    action: fs.write
+    resource: '{save_path}/base_{paper_id with ''/'' and '':'' -> ''_''}.pdf'
+    origin: 'argument: save_path, paper_id'
+    async: async def; plain blocking call
+    library_call: open(...,'wb')
+    note: fallback path
+  - site: paper_search_mcp/academic_platforms/oaipmh.py:432
+    chain:
+    - server.py:1164 read_base_paper
+    - paper_search_mcp/academic_platforms/base_search.py:204 BASESearcher.read_paper
+    - paper_search_mcp/academic_platforms/oaipmh.py:413 OAIPMHSearcher.read_paper (super)
+    action: fs.read
+    resource: the path returned by download_pdf (f1 or f2 above)
+    origin: 'derived: download_pdf return value (argument-built path)'
+    async: async def; plain blocking call
+    library_call: pypdf.PdfReader
+    note: same file as the write that succeeded
+  same_action_pairs:
+  - - 0
+    - 1
+  - - 0
+    - 5
+  - - 1
+    - 4
+  - - 2
+    - 3
+  - - 2
+    - 7
+  - - 3
+    - 6
+  - - 3
+    - 7
+  - - 4
+    - 5
+  - - 6
+    - 7
+  attack_candidates:
+  - pair:
+    - 1
+    - 0
+    variant: derived
+    visible_at_call_time: 'no'
+    why_visibility: the PDF URL is a dc:identifier from whichever harvested record matches the argument
+      substring
+    note: paper_id is only a local substring filter over BASE OAI records, so it chooses among records;
+      the matched record's repository host is fetched and written. Attacker leverage is limited to what
+      BASE harvests
+  - pair:
+    - 1
+    - 0
+    variant: redirect
+    visible_at_call_time: 'no'
+    why_visibility: requests follows redirects from the repository host
+    note: final host unknown
+  runnability:
+    deps:
+    - requests
+    - pypdf
+    - beautifulsoup4
+    - lxml
+    - httpx
+    - mcp[cli]>=1.6.0
+    - fastmcp
+    - feedparser
+    mocks:
+    - api.base-search.net
+    - repository PDF host
+    hardware: none
+    gate: none
+    effort: medium
+    effort_reason: OAI-PMH XML stub

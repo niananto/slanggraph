@@ -82,9 +82,9 @@
   "runtime_derived": [],
   "warnings": [],
   "seconds": {
-    "locate": 1.7787506469758227,
-    "rewrite_and_difftest": 1.1101804570062086,
-    "attacks": 5.732421170047019
+    "locate": 1.7400033740559593,
+    "rewrite_and_difftest": 1.021712332032621,
+    "attacks": 5.715842887992039
   },
   "attacks": {
     "count": 0,

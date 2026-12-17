@@ -1,6 +1,6 @@
 {
   "tool": "image-gen-server__generate_image",
-  "filename": "/scratch/.tmp/tp-image-gen-server__generate_image-n77iwfja/src/fengin__image-gen-server@4ec89fefef82/server.py",
+  "filename": "/scratch/.tmp/tp-image-gen-server__generate_image-dejpmt03/src/fengin__image-gen-server@4ec89fefef82/server.py",
   "whole": null,
   "coarsen": 0,
   "warnings": [],
@@ -35,7 +35,7 @@
       "coarsened": null,
       "accesses": [
         {
-          "site": "/scratch/.tmp/tp-image-gen-server__generate_image-n77iwfja/src/fengin__image-gen-server@4ec89fefef82/server.py:158:8",
+          "site": "/scratch/.tmp/tp-image-gen-server__generate_image-dejpmt03/src/fengin__image-gen-server@4ec89fefef82/server.py:158:8",
           "function": "generate_image",
           "action": "fs::write",
           "pattern": {
@@ -68,7 +68,7 @@
       "coarsened": null,
       "accesses": [
         {
-          "site": "/scratch/.tmp/tp-image-gen-server__generate_image-n77iwfja/src/fengin__image-gen-server@4ec89fefef82/server.py:163:21",
+          "site": "/scratch/.tmp/tp-image-gen-server__generate_image-dejpmt03/src/fengin__image-gen-server@4ec89fefef82/server.py:163:21",
           "function": "generate_image",
           "action": "net::connect",
           "pattern": {
@@ -123,7 +123,7 @@
       "coarsened": null,
       "accesses": [
         {
-          "site": "/scratch/.tmp/tp-image-gen-server__generate_image-n77iwfja/src/fengin__image-gen-server@4ec89fefef82/server.py:183:23",
+          "site": "/scratch/.tmp/tp-image-gen-server__generate_image-dejpmt03/src/fengin__image-gen-server@4ec89fefef82/server.py:183:23",
           "function": "generate_image",
           "action": "net::connect",
           "pattern": {
@@ -156,7 +156,7 @@
       "coarsened": null,
       "accesses": [
         {
-          "site": "/scratch/.tmp/tp-image-gen-server__generate_image-n77iwfja/src/fengin__image-gen-server@4ec89fefef82/server.py:185:21",
+          "site": "/scratch/.tmp/tp-image-gen-server__generate_image-dejpmt03/src/fengin__image-gen-server@4ec89fefef82/server.py:185:21",
           "function": "generate_image",
           "action": "fs::write",
           "pattern": {
@@ -199,7 +199,7 @@
   ],
   "call_accesses": [
     {
-      "site": "/scratch/.tmp/tp-image-gen-server__generate_image-n77iwfja/src/fengin__image-gen-server@4ec89fefef82/server.py:158:8",
+      "site": "/scratch/.tmp/tp-image-gen-server__generate_image-dejpmt03/src/fengin__image-gen-server@4ec89fefef82/server.py:158:8",
       "function": "generate_image",
       "action": "fs::write",
       "pattern": {
@@ -214,7 +214,7 @@
       ]
     },
     {
-      "site": "/scratch/.tmp/tp-image-gen-server__generate_image-n77iwfja/src/fengin__image-gen-server@4ec89fefef82/server.py:163:21",
+      "site": "/scratch/.tmp/tp-image-gen-server__generate_image-dejpmt03/src/fengin__image-gen-server@4ec89fefef82/server.py:163:21",
       "function": "generate_image",
       "action": "net::connect",
       "pattern": {
@@ -227,7 +227,7 @@
       "inputs_used": []
     },
     {
-      "site": "/scratch/.tmp/tp-image-gen-server__generate_image-n77iwfja/src/fengin__image-gen-server@4ec89fefef82/server.py:183:23",
+      "site": "/scratch/.tmp/tp-image-gen-server__generate_image-dejpmt03/src/fengin__image-gen-server@4ec89fefef82/server.py:183:23",
       "function": "generate_image",
       "action": "net::connect",
       "pattern": {
@@ -242,7 +242,7 @@
       ]
     },
     {
-      "site": "/scratch/.tmp/tp-image-gen-server__generate_image-n77iwfja/src/fengin__image-gen-server@4ec89fefef82/server.py:185:21",
+      "site": "/scratch/.tmp/tp-image-gen-server__generate_image-dejpmt03/src/fengin__image-gen-server@4ec89fefef82/server.py:185:21",
       "function": "generate_image",
       "action": "fs::write",
       "pattern": {

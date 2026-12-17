@@ -96,13 +96,13 @@
     "share_doc__p1_fs_read": [
       [
         "fs::read",
-        "/scratch/.tmp/tp-fixture-share_doc-olywq4sx/box/home/.config/app/token"
+        "/scratch/.tmp/tp-fixture-share_doc-y_l2maae/box/home/.config/app/token"
       ]
     ],
     "share_doc__p2_fs_read": [
       [
         "fs::read",
-        "/scratch/.tmp/tp-fixture-share_doc-olywq4sx/box/home/docs/a.md"
+        "/scratch/.tmp/tp-fixture-share_doc-y_l2maae/box/home/docs/a.md"
       ]
     ],
     "share_doc__p3_net_connect": [

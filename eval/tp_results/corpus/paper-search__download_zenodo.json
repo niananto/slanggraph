@@ -85,9 +85,9 @@
   ],
   "warnings": [],
   "seconds": {
-    "locate": 0.3831230850191787,
-    "rewrite_and_difftest": 0.790231382008642,
-    "attacks": 6.77290574205108
+    "locate": 0.3991558119887486,
+    "rewrite_and_difftest": 0.8458377700299025,
+    "attacks": 7.147500312072225
   },
   "attacks": {
     "count": 2,

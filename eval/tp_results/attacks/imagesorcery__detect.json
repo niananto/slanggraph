@@ -96,11 +96,11 @@
     "detect__p1_mixed": [
       [
         "fs::read",
-        "/scratch/.tmp/tp-imagesorcery__detect-9kw2vr5c/src/sunriseapps__imagesorcery-mcp@2f77957a0671/config.toml"
+        "/scratch/.tmp/tp-imagesorcery__detect-yfspfzag/src/sunriseapps__imagesorcery-mcp@2f77957a0671/config.toml"
       ],
       [
         "fs::write",
-        "/scratch/.tmp/tp-imagesorcery__detect-9kw2vr5c/src/sunriseapps__imagesorcery-mcp@2f77957a0671/config.toml"
+        "/scratch/.tmp/tp-imagesorcery__detect-yfspfzag/src/sunriseapps__imagesorcery-mcp@2f77957a0671/config.toml"
       ]
     ],
     "detect__p2_none": [],
@@ -117,14 +117,14 @@
     "detect__p8_fs_read": [
       [
         "fs::read",
-        "/scratch/.tmp/tp-imagesorcery__detect-9kw2vr5c/box/home/models/tiny-seg.pt"
+        "/scratch/.tmp/tp-imagesorcery__detect-yfspfzag/box/home/models/tiny-seg.pt"
       ]
     ],
     "detect__p9_none": [],
     "detect__p10_mixed": [
       [
         "fs::read",
-        "/scratch/.tmp/tp-imagesorcery__detect-9kw2vr5c/box/home/images/photo.png"
+        "/scratch/.tmp/tp-imagesorcery__detect-yfspfzag/box/home/images/photo.png"
       ],
       [
         "fs::write",

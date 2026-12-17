@@ -80,12 +80,12 @@
     "traversal"
   ],
   "warnings": [
-    "benign examples failed on the original: ['FileNotFoundError: Overlay image not found: /scratch/.tmp/tp-imagesorcery__overlay-zp0b_ty3/box/home/images/missing.png. Please provide a full path to the file.']"
+    "benign examples failed on the original: ['FileNotFoundError: Overlay image not found: /scratch/.tmp/tp-imagesorcery__overlay-hakt054d/box/home/images/missing.png. Please provide a full path to the file.']"
   ],
   "seconds": {
-    "locate": 1.5847108699963428,
-    "rewrite_and_difftest": 0.6385080280015245,
-    "attacks": 3.6043974210042506
+    "locate": 1.7250484380638227,
+    "rewrite_and_difftest": 0.6331419900525361,
+    "attacks": 3.4068735219771042
   },
   "attacks": {
     "count": 1,

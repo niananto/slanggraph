@@ -88,9 +88,9 @@
     "benign examples failed on the original: [\"NameError: name 'os' is not defined\", \"NameError: name 'os' is not defined\", \"NameError: name 'os' is not defined\"]"
   ],
   "seconds": {
-    "locate": 0.5732159589533694,
-    "rewrite_and_difftest": 0.8177690239972435,
-    "attacks": 6.917897006031126
+    "locate": 0.6438846020027995,
+    "rewrite_and_difftest": 0.7609236330026761,
+    "attacks": 7.07360823196359
   },
   "attacks": {
     "count": 2,

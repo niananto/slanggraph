@@ -96,12 +96,12 @@
     "redirect"
   ],
   "warnings": [
-    "/scratch/.tmp/tp-paper-search__read_semantic_paper-304ie8zw/src/openags__paper-search-mcp@234678ab2310/paper_search_mcp/academic_platforms/semantic.py:437:21: fs::read found by the tracer only"
+    "/scratch/.tmp/tp-paper-search__read_semantic_paper-pb37l3q4/src/openags__paper-search-mcp@234678ab2310/paper_search_mcp/academic_platforms/semantic.py:437:21: fs::read found by the tracer only"
   ],
   "seconds": {
-    "locate": 0.7298015980049968,
-    "rewrite_and_difftest": 1.2475456009851769,
-    "attacks": 9.678849366027862
+    "locate": 0.8850529389455914,
+    "rewrite_and_difftest": 1.2764364799950272,
+    "attacks": 9.506216762005351
   },
   "attacks": {
     "count": 2,

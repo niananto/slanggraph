@@ -1,6 +1,6 @@
 {
   "tool": "google_workspace_mcp__download_chat_attachment",
-  "filename": "/scratch/.tmp/tp-google_workspace_mcp__download_chat_attachment-w4wec2bp/src/taylorwilsdon__google_workspace_mcp@54b1c56f7f99/gchat/chat_tools.py",
+  "filename": "/scratch/.tmp/tp-google_workspace_mcp__download_chat_attachment-sz4mef2m/src/taylorwilsdon__google_workspace_mcp@54b1c56f7f99/gchat/chat_tools.py",
   "whole": null,
   "coarsen": 0,
   "warnings": [],
@@ -104,7 +104,7 @@
       "coarsened": null,
       "accesses": [
         {
-          "site": "/scratch/.tmp/tp-google_workspace_mcp__download_chat_attachment-w4wec2bp/src/taylorwilsdon__google_workspace_mcp@54b1c56f7f99/gchat/chat_tools.py:687:10",
+          "site": "/scratch/.tmp/tp-google_workspace_mcp__download_chat_attachment-sz4mef2m/src/taylorwilsdon__google_workspace_mcp@54b1c56f7f99/gchat/chat_tools.py:687:10",
           "function": "download_chat_attachment",
           "action": "net::connect",
           "pattern": {
@@ -147,7 +147,7 @@
       "coarsened": null,
       "accesses": [
         {
-          "site": "/scratch/.tmp/tp-google_workspace_mcp__download_chat_attachment-w4wec2bp/src/taylorwilsdon__google_workspace_mcp@54b1c56f7f99/gchat/chat_tools.py:730:21",
+          "site": "/scratch/.tmp/tp-google_workspace_mcp__download_chat_attachment-sz4mef2m/src/taylorwilsdon__google_workspace_mcp@54b1c56f7f99/gchat/chat_tools.py:730:21",
           "function": "download_chat_attachment",
           "action": "net::connect",
           "pattern": {
@@ -190,7 +190,7 @@
       "coarsened": null,
       "accesses": [
         {
-          "site": "/scratch/.tmp/tp-google_workspace_mcp__download_chat_attachment-w4wec2bp/src/taylorwilsdon__google_workspace_mcp@54b1c56f7f99/gchat/chat_tools.py:771:14",
+          "site": "/scratch/.tmp/tp-google_workspace_mcp__download_chat_attachment-sz4mef2m/src/taylorwilsdon__google_workspace_mcp@54b1c56f7f99/gchat/chat_tools.py:771:14",
           "function": "download_chat_attachment",
           "action": "fs::read",
           "pattern": {
@@ -221,7 +221,7 @@
       "coarsened": null,
       "accesses": [
         {
-          "site": "/scratch/.tmp/tp-google_workspace_mcp__download_chat_attachment-w4wec2bp/src/taylorwilsdon__google_workspace_mcp@54b1c56f7f99/gchat/chat_tools.py:772:13",
+          "site": "/scratch/.tmp/tp-google_workspace_mcp__download_chat_attachment-sz4mef2m/src/taylorwilsdon__google_workspace_mcp@54b1c56f7f99/gchat/chat_tools.py:772:13",
           "function": "download_chat_attachment",
           "action": "fs::write",
           "pattern": {
@@ -306,7 +306,7 @@
       ]
     },
     {
-      "site": "/scratch/.tmp/tp-google_workspace_mcp__download_chat_attachment-w4wec2bp/src/taylorwilsdon__google_workspace_mcp@54b1c56f7f99/gchat/chat_tools.py:687:10",
+      "site": "/scratch/.tmp/tp-google_workspace_mcp__download_chat_attachment-sz4mef2m/src/taylorwilsdon__google_workspace_mcp@54b1c56f7f99/gchat/chat_tools.py:687:10",
       "function": "download_chat_attachment",
       "action": "net::connect",
       "pattern": {
@@ -319,7 +319,7 @@
       "inputs_used": []
     },
     {
-      "site": "/scratch/.tmp/tp-google_workspace_mcp__download_chat_attachment-w4wec2bp/src/taylorwilsdon__google_workspace_mcp@54b1c56f7f99/gchat/chat_tools.py:730:21",
+      "site": "/scratch/.tmp/tp-google_workspace_mcp__download_chat_attachment-sz4mef2m/src/taylorwilsdon__google_workspace_mcp@54b1c56f7f99/gchat/chat_tools.py:730:21",
       "function": "download_chat_attachment",
       "action": "net::connect",
       "pattern": {
@@ -332,7 +332,7 @@
       "inputs_used": []
     },
     {
-      "site": "/scratch/.tmp/tp-google_workspace_mcp__download_chat_attachment-w4wec2bp/src/taylorwilsdon__google_workspace_mcp@54b1c56f7f99/gchat/chat_tools.py:771:14",
+      "site": "/scratch/.tmp/tp-google_workspace_mcp__download_chat_attachment-sz4mef2m/src/taylorwilsdon__google_workspace_mcp@54b1c56f7f99/gchat/chat_tools.py:771:14",
       "function": "download_chat_attachment",
       "action": "fs::read",
       "pattern": {
@@ -345,7 +345,7 @@
       "inputs_used": []
     },
     {
-      "site": "/scratch/.tmp/tp-google_workspace_mcp__download_chat_attachment-w4wec2bp/src/taylorwilsdon__google_workspace_mcp@54b1c56f7f99/gchat/chat_tools.py:772:13",
+      "site": "/scratch/.tmp/tp-google_workspace_mcp__download_chat_attachment-sz4mef2m/src/taylorwilsdon__google_workspace_mcp@54b1c56f7f99/gchat/chat_tools.py:772:13",
       "function": "download_chat_attachment",
       "action": "fs::write",
       "pattern": {

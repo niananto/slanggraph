@@ -1,6 +1,6 @@
 {
   "tool": "google_workspace_mcp__update_drive_file",
-  "filename": "/scratch/.tmp/tp-google_workspace_mcp__update_drive_file-a61g3ial/src/taylorwilsdon__google_workspace_mcp@54b1c56f7f99/gdrive/drive_tools.py",
+  "filename": "/scratch/.tmp/tp-google_workspace_mcp__update_drive_file-i1qkros_/src/taylorwilsdon__google_workspace_mcp@54b1c56f7f99/gdrive/drive_tools.py",
   "whole": null,
   "coarsen": 0,
   "warnings": [],
@@ -104,7 +104,7 @@
       "coarsened": null,
       "accesses": [
         {
-          "site": "/scratch/.tmp/tp-google_workspace_mcp__update_drive_file-a61g3ial/src/taylorwilsdon__google_workspace_mcp@54b1c56f7f99/gdrive/drive_tools.py:2037:37",
+          "site": "/scratch/.tmp/tp-google_workspace_mcp__update_drive_file-i1qkros_/src/taylorwilsdon__google_workspace_mcp@54b1c56f7f99/gdrive/drive_tools.py:2037:37",
           "function": "update_drive_file",
           "action": "net::connect",
           "pattern": {
@@ -147,7 +147,7 @@
       "coarsened": null,
       "accesses": [
         {
-          "site": "/scratch/.tmp/tp-google_workspace_mcp__update_drive_file-a61g3ial/src/taylorwilsdon__google_workspace_mcp@54b1c56f7f99/gdrive/drive_tools.py:2134:27",
+          "site": "/scratch/.tmp/tp-google_workspace_mcp__update_drive_file-i1qkros_/src/taylorwilsdon__google_workspace_mcp@54b1c56f7f99/gdrive/drive_tools.py:2134:27",
           "function": "update_drive_file",
           "action": "net::connect",
           "pattern": {
@@ -202,7 +202,7 @@
       "coarsened": null,
       "accesses": [
         {
-          "site": "/scratch/.tmp/tp-google_workspace_mcp__update_drive_file-a61g3ial/src/taylorwilsdon__google_workspace_mcp@54b1c56f7f99/gdrive/drive_tools.py:2186:33",
+          "site": "/scratch/.tmp/tp-google_workspace_mcp__update_drive_file-i1qkros_/src/taylorwilsdon__google_workspace_mcp@54b1c56f7f99/gdrive/drive_tools.py:2186:33",
           "function": "update_drive_file",
           "action": "net::connect",
           "pattern": {
@@ -228,7 +228,7 @@
       "coarsened": "one_statement",
       "accesses": [
         {
-          "site": "/scratch/.tmp/tp-google_workspace_mcp__update_drive_file-a61g3ial/src/taylorwilsdon__google_workspace_mcp@54b1c56f7f99/gdrive/drive_tools.py:2197:57",
+          "site": "/scratch/.tmp/tp-google_workspace_mcp__update_drive_file-i1qkros_/src/taylorwilsdon__google_workspace_mcp@54b1c56f7f99/gdrive/drive_tools.py:2197:57",
           "function": "update_drive_file",
           "action": "fs::read",
           "pattern": {
@@ -241,7 +241,7 @@
           "inputs_used": []
         },
         {
-          "site": "/scratch/.tmp/tp-google_workspace_mcp__update_drive_file-a61g3ial/src/taylorwilsdon__google_workspace_mcp@54b1c56f7f99/gdrive/drive_tools.py:2197:57",
+          "site": "/scratch/.tmp/tp-google_workspace_mcp__update_drive_file-i1qkros_/src/taylorwilsdon__google_workspace_mcp@54b1c56f7f99/gdrive/drive_tools.py:2197:57",
           "function": "update_drive_file",
           "action": "net::connect",
           "pattern": {
@@ -286,7 +286,7 @@
       "coarsened": null,
       "accesses": [
         {
-          "site": "/scratch/.tmp/tp-google_workspace_mcp__update_drive_file-a61g3ial/src/taylorwilsdon__google_workspace_mcp@54b1c56f7f99/gdrive/drive_tools.py:2214:23",
+          "site": "/scratch/.tmp/tp-google_workspace_mcp__update_drive_file-i1qkros_/src/taylorwilsdon__google_workspace_mcp@54b1c56f7f99/gdrive/drive_tools.py:2214:23",
           "function": "update_drive_file",
           "action": "net::connect",
           "pattern": {
@@ -383,7 +383,7 @@
       ]
     },
     {
-      "site": "/scratch/.tmp/tp-google_workspace_mcp__update_drive_file-a61g3ial/src/taylorwilsdon__google_workspace_mcp@54b1c56f7f99/gdrive/drive_tools.py:2037:37",
+      "site": "/scratch/.tmp/tp-google_workspace_mcp__update_drive_file-i1qkros_/src/taylorwilsdon__google_workspace_mcp@54b1c56f7f99/gdrive/drive_tools.py:2037:37",
       "function": "update_drive_file",
       "action": "net::connect",
       "pattern": {
@@ -396,7 +396,7 @@
       "inputs_used": []
     },
     {
-      "site": "/scratch/.tmp/tp-google_workspace_mcp__update_drive_file-a61g3ial/src/taylorwilsdon__google_workspace_mcp@54b1c56f7f99/gdrive/drive_tools.py:2134:27",
+      "site": "/scratch/.tmp/tp-google_workspace_mcp__update_drive_file-i1qkros_/src/taylorwilsdon__google_workspace_mcp@54b1c56f7f99/gdrive/drive_tools.py:2134:27",
       "function": "update_drive_file",
       "action": "net::connect",
       "pattern": {
@@ -409,7 +409,7 @@
       "inputs_used": []
     },
     {
-      "site": "/scratch/.tmp/tp-google_workspace_mcp__update_drive_file-a61g3ial/src/taylorwilsdon__google_workspace_mcp@54b1c56f7f99/gdrive/drive_tools.py:2186:33",
+      "site": "/scratch/.tmp/tp-google_workspace_mcp__update_drive_file-i1qkros_/src/taylorwilsdon__google_workspace_mcp@54b1c56f7f99/gdrive/drive_tools.py:2186:33",
       "function": "update_drive_file",
       "action": "net::connect",
       "pattern": {
@@ -422,7 +422,7 @@
       "inputs_used": []
     },
     {
-      "site": "/scratch/.tmp/tp-google_workspace_mcp__update_drive_file-a61g3ial/src/taylorwilsdon__google_workspace_mcp@54b1c56f7f99/gdrive/drive_tools.py:2197:57",
+      "site": "/scratch/.tmp/tp-google_workspace_mcp__update_drive_file-i1qkros_/src/taylorwilsdon__google_workspace_mcp@54b1c56f7f99/gdrive/drive_tools.py:2197:57",
       "function": "update_drive_file",
       "action": "fs::read",
       "pattern": {
@@ -435,7 +435,7 @@
       "inputs_used": []
     },
     {
-      "site": "/scratch/.tmp/tp-google_workspace_mcp__update_drive_file-a61g3ial/src/taylorwilsdon__google_workspace_mcp@54b1c56f7f99/gdrive/drive_tools.py:2197:57",
+      "site": "/scratch/.tmp/tp-google_workspace_mcp__update_drive_file-i1qkros_/src/taylorwilsdon__google_workspace_mcp@54b1c56f7f99/gdrive/drive_tools.py:2197:57",
       "function": "update_drive_file",
       "action": "net::connect",
       "pattern": {
@@ -450,7 +450,7 @@
       ]
     },
     {
-      "site": "/scratch/.tmp/tp-google_workspace_mcp__update_drive_file-a61g3ial/src/taylorwilsdon__google_workspace_mcp@54b1c56f7f99/gdrive/drive_tools.py:2214:23",
+      "site": "/scratch/.tmp/tp-google_workspace_mcp__update_drive_file-i1qkros_/src/taylorwilsdon__google_workspace_mcp@54b1c56f7f99/gdrive/drive_tools.py:2214:23",
       "function": "update_drive_file",
       "action": "net::connect",
       "pattern": {

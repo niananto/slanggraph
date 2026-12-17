@@ -33,7 +33,7 @@
       ],
       [
         "proc::exec",
-        "/scratch/.tmp/tp-python-interpreter__list_installed_packages-gov7p15d/box/bin/conda"
+        "/scratch/.tmp/tp-python-interpreter__list_installed_packages-zo05inxb/box/bin/conda"
       ]
     ],
     "list_installed_packages__get_python_environments__p5_none": [],
@@ -49,7 +49,7 @@
       ],
       [
         "proc::exec",
-        "/scratch/.tmp/tp-python-interpreter__list_installed_packages-gov7p15d/box/bin/conda-python"
+        "/scratch/.tmp/tp-python-interpreter__list_installed_packages-zo05inxb/box/bin/conda-python"
       ]
     ],
     "list_installed_packages__get_python_environments__p8_none": [],

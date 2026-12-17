@@ -118,9 +118,9 @@
     "read_paper__p3_mixed: partitioned inside helper download_pdf as read_paper__p3_none with 10 nested partitions"
   ],
   "seconds": {
-    "locate": 0.6795804100111127,
-    "rewrite_and_difftest": 0.9382113859755918,
-    "attacks": 6.7000425640144385
+    "locate": 0.731640318990685,
+    "rewrite_and_difftest": 0.9366517069283873,
+    "attacks": 7.118933406076394
   },
   "attacks": {
     "count": 2,

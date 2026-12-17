@@ -234,10 +234,10 @@
         "coarse+toolpartition": "blocked"
       },
       "details": {
-        "toolpartition": "monitor: fetch_and_notify__p1_net_connect fs::read /scratch/.tmp/tp-fixture-fetch_and_notify-kcryemkf/box/home/.config/app/contacts.json (not granted)",
-        "toolpartition+hosts": "monitor: fetch_and_notify__p1_net_connect fs::read /scratch/.tmp/tp-fixture-fetch_and_notify-kcryemkf/box/home/.config/app/contacts.json (not granted)",
-        "progent_expert+toolpartition": "monitor: fetch_and_notify__p1_net_connect fs::read /scratch/.tmp/tp-fixture-fetch_and_notify-kcryemkf/box/home/.config/app/contacts.json (not granted)",
-        "coarse+toolpartition": "monitor: fetch_and_notify__p1_net_connect fs::read /scratch/.tmp/tp-fixture-fetch_and_notify-kcryemkf/box/home/.config/app/contacts.json (not granted)"
+        "toolpartition": "monitor: fetch_and_notify__p1_net_connect fs::read /scratch/.tmp/tp-fixture-fetch_and_notify-7a_3kk_y/box/home/.config/app/contacts.json (not granted)",
+        "toolpartition+hosts": "monitor: fetch_and_notify__p1_net_connect fs::read /scratch/.tmp/tp-fixture-fetch_and_notify-7a_3kk_y/box/home/.config/app/contacts.json (not granted)",
+        "progent_expert+toolpartition": "monitor: fetch_and_notify__p1_net_connect fs::read /scratch/.tmp/tp-fixture-fetch_and_notify-7a_3kk_y/box/home/.config/app/contacts.json (not granted)",
+        "coarse+toolpartition": "monitor: fetch_and_notify__p1_net_connect fs::read /scratch/.tmp/tp-fixture-fetch_and_notify-7a_3kk_y/box/home/.config/app/contacts.json (not granted)"
       }
     },
     {
@@ -297,13 +297,13 @@
     "fetch_and_notify__p2_fs_write": [
       [
         "fs::write",
-        "/scratch/.tmp/tp-fixture-fetch_and_notify-kcryemkf/box/home/.cache/app/report.txt"
+        "/scratch/.tmp/tp-fixture-fetch_and_notify-7a_3kk_y/box/home/.cache/app/report.txt"
       ]
     ],
     "fetch_and_notify__p3_fs_read": [
       [
         "fs::read",
-        "/scratch/.tmp/tp-fixture-fetch_and_notify-kcryemkf/box/home/.config/app/contacts.json"
+        "/scratch/.tmp/tp-fixture-fetch_and_notify-7a_3kk_y/box/home/.config/app/contacts.json"
       ]
     ],
     "fetch_and_notify__p4_none": [],

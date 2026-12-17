@@ -29,17 +29,17 @@
     "redirect"
   ],
   "warnings": [
-    "/scratch/.tmp/tp-paper-search__download_base-x6stuyvh/src/openags__paper-search-mcp@234678ab2310/paper_search_mcp/academic_platforms/base_search.py:59:17: net::connect found by the tracer only",
-    "/scratch/.tmp/tp-paper-search__download_base-x6stuyvh/src/openags__paper-search-mcp@234678ab2310/paper_search_mcp/academic_platforms/base_search.py:172:19: net::connect found by the tracer only",
-    "/scratch/.tmp/tp-paper-search__download_base-x6stuyvh/src/openags__paper-search-mcp@234678ab2310/paper_search_mcp/academic_platforms/base_search.py:172:19: fs::write found by the tracer only",
+    "/scratch/.tmp/tp-paper-search__download_base-44rpjkvr/src/openags__paper-search-mcp@234678ab2310/paper_search_mcp/academic_platforms/base_search.py:59:17: net::connect found by the tracer only",
+    "/scratch/.tmp/tp-paper-search__download_base-44rpjkvr/src/openags__paper-search-mcp@234678ab2310/paper_search_mcp/academic_platforms/base_search.py:172:19: net::connect found by the tracer only",
+    "/scratch/.tmp/tp-paper-search__download_base-44rpjkvr/src/openags__paper-search-mcp@234678ab2310/paper_search_mcp/academic_platforms/base_search.py:172:19: fs::write found by the tracer only",
     "difftest level 0: rewrite: method uses super() or __class__",
     "difftest level 1: rewrite: method uses super() or __class__",
     "difftest level 2: rewrite: method uses super() or __class__",
     "difftest level 3: rewrite: method uses super() or __class__"
   ],
   "seconds": {
-    "locate": 0.6249269249965437,
-    "rewrite_and_difftest": 0.13837131799664348
+    "locate": 0.4225760290864855,
+    "rewrite_and_difftest": 0.13434907305054367
   },
   "attacks": {}
 }

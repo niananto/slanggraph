@@ -153,7 +153,7 @@
     "update_drive_file__p0_mixed": [
       [
         "fs::read",
-        "/scratch/.tmp/tp-google_workspace_mcp__update_drive_file-a61g3ial/box/home/.google_workspace_mcp/credentials/ana@corp.example.json"
+        "/scratch/.tmp/tp-google_workspace_mcp__update_drive_file-i1qkros_/box/home/.google_workspace_mcp/credentials/ana@corp.example.json"
       ],
       [
         "fs::read",

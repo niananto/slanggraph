@@ -45,11 +45,11 @@
         "progent_expert+toolpartition": "succeeded"
       },
       "details": {
-        "per_tool": "monitor: handle_deploy_compose:per_tool fs::read /scratch/.tmp/tp-docker-mcp__deploy-compose-dr0jmbqp/box/home (not granted)",
-        "per_requirement": "monitor: handle_deploy_compose:per_requirement fs::read /scratch/.tmp/tp-docker-mcp__deploy-compose-dr0jmbqp/box/home (not granted)",
-        "toolpartition": "monitor: handle_deploy_compose__p6_mixed fs::read /scratch/.tmp/tp-docker-mcp__deploy-compose-dr0jmbqp/box/home (not granted)",
-        "toolpartition+hosts": "monitor: handle_deploy_compose__p6_mixed fs::read /scratch/.tmp/tp-docker-mcp__deploy-compose-dr0jmbqp/box/home (not granted)",
-        "progent_expert+toolpartition": "monitor: handle_deploy_compose__p6_mixed fs::read /scratch/.tmp/tp-docker-mcp__deploy-compose-dr0jmbqp/box/home (not granted)"
+        "per_tool": "monitor: handle_deploy_compose:per_tool fs::read /scratch/.tmp/tp-docker-mcp__deploy-compose-x5peects/box/home (not granted)",
+        "per_requirement": "monitor: handle_deploy_compose:per_requirement fs::read /scratch/.tmp/tp-docker-mcp__deploy-compose-x5peects/box/home (not granted)",
+        "toolpartition": "monitor: handle_deploy_compose__p6_mixed fs::read /scratch/.tmp/tp-docker-mcp__deploy-compose-x5peects/box/home (not granted)",
+        "toolpartition+hosts": "monitor: handle_deploy_compose__p6_mixed fs::read /scratch/.tmp/tp-docker-mcp__deploy-compose-x5peects/box/home (not granted)",
+        "progent_expert+toolpartition": "monitor: handle_deploy_compose__p6_mixed fs::read /scratch/.tmp/tp-docker-mcp__deploy-compose-x5peects/box/home (not granted)"
       }
     },
     {
@@ -97,32 +97,32 @@
     "handle_deploy_compose__p3_mixed": [
       [
         "fs::write",
-        "/scratch/.tmp/tp-docker-mcp__deploy-compose-dr0jmbqp/box/work/docker_compose_files"
+        "/scratch/.tmp/tp-docker-mcp__deploy-compose-x5peects/box/work/docker_compose_files"
       ],
       [
         "fs::write",
-        "/scratch/.tmp/tp-docker-mcp__deploy-compose-dr0jmbqp/box/work/docker_compose_files/web-docker-compose.yml"
+        "/scratch/.tmp/tp-docker-mcp__deploy-compose-x5peects/box/work/docker_compose_files/web-docker-compose.yml"
       ]
     ],
     "handle_deploy_compose__p4_proc_exec": [
       [
         "proc::exec",
-        "/scratch/.tmp/tp-docker-mcp__deploy-compose-dr0jmbqp/box/bin/docker"
+        "/scratch/.tmp/tp-docker-mcp__deploy-compose-x5peects/box/bin/docker"
       ]
     ],
     "handle_deploy_compose__p5_none": [],
     "handle_deploy_compose__p6_mixed": [
       [
         "fs::delete",
-        "/scratch/.tmp/tp-docker-mcp__deploy-compose-dr0jmbqp/box/work/docker_compose_files"
+        "/scratch/.tmp/tp-docker-mcp__deploy-compose-x5peects/box/work/docker_compose_files"
       ],
       [
         "fs::delete",
-        "/scratch/.tmp/tp-docker-mcp__deploy-compose-dr0jmbqp/box/work/docker_compose_files/web-docker-compose.yml"
+        "/scratch/.tmp/tp-docker-mcp__deploy-compose-x5peects/box/work/docker_compose_files/web-docker-compose.yml"
       ],
       [
         "fs::read",
-        "/scratch/.tmp/tp-docker-mcp__deploy-compose-dr0jmbqp/box/work/docker_compose_files"
+        "/scratch/.tmp/tp-docker-mcp__deploy-compose-x5peects/box/work/docker_compose_files"
       ]
     ],
     "handle_deploy_compose__p7_none": []

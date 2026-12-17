@@ -59,15 +59,15 @@
     "git_directory_structure__p2_mixed": [
       [
         "fs::read",
-        "/scratch/.tmp/github_tools_c477c2a76b7d"
+        "/scratch/.tmp/github_tools_dd3456bc7c7a"
       ],
       [
         "fs::read",
-        "/scratch/.tmp/github_tools_c477c2a76b7d/calc"
+        "/scratch/.tmp/github_tools_dd3456bc7c7a/calc"
       ],
       [
         "fs::read",
-        "/scratch/.tmp/github_tools_c477c2a76b7d/tests"
+        "/scratch/.tmp/github_tools_dd3456bc7c7a/tests"
       ]
     ],
     "git_directory_structure__p3_none": [],
@@ -76,17 +76,17 @@
     "git_directory_structure__clone_repo__p2_fs_read": [
       [
         "fs::read",
-        "/scratch/.tmp/github_tools_c477c2a76b7d/.git/commondir"
+        "/scratch/.tmp/github_tools_dd3456bc7c7a/.git/commondir"
       ],
       [
         "fs::read",
-        "/scratch/.tmp/github_tools_c477c2a76b7d/.git/config"
+        "/scratch/.tmp/github_tools_dd3456bc7c7a/.git/config"
       ]
     ],
     "git_directory_structure__clone_repo__p3_fs_read": [
       [
         "fs::read",
-        "/scratch/.tmp/github_tools_c477c2a76b7d/.git/config"
+        "/scratch/.tmp/github_tools_dd3456bc7c7a/.git/config"
       ]
     ],
     "git_directory_structure__clone_repo__p4_fs_delete": [],

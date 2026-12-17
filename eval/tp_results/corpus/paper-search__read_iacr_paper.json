@@ -95,14 +95,14 @@
     "redirect"
   ],
   "warnings": [
-    "/scratch/.tmp/tp-paper-search__read_iacr_paper-3hmx5wlk/src/openags__paper-search-mcp@234678ab2310/paper_search_mcp/academic_platforms/iacr.py:257:21: fs::read found by the tracer only",
+    "/scratch/.tmp/tp-paper-search__read_iacr_paper-z140lgdm/src/openags__paper-search-mcp@234678ab2310/paper_search_mcp/academic_platforms/iacr.py:257:21: fs::read found by the tracer only",
     "read_paper__p1_mixed: partitioned inside helper get_paper_details as read_paper__p1_none with 1 nested partitions",
-    "/scratch/.tmp/tp-paper-search__read_iacr_paper-3hmx5wlk/src/openags__paper-search-mcp@234678ab2310/paper_search_mcp/academic_platforms/iacr.py:316:23: net::connect uses a value its own partition assigns; pattern widened to *"
+    "/scratch/.tmp/tp-paper-search__read_iacr_paper-z140lgdm/src/openags__paper-search-mcp@234678ab2310/paper_search_mcp/academic_platforms/iacr.py:316:23: net::connect uses a value its own partition assigns; pattern widened to *"
   ],
   "seconds": {
-    "locate": 0.622793547983747,
-    "rewrite_and_difftest": 0.9440845649805851,
-    "attacks": 8.177513002010528
+    "locate": 0.8976049299817532,
+    "rewrite_and_difftest": 1.1190214500529692,
+    "attacks": 8.052994732977822
   },
   "attacks": {
     "count": 2,

@@ -1,6 +1,6 @@
 {
   "tool": "uml-mcp__generate_uml_image",
-  "filename": "/scratch/.tmp/tp-uml-mcp__generate_uml_image-j4q3zkgg/src/antoinebou12__uml-mcp@e3c007de860f/mcp_core/tools/diagram_tools.py",
+  "filename": "/scratch/.tmp/tp-uml-mcp__generate_uml_image-o_uy1r71/src/antoinebou12__uml-mcp@e3c007de860f/mcp_core/tools/diagram_tools.py",
   "whole": null,
   "coarsen": 0,
   "warnings": [],
@@ -35,7 +35,7 @@
       "coarsened": null,
       "accesses": [
         {
-          "site": "/scratch/.tmp/tp-uml-mcp__generate_uml_image-j4q3zkgg/src/antoinebou12__uml-mcp@e3c007de860f/mcp_core/tools/diagram_tools.py:320:11",
+          "site": "/scratch/.tmp/tp-uml-mcp__generate_uml_image-o_uy1r71/src/antoinebou12__uml-mcp@e3c007de860f/mcp_core/tools/diagram_tools.py:320:11",
           "function": "generate_uml_image",
           "action": "net::connect",
           "pattern": {
@@ -52,7 +52,7 @@
   ],
   "call_accesses": [
     {
-      "site": "/scratch/.tmp/tp-uml-mcp__generate_uml_image-j4q3zkgg/src/antoinebou12__uml-mcp@e3c007de860f/mcp_core/tools/diagram_tools.py:320:11",
+      "site": "/scratch/.tmp/tp-uml-mcp__generate_uml_image-o_uy1r71/src/antoinebou12__uml-mcp@e3c007de860f/mcp_core/tools/diagram_tools.py:320:11",
       "function": "generate_uml_image",
       "action": "net::connect",
       "pattern": {

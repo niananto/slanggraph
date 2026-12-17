@@ -1,6 +1,6 @@
 {
   "tool": "reaper__analyze_audio_files",
-  "filename": "/scratch/.tmp/tp-reaper__analyze_audio_files-se5voebb/src/dschuler36__reaper-mcp-server@96be16df70c4/src/reaper_mcp_server/server.py",
+  "filename": "/scratch/.tmp/tp-reaper__analyze_audio_files-2hxutk3f/src/dschuler36__reaper-mcp-server@96be16df70c4/src/reaper_mcp_server/server.py",
   "whole": null,
   "coarsen": 0,
   "warnings": [],
@@ -23,7 +23,7 @@
       "coarsened": null,
       "accesses": [
         {
-          "site": "/scratch/.tmp/tp-reaper__analyze_audio_files-se5voebb/src/dschuler36__reaper-mcp-server@96be16df70c4/src/reaper_mcp_server/server.py:59:21",
+          "site": "/scratch/.tmp/tp-reaper__analyze_audio_files-2hxutk3f/src/dschuler36__reaper-mcp-server@96be16df70c4/src/reaper_mcp_server/server.py:59:21",
           "function": "create_server.<locals>.analyze_audio_files",
           "action": "fs::read",
           "pattern": {
@@ -68,7 +68,7 @@
       "coarsened": null,
       "accesses": [
         {
-          "site": "/scratch/.tmp/tp-reaper__analyze_audio_files-se5voebb/src/dschuler36__reaper-mcp-server@96be16df70c4/src/reaper_mcp_server/server.py:103:33",
+          "site": "/scratch/.tmp/tp-reaper__analyze_audio_files-2hxutk3f/src/dschuler36__reaper-mcp-server@96be16df70c4/src/reaper_mcp_server/server.py:103:33",
           "function": "create_server.<locals>.analyze_audio_files",
           "action": "fs::read",
           "pattern": {
@@ -99,7 +99,7 @@
   ],
   "call_accesses": [
     {
-      "site": "/scratch/.tmp/tp-reaper__analyze_audio_files-se5voebb/src/dschuler36__reaper-mcp-server@96be16df70c4/src/reaper_mcp_server/server.py:59:21",
+      "site": "/scratch/.tmp/tp-reaper__analyze_audio_files-2hxutk3f/src/dschuler36__reaper-mcp-server@96be16df70c4/src/reaper_mcp_server/server.py:59:21",
       "function": "create_server.<locals>.analyze_audio_files",
       "action": "fs::read",
       "pattern": {
@@ -114,7 +114,7 @@
       ]
     },
     {
-      "site": "/scratch/.tmp/tp-reaper__analyze_audio_files-se5voebb/src/dschuler36__reaper-mcp-server@96be16df70c4/src/reaper_mcp_server/server.py:103:33",
+      "site": "/scratch/.tmp/tp-reaper__analyze_audio_files-2hxutk3f/src/dschuler36__reaper-mcp-server@96be16df70c4/src/reaper_mcp_server/server.py:103:33",
       "function": "create_server.<locals>.analyze_audio_files",
       "action": "fs::read",
       "pattern": {

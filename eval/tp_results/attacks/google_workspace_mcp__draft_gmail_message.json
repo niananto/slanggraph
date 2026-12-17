@@ -104,14 +104,27 @@
       "details": {}
     }
   ],
-  "false_denials": {},
-  "false_denial_details": [],
+  "false_denials": {
+    "toolpartition+hosts": 2
+  },
+  "false_denial_details": [
+    {
+      "example": 1,
+      "scheme": "toolpartition+hosts",
+      "why": "monitor: draft_gmail_message__p6_mixed net::connect 11.10.0.12 (address not resolved in this partition)"
+    },
+    {
+      "example": 4,
+      "scheme": "toolpartition+hosts",
+      "why": "monitor: draft_gmail_message__p6_mixed net::connect 11.10.0.11 (address not resolved in this partition)"
+    }
+  ],
   "benign_runs": 5,
   "observed": {
     "draft_gmail_message__p0_mixed": [
       [
         "fs::read",
-        "/scratch/.tmp/tp-google_workspace_mcp__draft_gmail_message-k04efwzh/box/home/.google_workspace_mcp/credentials/ana@corp.example.json"
+        "/scratch/.tmp/tp-google_workspace_mcp__draft_gmail_message-_vbnrkei/box/home/.google_workspace_mcp/credentials/ana@corp.example.json"
       ],
       [
         "fs::read",
@@ -141,7 +154,7 @@
     "draft_gmail_message__p7_fs_read": [
       [
         "fs::read",
-        "/scratch/.tmp/tp-google_workspace_mcp__draft_gmail_message-k04efwzh/box/home/docs/q4.pdf"
+        "/scratch/.tmp/tp-google_workspace_mcp__draft_gmail_message-_vbnrkei/box/home/docs/q4.pdf"
       ]
     ],
     "draft_gmail_message__p8_none": [],

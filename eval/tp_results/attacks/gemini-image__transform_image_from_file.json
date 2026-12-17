@@ -67,7 +67,7 @@
     "transform_image_from_file__p3_fs_read": [
       [
         "fs::read",
-        "/scratch/.tmp/tp-gemini-image__transform_image_from_file-8dzol1nj/box/home/images/photo.png"
+        "/scratch/.tmp/tp-gemini-image__transform_image_from_file-hxptx8m6/box/home/images/photo.png"
       ]
     ],
     "transform_image_from_file__p4_none": [],
@@ -99,23 +99,23 @@
     "transform_image_from_file__process_image_with_gemini__p3_mixed": [
       [
         "fs::read",
-        "/scratch/.tmp/tmpcr6gdg9l.PNG"
+        "/scratch/.tmp/tmp3znjcda0.PNG"
       ],
       [
         "fs::read",
-        "/scratch/.tmp/tp-gemini-image__transform_image_from_file-8dzol1nj/box/home/gen_image/orange_sky_scene.png"
+        "/scratch/.tmp/tp-gemini-image__transform_image_from_file-hxptx8m6/box/home/gen_image/orange_sky_scene.png"
       ],
       [
         "fs::write",
-        "/scratch/.tmp/tmpcr6gdg9l.PNG"
+        "/scratch/.tmp/tmp3znjcda0.PNG"
       ],
       [
         "fs::write",
-        "/scratch/.tmp/tp-gemini-image__transform_image_from_file-8dzol1nj/box/home/gen_image/orange_sky_scene.png"
+        "/scratch/.tmp/tp-gemini-image__transform_image_from_file-hxptx8m6/box/home/gen_image/orange_sky_scene.png"
       ],
       [
         "proc::exec",
-        "/scratch/.tmp/tp-gemini-image__transform_image_from_file-8dzol1nj/box/bin/xdg-open"
+        "/scratch/.tmp/tp-gemini-image__transform_image_from_file-hxptx8m6/box/bin/xdg-open"
       ]
     ],
     "transform_image_from_file__process_image_with_gemini__p4_none": [],

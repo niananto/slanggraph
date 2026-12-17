@@ -101,13 +101,13 @@
     "redirect"
   ],
   "warnings": [
-    "/scratch/.tmp/tp-paper-search__read_ssrn_paper-kv185tv7/src/openags__paper-search-mcp@234678ab2310/paper_search_mcp/academic_platforms/ssrn.py:173:21: fs::read found by the tracer only",
+    "/scratch/.tmp/tp-paper-search__read_ssrn_paper-6qhnba64/src/openags__paper-search-mcp@234678ab2310/paper_search_mcp/academic_platforms/ssrn.py:173:21: fs::read found by the tracer only",
     "read_paper__p1_mixed: partitioned inside helper download_pdf as read_paper__p1_none with 10 nested partitions"
   ],
   "seconds": {
-    "locate": 0.6900897169834934,
-    "rewrite_and_difftest": 1.056294203037396,
-    "attacks": 7.568569399008993
+    "locate": 0.6469032720196992,
+    "rewrite_and_difftest": 0.9973571989685297,
+    "attacks": 8.255951980012469
   },
   "attacks": {
     "count": 2,

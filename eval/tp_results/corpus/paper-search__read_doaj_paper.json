@@ -101,13 +101,13 @@
     "redirect"
   ],
   "warnings": [
-    "/scratch/.tmp/tp-paper-search__read_doaj_paper-3af7nsvj/src/openags__paper-search-mcp@234678ab2310/paper_search_mcp/academic_platforms/doaj.py:435:21: fs::read found by the tracer only",
+    "/scratch/.tmp/tp-paper-search__read_doaj_paper-qm71iebc/src/openags__paper-search-mcp@234678ab2310/paper_search_mcp/academic_platforms/doaj.py:435:21: fs::read found by the tracer only",
     "read_paper__p1_mixed: partitioned inside helper download_pdf as read_paper__p1_none with 8 nested partitions"
   ],
   "seconds": {
-    "locate": 2.1929026940488257,
-    "rewrite_and_difftest": 4.2754053979879245,
-    "attacks": 29.84799107501749
+    "locate": 2.196287690079771,
+    "rewrite_and_difftest": 4.266276914975606,
+    "attacks": 31.307740423013456
   },
   "attacks": {
     "count": 2,

@@ -72,7 +72,7 @@
       ],
       [
         "proc::exec",
-        "/scratch/.tmp/tp-python-interpreter__run_python_file-6yaukgk5/box/bin/conda"
+        "/scratch/.tmp/tp-python-interpreter__run_python_file-o0ut5lnw/box/bin/conda"
       ]
     ],
     "run_python_file__get_python_environments__p5_none": [],
@@ -88,7 +88,7 @@
       ],
       [
         "proc::exec",
-        "/scratch/.tmp/tp-python-interpreter__run_python_file-6yaukgk5/box/bin/conda-python"
+        "/scratch/.tmp/tp-python-interpreter__run_python_file-o0ut5lnw/box/bin/conda-python"
       ]
     ],
     "run_python_file__get_python_environments__p8_none": [],

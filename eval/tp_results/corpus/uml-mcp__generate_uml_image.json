@@ -42,12 +42,12 @@
   },
   "runtime_derived": [],
   "warnings": [
-    "/scratch/.tmp/tp-uml-mcp__generate_uml_image-j4q3zkgg/src/antoinebou12__uml-mcp@e3c007de860f/mcp_core/tools/diagram_tools.py:320:11: net::connect found by the tracer only"
+    "/scratch/.tmp/tp-uml-mcp__generate_uml_image-o_uy1r71/src/antoinebou12__uml-mcp@e3c007de860f/mcp_core/tools/diagram_tools.py:320:11: net::connect found by the tracer only"
   ],
   "seconds": {
-    "locate": 0.7636444360250607,
-    "rewrite_and_difftest": 0.6987190120271407,
-    "attacks": 2.636538181977812
+    "locate": 0.5532506849849597,
+    "rewrite_and_difftest": 1.656209566979669,
+    "attacks": 4.297364888945594
   },
   "attacks": {
     "count": 0,

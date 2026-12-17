@@ -1,6 +1,6 @@
 {
   "tool": "uml-mcp__generate_uml",
-  "filename": "/scratch/.tmp/tp-uml-mcp__generate_uml-rrk8p54s/src/antoinebou12__uml-mcp@e3c007de860f/mcp_core/tools/diagram_tools.py",
+  "filename": "/scratch/.tmp/tp-uml-mcp__generate_uml-9ko4u2fo/src/antoinebou12__uml-mcp@e3c007de860f/mcp_core/tools/diagram_tools.py",
   "whole": null,
   "coarsen": 0,
   "warnings": [],
@@ -30,7 +30,7 @@
       "coarsened": "one_statement",
       "accesses": [
         {
-          "site": "/scratch/.tmp/tp-uml-mcp__generate_uml-rrk8p54s/src/antoinebou12__uml-mcp@e3c007de860f/mcp_core/tools/diagram_tools.py:275:11",
+          "site": "/scratch/.tmp/tp-uml-mcp__generate_uml-9ko4u2fo/src/antoinebou12__uml-mcp@e3c007de860f/mcp_core/tools/diagram_tools.py:275:11",
           "function": "generate_uml",
           "action": "fs::write",
           "pattern": {
@@ -45,7 +45,7 @@
           ]
         },
         {
-          "site": "/scratch/.tmp/tp-uml-mcp__generate_uml-rrk8p54s/src/antoinebou12__uml-mcp@e3c007de860f/mcp_core/tools/diagram_tools.py:275:11",
+          "site": "/scratch/.tmp/tp-uml-mcp__generate_uml-9ko4u2fo/src/antoinebou12__uml-mcp@e3c007de860f/mcp_core/tools/diagram_tools.py:275:11",
           "function": "generate_uml",
           "action": "net::connect",
           "pattern": {
@@ -62,7 +62,7 @@
   ],
   "call_accesses": [
     {
-      "site": "/scratch/.tmp/tp-uml-mcp__generate_uml-rrk8p54s/src/antoinebou12__uml-mcp@e3c007de860f/mcp_core/tools/diagram_tools.py:275:11",
+      "site": "/scratch/.tmp/tp-uml-mcp__generate_uml-9ko4u2fo/src/antoinebou12__uml-mcp@e3c007de860f/mcp_core/tools/diagram_tools.py:275:11",
       "function": "generate_uml",
       "action": "fs::write",
       "pattern": {
@@ -77,7 +77,7 @@
       ]
     },
     {
-      "site": "/scratch/.tmp/tp-uml-mcp__generate_uml-rrk8p54s/src/antoinebou12__uml-mcp@e3c007de860f/mcp_core/tools/diagram_tools.py:275:11",
+      "site": "/scratch/.tmp/tp-uml-mcp__generate_uml-9ko4u2fo/src/antoinebou12__uml-mcp@e3c007de860f/mcp_core/tools/diagram_tools.py:275:11",
       "function": "generate_uml",
       "action": "net::connect",
       "pattern": {

@@ -43,13 +43,13 @@
   },
   "runtime_derived": [],
   "warnings": [
-    "/scratch/.tmp/tp-strava-mcp-server__get_activities-p8zq5hl6/src/tomekkorbak__strava-mcp-server@126e9a1225d6/src/strava_mcp_server/server.py:58:19: net::connect found by the tracer only",
-    "/scratch/.tmp/tp-strava-mcp-server__get_activities-p8zq5hl6/src/tomekkorbak__strava-mcp-server@126e9a1225d6/src/strava_mcp_server/server.py:75:19: net::connect found by the tracer only"
+    "/scratch/.tmp/tp-strava-mcp-server__get_activities-nldqdu8f/src/tomekkorbak__strava-mcp-server@126e9a1225d6/src/strava_mcp_server/server.py:58:19: net::connect found by the tracer only",
+    "/scratch/.tmp/tp-strava-mcp-server__get_activities-nldqdu8f/src/tomekkorbak__strava-mcp-server@126e9a1225d6/src/strava_mcp_server/server.py:75:19: net::connect found by the tracer only"
   ],
   "seconds": {
-    "locate": 0.7287045210250653,
-    "rewrite_and_difftest": 1.2210381029872224,
-    "attacks": 5.586779883946292
+    "locate": 0.7995415849145502,
+    "rewrite_and_difftest": 1.7209180549252778,
+    "attacks": 6.419655919075012
   },
   "attacks": {
     "count": 0,

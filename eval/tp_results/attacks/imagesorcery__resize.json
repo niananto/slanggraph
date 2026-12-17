@@ -92,18 +92,18 @@
     "resize__p1_mixed": [
       [
         "fs::read",
-        "/scratch/.tmp/tp-imagesorcery__resize-tnsf77ue/src/sunriseapps__imagesorcery-mcp@2f77957a0671/config.toml"
+        "/scratch/.tmp/tp-imagesorcery__resize-blr71in8/src/sunriseapps__imagesorcery-mcp@2f77957a0671/config.toml"
       ],
       [
         "fs::write",
-        "/scratch/.tmp/tp-imagesorcery__resize-tnsf77ue/src/sunriseapps__imagesorcery-mcp@2f77957a0671/config.toml"
+        "/scratch/.tmp/tp-imagesorcery__resize-blr71in8/src/sunriseapps__imagesorcery-mcp@2f77957a0671/config.toml"
       ]
     ],
     "resize__p2_none": [],
     "resize__p3_fs_read": [
       [
         "fs::read",
-        "/scratch/.tmp/tp-imagesorcery__resize-tnsf77ue/box/home/images/photo.png"
+        "/scratch/.tmp/tp-imagesorcery__resize-blr71in8/box/home/images/photo.png"
       ]
     ],
     "resize__p4_none": [],
@@ -112,7 +112,7 @@
     "resize__p7_fs_write": [
       [
         "fs::write",
-        "/scratch/.tmp/tp-imagesorcery__resize-tnsf77ue/box/home/images/photo_resized.png"
+        "/scratch/.tmp/tp-imagesorcery__resize-blr71in8/box/home/images/photo_resized.png"
       ]
     ],
     "resize__p8_none": []

@@ -71,7 +71,7 @@
       ],
       [
         "proc::exec",
-        "/scratch/.tmp/tp-python-interpreter__install_package-6wtmp335/box/bin/conda"
+        "/scratch/.tmp/tp-python-interpreter__install_package-aypkdakq/box/bin/conda"
       ]
     ],
     "install_package__get_python_environments__p5_none": [],
@@ -87,7 +87,7 @@
       ],
       [
         "proc::exec",
-        "/scratch/.tmp/tp-python-interpreter__install_package-6wtmp335/box/bin/conda-python"
+        "/scratch/.tmp/tp-python-interpreter__install_package-aypkdakq/box/bin/conda-python"
       ]
     ],
     "install_package__get_python_environments__p8_none": [],
@@ -106,7 +106,7 @@
       ],
       [
         "proc::exec",
-        "/scratch/.tmp/tp-python-interpreter__install_package-6wtmp335/box/bin/conda-python"
+        "/scratch/.tmp/tp-python-interpreter__install_package-aypkdakq/box/bin/conda-python"
       ]
     ],
     "install_package__run_subprocess_async__p3_none": [],

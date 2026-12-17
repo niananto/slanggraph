@@ -93,23 +93,23 @@
     "transform_image_from_encoded__process_image_with_gemini__p3_mixed": [
       [
         "fs::read",
-        "/scratch/.tmp/tmpqrlwa10m.PNG"
+        "/scratch/.tmp/tmpr6c9k5ir.PNG"
       ],
       [
         "fs::read",
-        "/scratch/.tmp/tp-gemini-image__transform_image_from_encoded-47_bxsyw/box/home/gen_image/orange_sky_scene.png"
+        "/scratch/.tmp/tp-gemini-image__transform_image_from_encoded-dz41z470/box/home/gen_image/orange_sky_scene.png"
       ],
       [
         "fs::write",
-        "/scratch/.tmp/tmpqrlwa10m.PNG"
+        "/scratch/.tmp/tmpr6c9k5ir.PNG"
       ],
       [
         "fs::write",
-        "/scratch/.tmp/tp-gemini-image__transform_image_from_encoded-47_bxsyw/box/home/gen_image/orange_sky_scene.png"
+        "/scratch/.tmp/tp-gemini-image__transform_image_from_encoded-dz41z470/box/home/gen_image/orange_sky_scene.png"
       ],
       [
         "proc::exec",
-        "/scratch/.tmp/tp-gemini-image__transform_image_from_encoded-47_bxsyw/box/bin/xdg-open"
+        "/scratch/.tmp/tp-gemini-image__transform_image_from_encoded-dz41z470/box/bin/xdg-open"
       ]
     ],
     "transform_image_from_encoded__process_image_with_gemini__p4_none": [],

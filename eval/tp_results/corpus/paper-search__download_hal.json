@@ -112,14 +112,14 @@
     "derived"
   ],
   "warnings": [
-    "/scratch/.tmp/tp-paper-search__download_hal-fj4xq759/src/openags__paper-search-mcp@234678ab2310/paper_search_mcp/academic_platforms/hal.py:201:19: every run also reached hal.science (redirect hops); added as literal hosts",
-    "[_resolve_pdf_url] /scratch/.tmp/tp-paper-search__download_hal-fj4xq759/src/openags__paper-search-mcp@234678ab2310/paper_search_mcp/academic_platforms/hal.py:201:19: every run also reached hal.science (redirect hops); added as literal hosts",
+    "/scratch/.tmp/tp-paper-search__download_hal-25blsqjf/src/openags__paper-search-mcp@234678ab2310/paper_search_mcp/academic_platforms/hal.py:201:19: every run also reached hal.science (redirect hops); added as literal hosts",
+    "[_resolve_pdf_url] /scratch/.tmp/tp-paper-search__download_hal-25blsqjf/src/openags__paper-search-mcp@234678ab2310/paper_search_mcp/academic_platforms/hal.py:201:19: every run also reached hal.science (redirect hops); added as literal hosts",
     "download_pdf__p2_mixed: partitioned inside helper _resolve_pdf_url as download_pdf__p2_none with 5 nested partitions"
   ],
   "seconds": {
-    "locate": 0.5100509779877029,
-    "rewrite_and_difftest": 1.1972269840189256,
-    "attacks": 10.011302307946607
+    "locate": 0.5054911739425734,
+    "rewrite_and_difftest": 1.1452005809405819,
+    "attacks": 10.057857513078488
   },
   "attacks": {
     "count": 3,

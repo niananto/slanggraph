@@ -1,12 +1,12 @@
 {
   "tool": "mcp-git-ingest__git_directory_structure",
-  "filename": "/scratch/.tmp/tp-mcp-git-ingest__git_directory_structure-9hclz0z3/src/adhikasp__mcp-git-ingest@cd392d5bee56/src/mcp_git_ingest/main.py",
+  "filename": "/scratch/.tmp/tp-mcp-git-ingest__git_directory_structure-1amkgle6/src/adhikasp__mcp-git-ingest@cd392d5bee56/src/mcp_git_ingest/main.py",
   "whole": null,
   "coarsen": 0,
   "warnings": [
-    "/scratch/.tmp/tp-mcp-git-ingest__git_directory_structure-9hclz0z3/src/adhikasp__mcp-git-ingest@cd392d5bee56/src/mcp_git_ingest/main.py:29:19: fs::read uses a value its own partition assigns; pattern widened to *",
-    "/scratch/.tmp/tp-mcp-git-ingest__git_directory_structure-9hclz0z3/src/adhikasp__mcp-git-ingest@cd392d5bee56/src/mcp_git_ingest/main.py:34:12: fs::delete uses a value its own partition assigns; pattern widened to *",
-    "/scratch/.tmp/tp-mcp-git-ingest__git_directory_structure-9hclz0z3/src/adhikasp__mcp-git-ingest@cd392d5bee56/src/mcp_git_ingest/main.py:43:8: fs::delete uses a value its own partition assigns; pattern widened to *",
+    "/scratch/.tmp/tp-mcp-git-ingest__git_directory_structure-1amkgle6/src/adhikasp__mcp-git-ingest@cd392d5bee56/src/mcp_git_ingest/main.py:29:19: fs::read uses a value its own partition assigns; pattern widened to *",
+    "/scratch/.tmp/tp-mcp-git-ingest__git_directory_structure-1amkgle6/src/adhikasp__mcp-git-ingest@cd392d5bee56/src/mcp_git_ingest/main.py:34:12: fs::delete uses a value its own partition assigns; pattern widened to *",
+    "/scratch/.tmp/tp-mcp-git-ingest__git_directory_structure-1amkgle6/src/adhikasp__mcp-git-ingest@cd392d5bee56/src/mcp_git_ingest/main.py:43:8: fs::delete uses a value its own partition assigns; pattern widened to *",
     "git_directory_structure__p1_mixed: partitioned inside helper clone_repo as git_directory_structure__p1_none with 9 nested partitions",
     "git_directory_structure__p2_mixed: helper kept whole (recursive)"
   ],
@@ -42,7 +42,7 @@
       "coarsened": "mixed_helper",
       "accesses": [
         {
-          "site": "/scratch/.tmp/tp-mcp-git-ingest__git_directory_structure-9hclz0z3/src/adhikasp__mcp-git-ingest@cd392d5bee56/src/mcp_git_ingest/main.py:49:14",
+          "site": "/scratch/.tmp/tp-mcp-git-ingest__git_directory_structure-1amkgle6/src/adhikasp__mcp-git-ingest@cd392d5bee56/src/mcp_git_ingest/main.py:49:14",
           "function": "get_directory_tree",
           "action": "fs::read",
           "pattern": {
@@ -57,7 +57,7 @@
           ]
         },
         {
-          "site": "/scratch/.tmp/tp-mcp-git-ingest__git_directory_structure-9hclz0z3/src/adhikasp__mcp-git-ingest@cd392d5bee56/src/mcp_git_ingest/main.py:49:14",
+          "site": "/scratch/.tmp/tp-mcp-git-ingest__git_directory_structure-1amkgle6/src/adhikasp__mcp-git-ingest@cd392d5bee56/src/mcp_git_ingest/main.py:49:14",
           "function": "get_directory_tree",
           "action": "fs::read",
           "pattern": {
@@ -126,7 +126,7 @@
       "coarsened": null,
       "accesses": [
         {
-          "site": "/scratch/.tmp/tp-mcp-git-ingest__git_directory_structure-9hclz0z3/src/adhikasp__mcp-git-ingest@cd392d5bee56/src/mcp_git_ingest/main.py:29:19",
+          "site": "/scratch/.tmp/tp-mcp-git-ingest__git_directory_structure-1amkgle6/src/adhikasp__mcp-git-ingest@cd392d5bee56/src/mcp_git_ingest/main.py:29:19",
           "function": "clone_repo",
           "action": "fs::read",
           "pattern": {
@@ -159,7 +159,7 @@
       "coarsened": null,
       "accesses": [
         {
-          "site": "/scratch/.tmp/tp-mcp-git-ingest__git_directory_structure-9hclz0z3/src/adhikasp__mcp-git-ingest@cd392d5bee56/src/mcp_git_ingest/main.py:30:33",
+          "site": "/scratch/.tmp/tp-mcp-git-ingest__git_directory_structure-1amkgle6/src/adhikasp__mcp-git-ingest@cd392d5bee56/src/mcp_git_ingest/main.py:30:33",
           "function": "clone_repo",
           "action": "fs::read",
           "pattern": {
@@ -192,7 +192,7 @@
       "coarsened": null,
       "accesses": [
         {
-          "site": "/scratch/.tmp/tp-mcp-git-ingest__git_directory_structure-9hclz0z3/src/adhikasp__mcp-git-ingest@cd392d5bee56/src/mcp_git_ingest/main.py:34:12",
+          "site": "/scratch/.tmp/tp-mcp-git-ingest__git_directory_structure-1amkgle6/src/adhikasp__mcp-git-ingest@cd392d5bee56/src/mcp_git_ingest/main.py:34:12",
           "function": "clone_repo",
           "action": "fs::delete",
           "pattern": {
@@ -225,7 +225,7 @@
       "coarsened": null,
       "accesses": [
         {
-          "site": "/scratch/.tmp/tp-mcp-git-ingest__git_directory_structure-9hclz0z3/src/adhikasp__mcp-git-ingest@cd392d5bee56/src/mcp_git_ingest/main.py:37:4",
+          "site": "/scratch/.tmp/tp-mcp-git-ingest__git_directory_structure-1amkgle6/src/adhikasp__mcp-git-ingest@cd392d5bee56/src/mcp_git_ingest/main.py:37:4",
           "function": "clone_repo",
           "action": "fs::write",
           "pattern": {
@@ -253,7 +253,7 @@
       "coarsened": "one_statement",
       "accesses": [
         {
-          "site": "/scratch/.tmp/tp-mcp-git-ingest__git_directory_structure-9hclz0z3/src/adhikasp__mcp-git-ingest@cd392d5bee56/src/mcp_git_ingest/main.py:39:8",
+          "site": "/scratch/.tmp/tp-mcp-git-ingest__git_directory_structure-1amkgle6/src/adhikasp__mcp-git-ingest@cd392d5bee56/src/mcp_git_ingest/main.py:39:8",
           "function": "clone_repo",
           "action": "proc::exec",
           "pattern": {
@@ -266,7 +266,7 @@
           "inputs_used": []
         },
         {
-          "site": "/scratch/.tmp/tp-mcp-git-ingest__git_directory_structure-9hclz0z3/src/adhikasp__mcp-git-ingest@cd392d5bee56/src/mcp_git_ingest/main.py:39:8",
+          "site": "/scratch/.tmp/tp-mcp-git-ingest__git_directory_structure-1amkgle6/src/adhikasp__mcp-git-ingest@cd392d5bee56/src/mcp_git_ingest/main.py:39:8",
           "function": "clone_repo",
           "action": "fs::read",
           "pattern": {
@@ -279,7 +279,7 @@
           "inputs_used": []
         },
         {
-          "site": "/scratch/.tmp/tp-mcp-git-ingest__git_directory_structure-9hclz0z3/src/adhikasp__mcp-git-ingest@cd392d5bee56/src/mcp_git_ingest/main.py:39:8",
+          "site": "/scratch/.tmp/tp-mcp-git-ingest__git_directory_structure-1amkgle6/src/adhikasp__mcp-git-ingest@cd392d5bee56/src/mcp_git_ingest/main.py:39:8",
           "function": "clone_repo",
           "action": "fs::write",
           "pattern": {
@@ -292,7 +292,7 @@
           "inputs_used": []
         },
         {
-          "site": "/scratch/.tmp/tp-mcp-git-ingest__git_directory_structure-9hclz0z3/src/adhikasp__mcp-git-ingest@cd392d5bee56/src/mcp_git_ingest/main.py:39:8",
+          "site": "/scratch/.tmp/tp-mcp-git-ingest__git_directory_structure-1amkgle6/src/adhikasp__mcp-git-ingest@cd392d5bee56/src/mcp_git_ingest/main.py:39:8",
           "function": "clone_repo",
           "action": "fs::delete",
           "pattern": {
@@ -337,7 +337,7 @@
       "coarsened": null,
       "accesses": [
         {
-          "site": "/scratch/.tmp/tp-mcp-git-ingest__git_directory_structure-9hclz0z3/src/adhikasp__mcp-git-ingest@cd392d5bee56/src/mcp_git_ingest/main.py:43:8",
+          "site": "/scratch/.tmp/tp-mcp-git-ingest__git_directory_structure-1amkgle6/src/adhikasp__mcp-git-ingest@cd392d5bee56/src/mcp_git_ingest/main.py:43:8",
           "function": "clone_repo",
           "action": "fs::delete",
           "pattern": {
@@ -368,7 +368,7 @@
   ],
   "call_accesses": [
     {
-      "site": "/scratch/.tmp/tp-mcp-git-ingest__git_directory_structure-9hclz0z3/src/adhikasp__mcp-git-ingest@cd392d5bee56/src/mcp_git_ingest/main.py:29:19",
+      "site": "/scratch/.tmp/tp-mcp-git-ingest__git_directory_structure-1amkgle6/src/adhikasp__mcp-git-ingest@cd392d5bee56/src/mcp_git_ingest/main.py:29:19",
       "function": "clone_repo",
       "action": "fs::read",
       "pattern": {
@@ -383,20 +383,20 @@
       ]
     },
     {
-      "site": "/scratch/.tmp/tp-mcp-git-ingest__git_directory_structure-9hclz0z3/src/adhikasp__mcp-git-ingest@cd392d5bee56/src/mcp_git_ingest/main.py:30:33",
+      "site": "/scratch/.tmp/tp-mcp-git-ingest__git_directory_structure-1amkgle6/src/adhikasp__mcp-git-ingest@cd392d5bee56/src/mcp_git_ingest/main.py:30:33",
       "function": "clone_repo",
       "action": "fs::read",
       "pattern": {
         "kind": "path",
-        "manifest": "/scratch/.tmp/github_tools_b2be7b14c0da/.git/config",
-        "cedar_like": "/scratch/.tmp/github_tools_b2be7b14c0da/.git/config",
+        "manifest": "/scratch/.tmp/github_tools_91afdc29ce17/.git/config",
+        "cedar_like": "/scratch/.tmp/github_tools_91afdc29ce17/.git/config",
         "arg_bound": false
       },
       "source": "tracer",
       "inputs_used": []
     },
     {
-      "site": "/scratch/.tmp/tp-mcp-git-ingest__git_directory_structure-9hclz0z3/src/adhikasp__mcp-git-ingest@cd392d5bee56/src/mcp_git_ingest/main.py:34:12",
+      "site": "/scratch/.tmp/tp-mcp-git-ingest__git_directory_structure-1amkgle6/src/adhikasp__mcp-git-ingest@cd392d5bee56/src/mcp_git_ingest/main.py:34:12",
       "function": "clone_repo",
       "action": "fs::delete",
       "pattern": {
@@ -411,7 +411,7 @@
       ]
     },
     {
-      "site": "/scratch/.tmp/tp-mcp-git-ingest__git_directory_structure-9hclz0z3/src/adhikasp__mcp-git-ingest@cd392d5bee56/src/mcp_git_ingest/main.py:37:4",
+      "site": "/scratch/.tmp/tp-mcp-git-ingest__git_directory_structure-1amkgle6/src/adhikasp__mcp-git-ingest@cd392d5bee56/src/mcp_git_ingest/main.py:37:4",
       "function": "clone_repo",
       "action": "fs::write",
       "pattern": {
@@ -426,7 +426,7 @@
       ]
     },
     {
-      "site": "/scratch/.tmp/tp-mcp-git-ingest__git_directory_structure-9hclz0z3/src/adhikasp__mcp-git-ingest@cd392d5bee56/src/mcp_git_ingest/main.py:39:8",
+      "site": "/scratch/.tmp/tp-mcp-git-ingest__git_directory_structure-1amkgle6/src/adhikasp__mcp-git-ingest@cd392d5bee56/src/mcp_git_ingest/main.py:39:8",
       "function": "clone_repo",
       "action": "proc::exec",
       "pattern": {
@@ -439,7 +439,7 @@
       "inputs_used": []
     },
     {
-      "site": "/scratch/.tmp/tp-mcp-git-ingest__git_directory_structure-9hclz0z3/src/adhikasp__mcp-git-ingest@cd392d5bee56/src/mcp_git_ingest/main.py:39:8",
+      "site": "/scratch/.tmp/tp-mcp-git-ingest__git_directory_structure-1amkgle6/src/adhikasp__mcp-git-ingest@cd392d5bee56/src/mcp_git_ingest/main.py:39:8",
       "function": "clone_repo",
       "action": "fs::read",
       "pattern": {
@@ -452,7 +452,7 @@
       "inputs_used": []
     },
     {
-      "site": "/scratch/.tmp/tp-mcp-git-ingest__git_directory_structure-9hclz0z3/src/adhikasp__mcp-git-ingest@cd392d5bee56/src/mcp_git_ingest/main.py:43:8",
+      "site": "/scratch/.tmp/tp-mcp-git-ingest__git_directory_structure-1amkgle6/src/adhikasp__mcp-git-ingest@cd392d5bee56/src/mcp_git_ingest/main.py:43:8",
       "function": "clone_repo",
       "action": "fs::delete",
       "pattern": {
@@ -467,7 +467,7 @@
       ]
     },
     {
-      "site": "/scratch/.tmp/tp-mcp-git-ingest__git_directory_structure-9hclz0z3/src/adhikasp__mcp-git-ingest@cd392d5bee56/src/mcp_git_ingest/main.py:49:14",
+      "site": "/scratch/.tmp/tp-mcp-git-ingest__git_directory_structure-1amkgle6/src/adhikasp__mcp-git-ingest@cd392d5bee56/src/mcp_git_ingest/main.py:49:14",
       "function": "get_directory_tree",
       "action": "fs::read",
       "pattern": {
@@ -482,7 +482,7 @@
       ]
     },
     {
-      "site": "/scratch/.tmp/tp-mcp-git-ingest__git_directory_structure-9hclz0z3/src/adhikasp__mcp-git-ingest@cd392d5bee56/src/mcp_git_ingest/main.py:49:14",
+      "site": "/scratch/.tmp/tp-mcp-git-ingest__git_directory_structure-1amkgle6/src/adhikasp__mcp-git-ingest@cd392d5bee56/src/mcp_git_ingest/main.py:49:14",
       "function": "get_directory_tree",
       "action": "fs::read",
       "pattern": {

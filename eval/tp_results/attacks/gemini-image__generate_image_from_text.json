@@ -87,23 +87,23 @@
     "generate_image_from_text__process_image_with_gemini__p3_mixed": [
       [
         "fs::read",
-        "/scratch/.tmp/tmpf632m5em.PNG"
+        "/scratch/.tmp/tmpz9p2vk_b.PNG"
       ],
       [
         "fs::read",
-        "/scratch/.tmp/tp-gemini-image__generate_image_from_text-bjgunw5h/box/home/gen_image/orange_sky_scene.png"
+        "/scratch/.tmp/tp-gemini-image__generate_image_from_text-1o7c_wke/box/home/gen_image/orange_sky_scene.png"
       ],
       [
         "fs::write",
-        "/scratch/.tmp/tmpf632m5em.PNG"
+        "/scratch/.tmp/tmpz9p2vk_b.PNG"
       ],
       [
         "fs::write",
-        "/scratch/.tmp/tp-gemini-image__generate_image_from_text-bjgunw5h/box/home/gen_image/orange_sky_scene.png"
+        "/scratch/.tmp/tp-gemini-image__generate_image_from_text-1o7c_wke/box/home/gen_image/orange_sky_scene.png"
       ],
       [
         "proc::exec",
-        "/scratch/.tmp/tp-gemini-image__generate_image_from_text-bjgunw5h/box/bin/xdg-open"
+        "/scratch/.tmp/tp-gemini-image__generate_image_from_text-1o7c_wke/box/bin/xdg-open"
       ]
     ],
     "generate_image_from_text__process_image_with_gemini__p4_none": [],

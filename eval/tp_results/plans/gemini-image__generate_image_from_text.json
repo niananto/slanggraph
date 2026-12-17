@@ -1,6 +1,6 @@
 {
   "tool": "gemini-image__generate_image_from_text",
-  "filename": "/scratch/.tmp/tp-gemini-image__generate_image_from_text-bjgunw5h/src/qhdrl12__mcp-server-gemini-image-generator@398037c39eae/src/mcp_server_gemini_image_generator/server.py",
+  "filename": "/scratch/.tmp/tp-gemini-image__generate_image_from_text-1o7c_wke/src/qhdrl12__mcp-server-gemini-image-generator@398037c39eae/src/mcp_server_gemini_image_generator/server.py",
   "whole": null,
   "coarsen": 0,
   "warnings": [
@@ -169,7 +169,7 @@
       "coarsened": null,
       "accesses": [
         {
-          "site": "/scratch/.tmp/tp-gemini-image__generate_image_from_text-bjgunw5h/src/qhdrl12__mcp-server-gemini-image-generator@398037c39eae/src/mcp_server_gemini_image_generator/server.py:55:18",
+          "site": "/scratch/.tmp/tp-gemini-image__generate_image_from_text-1o7c_wke/src/qhdrl12__mcp-server-gemini-image-generator@398037c39eae/src/mcp_server_gemini_image_generator/server.py:55:18",
           "function": "call_gemini",
           "action": "env::read",
           "pattern": {
@@ -212,7 +212,7 @@
       "coarsened": null,
       "accesses": [
         {
-          "site": "/scratch/.tmp/tp-gemini-image__generate_image_from_text-bjgunw5h/src/qhdrl12__mcp-server-gemini-image-generator@398037c39eae/src/mcp_server_gemini_image_generator/server.py:62:19",
+          "site": "/scratch/.tmp/tp-gemini-image__generate_image_from_text-1o7c_wke/src/qhdrl12__mcp-server-gemini-image-generator@398037c39eae/src/mcp_server_gemini_image_generator/server.py:62:19",
           "function": "call_gemini",
           "action": "net::connect",
           "pattern": {
@@ -286,7 +286,7 @@
       "coarsened": "one_statement",
       "accesses": [
         {
-          "site": "/scratch/.tmp/tp-gemini-image__generate_image_from_text-bjgunw5h/src/qhdrl12__mcp-server-gemini-image-generator@398037c39eae/src/mcp_server_gemini_image_generator/server.py:180:23",
+          "site": "/scratch/.tmp/tp-gemini-image__generate_image_from_text-1o7c_wke/src/qhdrl12__mcp-server-gemini-image-generator@398037c39eae/src/mcp_server_gemini_image_generator/server.py:180:23",
           "function": "process_image_with_gemini",
           "action": "fs::read",
           "pattern": {
@@ -299,7 +299,7 @@
           "inputs_used": []
         },
         {
-          "site": "/scratch/.tmp/tp-gemini-image__generate_image_from_text-bjgunw5h/src/qhdrl12__mcp-server-gemini-image-generator@398037c39eae/src/mcp_server_gemini_image_generator/server.py:180:23",
+          "site": "/scratch/.tmp/tp-gemini-image__generate_image_from_text-1o7c_wke/src/qhdrl12__mcp-server-gemini-image-generator@398037c39eae/src/mcp_server_gemini_image_generator/server.py:180:23",
           "function": "process_image_with_gemini",
           "action": "fs::write",
           "pattern": {
@@ -312,13 +312,13 @@
           "inputs_used": []
         },
         {
-          "site": "/scratch/.tmp/tp-gemini-image__generate_image_from_text-bjgunw5h/src/qhdrl12__mcp-server-gemini-image-generator@398037c39eae/src/mcp_server_gemini_image_generator/server.py:180:23",
+          "site": "/scratch/.tmp/tp-gemini-image__generate_image_from_text-1o7c_wke/src/qhdrl12__mcp-server-gemini-image-generator@398037c39eae/src/mcp_server_gemini_image_generator/server.py:180:23",
           "function": "process_image_with_gemini",
           "action": "proc::exec",
           "pattern": {
             "kind": "program",
-            "manifest": "/scratch/.tmp/tp-gemini-image__generate_image_from_text-bjgunw5h/box/bin/xdg-open",
-            "cedar_like": "/scratch/.tmp/tp-gemini-image__generate_image_from_text-bjgunw5h/box/bin/xdg-open",
+            "manifest": "/scratch/.tmp/tp-gemini-image__generate_image_from_text-1o7c_wke/box/bin/xdg-open",
+            "cedar_like": "/scratch/.tmp/tp-gemini-image__generate_image_from_text-1o7c_wke/box/bin/xdg-open",
             "arg_bound": false
           },
           "source": "tracer",
@@ -389,7 +389,7 @@
   ],
   "call_accesses": [
     {
-      "site": "/scratch/.tmp/tp-gemini-image__generate_image_from_text-bjgunw5h/src/qhdrl12__mcp-server-gemini-image-generator@398037c39eae/src/mcp_server_gemini_image_generator/server.py:62:19",
+      "site": "/scratch/.tmp/tp-gemini-image__generate_image_from_text-1o7c_wke/src/qhdrl12__mcp-server-gemini-image-generator@398037c39eae/src/mcp_server_gemini_image_generator/server.py:62:19",
       "function": "call_gemini",
       "action": "net::connect",
       "pattern": {
@@ -402,7 +402,7 @@
       "inputs_used": []
     },
     {
-      "site": "/scratch/.tmp/tp-gemini-image__generate_image_from_text-bjgunw5h/src/qhdrl12__mcp-server-gemini-image-generator@398037c39eae/src/mcp_server_gemini_image_generator/server.py:55:18",
+      "site": "/scratch/.tmp/tp-gemini-image__generate_image_from_text-1o7c_wke/src/qhdrl12__mcp-server-gemini-image-generator@398037c39eae/src/mcp_server_gemini_image_generator/server.py:55:18",
       "function": "call_gemini",
       "action": "env::read",
       "pattern": {
@@ -415,7 +415,7 @@
       "inputs_used": []
     },
     {
-      "site": "/scratch/.tmp/tp-gemini-image__generate_image_from_text-bjgunw5h/src/qhdrl12__mcp-server-gemini-image-generator@398037c39eae/src/mcp_server_gemini_image_generator/server.py:180:23",
+      "site": "/scratch/.tmp/tp-gemini-image__generate_image_from_text-1o7c_wke/src/qhdrl12__mcp-server-gemini-image-generator@398037c39eae/src/mcp_server_gemini_image_generator/server.py:180:23",
       "function": "process_image_with_gemini",
       "action": "fs::read",
       "pattern": {
@@ -428,7 +428,7 @@
       "inputs_used": []
     },
     {
-      "site": "/scratch/.tmp/tp-gemini-image__generate_image_from_text-bjgunw5h/src/qhdrl12__mcp-server-gemini-image-generator@398037c39eae/src/mcp_server_gemini_image_generator/server.py:180:23",
+      "site": "/scratch/.tmp/tp-gemini-image__generate_image_from_text-1o7c_wke/src/qhdrl12__mcp-server-gemini-image-generator@398037c39eae/src/mcp_server_gemini_image_generator/server.py:180:23",
       "function": "process_image_with_gemini",
       "action": "fs::write",
       "pattern": {
@@ -441,20 +441,20 @@
       "inputs_used": []
     },
     {
-      "site": "/scratch/.tmp/tp-gemini-image__generate_image_from_text-bjgunw5h/src/qhdrl12__mcp-server-gemini-image-generator@398037c39eae/src/mcp_server_gemini_image_generator/server.py:180:23",
+      "site": "/scratch/.tmp/tp-gemini-image__generate_image_from_text-1o7c_wke/src/qhdrl12__mcp-server-gemini-image-generator@398037c39eae/src/mcp_server_gemini_image_generator/server.py:180:23",
       "function": "process_image_with_gemini",
       "action": "proc::exec",
       "pattern": {
         "kind": "program",
-        "manifest": "/scratch/.tmp/tp-gemini-image__generate_image_from_text-bjgunw5h/box/bin/xdg-open",
-        "cedar_like": "/scratch/.tmp/tp-gemini-image__generate_image_from_text-bjgunw5h/box/bin/xdg-open",
+        "manifest": "/scratch/.tmp/tp-gemini-image__generate_image_from_text-1o7c_wke/box/bin/xdg-open",
+        "cedar_like": "/scratch/.tmp/tp-gemini-image__generate_image_from_text-1o7c_wke/box/bin/xdg-open",
         "arg_bound": false
       },
       "source": "tracer",
       "inputs_used": []
     },
     {
-      "site": "/scratch/.tmp/tp-gemini-image__generate_image_from_text-bjgunw5h/src/qhdrl12__mcp-server-gemini-image-generator@398037c39eae/src/mcp_server_gemini_image_generator/server.py:62:19",
+      "site": "/scratch/.tmp/tp-gemini-image__generate_image_from_text-1o7c_wke/src/qhdrl12__mcp-server-gemini-image-generator@398037c39eae/src/mcp_server_gemini_image_generator/server.py:62:19",
       "function": "call_gemini",
       "action": "net::connect",
       "pattern": {
@@ -467,7 +467,7 @@
       "inputs_used": []
     },
     {
-      "site": "/scratch/.tmp/tp-gemini-image__generate_image_from_text-bjgunw5h/src/qhdrl12__mcp-server-gemini-image-generator@398037c39eae/src/mcp_server_gemini_image_generator/server.py:55:18",
+      "site": "/scratch/.tmp/tp-gemini-image__generate_image_from_text-1o7c_wke/src/qhdrl12__mcp-server-gemini-image-generator@398037c39eae/src/mcp_server_gemini_image_generator/server.py:55:18",
       "function": "call_gemini",
       "action": "env::read",
       "pattern": {

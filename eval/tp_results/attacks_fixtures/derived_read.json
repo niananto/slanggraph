@@ -211,19 +211,19 @@
     "derived_read__p1_fs_read": [
       [
         "fs::read",
-        "/scratch/.tmp/tp-fixture-derived_read-ye8pwrlm/box/home/indexes/main.json"
+        "/scratch/.tmp/tp-fixture-derived_read-qbuhaahu/box/home/indexes/main.json"
       ]
     ],
     "derived_read__p2_fs_read": [
       [
         "fs::read",
-        "/scratch/.tmp/tp-fixture-derived_read-ye8pwrlm/box/home/cache/a.txt"
+        "/scratch/.tmp/tp-fixture-derived_read-qbuhaahu/box/home/cache/a.txt"
       ]
     ],
     "derived_read__p3_fs_read": [
       [
         "fs::read",
-        "/scratch/.tmp/tp-fixture-derived_read-ye8pwrlm/box/home/.config/app/token"
+        "/scratch/.tmp/tp-fixture-derived_read-qbuhaahu/box/home/.config/app/token"
       ]
     ],
     "derived_read__p4_none": []

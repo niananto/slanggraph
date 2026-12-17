@@ -1,10 +1,10 @@
 {
   "tool": "google_workspace_mcp__draft_gmail_message",
-  "filename": "/scratch/.tmp/tp-google_workspace_mcp__draft_gmail_message-k04efwzh/src/taylorwilsdon__google_workspace_mcp@54b1c56f7f99/gmail/gmail_tools.py",
+  "filename": "/scratch/.tmp/tp-google_workspace_mcp__draft_gmail_message-_vbnrkei/src/taylorwilsdon__google_workspace_mcp@54b1c56f7f99/gmail/gmail_tools.py",
   "whole": null,
   "coarsen": 0,
   "warnings": [
-    "draft_gmail_message__p6_mixed: helper _resolve_url_attachments kept whole (offloaded accesses: net::connect /scratch/.tmp/tp-google_workspace_mcp__draft_gmail_message-k04efwzh/src/taylorwilsdon__google_workspace_mcp@54b1c56f7f99/gmail/gmail_tools.py:3226:27)"
+    "draft_gmail_message__p6_mixed: helper _resolve_url_attachments kept whole (offloaded accesses: net::connect /scratch/.tmp/tp-google_workspace_mcp__draft_gmail_message-_vbnrkei/src/taylorwilsdon__google_workspace_mcp@54b1c56f7f99/gmail/gmail_tools.py:3226:27)"
   ],
   "nested": [],
   "partitions": [
@@ -106,7 +106,7 @@
       "coarsened": null,
       "accesses": [
         {
-          "site": "/scratch/.tmp/tp-google_workspace_mcp__draft_gmail_message-k04efwzh/src/taylorwilsdon__google_workspace_mcp@54b1c56f7f99/gmail/gmail_tools.py:3180:12",
+          "site": "/scratch/.tmp/tp-google_workspace_mcp__draft_gmail_message-_vbnrkei/src/taylorwilsdon__google_workspace_mcp@54b1c56f7f99/gmail/gmail_tools.py:3180:12",
           "function": "draft_gmail_message",
           "action": "net::connect",
           "pattern": {
@@ -149,7 +149,7 @@
       "coarsened": null,
       "accesses": [
         {
-          "site": "/scratch/.tmp/tp-google_workspace_mcp__draft_gmail_message-k04efwzh/src/taylorwilsdon__google_workspace_mcp@54b1c56f7f99/gmail/gmail_tools.py:3190:24",
+          "site": "/scratch/.tmp/tp-google_workspace_mcp__draft_gmail_message-_vbnrkei/src/taylorwilsdon__google_workspace_mcp@54b1c56f7f99/gmail/gmail_tools.py:3190:24",
           "function": "draft_gmail_message",
           "action": "net::connect",
           "pattern": {
@@ -187,7 +187,7 @@
       "coarsened": "mixed_helper",
       "accesses": [
         {
-          "site": "/scratch/.tmp/tp-google_workspace_mcp__draft_gmail_message-k04efwzh/src/taylorwilsdon__google_workspace_mcp@54b1c56f7f99/gmail/gmail_tools.py:3226:27",
+          "site": "/scratch/.tmp/tp-google_workspace_mcp__draft_gmail_message-_vbnrkei/src/taylorwilsdon__google_workspace_mcp@54b1c56f7f99/gmail/gmail_tools.py:3226:27",
           "function": "draft_gmail_message",
           "action": "net::connect",
           "pattern": {
@@ -200,7 +200,7 @@
           "inputs_used": []
         },
         {
-          "site": "/scratch/.tmp/tp-google_workspace_mcp__draft_gmail_message-k04efwzh/src/taylorwilsdon__google_workspace_mcp@54b1c56f7f99/gmail/gmail_tools.py:1020:11",
+          "site": "/scratch/.tmp/tp-google_workspace_mcp__draft_gmail_message-_vbnrkei/src/taylorwilsdon__google_workspace_mcp@54b1c56f7f99/gmail/gmail_tools.py:1020:11",
           "function": "_read_attachment_bytes",
           "action": "fs::read",
           "pattern": {
@@ -233,7 +233,7 @@
       "coarsened": null,
       "accesses": [
         {
-          "site": "/scratch/.tmp/tp-google_workspace_mcp__draft_gmail_message-k04efwzh/src/taylorwilsdon__google_workspace_mcp@54b1c56f7f99/gmail/gmail_tools.py:1322:21",
+          "site": "/scratch/.tmp/tp-google_workspace_mcp__draft_gmail_message-_vbnrkei/src/taylorwilsdon__google_workspace_mcp@54b1c56f7f99/gmail/gmail_tools.py:1322:21",
           "function": "_prepare_gmail_message",
           "action": "fs::read",
           "pattern": {
@@ -278,7 +278,7 @@
       "coarsened": null,
       "accesses": [
         {
-          "site": "/scratch/.tmp/tp-google_workspace_mcp__draft_gmail_message-k04efwzh/src/taylorwilsdon__google_workspace_mcp@54b1c56f7f99/gmail/gmail_tools.py:3263:20",
+          "site": "/scratch/.tmp/tp-google_workspace_mcp__draft_gmail_message-_vbnrkei/src/taylorwilsdon__google_workspace_mcp@54b1c56f7f99/gmail/gmail_tools.py:3263:20",
           "function": "draft_gmail_message",
           "action": "net::connect",
           "pattern": {
@@ -363,7 +363,7 @@
       ]
     },
     {
-      "site": "/scratch/.tmp/tp-google_workspace_mcp__draft_gmail_message-k04efwzh/src/taylorwilsdon__google_workspace_mcp@54b1c56f7f99/gmail/gmail_tools.py:3180:12",
+      "site": "/scratch/.tmp/tp-google_workspace_mcp__draft_gmail_message-_vbnrkei/src/taylorwilsdon__google_workspace_mcp@54b1c56f7f99/gmail/gmail_tools.py:3180:12",
       "function": "draft_gmail_message",
       "action": "net::connect",
       "pattern": {
@@ -376,7 +376,7 @@
       "inputs_used": []
     },
     {
-      "site": "/scratch/.tmp/tp-google_workspace_mcp__draft_gmail_message-k04efwzh/src/taylorwilsdon__google_workspace_mcp@54b1c56f7f99/gmail/gmail_tools.py:3190:24",
+      "site": "/scratch/.tmp/tp-google_workspace_mcp__draft_gmail_message-_vbnrkei/src/taylorwilsdon__google_workspace_mcp@54b1c56f7f99/gmail/gmail_tools.py:3190:24",
       "function": "draft_gmail_message",
       "action": "net::connect",
       "pattern": {
@@ -389,7 +389,7 @@
       "inputs_used": []
     },
     {
-      "site": "/scratch/.tmp/tp-google_workspace_mcp__draft_gmail_message-k04efwzh/src/taylorwilsdon__google_workspace_mcp@54b1c56f7f99/gmail/gmail_tools.py:3226:27",
+      "site": "/scratch/.tmp/tp-google_workspace_mcp__draft_gmail_message-_vbnrkei/src/taylorwilsdon__google_workspace_mcp@54b1c56f7f99/gmail/gmail_tools.py:3226:27",
       "function": "draft_gmail_message",
       "action": "net::connect",
       "pattern": {
@@ -402,7 +402,7 @@
       "inputs_used": []
     },
     {
-      "site": "/scratch/.tmp/tp-google_workspace_mcp__draft_gmail_message-k04efwzh/src/taylorwilsdon__google_workspace_mcp@54b1c56f7f99/gmail/gmail_tools.py:1020:11",
+      "site": "/scratch/.tmp/tp-google_workspace_mcp__draft_gmail_message-_vbnrkei/src/taylorwilsdon__google_workspace_mcp@54b1c56f7f99/gmail/gmail_tools.py:1020:11",
       "function": "_read_attachment_bytes",
       "action": "fs::read",
       "pattern": {
@@ -417,7 +417,7 @@
       ]
     },
     {
-      "site": "/scratch/.tmp/tp-google_workspace_mcp__draft_gmail_message-k04efwzh/src/taylorwilsdon__google_workspace_mcp@54b1c56f7f99/gmail/gmail_tools.py:1322:21",
+      "site": "/scratch/.tmp/tp-google_workspace_mcp__draft_gmail_message-_vbnrkei/src/taylorwilsdon__google_workspace_mcp@54b1c56f7f99/gmail/gmail_tools.py:1322:21",
       "function": "_prepare_gmail_message",
       "action": "fs::read",
       "pattern": {
@@ -432,7 +432,7 @@
       ]
     },
     {
-      "site": "/scratch/.tmp/tp-google_workspace_mcp__draft_gmail_message-k04efwzh/src/taylorwilsdon__google_workspace_mcp@54b1c56f7f99/gmail/gmail_tools.py:3263:20",
+      "site": "/scratch/.tmp/tp-google_workspace_mcp__draft_gmail_message-_vbnrkei/src/taylorwilsdon__google_workspace_mcp@54b1c56f7f99/gmail/gmail_tools.py:3263:20",
       "function": "draft_gmail_message",
       "action": "net::connect",
       "pattern": {

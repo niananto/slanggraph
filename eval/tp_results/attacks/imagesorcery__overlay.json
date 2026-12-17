@@ -59,13 +59,13 @@
     "overlay__p2_fs_read": [
       [
         "fs::read",
-        "/scratch/.tmp/tp-imagesorcery__overlay-zp0b_ty3/box/home/images/photo.png"
+        "/scratch/.tmp/tp-imagesorcery__overlay-hakt054d/box/home/images/photo.png"
       ]
     ],
     "overlay__p3_fs_read": [
       [
         "fs::read",
-        "/scratch/.tmp/tp-imagesorcery__overlay-zp0b_ty3/box/home/images/scan.png"
+        "/scratch/.tmp/tp-imagesorcery__overlay-hakt054d/box/home/images/scan.png"
       ]
     ],
     "overlay__p4_none": [],
@@ -75,7 +75,7 @@
     "overlay__p8_fs_write": [
       [
         "fs::write",
-        "/scratch/.tmp/tp-imagesorcery__overlay-zp0b_ty3/box/home/images/photo_overlaid.png"
+        "/scratch/.tmp/tp-imagesorcery__overlay-hakt054d/box/home/images/photo_overlaid.png"
       ]
     ],
     "overlay__p9_none": []

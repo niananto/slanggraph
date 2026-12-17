@@ -69,7 +69,7 @@
     "download_chat_attachment__p0_mixed": [
       [
         "fs::read",
-        "/scratch/.tmp/tp-google_workspace_mcp__download_chat_attachment-w4wec2bp/box/home/.google_workspace_mcp/credentials/ana@corp.example.json"
+        "/scratch/.tmp/tp-google_workspace_mcp__download_chat_attachment-sz4mef2m/box/home/.google_workspace_mcp/credentials/ana@corp.example.json"
       ],
       [
         "fs::read",
@@ -98,21 +98,21 @@
     "download_chat_attachment__p6_fs_read": [
       [
         "fs::read",
-        "/scratch/.tmp/tp-google_workspace_mcp__download_chat_attachment-w4wec2bp/box/home/.workspace-mcp/attachments"
+        "/scratch/.tmp/tp-google_workspace_mcp__download_chat_attachment-sz4mef2m/box/home/.workspace-mcp/attachments"
       ]
     ],
     "download_chat_attachment__p7_fs_write": [
       [
         "fs::write",
-        "/scratch/.tmp/tp-google_workspace_mcp__download_chat_attachment-w4wec2bp/box/home/.workspace-mcp"
+        "/scratch/.tmp/tp-google_workspace_mcp__download_chat_attachment-sz4mef2m/box/home/.workspace-mcp"
       ],
       [
         "fs::write",
-        "/scratch/.tmp/tp-google_workspace_mcp__download_chat_attachment-w4wec2bp/box/home/.workspace-mcp/attachments"
+        "/scratch/.tmp/tp-google_workspace_mcp__download_chat_attachment-sz4mef2m/box/home/.workspace-mcp/attachments"
       ],
       [
         "fs::write",
-        "/scratch/.tmp/tp-google_workspace_mcp__download_chat_attachment-w4wec2bp/box/home/.workspace-mcp/attachments/q4_06c7e1be-8a3e-4122-b8c2-ac130555c7fe.pdf"
+        "/scratch/.tmp/tp-google_workspace_mcp__download_chat_attachment-sz4mef2m/box/home/.workspace-mcp/attachments/q4_6e2211d7-d3d4-4fe0-805a-d849427e80b8.pdf"
       ]
     ],
     "download_chat_attachment__p8_none": []

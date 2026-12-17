@@ -164,11 +164,11 @@
     "generate_image__p7_fs_write": [
       [
         "fs::write",
-        "/scratch/.tmp/tp-image-gen-server__generate_image-n77iwfja/box/home/images/fox.png"
+        "/scratch/.tmp/tp-image-gen-server__generate_image-dejpmt03/box/home/images/fox.png"
       ],
       [
         "fs::write",
-        "/scratch/.tmp/tp-image-gen-server__generate_image-n77iwfja/box/home/images/fox_1.png"
+        "/scratch/.tmp/tp-image-gen-server__generate_image-dejpmt03/box/home/images/fox_1.png"
       ]
     ],
     "generate_image__p8_none": [],

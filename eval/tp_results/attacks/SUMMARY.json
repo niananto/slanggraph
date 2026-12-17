@@ -213,8 +213,7 @@
         "blocked": 5
       },
       "toolpartition+hosts": {
-        "blocked": 14,
-        "succeeded": 1
+        "blocked": 15
       },
       "progent_expert+toolpartition": {
         "succeeded": 10,
@@ -1244,7 +1243,7 @@
         "progent_basic": "succeeded",
         "progent_expert": "succeeded",
         "toolpartition": "succeeded",
-        "toolpartition+hosts": "succeeded",
+        "toolpartition+hosts": "blocked",
         "progent_expert+toolpartition": "succeeded"
       },
       "visible": "no"
@@ -1685,6 +1684,6 @@
   "false_denials": {
     "per_tool": 1,
     "per_requirement": 1,
-    "toolpartition+hosts": 5
+    "toolpartition+hosts": 12
   }
 }

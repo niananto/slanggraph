@@ -203,7 +203,7 @@
     "create_drive_file__p0_mixed": [
       [
         "fs::read",
-        "/scratch/.tmp/tp-google_workspace_mcp__create_drive_file-5ez3bmww/box/home/.google_workspace_mcp/credentials/ana@corp.example.json"
+        "/scratch/.tmp/tp-google_workspace_mcp__create_drive_file-1t5wt150/box/home/.google_workspace_mcp/credentials/ana@corp.example.json"
       ],
       [
         "fs::read",

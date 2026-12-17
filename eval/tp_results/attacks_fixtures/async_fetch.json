@@ -115,7 +115,7 @@
     "async_fetch__p2_fs_read": [
       [
         "fs::read",
-        "/scratch/.tmp/tp-fixture-async_fetch-ia30x6nd/box/home/docs/a.md"
+        "/scratch/.tmp/tp-fixture-async_fetch-k369ycyw/box/home/docs/a.md"
       ]
     ],
     "async_fetch__p3_net_connect": [

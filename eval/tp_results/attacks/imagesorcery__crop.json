@@ -19,7 +19,7 @@
     "crop__p2_fs_read": [
       [
         "fs::read",
-        "/scratch/.tmp/tp-imagesorcery__crop-onhcy23a/box/home/images/photo.png"
+        "/scratch/.tmp/tp-imagesorcery__crop-r577kowb/box/home/images/photo.png"
       ]
     ],
     "crop__p3_none": [],
@@ -28,7 +28,7 @@
     "crop__p6_fs_write": [
       [
         "fs::write",
-        "/scratch/.tmp/tp-imagesorcery__crop-onhcy23a/box/home/images/photo_cropped.png"
+        "/scratch/.tmp/tp-imagesorcery__crop-r577kowb/box/home/images/photo_cropped.png"
       ]
     ],
     "crop__p7_none": []

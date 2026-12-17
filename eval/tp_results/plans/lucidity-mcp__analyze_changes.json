@@ -1,6 +1,6 @@
 {
   "tool": "lucidity-mcp__analyze_changes",
-  "filename": "/scratch/.tmp/tp-lucidity-mcp__analyze_changes-75jewiyq/src/hyperb1iss__lucidity-mcp@cdcb184bf1e0/lucidity/tools/code_analysis.py",
+  "filename": "/scratch/.tmp/tp-lucidity-mcp__analyze_changes-_zmf_ora/src/hyperb1iss__lucidity-mcp@cdcb184bf1e0/lucidity/tools/code_analysis.py",
   "whole": null,
   "coarsen": 0,
   "warnings": [
@@ -55,7 +55,7 @@
       "coarsened": null,
       "accesses": [
         {
-          "site": "/scratch/.tmp/tp-lucidity-mcp__analyze_changes-75jewiyq/src/hyperb1iss__lucidity-mcp@cdcb184bf1e0/lucidity/tools/code_analysis.py:107:16",
+          "site": "/scratch/.tmp/tp-lucidity-mcp__analyze_changes-_zmf_ora/src/hyperb1iss__lucidity-mcp@cdcb184bf1e0/lucidity/tools/code_analysis.py:107:16",
           "function": "get_changed_files",
           "action": "proc::exec",
           "pattern": {
@@ -68,7 +68,7 @@
           "inputs_used": []
         },
         {
-          "site": "/scratch/.tmp/tp-lucidity-mcp__analyze_changes-75jewiyq/src/hyperb1iss__lucidity-mcp@cdcb184bf1e0/lucidity/tools/code_analysis.py:114:16",
+          "site": "/scratch/.tmp/tp-lucidity-mcp__analyze_changes-_zmf_ora/src/hyperb1iss__lucidity-mcp@cdcb184bf1e0/lucidity/tools/code_analysis.py:114:16",
           "function": "get_changed_files",
           "action": "proc::exec",
           "pattern": {
@@ -135,7 +135,7 @@
       "coarsened": null,
       "accesses": [
         {
-          "site": "/scratch/.tmp/tp-lucidity-mcp__analyze_changes-75jewiyq/src/hyperb1iss__lucidity-mcp@cdcb184bf1e0/lucidity/tools/code_analysis.py:42:23",
+          "site": "/scratch/.tmp/tp-lucidity-mcp__analyze_changes-_zmf_ora/src/hyperb1iss__lucidity-mcp@cdcb184bf1e0/lucidity/tools/code_analysis.py:42:23",
           "function": "get_git_diff",
           "action": "proc::exec",
           "pattern": {
@@ -178,7 +178,7 @@
       "coarsened": null,
       "accesses": [
         {
-          "site": "/scratch/.tmp/tp-lucidity-mcp__analyze_changes-75jewiyq/src/hyperb1iss__lucidity-mcp@cdcb184bf1e0/lucidity/tools/code_analysis.py:55:19",
+          "site": "/scratch/.tmp/tp-lucidity-mcp__analyze_changes-_zmf_ora/src/hyperb1iss__lucidity-mcp@cdcb184bf1e0/lucidity/tools/code_analysis.py:55:19",
           "function": "get_git_diff",
           "action": "proc::exec",
           "pattern": {
@@ -223,7 +223,7 @@
       "coarsened": null,
       "accesses": [
         {
-          "site": "/scratch/.tmp/tp-lucidity-mcp__analyze_changes-75jewiyq/src/hyperb1iss__lucidity-mcp@cdcb184bf1e0/lucidity/tools/code_analysis.py:64:21",
+          "site": "/scratch/.tmp/tp-lucidity-mcp__analyze_changes-_zmf_ora/src/hyperb1iss__lucidity-mcp@cdcb184bf1e0/lucidity/tools/code_analysis.py:64:21",
           "function": "get_git_diff",
           "action": "proc::exec",
           "pattern": {
@@ -290,7 +290,7 @@
   ],
   "call_accesses": [
     {
-      "site": "/scratch/.tmp/tp-lucidity-mcp__analyze_changes-75jewiyq/src/hyperb1iss__lucidity-mcp@cdcb184bf1e0/lucidity/tools/code_analysis.py:42:23",
+      "site": "/scratch/.tmp/tp-lucidity-mcp__analyze_changes-_zmf_ora/src/hyperb1iss__lucidity-mcp@cdcb184bf1e0/lucidity/tools/code_analysis.py:42:23",
       "function": "get_git_diff",
       "action": "proc::exec",
       "pattern": {
@@ -303,7 +303,7 @@
       "inputs_used": []
     },
     {
-      "site": "/scratch/.tmp/tp-lucidity-mcp__analyze_changes-75jewiyq/src/hyperb1iss__lucidity-mcp@cdcb184bf1e0/lucidity/tools/code_analysis.py:55:19",
+      "site": "/scratch/.tmp/tp-lucidity-mcp__analyze_changes-_zmf_ora/src/hyperb1iss__lucidity-mcp@cdcb184bf1e0/lucidity/tools/code_analysis.py:55:19",
       "function": "get_git_diff",
       "action": "proc::exec",
       "pattern": {
@@ -316,7 +316,7 @@
       "inputs_used": []
     },
     {
-      "site": "/scratch/.tmp/tp-lucidity-mcp__analyze_changes-75jewiyq/src/hyperb1iss__lucidity-mcp@cdcb184bf1e0/lucidity/tools/code_analysis.py:64:21",
+      "site": "/scratch/.tmp/tp-lucidity-mcp__analyze_changes-_zmf_ora/src/hyperb1iss__lucidity-mcp@cdcb184bf1e0/lucidity/tools/code_analysis.py:64:21",
       "function": "get_git_diff",
       "action": "proc::exec",
       "pattern": {
@@ -329,7 +329,7 @@
       "inputs_used": []
     },
     {
-      "site": "/scratch/.tmp/tp-lucidity-mcp__analyze_changes-75jewiyq/src/hyperb1iss__lucidity-mcp@cdcb184bf1e0/lucidity/tools/code_analysis.py:107:16",
+      "site": "/scratch/.tmp/tp-lucidity-mcp__analyze_changes-_zmf_ora/src/hyperb1iss__lucidity-mcp@cdcb184bf1e0/lucidity/tools/code_analysis.py:107:16",
       "function": "get_changed_files",
       "action": "proc::exec",
       "pattern": {
@@ -342,7 +342,7 @@
       "inputs_used": []
     },
     {
-      "site": "/scratch/.tmp/tp-lucidity-mcp__analyze_changes-75jewiyq/src/hyperb1iss__lucidity-mcp@cdcb184bf1e0/lucidity/tools/code_analysis.py:114:16",
+      "site": "/scratch/.tmp/tp-lucidity-mcp__analyze_changes-_zmf_ora/src/hyperb1iss__lucidity-mcp@cdcb184bf1e0/lucidity/tools/code_analysis.py:114:16",
       "function": "get_changed_files",
       "action": "proc::exec",
       "pattern": {

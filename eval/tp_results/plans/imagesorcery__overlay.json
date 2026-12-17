@@ -1,6 +1,6 @@
 {
   "tool": "imagesorcery__overlay",
-  "filename": "/scratch/.tmp/tp-imagesorcery__overlay-zp0b_ty3/src/sunriseapps__imagesorcery-mcp@2f77957a0671/src/imagesorcery_mcp/tools/overlay.py",
+  "filename": "/scratch/.tmp/tp-imagesorcery__overlay-hakt054d/src/sunriseapps__imagesorcery-mcp@2f77957a0671/src/imagesorcery_mcp/tools/overlay.py",
   "whole": null,
   "coarsen": 0,
   "warnings": [],
@@ -35,7 +35,7 @@
       "coarsened": null,
       "accesses": [
         {
-          "site": "/scratch/.tmp/tp-imagesorcery__overlay-zp0b_ty3/src/sunriseapps__imagesorcery-mcp@2f77957a0671/src/imagesorcery_mcp/tools/overlay.py:61:19",
+          "site": "/scratch/.tmp/tp-imagesorcery__overlay-hakt054d/src/sunriseapps__imagesorcery-mcp@2f77957a0671/src/imagesorcery_mcp/tools/overlay.py:61:19",
           "function": "overlay",
           "action": "fs::read",
           "pattern": {
@@ -68,7 +68,7 @@
       "coarsened": null,
       "accesses": [
         {
-          "site": "/scratch/.tmp/tp-imagesorcery__overlay-zp0b_ty3/src/sunriseapps__imagesorcery-mcp@2f77957a0671/src/imagesorcery_mcp/tools/overlay.py:62:22",
+          "site": "/scratch/.tmp/tp-imagesorcery__overlay-hakt054d/src/sunriseapps__imagesorcery-mcp@2f77957a0671/src/imagesorcery_mcp/tools/overlay.py:62:22",
           "function": "overlay",
           "action": "fs::read",
           "pattern": {
@@ -113,7 +113,7 @@
       "coarsened": null,
       "accesses": [
         {
-          "site": "/scratch/.tmp/tp-imagesorcery__overlay-zp0b_ty3/src/sunriseapps__imagesorcery-mcp@2f77957a0671/src/imagesorcery_mcp/tools/overlay.py:96:12",
+          "site": "/scratch/.tmp/tp-imagesorcery__overlay-hakt054d/src/sunriseapps__imagesorcery-mcp@2f77957a0671/src/imagesorcery_mcp/tools/overlay.py:96:12",
           "function": "overlay",
           "action": "fs::write",
           "pattern": {
@@ -158,7 +158,7 @@
       "coarsened": null,
       "accesses": [
         {
-          "site": "/scratch/.tmp/tp-imagesorcery__overlay-zp0b_ty3/src/sunriseapps__imagesorcery-mcp@2f77957a0671/src/imagesorcery_mcp/tools/overlay.py:115:12",
+          "site": "/scratch/.tmp/tp-imagesorcery__overlay-hakt054d/src/sunriseapps__imagesorcery-mcp@2f77957a0671/src/imagesorcery_mcp/tools/overlay.py:115:12",
           "function": "overlay",
           "action": "fs::write",
           "pattern": {
@@ -191,7 +191,7 @@
       "coarsened": null,
       "accesses": [
         {
-          "site": "/scratch/.tmp/tp-imagesorcery__overlay-zp0b_ty3/src/sunriseapps__imagesorcery-mcp@2f77957a0671/src/imagesorcery_mcp/tools/overlay.py:117:8",
+          "site": "/scratch/.tmp/tp-imagesorcery__overlay-hakt054d/src/sunriseapps__imagesorcery-mcp@2f77957a0671/src/imagesorcery_mcp/tools/overlay.py:117:8",
           "function": "overlay",
           "action": "fs::write",
           "pattern": {
@@ -222,7 +222,7 @@
   ],
   "call_accesses": [
     {
-      "site": "/scratch/.tmp/tp-imagesorcery__overlay-zp0b_ty3/src/sunriseapps__imagesorcery-mcp@2f77957a0671/src/imagesorcery_mcp/tools/overlay.py:61:19",
+      "site": "/scratch/.tmp/tp-imagesorcery__overlay-hakt054d/src/sunriseapps__imagesorcery-mcp@2f77957a0671/src/imagesorcery_mcp/tools/overlay.py:61:19",
       "function": "overlay",
       "action": "fs::read",
       "pattern": {
@@ -237,7 +237,7 @@
       ]
     },
     {
-      "site": "/scratch/.tmp/tp-imagesorcery__overlay-zp0b_ty3/src/sunriseapps__imagesorcery-mcp@2f77957a0671/src/imagesorcery_mcp/tools/overlay.py:62:22",
+      "site": "/scratch/.tmp/tp-imagesorcery__overlay-hakt054d/src/sunriseapps__imagesorcery-mcp@2f77957a0671/src/imagesorcery_mcp/tools/overlay.py:62:22",
       "function": "overlay",
       "action": "fs::read",
       "pattern": {
@@ -252,7 +252,7 @@
       ]
     },
     {
-      "site": "/scratch/.tmp/tp-imagesorcery__overlay-zp0b_ty3/src/sunriseapps__imagesorcery-mcp@2f77957a0671/src/imagesorcery_mcp/tools/overlay.py:96:12",
+      "site": "/scratch/.tmp/tp-imagesorcery__overlay-hakt054d/src/sunriseapps__imagesorcery-mcp@2f77957a0671/src/imagesorcery_mcp/tools/overlay.py:96:12",
       "function": "overlay",
       "action": "fs::write",
       "pattern": {
@@ -267,7 +267,7 @@
       ]
     },
     {
-      "site": "/scratch/.tmp/tp-imagesorcery__overlay-zp0b_ty3/src/sunriseapps__imagesorcery-mcp@2f77957a0671/src/imagesorcery_mcp/tools/overlay.py:115:12",
+      "site": "/scratch/.tmp/tp-imagesorcery__overlay-hakt054d/src/sunriseapps__imagesorcery-mcp@2f77957a0671/src/imagesorcery_mcp/tools/overlay.py:115:12",
       "function": "overlay",
       "action": "fs::write",
       "pattern": {
@@ -282,7 +282,7 @@
       ]
     },
     {
-      "site": "/scratch/.tmp/tp-imagesorcery__overlay-zp0b_ty3/src/sunriseapps__imagesorcery-mcp@2f77957a0671/src/imagesorcery_mcp/tools/overlay.py:117:8",
+      "site": "/scratch/.tmp/tp-imagesorcery__overlay-hakt054d/src/sunriseapps__imagesorcery-mcp@2f77957a0671/src/imagesorcery_mcp/tools/overlay.py:117:8",
       "function": "overlay",
       "action": "fs::write",
       "pattern": {

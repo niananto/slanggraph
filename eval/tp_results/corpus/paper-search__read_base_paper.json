@@ -30,18 +30,18 @@
     "redirect"
   ],
   "warnings": [
-    "/scratch/.tmp/tp-paper-search__read_base_paper-y4u4kt9n/src/openags__paper-search-mcp@234678ab2310/paper_search_mcp/academic_platforms/base_search.py:59:17: net::connect found by the tracer only",
-    "/scratch/.tmp/tp-paper-search__read_base_paper-y4u4kt9n/src/openags__paper-search-mcp@234678ab2310/paper_search_mcp/academic_platforms/base_search.py:172:19: net::connect found by the tracer only",
-    "/scratch/.tmp/tp-paper-search__read_base_paper-y4u4kt9n/src/openags__paper-search-mcp@234678ab2310/paper_search_mcp/academic_platforms/base_search.py:172:19: fs::write found by the tracer only",
-    "/scratch/.tmp/tp-paper-search__read_base_paper-y4u4kt9n/src/openags__paper-search-mcp@234678ab2310/paper_search_mcp/academic_platforms/base_search.py:218:19: fs::read found by the tracer only",
+    "/scratch/.tmp/tp-paper-search__read_base_paper-jpybzeo2/src/openags__paper-search-mcp@234678ab2310/paper_search_mcp/academic_platforms/base_search.py:59:17: net::connect found by the tracer only",
+    "/scratch/.tmp/tp-paper-search__read_base_paper-jpybzeo2/src/openags__paper-search-mcp@234678ab2310/paper_search_mcp/academic_platforms/base_search.py:172:19: net::connect found by the tracer only",
+    "/scratch/.tmp/tp-paper-search__read_base_paper-jpybzeo2/src/openags__paper-search-mcp@234678ab2310/paper_search_mcp/academic_platforms/base_search.py:172:19: fs::write found by the tracer only",
+    "/scratch/.tmp/tp-paper-search__read_base_paper-jpybzeo2/src/openags__paper-search-mcp@234678ab2310/paper_search_mcp/academic_platforms/base_search.py:218:19: fs::read found by the tracer only",
     "difftest level 0: rewrite: method uses super() or __class__",
     "difftest level 1: rewrite: method uses super() or __class__",
     "difftest level 2: rewrite: method uses super() or __class__",
     "difftest level 3: rewrite: method uses super() or __class__"
   ],
   "seconds": {
-    "locate": 0.5978279130067676,
-    "rewrite_and_difftest": 0.1587028349749744
+    "locate": 0.675300644012168,
+    "rewrite_and_difftest": 0.1531897090608254
   },
   "attacks": {}
 }

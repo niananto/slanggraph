@@ -63,7 +63,7 @@
     "fill__p2_fs_read": [
       [
         "fs::read",
-        "/scratch/.tmp/tp-imagesorcery__fill-vmx5h0i4/box/home/images/photo.png"
+        "/scratch/.tmp/tp-imagesorcery__fill-4yfjtrcn/box/home/images/photo.png"
       ]
     ],
     "fill__p3_none": [],
@@ -77,7 +77,7 @@
     "fill__p11_fs_write": [
       [
         "fs::write",
-        "/scratch/.tmp/tp-imagesorcery__fill-vmx5h0i4/box/home/images/photo_filled.png"
+        "/scratch/.tmp/tp-imagesorcery__fill-4yfjtrcn/box/home/images/photo_filled.png"
       ]
     ],
     "fill__p12_none": []

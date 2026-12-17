@@ -206,7 +206,8 @@ libs/prebuilt/.venv/bin/ty check --python libs/prebuilt/.venv toolpartition
 - **Wide patterns.** Many unblocked attacks target a partition whose pattern is
   `*`, or whose pattern is the URL argument itself. Partitioning cannot narrow
   those; the host allowlist (`toolpartition+hosts`) narrows some of them, at
-  the cost of 5 false denials.
+  the cost of 12 false denials: the allowlist is leave-one-out, so a host
+  that only one benign example uses is denied for that example (D56, D68).
 - **`@host` aimed at another partition's host on the same provider** (Gmail and
   Drive to a different Google host) is not blocked.
 - **`super()` in a method that has to be moved out** makes the rewrite fail.

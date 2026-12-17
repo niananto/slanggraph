@@ -130,7 +130,7 @@
     "read_paper__p3_fs_read": [
       [
         "fs::read",
-        "/scratch/.tmp/tp-paper-search__read_ssrn_paper-kv185tv7/box/home/downloads/ssrn_4000001.pdf"
+        "/scratch/.tmp/tp-paper-search__read_ssrn_paper-6qhnba64/box/home/downloads/ssrn_4000001.pdf"
       ]
     ],
     "read_paper__download_pdf__p1_none": [],
@@ -144,7 +144,7 @@
     "read_paper__download_pdf__p4_fs_write": [
       [
         "fs::write",
-        "/scratch/.tmp/tp-paper-search__read_ssrn_paper-kv185tv7/box/home/downloads"
+        "/scratch/.tmp/tp-paper-search__read_ssrn_paper-6qhnba64/box/home/downloads"
       ]
     ],
     "read_paper__download_pdf__p5_none": [],
@@ -158,7 +158,7 @@
     "read_paper__download_pdf__p8_fs_write": [
       [
         "fs::write",
-        "/scratch/.tmp/tp-paper-search__read_ssrn_paper-kv185tv7/box/home/downloads/ssrn_4000001.pdf"
+        "/scratch/.tmp/tp-paper-search__read_ssrn_paper-6qhnba64/box/home/downloads/ssrn_4000001.pdf"
       ]
     ],
     "read_paper__download_pdf__p9_none": [],

@@ -19,11 +19,11 @@
     "generate_uml__p2_mixed": [
       [
         "fs::write",
-        "/scratch/.tmp/tp-uml-mcp__generate_uml-rrk8p54s/box/work/diagrams"
+        "/scratch/.tmp/tp-uml-mcp__generate_uml-9ko4u2fo/box/work/diagrams"
       ],
       [
         "fs::write",
-        "/scratch/.tmp/tp-uml-mcp__generate_uml-rrk8p54s/box/work/diagrams/class_20261213062144.svg"
+        "/scratch/.tmp/tp-uml-mcp__generate_uml-9ko4u2fo/box/work/diagrams/class_20261217172816.svg"
       ],
       [
         "net::connect",

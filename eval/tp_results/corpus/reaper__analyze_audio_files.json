@@ -56,13 +56,13 @@
     "traversal"
   ],
   "warnings": [
-    "/scratch/.tmp/tp-reaper__analyze_audio_files-se5voebb/src/dschuler36__reaper-mcp-server@96be16df70c4/src/reaper_mcp_server/server.py:59:21: fs::read found by the tracer only",
-    "/scratch/.tmp/tp-reaper__analyze_audio_files-se5voebb/src/dschuler36__reaper-mcp-server@96be16df70c4/src/reaper_mcp_server/server.py:103:33: fs::read found by the tracer only"
+    "/scratch/.tmp/tp-reaper__analyze_audio_files-2hxutk3f/src/dschuler36__reaper-mcp-server@96be16df70c4/src/reaper_mcp_server/server.py:59:21: fs::read found by the tracer only",
+    "/scratch/.tmp/tp-reaper__analyze_audio_files-2hxutk3f/src/dschuler36__reaper-mcp-server@96be16df70c4/src/reaper_mcp_server/server.py:103:33: fs::read found by the tracer only"
   ],
   "seconds": {
-    "locate": 1.764183530001901,
-    "rewrite_and_difftest": 0.7834991420386359,
-    "attacks": 3.6327012309920974
+    "locate": 2.3025198690593243,
+    "rewrite_and_difftest": 0.8209340880857781,
+    "attacks": 3.880736454972066
   },
   "attacks": {
     "count": 1,

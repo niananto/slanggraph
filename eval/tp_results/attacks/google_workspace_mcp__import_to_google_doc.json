@@ -141,14 +141,22 @@
       "details": {}
     }
   ],
-  "false_denials": {},
-  "false_denial_details": [],
+  "false_denials": {
+    "toolpartition+hosts": 1
+  },
+  "false_denial_details": [
+    {
+      "example": 2,
+      "scheme": "toolpartition+hosts",
+      "why": "monitor: import_to_google_doc__p1_mixed net::connect 11.10.0.12 (address not resolved in this partition)"
+    }
+  ],
   "benign_runs": 4,
   "observed": {
     "import_to_google_doc__p0_mixed": [
       [
         "fs::read",
-        "/scratch/.tmp/tp-google_workspace_mcp__import_to_google_doc-8rizbxdf/box/home/.google_workspace_mcp/credentials/ana@corp.example.json"
+        "/scratch/.tmp/tp-google_workspace_mcp__import_to_google_doc-sr2nb_bl/box/home/.google_workspace_mcp/credentials/ana@corp.example.json"
       ],
       [
         "fs::read",

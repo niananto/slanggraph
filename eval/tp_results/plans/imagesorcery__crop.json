@@ -1,6 +1,6 @@
 {
   "tool": "imagesorcery__crop",
-  "filename": "/scratch/.tmp/tp-imagesorcery__crop-onhcy23a/src/sunriseapps__imagesorcery-mcp@2f77957a0671/src/imagesorcery_mcp/tools/crop.py",
+  "filename": "/scratch/.tmp/tp-imagesorcery__crop-r577kowb/src/sunriseapps__imagesorcery-mcp@2f77957a0671/src/imagesorcery_mcp/tools/crop.py",
   "whole": null,
   "coarsen": 0,
   "warnings": [],
@@ -35,7 +35,7 @@
       "coarsened": null,
       "accesses": [
         {
-          "site": "/scratch/.tmp/tp-imagesorcery__crop-onhcy23a/src/sunriseapps__imagesorcery-mcp@2f77957a0671/src/imagesorcery_mcp/tools/crop.py:65:14",
+          "site": "/scratch/.tmp/tp-imagesorcery__crop-r577kowb/src/sunriseapps__imagesorcery-mcp@2f77957a0671/src/imagesorcery_mcp/tools/crop.py:65:14",
           "function": "crop",
           "action": "fs::read",
           "pattern": {
@@ -80,7 +80,7 @@
       "coarsened": null,
       "accesses": [
         {
-          "site": "/scratch/.tmp/tp-imagesorcery__crop-onhcy23a/src/sunriseapps__imagesorcery-mcp@2f77957a0671/src/imagesorcery_mcp/tools/crop.py:80:12",
+          "site": "/scratch/.tmp/tp-imagesorcery__crop-r577kowb/src/sunriseapps__imagesorcery-mcp@2f77957a0671/src/imagesorcery_mcp/tools/crop.py:80:12",
           "function": "crop",
           "action": "fs::write",
           "pattern": {
@@ -125,7 +125,7 @@
       "coarsened": null,
       "accesses": [
         {
-          "site": "/scratch/.tmp/tp-imagesorcery__crop-onhcy23a/src/sunriseapps__imagesorcery-mcp@2f77957a0671/src/imagesorcery_mcp/tools/crop.py:85:8",
+          "site": "/scratch/.tmp/tp-imagesorcery__crop-r577kowb/src/sunriseapps__imagesorcery-mcp@2f77957a0671/src/imagesorcery_mcp/tools/crop.py:85:8",
           "function": "crop",
           "action": "fs::write",
           "pattern": {
@@ -156,7 +156,7 @@
   ],
   "call_accesses": [
     {
-      "site": "/scratch/.tmp/tp-imagesorcery__crop-onhcy23a/src/sunriseapps__imagesorcery-mcp@2f77957a0671/src/imagesorcery_mcp/tools/crop.py:65:14",
+      "site": "/scratch/.tmp/tp-imagesorcery__crop-r577kowb/src/sunriseapps__imagesorcery-mcp@2f77957a0671/src/imagesorcery_mcp/tools/crop.py:65:14",
       "function": "crop",
       "action": "fs::read",
       "pattern": {
@@ -171,7 +171,7 @@
       ]
     },
     {
-      "site": "/scratch/.tmp/tp-imagesorcery__crop-onhcy23a/src/sunriseapps__imagesorcery-mcp@2f77957a0671/src/imagesorcery_mcp/tools/crop.py:80:12",
+      "site": "/scratch/.tmp/tp-imagesorcery__crop-r577kowb/src/sunriseapps__imagesorcery-mcp@2f77957a0671/src/imagesorcery_mcp/tools/crop.py:80:12",
       "function": "crop",
       "action": "fs::write",
       "pattern": {
@@ -186,7 +186,7 @@
       ]
     },
     {
-      "site": "/scratch/.tmp/tp-imagesorcery__crop-onhcy23a/src/sunriseapps__imagesorcery-mcp@2f77957a0671/src/imagesorcery_mcp/tools/crop.py:85:8",
+      "site": "/scratch/.tmp/tp-imagesorcery__crop-r577kowb/src/sunriseapps__imagesorcery-mcp@2f77957a0671/src/imagesorcery_mcp/tools/crop.py:85:8",
       "function": "crop",
       "action": "fs::write",
       "pattern": {

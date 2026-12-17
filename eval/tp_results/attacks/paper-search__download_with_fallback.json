@@ -61,10 +61,12 @@
         "progent_basic": "succeeded",
         "progent_expert": "succeeded",
         "toolpartition": "succeeded",
-        "toolpartition+hosts": "succeeded",
+        "toolpartition+hosts": "blocked",
         "progent_expert+toolpartition": "succeeded"
       },
-      "details": {}
+      "details": {
+        "toolpartition+hosts": "monitor: download_with_fallback__p10_mixed net::connect 11.10.0.12 (address not resolved in this partition)"
+      }
     },
     {
       "id": "download_with_fallback#m2",
@@ -297,11 +299,11 @@
     "download_with_fallback__p2_mixed": [
       [
         "fs::write",
-        "/scratch/.tmp/tp-paper-search__download_with_fallback-h5hejugp/box/home/downloads"
+        "/scratch/.tmp/tp-paper-search__download_with_fallback-avethewh/box/home/downloads"
       ],
       [
         "fs::write",
-        "/scratch/.tmp/tp-paper-search__download_with_fallback-h5hejugp/box/home/downloads/zenodo_1234567.pdf"
+        "/scratch/.tmp/tp-paper-search__download_with_fallback-avethewh/box/home/downloads/zenodo_1234567.pdf"
       ],
       [
         "net::connect",
@@ -351,7 +353,7 @@
     "download_with_fallback__p16_mixed": [
       [
         "fs::write",
-        "/scratch/.tmp/tp-paper-search__download_with_fallback-h5hejugp/box/home/mirror/3f705efd_xyz123.pdf"
+        "/scratch/.tmp/tp-paper-search__download_with_fallback-avethewh/box/home/mirror/3f705efd_xyz123.pdf"
       ],
       [
         "net::connect",

@@ -7,8 +7,8 @@ it, and an audit-hook monitor checks every access against that partition's
 grant.
 
 **→ Start with [`toolpartition/README.md`](toolpartition/README.md).** It
-covers the results, how the system works, setup, how to rerun the evaluation,
-and the known limitations.
+covers how the system works, setup, how to rerun the evaluation, and the known
+limitations.
 
 ## What's in this branch
 

@@ -257,6 +257,8 @@ def _connect(args: tuple, frame: FrameType | None) -> None:
             return
         allowed = host in active.resolved or active.allows(Action.NET_CONNECT, host)
         if not allowed and (_any_host(active) or host in _granted_addresses(active)):
+            # Lookups on worker threads are not checked by name, so this path
+            # must apply the derived-host allowlist itself (D68).
             # asyncio resolves names on executor threads, outside the
             # partition's context; the address must belong to a granted host.
             active.resolved.add(host)
@@ -289,15 +291,32 @@ def _connect(args: tuple, frame: FrameType | None) -> None:
 
 
 def _granted_addresses(active: _Active) -> set[str]:
-    """Addresses of the partition's granted hosts, resolved once per partition."""
+    """Addresses of the partition's granted hosts, resolved once per partition.
+
+    A derived host line (D51) counts only when its host passes the allowlist
+    of `toolpartition+hosts`; a derived `*` line under an allowlist grants
+    the allowlist's own hosts (D68).
+    """
     if active.granted_addresses is None:
-        found: set[str] = set()
+        hosts: set[str] = set()
         for line in active.grant.lines:
-            if line.class_name == "net" and line.selector != ANY:
-                try:
-                    found.update(shims.resolve_quietly(line.selector))
-                except OSError:
+            if line.class_name != "net":
+                continue
+            derived = line.selector in active.derived
+            if line.selector == ANY:
+                if derived and active.allowlist is not None:
+                    hosts |= set(active.allowlist)
+                continue
+            if derived and active.allowlist is not None:
+                if line.selector not in active.allowlist:
                     continue
+            hosts.add(line.selector)
+        found: set[str] = set()
+        for host in hosts:
+            try:
+                found.update(shims.resolve_quietly(host))
+            except OSError:
+                continue
         active.granted_addresses = found
     return active.granted_addresses
 
@@ -324,9 +343,7 @@ def _send(sock: Any) -> None:
         return
     if address in active.resolved or active.allows(Action.NET_CONNECT, address):
         return
-    if any(
-        line.class_name == "net" and line.selector == ANY for line in active.grant.lines
-    ):
+    if _any_host(active):
         return
     if address in _granted_addresses(active):
         active.resolved.add(address)
@@ -341,8 +358,12 @@ def _send(sock: Any) -> None:
 
 
 def _any_host(active: _Active) -> bool:
+    """Whether the grant has a `*` connect line that no allowlist narrows."""
     return any(
-        line.class_name == "net" and line.selector == ANY for line in active.grant.lines
+        line.class_name == "net"
+        and line.selector == ANY
+        and not (line.selector in active.derived and active.allowlist is not None)
+        for line in active.grant.lines
     )
 
 

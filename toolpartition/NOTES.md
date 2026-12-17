@@ -531,3 +531,18 @@ cedarpy (original, `per_tool` uncached, `toolpartition` uncached, `toolpartition
   input images, imagesorcery detect's missing model); download_citeseerx fails on every call (upstream bug) and is
   left out of the medians. create_drive_file's `file://` example is denied under `per_tool` only (40 of 200 calls),
   the same false denial as in RQ3.
+
+## Host allowlist bug fix (2026-12-17)
+
+Decision D68. download_with_fallback m1 passed `toolpartition+hosts` although `attacker.example` was not on the
+allowlist: async httpx resolves names on a worker thread, which the monitor does not check by name, and the connect
+fallback accepted any address of any granted host, derived lines included, without the allowlist. Fixed in
+`monitor._granted_addresses` and `_any_host`; regression test added (204 tests). Rerun of fixtures and all 50 tools
+(3 minutes, 6 groups in parallel): TP+H blocks 44 (was 43), false denials 12 (was 5, the 7 new ones are Workspace URL
+fetches with a tracer `*` pattern under leave-one-out). All other schemes and outcomes unchanged.
+
+Also found while checking: fallback m2 and m3 are blocked because their one-statement partitions (`to_thread` with a
+dictionary dispatch, and the Sci-Hub call) get the literal hosts the tracer saw in benign runs, not a derived
+pattern; primary sources other than Zenodo have no benign example, so their downloads would hit the `zenodo.org`-only
+grant (untested false-denial risk). update_drive_file m2 and m3 send no credentials (`ssrf_safe_stream` uses a fresh
+client with only a `Host` header) and are denied at connect; p8's only network line is `@{arg__file_url}`.

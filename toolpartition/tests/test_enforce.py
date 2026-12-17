@@ -37,6 +37,7 @@ from toolpartition.monitor import MonitorDenied
 from toolpartition.pipeline import partition_tool
 from toolpartition.policy import SCHEMES, generate, validate
 from toolpartition.tests.fixtures import (
+    async_derived_fetch,
     branchy,
     derived_fetch,
     fetch_and_store,
@@ -176,6 +177,27 @@ def test_derived_resource_is_bound_at_entry(sandbox, tmp_path) -> None:
     hosts = Runner(generate(item.plan, "toolpartition+hosts", hosts={"other.example"}))
     refused = hosts.run(item.driver, {"config": "c.json"}, files=item.files)
     assert [v.resource for v in refused.log.violations] == ["api.example.com"]
+
+
+def test_allowlist_applies_to_lookups_on_worker_threads(sandbox, tmp_path) -> None:
+    # Async httpx resolves names on an executor thread, which the monitor
+    # does not check by name; the connect check must still apply the
+    # `toolpartition+hosts` allowlist to the derived host (D68).
+    item = partition_tool(
+        async_derived_fetch.async_derived_fetch, [{"config": "c.json"}], out=tmp_path
+    )
+    plain = Runner(generate(item.plan, "toolpartition"))
+    assert plain.run(item.driver, {"config": "c.json"}, files=item.files).ok
+    allowed = Runner(
+        generate(item.plan, "toolpartition+hosts", hosts={"api.example.com"})
+    )
+    assert allowed.run(item.driver, {"config": "c.json"}, files=item.files).ok
+    refused = Runner(
+        generate(item.plan, "toolpartition+hosts", hosts={"other.example"})
+    )
+    result = refused.run(item.driver, {"config": "c.json"}, files=item.files)
+    assert not result.ok
+    assert result.log.violations, result.error
 
 
 def test_inlined_pattern_is_bound_from_the_argument(sandbox, tmp_path) -> None:

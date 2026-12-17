@@ -1,90 +1,56 @@
-<div align="center">
-  <a href="https://www.langchain.com/langgraph">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset=".github/images/logo-dark.svg">
-      <source media="(prefers-color-scheme: light)" srcset=".github/images/logo-light.svg">
-      <img alt="LangGraph Logo" src=".github/images/logo-dark.svg" width="50%">
-    </picture>
-  </a>
-</div>
+# slangGraph: ToolPartition branch
 
-<div align="center">
-  <h3>Low-level orchestration framework for building stateful agents.</h3>
-</div>
+This branch, `tool-partition`, holds **ToolPartition**. ToolPartition gives
+agent tools least privilege by splitting each tool into privilege partitions,
+one per resource access. Cedar authorizes each partition when the tool enters
+it, and an audit-hook monitor checks every access against that partition's
+grant.
 
-> [!IMPORTANT]
-> This branch is the development baseline for **slangGraph**, an LSM-style
-> security framework for LangGraph tool calls. Course development is pinned to
-> LangGraph `1.2.12` (`langgraph-prebuilt` `1.1.0`) and LangChain `1.4.3`.
-> See [`docs/VERIFIED.md`](docs/VERIFIED.md) for the source-level integration
-> checks and [`docs/BASELINES.md`](docs/BASELINES.md) for the week-one test and
-> performance baselines.
+**→ Start with [`toolpartition/README.md`](toolpartition/README.md).** It
+covers the results, how the system works, setup, how to rerun the evaluation,
+and the known limitations.
 
-<div align="center">
-  <a href="https://opensource.org/licenses/MIT" target="_blank"><img src="https://img.shields.io/pypi/l/langgraph" alt="PyPI - License"></a>
-  <a href="https://pypistats.org/packages/langgraph" target="_blank"><img src="https://img.shields.io/pepy/dt/langgraph" alt="PyPI - Downloads"></a>
-  <a href="https://pypi.org/project/langgraph/" target="_blank"><img src="https://img.shields.io/pypi/v/langgraph.svg?label=%20" alt="Version"></a>
-  <a href="https://x.com/langchain_oss" target="_blank"><img src="https://img.shields.io/twitter/url/https/twitter.com/langchain_oss.svg?style=social&label=Follow%20%40LangChain" alt="Twitter / X"></a>
-</div>
+## What's in this branch
 
-<br>
+| Path | Contents |
+|---|---|
+| [`toolpartition/`](toolpartition/) | The ToolPartition package and its tests. Design notes are in [`NOTES.md`](toolpartition/NOTES.md) and every decision is in [`DECISIONS.md`](toolpartition/DECISIONS.md). |
+| [`eval/tp_corpus/`](eval/tp_corpus/) | The 50-tool corpus: tool configs and pinned repositories ([`PINS.md`](eval/tp_corpus/PINS.md)). |
+| [`eval/tp_attacks/`](eval/tp_attacks/) | Attacks for each tool. |
+| [`eval/tp_baselines/`](eval/tp_baselines/) | Progent baseline policies. |
+| [`eval/tp_results/`](eval/tp_results/) | Results: `rq1–5.json`, `paper_cases.json`, the LaTeX tables and the figure. |
+| [`eval/tp_report/`](eval/tp_report/) | Builder for the results page. |
+| [`eval/tp_rq.sh`](eval/tp_rq.sh) | Reruns the whole evaluation. |
+| [`libs/`](libs/) | The slangGraph fork of LangGraph that ToolPartition builds on. Its security framework is in [`libs/prebuilt/langgraph/prebuilt/security/`](libs/prebuilt/langgraph/prebuilt/security/), documented in [`docs/security/`](docs/security/README.md). |
 
-Trusted by companies shaping the future of agents – including Klarna, Replit, Elastic, and more – LangGraph is a low-level orchestration framework for building, managing, and deploying long-running, stateful agents.
+## Quick start
+
+Run the ToolPartition tests. They run in an isolated network namespace and
+need Linux with unprivileged user namespaces.
 
 ```bash
-pip install -U langgraph
+toolpartition/run_tests.sh
 ```
 
-> [!TIP]
-> If you're looking to quickly build agents, check out **[Deep Agents](https://docs.langchain.com/oss/python/deepagents/overview)** — a higher-level package built on LangGraph for agents that can plan, use subagents, and leverage file systems for complex tasks.
+Rebuild the RQ files and tables from the committed results:
 
-For an equivalent JS/TS library, check out [LangGraph.js](https://github.com/langchain-ai/langgraphjs) and the [JS docs](https://docs.langchain.com/oss/javascript/langgraph/overview).
+```bash
+eval/tp_rq.sh --tables-only
+```
 
-## Why use LangGraph?
+The full setup (venvs, vendored corpus, Cedar) is in
+[`toolpartition/README.md`](toolpartition/README.md#setup).
 
-LangGraph provides low-level supporting infrastructure for *any* long-running, stateful workflow or agent:
+## Base
 
-- **[Durable execution](https://docs.langchain.com/oss/python/langgraph/durable-execution)** — Build agents that persist through failures and can run for extended periods, automatically resuming from exactly where they left off.
-- **[Human-in-the-loop](https://docs.langchain.com/oss/python/langgraph/interrupts)** — Seamlessly incorporate human oversight by inspecting and modifying agent state at any point during execution.
-- **[Comprehensive memory](https://docs.langchain.com/oss/python/langgraph/memory)** — Create truly stateful agents with both short-term working memory for ongoing reasoning and long-term persistent memory across sessions.
-- **[Debugging with LangSmith](https://www.langchain.com/langsmith)** — Gain deep visibility into complex agent behavior with visualization tools that trace execution paths, capture state transitions, and provide detailed runtime metrics.
-- **[Production-ready deployment](https://docs.langchain.com/langsmith/deployments)** — Deploy sophisticated agent systems confidently with scalable infrastructure designed to handle the unique challenges of stateful, long-running workflows.
+slangGraph is a security framework for LangGraph tool calls, modelled on
+Linux Security Modules (LSM). It is pinned to LangGraph `1.2.12`
+(`langgraph-prebuilt` `1.1.0`) and LangChain `1.4.3`.
 
-> [!TIP]
-> For developing, debugging, and deploying AI agents and LLM applications, see [LangSmith](https://docs.langchain.com/langsmith/home).
+- [`docs/VERIFIED.md`](docs/VERIFIED.md): source-level integration checks.
+- [`docs/BASELINES.md`](docs/BASELINES.md): test and performance baselines.
 
-## LangGraph ecosystem
-
-While LangGraph can be used standalone, it also integrates seamlessly with any LangChain product, giving developers a full suite of tools for building agents.
-
-To improve your LLM application development, pair LangGraph with:
-
-- [Deep Agents](https://docs.langchain.com/oss/python/deepagents/overview) – Build agents that can plan, use subagents, and leverage file systems for complex tasks.
-- [LangChain](https://docs.langchain.com/oss/python/langchain/overview) – Provides integrations and composable components to streamline LLM application development.
-- [LangSmith](https://www.langchain.com/langsmith) – Helpful for agent evals and observability. Debug poor-performing LLM app runs, evaluate agent trajectories, gain visibility in production, and improve performance over time.
-- [LangSmith Deployment](https://docs.langchain.com/langsmith/deployments) – Deploy and scale agents effortlessly with a purpose-built deployment platform for long-running, stateful workflows. Discover, reuse, configure, and share agents across teams – and iterate quickly with visual prototyping in [LangSmith Studio](https://docs.langchain.com/langsmith/studio).
-
----
-
-## Documentation
-
-- [docs.langchain.com](https://docs.langchain.com/oss/python/langgraph/overview) – Comprehensive documentation, including conceptual overviews and guides
-- [reference.langchain.com/python/langgraph](https://reference.langchain.com/python/langgraph) – API reference docs for LangGraph packages
-- [LangGraph Quickstart](https://docs.langchain.com/oss/python/langgraph/quickstart) – Get started building with LangGraph
-- [Chat LangChain](https://chat.langchain.com/) – Chat with the LangChain documentation and get answers to your questions
-
-**Discussions**: Visit the [LangChain Forum](https://forum.langchain.com) to connect with the community and share all of your technical questions, ideas, and feedback.
-
-## Additional resources
-
-- **[Guides](https://docs.langchain.com/oss/python/learn)** – Quick, actionable code snippets for topics such as streaming, adding memory & persistence, and design patterns (e.g. branching, subgraphs, etc.).
-- **[LangChain Academy](https://academy.langchain.com/courses/intro-to-langgraph)** – Learn the basics of LangGraph in our free, structured course.
-- **[Case studies](https://www.langchain.com/built-with-langgraph)** – Hear how industry leaders use LangGraph to ship AI applications at scale.
-- [Contributing Guide](https://docs.langchain.com/oss/python/contributing/overview) – Learn how to contribute to LangChain projects and find good first issues.
-- [Code of Conduct](https://github.com/langchain-ai/langchain/?tab=coc-ov-file) – Our community guidelines and standards for participation.
-
----
-
-## Acknowledgements
-
-LangGraph is inspired by [Pregel](https://research.google/pubs/pub37252/) and [Apache Beam](https://beam.apache.org/). The public interface draws inspiration from [NetworkX](https://networkx.org/documentation/latest/). LangGraph is built by LangChain Inc, the creators of LangChain, but can be used without LangChain.
+LangGraph is by LangChain Inc.
+([upstream](https://github.com/langchain-ai/langgraph),
+[docs](https://docs.langchain.com/oss/python/langgraph/overview)) and is
+released under the MIT [license](LICENSE).
